@@ -1,0 +1,12 @@
+@import "@risinghq/ui/theme.css";
+@import "@risinghq/ui/theme/components.css";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource/stix-two-math";
+
+@layer rising-brand {
+  :root {
+    --page-width: 72rem;
+    --font-math: "STIX Two Math", "Cambria Math", math;
+  }
+}

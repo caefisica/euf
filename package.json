@@ -1,0 +1,44 @@
+{
+  "name": "euf",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint && oxfmt --check",
+    "format": "oxfmt",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "bun run lint && bun run typecheck && bun run build && bun run test",
+    "deploy": "bun run build && wrangler deploy",
+    "look": "bun scripts/look.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
+    "@fontsource-variable/source-serif-4": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/stix-two-math": "^6.0.0",
+    "@risinghq/ui": "^0.0.31",
+    "@solidjs/router": "^2",
+    "@solidjs/web": "^2",
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/solid": "^0.1.0-beta.26",
+    "lucide": "^1.96.0",
+    "solid-js": "^2"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3",
+    "@types/bun": "^1.5.0",
+    "eslint-plugin-solid": "~0.20.1",
+    "marked": "^18.4.4",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "playwright": "^1.66.1",
+    "temml": "^0.14.1",
+    "typescript": "^7.1.2",
+    "vite": "^8",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

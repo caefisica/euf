@@ -1,0 +1,14 @@
+.listing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-width: 48rem;
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.listing > header,
+.listing > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}

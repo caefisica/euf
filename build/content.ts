@@ -1,0 +1,141 @@
+// Reads the papers in content/ and refuses one that a reader could not practise.
+
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { parse } from "yaml";
+
+import { areaOfCode } from "../src/content/areas.ts";
+import type {
+  Paper,
+  PaperBodies,
+  QuestionBody,
+  QuestionSummary,
+  QuestionText,
+} from "../src/content/types.ts";
+import { markdownRenderer } from "./markdown.ts";
+
+type Render = (source: string) => string;
+
+/** paper.json: the paper's name, its source and the codes in the printed order. */
+type PaperFile = { title: string; source: string; questions: string[] };
+
+export type CompiledPaper = { paper: Paper; bodies: PaperBodies };
+
+export function paperIds(root: string): string[] {
+  const names = readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
+  return names.toSorted().toReversed();
+}
+
+export function compilePaper(root: string, id: string): CompiledPaper {
+  const folder = join(root, id);
+  const file = JSON.parse(readFileSync(join(folder, "paper.json"), "utf8")) as PaperFile;
+  const render = markdownRenderer(join(folder, "figures"));
+
+  const questions: QuestionSummary[] = [];
+  const bodies: PaperBodies = {};
+  for (const [index, code] of file.questions.entries()) {
+    const path = join(folder, `${code}.md`);
+    try {
+      const { front, sections } = readQuestion(readFileSync(path, "utf8"));
+      questions.push(summarize(id, code, index + 1, front, file.questions));
+      bodies[code] = compileBody(sections, render);
+    } catch (error) {
+      throw new Error(`${path}: ${error instanceof Error ? error.message : error}`, {
+        cause: error,
+      });
+    }
+  }
+
+  return { paper: { id, title: file.title, source: file.source, questions }, bodies };
+}
+
+type Front = { title: string; topics: string[]; paper: boolean };
+
+type Sections = Record<string, string>;
+
+function readQuestion(source: string): { front: Front; sections: Sections } {
+  const match = /^---\n([\s\S]+?)\n---\n([\s\S]+)$/.exec(source);
+  if (!match) throw new Error("starts with no front matter");
+
+  const sections: Sections = {};
+  for (const part of match[2]!.split(/^# /m).slice(1)) {
+    const end = part.indexOf("\n");
+    sections[part.slice(0, end).trim()] = part.slice(end + 1).trim();
+  }
+  return { front: parse(match[1]!) as Front, sections };
+}
+
+function summarize(
+  paper: string,
+  code: string,
+  number: number,
+  front: Front,
+  codes: string[],
+): QuestionSummary {
+  const area = areaOfCode(code);
+  if (!area) throw new Error(`no area has questions like ${code}`);
+  if (!front.title) throw new Error("has no title");
+  if (typeof front.paper !== "boolean") throw new Error("does not say if it needs paper");
+  if (!front.topics?.length) throw new Error("has no topic");
+  for (const topic of front.topics) {
+    if (!(topic in area.topics)) throw new Error(`${area.name} has no topic ${topic}`);
+  }
+
+  const twin = code.slice(0, -1) + (code.endsWith("a") ? "b" : "a");
+  return {
+    id: `${paper}/${code}`,
+    paper,
+    code,
+    number,
+    area: area.id,
+    topics: front.topics,
+    title: front.title,
+    sibling: codes.includes(twin) ? `${paper}/${twin}` : undefined,
+    needsPaper: front.paper,
+  };
+}
+
+function compileBody(sections: Sections, render: Render): QuestionBody {
+  const pt = compileText(section(sections, "pt"), render);
+  const es = compileText(section(sections, "es"), render, pt.options);
+  const hints = splitItems(section(sections, "pistas"), /^\d+\. /m).map(render);
+  if (hints.length === 0) throw new Error("has no hints");
+  return { text: { pt, es }, hints, solution: render(section(sections, "solución")) };
+}
+
+function section(sections: Sections, name: string): string {
+  const text = sections[name];
+  if (!text) throw new Error(`has no "# ${name}" section`);
+  return text;
+}
+
+/**
+ * The statement and its options. A translation leaves the options out when they
+ * are only formulas, and then shows the original's.
+ */
+function compileText(source: string, render: Render, original?: string[]): QuestionText {
+  const start = source.search(/^- \[[ x]\] /m);
+  if (start < 0) {
+    if (!original) throw new Error("has no options");
+    return { statement: render(source), options: original };
+  }
+
+  const list = source.slice(start);
+  const options = splitItems(list, /^- \[[ x]\] /m).map(render);
+  if (options.length !== 5) throw new Error(`has ${options.length} options, not 5`);
+  if (list.match(/^- \[x\] /gm)?.length !== 1 || !list.startsWith("- [x] ")) {
+    throw new Error("marks the official answer first, and only that one");
+  }
+  return { statement: render(source.slice(0, start)), options };
+}
+
+/** The items of a list, each with its indentation removed. */
+function splitItems(source: string, marker: RegExp): string[] {
+  return source
+    .split(marker)
+    .slice(1)
+    .map((item) => item.replaceAll(/^ {2,3}/gm, "").trim());
+}

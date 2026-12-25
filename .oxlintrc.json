@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "rules": {
+    "typescript/triple-slash-reference": "off",
+    "import/no-unassigned-import": "off"
+  },
+  "ignorePatterns": ["dist/**"],
+  "overrides": [
+    {
+      "files": ["src/**/*.tsx"],
+      "jsPlugins": ["eslint-plugin-solid"],
+      "rules": {
+        "solid/components-return-once": "error",
+        "solid/event-handlers": "error",
+        "solid/no-accessor-as-prop": "error",
+        "solid/no-boolean-enumerated-attribute": "error",
+        "solid/no-destructure": "error",
+        "solid/no-react-specific-props": "error",
+        "solid/no-single-arg-create-effect": "error",
+        "solid/no-write-in-pure-computation": "error",
+        "solid/prefer-for": "error",
+        "solid/removed-api": "error"
+      }
+    }
+  ]
+}

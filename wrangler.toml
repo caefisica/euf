@@ -1,0 +1,7 @@
+name = "euf"
+account_id = "165a663123262d8ba6c08e92cff7e056"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"

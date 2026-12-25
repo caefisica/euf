@@ -1,0 +1,112 @@
+.question {
+  display: grid;
+  gap: var(--space-6);
+  padding-block-start: var(--space-4);
+}
+
+.question-place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+.question-place > :last-child {
+  flex: none;
+}
+
+.question-place a {
+  color: inherit;
+}
+
+.question-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.question-form h2 {
+  font-size: var(--text-lg);
+}
+
+.question-help {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+/* The answer stays under the thumb however long the question is. */
+.question-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline: calc(-1 * var(--page-margin));
+  padding: var(--space-3) var(--page-margin) calc(var(--space-3) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.question-actions [data-variant="primary"] {
+  margin-inline-start: auto;
+}
+
+.question-verdict {
+  font-weight: var(--weight-medium);
+}
+
+.question-verdict[data-outcome="right"] {
+  color: var(--success);
+}
+
+.question-verdict[data-outcome="wrong"] {
+  color: var(--danger);
+}
+
+.question-sheet {
+  --ink-height: 70dvh;
+}
+
+/* A tablet held upright shows the sheet under the question. */
+@media (min-width: 40rem) {
+  .question-sheet-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .question-sheet:not([data-open]) {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  /* The header lines up with the two columns. */
+  :root:has(.question) {
+    --page-width: 100rem;
+  }
+
+  .question {
+    grid-template-columns: minmax(24rem, 5fr) 6fr;
+    gap: var(--space-8);
+  }
+
+  .question-sheet {
+    --ink-height: calc(100dvh - var(--header-height) - 2 * var(--space-4));
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+    align-self: start;
+  }
+
+  .question-actions {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}

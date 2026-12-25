@@ -1,0 +1,60 @@
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.content ol,
+.content ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-6);
+}
+
+.content table {
+  width: max-content;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.content :is(th, td) {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.content math {
+  font-family: var(--font-math);
+  font-size: 1.08em;
+}
+
+.content .formula {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: var(--space-1);
+}
+
+.content .figure {
+  display: block;
+}
+
+.content .figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.content .figure text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font-math);
+  font-size: 17px;
+}
+
+.content .figure .curve {
+  stroke: var(--accent);
+}
