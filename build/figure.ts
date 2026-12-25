@@ -1,0 +1,45 @@
+// What every drawing shares: its size, its lettering and its name for readers
+// who do not see it.
+
+/** Wraps a drawing. It is shown at its own size, or smaller when space is short. */
+export function figureHtml(svg: string, alt: string): string {
+  return `<span class="figure" role="img" aria-label="${escapeText(alt)}">${svg}</span>`;
+}
+
+/** Prepares a drawing made by hand: sets its width and letters its `<text>`. */
+export function drawingFromFile(svg: string, scope: string): string {
+  const width = /viewBox="0 0 ([\d.]+) /.exec(svg)?.[1];
+  if (!width) throw new Error(`${scope}: the viewBox has to start at 0 0`);
+  return svg
+    .replace("<svg ", `<svg width="${width}" `)
+    .replaceAll(/(<text[^>]*>)([^<]*)(?=<\/text>)/g, (_, tag, text) => tag + letter(text))
+    .replaceAll(/\bid="(\w+)"/g, `id="${scope}-$1"`)
+    .replaceAll(/url\(#(\w+)\)/g, `url(#${scope}-$1)`);
+}
+
+/** Text in a drawing: `*x*` is a variable, `_1` a subscript, `^2` a superscript. */
+export function letter(text: string): string {
+  return text
+    .replaceAll(/\*(.+?)\*/g, (_, name: string) => mathItalic(name))
+    .replaceAll(/_(\{.+?\}|.)/gu, (_, low: string) => shifted(low, 4))
+    .replaceAll(/\^(\{.+?\}|.)/gu, (_, high: string) => shifted(high, -6));
+}
+
+const shifted = (text: string, by: number) =>
+  `<tspan dy="${by}" font-size="70%">${text.replaceAll(/[{}]/g, "")}</tspan><tspan dy="${-by}">\u200B</tspan>`;
+
+const ITALIC_CAPITALS = 0x1d434;
+const ITALIC_SMALL = 0x1d44e;
+
+/** The same italic letters that formulas use, from the math font. */
+function mathItalic(name: string): string {
+  return name.replaceAll(/[A-Za-z]/g, (char) => {
+    if (char === "h") return "ℎ";
+    const isCapital = char <= "Z";
+    const offset = char.charCodeAt(0) - (isCapital ? "A" : "a").charCodeAt(0);
+    return String.fromCodePoint((isCapital ? ITALIC_CAPITALS : ITALIC_SMALL) + offset);
+  });
+}
+
+export const escapeText = (value: string) =>
+  value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");

@@ -1,0 +1,37 @@
+export type AreaId = "mecanica" | "electromagnetismo" | "moderna" | "cuantica" | "termica";
+
+export type Language = "pt" | "es";
+
+/** What the app knows about every question before it opens one. */
+export type QuestionSummary = {
+  /** Unique across papers: `2025-1/mc1a`. */
+  id: string;
+  paper: string;
+  code: string;
+  number: number;
+  area: AreaId;
+  topics: string[];
+  title: string;
+  /** The id of the other version of this question, on the same idea. */
+  sibling: string | undefined;
+  needsPaper: boolean;
+};
+
+export type Paper = {
+  id: string;
+  title: string;
+  source: string;
+  questions: QuestionSummary[];
+};
+
+/** The text of a question as HTML. Option 0 is the official answer. */
+export type QuestionText = { statement: string; options: string[] };
+
+export type QuestionBody = {
+  text: Record<Language, QuestionText>;
+  hints: string[];
+  solution: string;
+};
+
+/** The bodies of one paper, by question code. */
+export type PaperBodies = Record<string, QuestionBody>;
