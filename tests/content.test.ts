@@ -73,6 +73,14 @@ test.each([
   expect(() => compile(QUESTION.replace(from!, to!))).toThrow(message);
 });
 
+test("a formula stays on the line of the punctuation or suffix after it", () => {
+  const { bodies } = compile(QUESTION.replace("cae de $h$.", "cae de $h$, en el $i$-ésimo piso."));
+  const { statement } = bodies["mc1a"]!.text.es;
+
+  expect(statement).toMatch(/<span class="tied"><math.*?<\/math>,<\/span> en el/s);
+  expect(statement).toMatch(/<\/math>-ésimo<\/span> piso\./);
+});
+
 test("a drawing is lettered and its ids belong to it", () => {
   const drawing =
     '<svg viewBox="0 0 90 40"><defs><marker id="tip"/></defs><path marker-end="url(#tip)"/><text x="1">*F*_1</text></svg>';
