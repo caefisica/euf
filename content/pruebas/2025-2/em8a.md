@@ -1,0 +1,94 @@
+---
+title: Un imán cae por una espira con el polo norte abajo
+topics: [induccion]
+paper: false
+---
+# pt
+Uma barra magnética cai através de uma espira, como ilustrado na figura, onde as setas na espira indicam o sentido da corrente convencional (positiva) e as letras S e N denotam, respectivamente, os polos sul e norte da barra magnética. O campo magnético da barra está, muito aproximadamente, na direção ao longo do comprimento da barra.
+
+![Uma barra magnética vertical, com o polo S em cima e o polo N embaixo, cai em direção ao centro de uma espira horizontal. Vista de cima, a corrente positiva da espira circula no sentido anti-horário.](em8a-iman.svg)
+
+Indique o gráfico que melhor representa a dependência temporal da corrente na espira ao longo da situação descrita.
+
+- [x] ```plot
+  alt: "A corrente começa em zero, sobe até um máximo positivo, passa por zero, desce até um mínimo negativo e volta a zero."
+  x: "*t*"
+  y: "*i*"
+  xs: [0, 235]
+  ys: [-75, 75]
+  yticks: {0: "0"}
+  hlines: [0]
+  size: [250, 150]
+  curves: [{smooth: true, points: [[0, 0], [20, 19], [40, 40], [55, 55], [69, 61], [80, 55], [90, 38], [106, 0], [122, -43], [141, -60], [168, -40], [210, 0]]}]
+  ```
+- [ ] ```plot
+  alt: "A corrente começa em zero, desce até um mínimo negativo, passa por zero, sobe até um máximo positivo e volta a zero."
+  x: "*t*"
+  y: "*i*"
+  xs: [0, 235]
+  ys: [-75, 75]
+  yticks: {0: "0"}
+  hlines: [0]
+  size: [250, 150]
+  curves: [{smooth: true, points: [[0, 0], [20, -19], [40, -40], [55, -55], [69, -61], [80, -55], [90, -38], [106, 0], [122, 43], [141, 60], [168, 40], [210, 0]]}]
+  ```
+- [ ] ```plot
+  alt: "A corrente sobe em linha reta, fica constante por um tempo e desce em linha reta até zero. Sempre positiva."
+  x: "*t*"
+  y: "*i*"
+  xs: [0, 235]
+  ys: [0, 110]
+  yticks: {0: "0"}
+  hlines: [0]
+  size: [250, 150]
+  curves: [{points: [[0, 0], [89, 84], [127, 84], [213, 0]]}]
+  ```
+- [ ] ```plot
+  alt: "A corrente tem dois picos positivos iguais e toca zero entre eles."
+  x: "*t*"
+  y: "*i*"
+  xs: [0, 235]
+  ys: [0, 120]
+  yticks: {0: "0"}
+  hlines: [0]
+  size: [250, 150]
+  curves: [{smooth: true, points: [[4, 0], [30, 52], [50, 92], [66, 103], [82, 90], [97, 50], [109, 0]]}, {smooth: true, points: [[109, 0], [121, 50], [136, 90], [152, 103], [170, 90], [190, 52], [214, 0]]}]
+  ```
+- [ ] ```plot
+  alt: "A corrente tem dois picos negativos iguais e toca zero entre eles."
+  x: "*t*"
+  y: "*i*"
+  xs: [0, 235]
+  ys: [-120, 30]
+  yticks: {0: "0"}
+  hlines: [0]
+  size: [250, 150]
+  curves: [{smooth: true, points: [[4, 0], [30, -52], [50, -92], [66, -103], [82, -90], [97, -50], [109, 0]]}, {smooth: true, points: [[109, 0], [121, -50], [136, -90], [152, -103], [170, -90], [190, -52], [214, 0]]}]
+  ```
+
+# es
+Una barra magnética cae a través de una espira, como ilustra la figura. Las flechas en la espira indican el sentido de la corriente convencional (positiva), y las letras S y N indican, respectivamente, los polos sur y norte de la barra. El campo magnético de la barra tiene, con muy buena aproximación, la dirección del largo de la barra.
+
+![Una barra magnética vertical, con el polo S arriba y el polo N abajo, cae hacia el centro de una espira horizontal. Vista desde arriba, la corriente positiva de la espira circula en sentido antihorario.](em8a-iman.svg)
+
+Indica el gráfico que mejor representa cómo depende del tiempo la corriente en la espira a lo largo de la situación descrita.
+
+# pistas
+1. El flujo por la espira crece mientras la barra se acerca y disminuye mientras se aleja. ¿Puede la corriente tener el mismo signo en las dos etapas?
+2. Las líneas de campo salen del polo norte y entran por el polo sur. ¿Hacia dónde apunta el campo de la barra en la espira?
+3. Usa la ley de Lenz al acercarse la barra. Con la regla de la mano derecha, la corriente positiva de la figura crea un campo hacia arriba dentro de la espira.
+
+# solución
+Con la regla de la mano derecha, la corriente positiva de la figura crea dentro de la espira un campo **hacia arriba**.
+
+El polo N está abajo, así que el campo de la barra atraviesa la espira **hacia abajo**, tanto al acercarse como al alejarse.
+
+1. **La barra se acerca.** El flujo hacia abajo crece. La corriente inducida se opone y crea un campo hacia arriba: $i>0$.
+2. **La barra está a la mitad.** El flujo es máximo y por un instante no cambia: $i=0$.
+3. **La barra se aleja.** El flujo hacia abajo disminuye. La corriente lo sostiene y crea un campo hacia abajo: $i<0$.
+
+La corriente es primero **positiva** y después **negativa**.
+
+**Comprobación.** Al acercarse, la espira tiene su cara norte arriba, frente al polo N de la barra: la repele. Al alejarse, la atrae. En las dos etapas frena la caída, como pide la conservación de la energía.
+
+**Error común.** Pensar que la corriente tiene el signo del flujo. Depende de cómo **cambia** el flujo, $\mathcal E=-\dd\Phi/\dd t$, y ese cambio se invierte a la mitad.

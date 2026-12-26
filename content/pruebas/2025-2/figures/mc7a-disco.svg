@@ -1,0 +1,10 @@
+<svg viewBox="0 0 295 214" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M3 3H27V185H290V209H3z" fill="currentColor" fill-opacity=".25"/>
+  <circle cx="195" cy="126" r="50" fill="currentColor" fill-opacity=".12"/>
+  <path d="M27 97H34L34.0 97.0L35.6 91.6L38.3 87.1L41.9 84.1L46.0 83.0L50.0 84.1L53.6 87.1L56.3 91.6L57.9 97.0L58.3 102.4L57.6 106.9L55.9 109.9L53.9 111.0L51.8 109.9L50.2 106.9L49.5 102.4L49.8 97.0L51.4 91.6L54.2 87.1L57.7 84.1L61.8 83.0L65.8 84.1L69.4 87.1L72.2 91.6L73.8 97.0L74.1 102.4L73.4 106.9L71.8 109.9L69.7 111.0L67.6 109.9L66.0 106.9L65.3 102.4L65.7 97.0L67.3 91.6L70.0 87.1L73.6 84.1L77.6 83.0L81.7 84.1L85.3 87.1L88.0 91.6L89.6 97.0L90.0 102.4L89.2 106.9L87.6 109.9L85.5 111.0L83.5 109.9L81.9 106.9L81.1 102.4L81.5 97.0L83.1 91.6L85.8 87.1L89.4 84.1L93.5 83.0L97.5 84.1L101.1 87.1L103.8 91.6L105.4 97.0L105.8 102.4L105.1 106.9L103.4 109.9L101.4 111.0L99.3 109.9L97.7 106.9L97.0 102.4L97.3 97.0L98.9 91.6L101.7 87.1L105.2 84.1L109.3 83.0L113.3 84.1L116.9 87.1L119.7 91.6L121.2 97.0L121.6 102.4L120.9 106.9L119.3 109.9L117.2 111.0L115.1 109.9L113.5 106.9L112.8 102.4L113.2 97.0L114.8 91.6L117.5 87.1L121.1 84.1L125.1 83.0L129.2 84.1L132.8 87.1L135.5 91.6L137.1 97.0L137.5 102.4L136.7 106.9L135.1 109.9L133.0 111.0L131.0 109.9L129.4 106.9L128.6 102.4L129.0 97.0H195"/>
+  <path d="M195 97V126" stroke-dasharray="3 3"/><path d="M206 97H212M206 126H212M209 97V126" stroke-width="1"/>
+  <path d="M195 126L146 183H244z" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="195" cy="97" r="4" fill="currentColor"/><circle cx="195" cy="126" r="7" fill="currentColor"/>
+  <text x="84" y="70" text-anchor="middle">*k*</text><text x="217" y="116">*b*</text><text x="254" y="146">*M*</text>
+</svg>

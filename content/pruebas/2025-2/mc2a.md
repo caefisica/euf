@@ -1,0 +1,46 @@
+---
+title: Una partícula en el ecuador de un astro que gira
+topics: [gravitacion, newton]
+paper: true
+---
+# pt
+Uma partícula de prova está em repouso sobre a superfície de um astro de densidade uniforme $\rho$ e perfeitamente esférico de raio $R$. O astro começa a girar (com velocidade angular $\omega$ aumentando muito lentamente) em torno de um eixo que passa por seu centro, com a partícula sobre o equador. Sendo $\mu>0$ o coeficiente de atrito entre essa partícula e o astro, e $G$ a constante da gravitação universal, qual a máxima velocidade angular de rotação que a partícula pode ter?
+
+- [x] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\rho G}{3}}$
+- [ ] $\omega_{\text{max}}=\omega$. Como a velocidade angular aumenta muito lentamente e $\mu>0$, a máxima velocidade angular da partícula é a mesma do astro.
+- [ ] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\mu\rho G}{3}}$
+- [ ] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\sqrt{1+\mu^2}\rho G}{3}}$
+- [ ] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\sqrt{|1-\mu^2|}\rho G}{3}}$
+
+# es
+Una partícula de prueba está en reposo sobre la superficie de un astro de densidad uniforme $\rho$, perfectamente esférico y de radio $R$. El astro empieza a girar (con velocidad angular $\omega$ que aumenta muy lentamente) alrededor de un eje que pasa por su centro, con la partícula sobre el ecuador. Si $\mu>0$ es el coeficiente de fricción entre la partícula y el astro, y $G$ es la constante de gravitación universal, ¿cuál es la máxima velocidad angular de rotación que puede tener la partícula?
+
+- [x] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\rho G}{3}}$
+- [ ] $\omega_{\text{max}}=\omega$. Como la velocidad angular aumenta muy lentamente y $\mu>0$, la máxima velocidad angular de la partícula es la misma que la del astro.
+- [ ] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\mu\rho G}{3}}$
+- [ ] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\sqrt{1+\mu^2}\rho G}{3}}$
+- [ ] $\omega_{\text{max}}=\sqrt{\dfrac{4\pi\sqrt{|1-\mu^2|}\rho G}{3}}$
+
+# pistas
+1. Dibuja las fuerzas sobre la partícula en el ecuador. ¿Cuáles apuntan hacia el centro del círculo que describe?
+2. La normal solo puede empujar hacia afuera. ¿Cuánto vale en el instante en que la partícula está por despegar?
+3. En el ecuador la gravedad ya apunta hacia el centro del círculo. La fricción es tangente a la superficie, y solo hace falta para acelerar la partícula muy de a poco.
+
+# solución
+En el ecuador, la gravedad apunta hacia el centro del círculo y la normal $N$ hacia afuera. La segunda ley en la dirección radial da
+
+$$\frac{GMm}{R^2}-N=m\omega^2R$$
+
+Al crecer $\omega$, $N$ disminuye. La partícula sigue apoyada mientras $N\ge0$, así que el límite es $N=0$:
+
+$$\omega_{\text{max}}^2=\frac{GM}{R^3}$$
+
+La masa del astro es $M=\frac43\pi R^3\rho$, y entonces
+
+$$\omega_{\text{max}}=\sqrt{\frac{4\pi\rho G}{3}}$$
+
+La fricción es tangente a la superficie. Como $\omega$ aumenta muy lentamente, la fuerza tangencial necesaria es casi nula y basta cualquier $\mu>0$. Por eso $\mu$ no aparece.
+
+**Comprobación.** Con $\rho\approx5500\un{kg/m^3}$, la densidad de la Tierra, sale $\omega_{\text{max}}\approx1{,}2\times10^{-3}\un{rad/s}$. Es un período de unos $84$ minutos, el de un satélite rasante.
+
+**Error común.** Poner la fricción como fuerza centrípeta. Eso vale para un objeto sobre un disco horizontal, no en el ecuador de un astro.

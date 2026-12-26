@@ -1,0 +1,60 @@
+---
+title: Estabilidad y energía libre de Helmholtz
+topics: [potenciales]
+paper: false
+---
+# pt
+Para garantir a estabilidade termodinâmica de um sistema, sua energia livre de Helmholtz por partícula, $f(T,v)$, deve satisfazer
+
+$$\left(\frac{\partial^2f}{\partial T^2}\right)_v\le0\quad\text{e}\quad\left(\frac{\partial^2f}{\partial v^2}\right)_T\ge0,$$
+
+em que $v$ é o volume molar e $T$ é a temperatura. A partir dessas relações, e sendo
+
+$$c_v=T\left(\frac{\partial s}{\partial T}\right)_v\quad\text{e}\quad\kappa_T=-\frac1v\left(\frac{\partial v}{\partial p}\right)_T,$$
+
+com $s$ a entropia por partícula e $p$ a pressão, é correto afirmar que
+
+- [x] $c_v\ge0$ e $\kappa_T\ge0$.
+- [ ] $c_v\le0$ e $\kappa_T\ge0$.
+- [ ] $c_v\le0$ e $\kappa_T\le0$.
+- [ ] $c_v\ge0$ e $\kappa_T\le0$.
+- [ ] $c_v=0$ e $\kappa_T=0$.
+
+# es
+Para garantizar la estabilidad termodinámica de un sistema, su energía libre de Helmholtz por partícula, $f(T,v)$, debe cumplir
+
+$$\left(\frac{\partial^2f}{\partial T^2}\right)_v\le0\quad\text{y}\quad\left(\frac{\partial^2f}{\partial v^2}\right)_T\ge0,$$
+
+donde $v$ es el volumen molar y $T$ es la temperatura. A partir de estas relaciones, y siendo
+
+$$c_v=T\left(\frac{\partial s}{\partial T}\right)_v\quad\text{y}\quad\kappa_T=-\frac1v\left(\frac{\partial v}{\partial p}\right)_T,$$
+
+con $s$ la entropía por partícula y $p$ la presión, es correcto afirmar que
+
+- [x] $c_v\ge0$ y $\kappa_T\ge0$.
+- [ ] $c_v\le0$ y $\kappa_T\ge0$.
+- [ ] $c_v\le0$ y $\kappa_T\le0$.
+- [ ] $c_v\ge0$ y $\kappa_T\le0$.
+- [ ] $c_v=0$ y $\kappa_T=0$.
+
+# pistas
+1. Escribe la diferencial $\dd f=-s\,\dd T-p\,\dd v$. ¿Qué derivadas de $f$ son $s$ y $p$?
+2. Deriva otra vez: $\partial s/\partial T$ y $\partial p/\partial v$ son segundas derivadas de $f$ con el signo cambiado.
+3. La compresibilidad usa la derivada inversa: $(\partial v/\partial p)_T=1/(\partial p/\partial v)_T$.
+
+# solución
+De $\dd f=-s\,\dd T-p\,\dd v$ salen
+
+$$s=-\left(\frac{\partial f}{\partial T}\right)_v,\qquad p=-\left(\frac{\partial f}{\partial v}\right)_T$$
+
+**Calor específico.** Con $T>0$,
+
+$$c_v=T\left(\frac{\partial s}{\partial T}\right)_v=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v\ge0$$
+
+**Compresibilidad.** Con $v>0$,
+
+$$\frac{1}{\kappa_T}=-v\left(\frac{\partial p}{\partial v}\right)_T=v\left(\frac{\partial^2f}{\partial v^2}\right)_T\ge0$$
+
+Entonces $\kappa_T\ge0$.
+
+**Comprobación.** En un gas ideal monoatómico $c_v=\frac32R$ y $\kappa_T=1/p$, los dos positivos. Tiene sentido: un cuerpo estable se calienta cuando recibe calor y se encoge cuando se le aprieta.

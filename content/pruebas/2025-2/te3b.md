@@ -1,0 +1,56 @@
+---
+title: Reparto de la energía en el equilibrio térmico
+topics: [procesos]
+paper: true
+---
+# pt
+Considere um sistema isolado, formado por duas partes 1 e 2 separadas por uma parede impermeável e fixa. As partes 1 e 2 têm temperaturas iniciais $T_1$ e $T_2$ diferentes e satisfazem as equações de estado
+
+$$U_1=\frac{3R}{2}N_1T_1\quad\text{e}\quad U_2=\frac{5R}{2}N_2T_2,$$
+
+onde $U_i$ e $N_i$ denotam, respectivamente, a energia interna e o número de mols do subsistema $i$ e $R$ é a constante dos gases ideais. Em um certo instante, a parede torna-se diatérmica, permitindo troca de calor entre os subsistemas. Sabendo que a energia total do sistema vale $1800\un{J}$, que $N_1=2\un{mol}$ e que $N_2=3\un{mol}$, qual é a energia de cada subsistema após atingido o equilíbrio térmico?
+
+- [x] $U_1=400\un{J}$ e $U_2=1400\un{J}$
+- [ ] $U_1=U_2=900\un{J}$
+- [ ] $U_1=1400\un{J}$ e $U_2=400\un{J}$
+- [ ] $U_1=600\un{J}$ e $U_2=1200\un{J}$
+- [ ] $U_1=U_2=1000\un{J}$
+
+# es
+Considera un sistema aislado formado por dos partes, 1 y 2, separadas por una pared impermeable y fija. Las partes 1 y 2 tienen temperaturas iniciales $T_1$ y $T_2$ diferentes y cumplen las ecuaciones de estado
+
+$$U_1=\frac{3R}{2}N_1T_1\quad\text{y}\quad U_2=\frac{5R}{2}N_2T_2,$$
+
+donde $U_i$ y $N_i$ son la energía interna y el número de moles del subsistema $i$, y $R$ es la constante de los gases ideales. En cierto instante la pared se vuelve diatérmica y permite el intercambio de calor entre los subsistemas. Si la energía total del sistema es $1800\un{J}$, $N_1=2\un{mol}$ y $N_2=3\un{mol}$, ¿cuál es la energía de cada subsistema después de alcanzar el equilibrio térmico?
+
+- [x] $U_1=400\un{J}$ y $U_2=1400\un{J}$
+- [ ] $U_1=U_2=900\un{J}$
+- [ ] $U_1=1400\un{J}$ y $U_2=400\un{J}$
+- [ ] $U_1=600\un{J}$ y $U_2=1200\un{J}$
+- [ ] $U_1=U_2=1000\un{J}$
+
+# pistas
+1. La pared deja pasar calor, pero el sistema está aislado. ¿Qué cantidad se conserva y qué cantidad se iguala?
+2. En el equilibrio $T_1=T_2=T$. Divide una ecuación de estado entre la otra para hallar $U_1/U_2$.
+3. Falta una condición: $U_1+U_2$ es la energía total.
+
+# solución
+En el equilibrio las dos partes tienen la misma temperatura $T$. Con las ecuaciones impresas,
+
+$$U_1=\frac{3R}{2}(2)T=3RT,\qquad U_2=\frac{5R}{2}(3)T=\frac{15}{2}RT$$
+
+La energía total se conserva:
+
+$$\frac{21}{2}RT=1800\un{J}\quad\Rightarrow\quad RT\approx171\un{J/mol}$$
+
+y entonces $U_1\approx514\un{J}$ y $U_2\approx1286\un{J}$.
+
+**Un detalle del enunciado.** Ese resultado no está entre las opciones. La respuesta oficial es $400\un{J}$ y $1400\un{J}$, y no corresponde a los datos impresos. Sí corresponde a $U_2=\dfrac{7R}{2}N_2T_2$, así que lo más probable es una errata en esa ecuación:
+
+$$3RT+\frac{21}{2}RT=\frac{27}{2}RT=1800\un{J}$$
+
+$$U_1=3RT=400\un{J},\qquad U_2=\frac{21}{2}RT=1400\un{J}$$
+
+**Comprobación.** Con esa corrección, $RT=400/3\approx133\un{J/mol}$ en la parte 1, y en la parte 2 sale lo mismo: $1400/10{,}5\approx133$. Con el $5R/2$ impreso, las dos partes tendrían temperaturas distintas.
+
+**Para recordar.** El método es el mismo: igualar temperaturas y conservar la energía total. En el equilibrio no se igualan las energías.
