@@ -55,6 +55,23 @@ test("the working on the sheet is there when the question is opened again", asyn
   await expect.poll(() => clear.isEnabled()).toBe(true);
 });
 
+test("the theory opens beside a question, which can still be answered", async () => {
+  const page = await open("/pruebas/2025-1/mc1a");
+  const theory = page.getByRole("dialog", { name: "Leyes de Newton" });
+  await page.getByRole("button", { name: "Leyes de Newton" }).click();
+  await theory.getByRole("heading", { name: "Ideas" }).waitFor();
+
+  await page
+    .locator(".option")
+    .first()
+    .click({ position: { x: 20, y: 20 } });
+  expect(await page.getByRole("button", { name: "Comprobar" }).isEnabled()).toBe(true);
+  expect(await theory.isVisible()).toBe(true);
+
+  await theory.getByRole("button", { name: "Cerrar" }).click();
+  await theory.waitFor({ state: "hidden" });
+});
+
 test("after one visit every question opens with no connection", async () => {
   const page = await open("/");
   await page.evaluate(() => navigator.serviceWorker.ready);
