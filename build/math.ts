@@ -1,26 +1,38 @@
 import temml from "temml";
 
+import { chainLinks } from "./chain.ts";
+
+/** One notation for the whole site, whatever each paper prints. */
+const MACROS = {
+  "\\sen": "\\operatorname{sen}",
+  "\\dd": "\\mathrm{d}",
+  "\\ee": "\\mathrm{e}",
+  "\\kB": "k_{\\mathrm{B}}",
+  // Fixed brackets: Chrome leaves a gap before a stretched one.
+  "\\ket": "|#1\\rangle",
+  "\\bra": "\\langle#1|",
+  "\\mean": "\\langle#1\\rangle",
+  "\\un": "\\,\\mathrm{#1}",
+};
+
 /** TeX to MathML, which every current browser draws with no script. */
-export function toMathML(tex: string, display: boolean): string {
+export function toMathML(tex: string): string {
   const math = temml.renderToString(tex.trim(), {
-    displayMode: display,
     throwOnError: true,
     strict: true,
-    // One notation for the whole site, whatever each paper prints.
-    macros: {
-      "\\sen": "\\operatorname{sen}",
-      "\\dd": "\\mathrm{d}",
-      "\\ee": "\\mathrm{e}",
-      "\\kB": "k_{\\mathrm{B}}",
-      "\\ket": "\\left|#1\\right\\rangle",
-      "\\bra": "\\left\\langle#1\\right|",
-      "\\mean": "\\left\\langle#1\\right\\rangle",
-      "\\un": "\\,\\mathrm{#1}",
-    },
+    macros: { ...MACROS },
   });
-  const drawn = withRootStruts(math);
-  // A formula wider than a phone scrolls inside its own block.
-  return display ? `<div class="formula" tabindex="0">${drawn}</div>` : drawn;
+  return withRootStruts(math);
+}
+
+/**
+ * A formula on its own line. On a phone it breaks between the links of a chain;
+ * a link that is still too wide scrolls inside the block.
+ */
+export function displayFormula(tex: string): string {
+  // The empty group keeps the space around a sign that starts a link.
+  const links = chainLinks(tex).map((link) => toMathML(`\\displaystyle{}${link}`));
+  return `<div class="formula" tabindex="0">${links.join("<wbr>")}</div>`;
 }
 
 /**

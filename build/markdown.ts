@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { Marked, type Token, type TokenizerAndRendererExtension } from "marked";
 
 import { drawingFromFile, figureHtml } from "./figure.ts";
-import { toMathML } from "./math.ts";
+import { displayFormula, toMathML } from "./math.ts";
 import { plot } from "./plot.ts";
 
 const displayMath: TokenizerAndRendererExtension = {
@@ -15,18 +15,26 @@ const displayMath: TokenizerAndRendererExtension = {
     const match = /^\$\$([\s\S]+?)\$\$(?:\n|$)/.exec(source);
     return match ? { type: "displayMath", raw: match[0], tex: match[1] } : undefined;
   },
-  renderer: (token) => toMathML(token["tex"], true),
+  renderer: (token) => displayFormula(token["tex"]),
 };
 
+/**
+ * A formula in a sentence, with the comma, period or suffix ("$i$-ésimo") that
+ * touches it. A browser may break the line between the two, so they are tied.
+ */
 const inlineMath: TokenizerAndRendererExtension = {
   name: "inlineMath",
   level: "inline",
   start: (source) => source.indexOf("$"),
   tokenizer(source) {
-    const match = /^\$([^$]+)\$/.exec(source);
-    return match ? { type: "inlineMath", raw: match[0], tex: match[1] } : undefined;
+    const match = /^\$([^$]+)\$([,.;:?!)]+|-\p{L}+)?/u.exec(source);
+    return match ? { type: "inlineMath", raw: match[0], tex: match[1], tail: match[2] } : undefined;
   },
-  renderer: (token) => toMathML(token["tex"], false),
+  renderer(token) {
+    const math = toMathML(token["tex"]);
+    const tail = token["tail"];
+    return tail ? `<span class="tied">${math}${tail}</span>` : math;
+  },
 };
 
 /** Lines that start with I., II., III.: the statements a question asks about. */
