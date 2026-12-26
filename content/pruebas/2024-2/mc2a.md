@@ -1,0 +1,54 @@
+---
+title: Balanza con una barra de densidad 5 en agua
+topics: [newton, cuerpo-rigido]
+paper: false
+---
+# pt
+A figura ilustra uma balança de braços de comprimento $L=30\ \mathrm{cm}$, uma barra homogênea de densidade $\rho=5{,}0\ \mathrm{g/cm^3}$ e de massa $M=5{,}0\ \mathrm{kg}$ e um balde grande para armazenar água (cuja densidade é $1{,}0\ \mathrm{g/cm^3}$). Movendo-se o balde para cima ou para baixo até que os braços da balança fiquem perfeitamente horizontais, e então medindo o comprimento emerso $h$ da barra, pode-se obter a massa da mercadoria. Qual o intervalo de massas que pode ser medido com essa balança?
+
+![Balança de braços iguais, de comprimento L. No braço esquerdo pende a barra, mergulhada em parte na água de um balde, com um comprimento h fora da água. No braço direito pende um prato com a mercadoria.](mc2a-balanza.svg)
+
+- [x] Entre 4,0 e 5,0 kg.
+- [ ] Entre 0,0 e 5,0 kg.
+- [ ] Entre 0,0 e 15 kg.
+- [ ] Entre 1,0 e 5,0 kg.
+- [ ] Não há dados suficientes. Precisa-se do comprimento da barra.
+
+# es
+La figura muestra una balanza de brazos de longitud $L=30\ \mathrm{cm}$, una barra homogénea de densidad $\rho=5{,}0\ \mathrm{g/cm^3}$ y masa $M=5{,}0\ \mathrm{kg}$, y un balde grande con agua (cuya densidad es $1{,}0\ \mathrm{g/cm^3}$). Se mueve el balde hacia arriba o hacia abajo hasta que los brazos de la balanza queden perfectamente horizontales. Luego se mide la longitud $h$ de la barra que queda fuera del agua, y así se obtiene la masa de la mercadería. ¿Qué intervalo de masas se puede medir con esta balanza?
+
+![Balanza de brazos iguales, de longitud L. Del brazo izquierdo cuelga la barra, sumergida en parte en el agua de un balde, con una longitud h fuera del agua. Del brazo derecho cuelga un plato con la mercadería.](mc2a-balanza.svg)
+
+- [x] Entre 4,0 y 5,0 kg.
+- [ ] Entre 0,0 y 5,0 kg.
+- [ ] Entre 0,0 y 15 kg.
+- [ ] Entre 1,0 y 5,0 kg.
+- [ ] No hay datos suficientes. Se necesita la longitud de la barra.
+
+# pistas
+1. Los dos brazos miden lo mismo. ¿Qué tienen que cumplir las fuerzas que cuelgan de cada lado?
+2. El agua empuja la barra hacia arriba con una fuerza igual al peso del agua desplazada.
+3. Piensa en los dos extremos: la barra toda fuera del agua y la barra toda sumergida.
+
+# solución
+Como los brazos son iguales, la balanza queda horizontal cuando la mercadería, de masa $m$, pesa lo mismo que la barra menos el empuje $E$:
+
+$$mg=Mg-E$$
+
+**Barra toda fuera del agua.** No hay empuje, y $m=M=5{,}0\ \mathrm{kg}$. Es el valor máximo.
+
+**Barra toda sumergida.** El agua desplazada ocupa el volumen de la barra, $M/\rho$. Su masa es
+
+$$\rho_{\text{agua}}\frac M\rho=\frac{1{,}0}{5{,}0}\,(5{,}0\ \mathrm{kg})=1{,}0\ \mathrm{kg}$$
+
+El valor mínimo es entonces $m=5{,}0-1{,}0=4{,}0\ \mathrm{kg}$.
+
+La balanza mide masas entre $4{,}0$ y $5{,}0\ \mathrm{kg}$.
+
+**Comprobación.** Si la barra mide $\ell$, la parte sumergida es $\ell-h$ y
+
+$$m=M\left[1-\frac{\rho_{\text{agua}}}{\rho}\left(1-\frac h\ell\right)\right]$$
+
+Con $h=\ell$ y $h=0$ salen los dos extremos. La longitud $\ell$ hace falta para leer una masa intermedia, pero no para hallar el intervalo.
+
+**Error común.** Los $1{,}0\ \mathrm{kg}$ son la masa del agua desplazada, no la masa mínima que se puede medir.

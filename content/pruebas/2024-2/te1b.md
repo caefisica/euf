@@ -1,0 +1,40 @@
+---
+title: Un gas frío toca un reservorio más caliente
+topics: [entropia]
+paper: true
+---
+# pt
+Considere um mol de um gás ideal, cuja capacidade térmica a volume constante é $C_v$, inicialmente em equilíbrio térmico à temperatura $T_0$. O gás é colocado em contato com um reservatório térmico a uma temperatura $T_R=2T_0$, estando isolado o sistema formado pelo gás mais o reservatório térmico. Após o contato, por meio de um processo em que não há troca de matéria nem variação de volume, o sistema evolui para um novo estado de equilíbrio. A variação total de entropia nesse processo é
+
+- [x] $\Delta S=C_v\left(\ln2-\dfrac12\right)$.
+- [ ] $\Delta S=\dfrac{C_v}{2}$.
+- [ ] $\Delta S=C_v\ln2$.
+- [ ] $\Delta S=C_v\left(\ln2+\dfrac12\right)$.
+- [ ] $\Delta S=0$.
+
+# es
+Considera un mol de un gas ideal, con capacidad térmica a volumen constante $C_v$, inicialmente en equilibrio térmico a la temperatura $T_0$. El gas se pone en contacto con un reservorio térmico a una temperatura $T_R=2T_0$. El sistema formado por el gas y el reservorio está aislado. Después del contacto, mediante un proceso sin intercambio de materia ni variación de volumen, el sistema llega a un nuevo estado de equilibrio. La variación total de entropía en este proceso es
+
+# pistas
+1. Suma dos variaciones: la del gas, que se calienta, y la del reservorio, que cede calor.
+2. Para el gas, integra $C_v\dd T/T$ entre la temperatura inicial y la final.
+3. El reservorio pierde el calor $C_v(T_R-T_0)$ sin cambiar de temperatura. Cuida el signo.
+
+# solución
+El gas termina a la temperatura del reservorio, $2T_0$.
+
+**Gas.** A volumen constante, $\dd Q=C_v\dd T$:
+
+$$\Delta S_{\text{gas}}=\int_{T_0}^{2T_0}\frac{C_v\dd T}{T}=C_v\ln2$$
+
+**Reservorio.** Entrega el calor $Q=C_v(2T_0-T_0)=C_vT_0$ a temperatura constante $2T_0$:
+
+$$\Delta S_R=-\frac{C_vT_0}{2T_0}=-\frac{C_v}{2}$$
+
+La suma es
+
+$$\Delta S=C_v\left(\ln2-\frac12\right)$$
+
+**Comprobación.** $\ln2-\frac12\approx0{,}19>0$, como exige la segunda ley para un proceso irreversible en un sistema aislado.
+
+**Error común.** $C_v\ln2$ es solo la variación del gas. La pregunta pide la total, y el reservorio también cambia.

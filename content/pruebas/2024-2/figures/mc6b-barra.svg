@@ -1,0 +1,22 @@
+<svg viewBox="0 0 376 162" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <ellipse cx="12" cy="50" rx="8" ry="3.5" fill="currentColor"/>
+  <path d="M24 50H60" marker-end="url(#flecha)"/>
+  <text x="42" y="42" text-anchor="middle">*v*_0</text>
+  <text x="12" y="71" text-anchor="middle">*m*</text>
+  <path d="M62 50H113M52 80H113" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M72 51V79" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="80" y="70" text-anchor="start">*L*/4</text>
+  <rect x="114" y="20" width="8" height="120" fill="currentColor" fill-opacity=".25"/>
+  <path d="M132 21V139" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="140" y="85" text-anchor="start">*L*</text>
+  <text x="118" y="155" text-anchor="middle">*M*</text>
+  <path d="M182 80H205M205 69L221 80L205 91z"/>
+  <rect x="225" y="76" width="120" height="8" transform="rotate(45 285 80)" fill="currentColor" fill-opacity=".25"/>
+  <ellipse cx="306" cy="101" rx="8" ry="3.5" transform="rotate(-45 306 101)" fill="currentColor"/>
+  <path d="M285 80H366" marker-end="url(#flecha)"/>
+  <text x="356" y="70" text-anchor="middle">*V*_{*f*}</text>
+  <path d="M290 20A60 60 0 0 1 335 47" marker-end="url(#flecha)"/>
+  <path d="M280 140A60 60 0 0 1 235 113" marker-end="url(#flecha)"/>
+  <text x="296" y="44" text-anchor="middle">*ω*</text>
+</svg>

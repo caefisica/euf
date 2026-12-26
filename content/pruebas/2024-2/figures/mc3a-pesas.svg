@@ -1,0 +1,25 @@
+<svg viewBox="0 0 310 212" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <circle cx="75" cy="50" r="11" fill="currentColor"/>
+  <path d="M75 61V106L53 150M75 106L97 150"/>
+  <path d="M31 116H119"/>
+  <circle cx="31" cy="116" r="5.5" fill="currentColor"/><circle cx="119" cy="116" r="5.5" fill="currentColor"/>
+  <path d="M42 116L69 67H81L108 116"/>
+  <path d="M25 144L35 150H115L125 144" stroke-width="2.5"/>
+  <rect x="59" y="150" width="32" height="11" fill="currentColor" fill-opacity=".5"/>
+  <path d="M25 161H125L136 205H14Z"/>
+  <circle cx="75" cy="183" r="16"/>
+  <path d="M75 183L86 178"/>
+  <text x="37" y="196" text-anchor="middle">(a)</text>
+  <circle cx="235" cy="50" r="11" fill="currentColor"/>
+  <path d="M235 61V106L213 150M235 106L257 150"/>
+  <path d="M191 16H279"/>
+  <circle cx="191" cy="16" r="5.5" fill="currentColor"/><circle cx="279" cy="16" r="5.5" fill="currentColor"/>
+  <path d="M202 16L229 67H241L268 16"/>
+  <path d="M185 144L195 150H275L285 144" stroke-width="2.5"/>
+  <rect x="219" y="150" width="32" height="11" fill="currentColor" fill-opacity=".5"/>
+  <path d="M185 161H285L296 205H174Z"/>
+  <circle cx="235" cy="183" r="16"/>
+  <path d="M235 183L246 178"/>
+  <text x="197" y="196" text-anchor="middle">(b)</text>
+</svg>

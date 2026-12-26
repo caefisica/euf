@@ -1,0 +1,38 @@
+---
+title: Fotón de 102,6 nm emitido por hidrógeno
+topics: [atomos]
+paper: true
+---
+# pt
+Um fóton com um comprimento de onda de $102{,}6\ \mathrm{nm}$ é emitido por um átomo de hidrogênio. As energias do átomo de hidrogênio são dadas por $E_n=-13{,}6\ \mathrm{eV}/n^2$, onde $n$ é o número quântico principal do estado em que o elétron se encontra. Qual é o valor de $n$ do estado em que o elétron se encontrava antes da emissão do fóton?
+
+- [x] 3
+- [ ] 2
+- [ ] 4
+- [ ] 1
+- [ ] 5
+
+# es
+Un átomo de hidrógeno emite un fotón de longitud de onda $102{,}6\ \mathrm{nm}$. Las energías del átomo de hidrógeno son $E_n=-13{,}6\ \mathrm{eV}/n^2$, donde $n$ es el número cuántico principal del estado en que se encuentra el electrón. ¿Cuál es el valor de $n$ del estado en que estaba el electrón antes de emitir el fotón?
+
+# pistas
+1. Convierte la longitud de onda en energía con $E=hc/\lambda$ y $hc\approx1240\ \mathrm{eV\cdot nm}$.
+2. Compara esa energía con $3{,}4\ \mathrm{eV}$, la máxima que puede liberar una transición que termina en $n=2$. ¿En qué nivel terminó el electrón?
+3. Escribe la energía del fotón como $E_n-E_1$ y despeja $n$.
+
+# solución
+La energía del fotón es
+
+$$E=\frac{hc}{\lambda}\approx\frac{1240}{102{,}6}\ \mathrm{eV}\approx12{,}1\ \mathrm{eV}$$
+
+**Nivel final.** Una transición que termina en $n=2$ o más arriba libera como máximo $13{,}6/4=3{,}4\ \mathrm{eV}$. Este fotón tiene más, así que el electrón terminó en $n=1$.
+
+**Nivel inicial.** La energía del fotón es la diferencia de niveles:
+
+$$13{,}6\left(1-\frac1{n^2}\right)=12{,}1\quad\Rightarrow\quad\frac1{n^2}\approx0{,}11$$
+
+Entonces $n^2\approx9$ y $n=3$.
+
+**Comprobación.** $E_3=-13{,}6/9\approx-1{,}5\ \mathrm{eV}$, y $-1{,}5-(-13{,}6)=12{,}1\ \mathrm{eV}$. Es la segunda línea de la serie de Lyman, en el ultravioleta.
+
+**Error común.** Contestar 1, que es el estado final. La pregunta pide el estado antes de la emisión.

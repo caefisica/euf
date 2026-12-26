@@ -1,0 +1,46 @@
+---
+title: Péndulo que choca y se lleva otra masa (2M y M)
+topics: [muchas-particulas]
+paper: false
+---
+# pt
+Um sistema composto por um pêndulo simples de massa $m_1=2M$ é solto do repouso a partir de uma altura $H$ em relação ao solo, conforme ilustrado na figura (a). Ao passar pelo ponto mais baixo de sua trajetória, a partícula de massa $m_1$ colide com outra partícula de massa $m_2=M$, que está em repouso no solo. Após a colisão, as duas partículas se movem juntas, formando um novo pêndulo, como mostrado na figura (b).
+
+![(a) A massa m1, presa por um fio ao teto, está à altura H do solo. A massa m2 está no solo, embaixo do ponto de suspensão. (b) As duas massas juntas sobem do outro lado até a altura h.](mc5a-pendulo.svg)
+
+Qual é a altura máxima $h$ que as duas massas subirão após a colisão, em termos de $H$? Considere que a resistência do ar e o atrito da massa $m_2$ com o solo são desprezíveis.
+
+- [x] $h=\dfrac{4}{9}H$
+- [ ] $h=\dfrac{2}{3}H$
+- [ ] $h=\dfrac{1}{3}H$
+- [ ] $h=\dfrac{1}{9}H$
+- [ ] $h=\dfrac{8}{9}H$
+
+# es
+Un péndulo simple de masa $m_1=2M$ se suelta desde el reposo a una altura $H$ del piso, como muestra la figura (a). Al pasar por el punto más bajo de su trayectoria, la partícula de masa $m_1$ choca con otra partícula de masa $m_2=M$, que está en reposo en el piso. Después del choque, las dos partículas se mueven juntas y forman un nuevo péndulo, como muestra la figura (b).
+
+![(a) La masa m1, sujeta al techo por un hilo, está a una altura H del piso. La masa m2 está en el piso, debajo del punto de suspensión. (b) Las dos masas juntas suben por el otro lado hasta la altura h.](mc5a-pendulo.svg)
+
+¿Cuál es la altura máxima $h$ a la que suben las dos masas después del choque, en función de $H$? Considera despreciables la resistencia del aire y la fricción de la masa $m_2$ con el piso.
+
+# pistas
+1. Separa el problema en tres partes: la bajada, el choque y la subida. ¿Qué se conserva en cada una?
+2. En el choque las masas quedan pegadas. Se conserva el momento lineal, pero no la energía mecánica.
+3. En la subida, la altura es proporcional al cuadrado de la velocidad.
+
+# solución
+**Bajada.** Se conserva la energía mecánica, y $m_1$ llega abajo con
+
+$$v=\sqrt{2gH}$$
+
+**Choque.** Se conserva el momento lineal horizontal:
+
+$$2M\,v=(2M+M)\,v'\quad\Rightarrow\quad v'=\frac23\,v$$
+
+**Subida.** Otra vez se conserva la energía mecánica:
+
+$$h=\frac{v'^2}{2g}=\left(\frac23\right)^2\frac{v^2}{2g}=\frac{4}{9}H$$
+
+**Comprobación.** La energía al final es $3Mgh=\frac{4}{3}MgH$, menor que la inicial, $2MgH$. El choque inelástico pierde la diferencia.
+
+**Error común.** Si igualas la energía del inicio con la del final, $2MgH=3Mgh$, obtienes $h=\frac23H$. Eso supone que el choque no pierde energía.
