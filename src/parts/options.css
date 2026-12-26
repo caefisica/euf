@@ -17,14 +17,18 @@
 .option {
   position: relative;
   display: grid;
-  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
   gap: var(--space-3);
-  align-items: center;
-  min-height: 3rem;
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  align-content: center;
+  align-items: baseline;
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
   background: var(--surface-raised);
+}
+
+.option:has(.figure) {
+  align-items: start;
 }
 
 .option:not([data-checked]) {
@@ -32,7 +36,7 @@
 }
 
 .option:not([data-checked]):hover {
-  border-color: var(--fg-muted);
+  background: var(--surface-hover);
 }
 
 .option input {
@@ -48,45 +52,36 @@
 }
 
 .option-letter {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
   color: var(--fg-muted);
-  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
 }
 
+/* The choice turns the tile to ink. */
 .option:not([data-checked]):has(input:checked) {
-  border-color: var(--accent);
-}
-
-.option:not([data-checked]):has(input:checked) .option-letter {
-  border-color: transparent;
   background: var(--accent-fill);
   color: var(--on-accent);
 }
 
+.option:not([data-checked]):has(input:checked) .option-letter {
+  color: inherit;
+}
+
 .option[data-mark="right"] {
-  border-color: var(--success);
   background: var(--success-soft);
 }
 
 .option[data-mark="wrong"] {
-  border-color: var(--danger);
   background: var(--danger-soft);
 }
 
 .option-verdict {
-  font-size: var(--text-sm);
   font-weight: var(--weight-medium);
 }
 
 /* On a phone the answer needs the whole width, so the verdict goes under it. */
 @container options (max-width: 30rem) {
   .option {
-    grid-template-columns: 1.75rem minmax(0, 1fr);
+    grid-template-columns: 1.25rem minmax(0, 1fr);
     row-gap: var(--space-1);
   }
 

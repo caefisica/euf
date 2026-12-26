@@ -1,0 +1,23 @@
+.topic-columns {
+  display: grid;
+  gap: var(--space-10) var(--space-16);
+}
+
+.topic-columns > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.topic-columns > section h2 {
+  font-size: var(--text-lg);
+}
+
+/* The questions stay beside the theory they need. */
+@media (min-width: 60rem) {
+  .topic-columns {
+    grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}

@@ -8,8 +8,24 @@ export type Area = {
   topics: Record<string, string>;
 };
 
-// The official syllabus lists thermodynamics and statistical physics as one area.
+// From heat to quanta, the order of their colours in the spectrum. The official
+// syllabus lists thermodynamics and statistical physics as one area.
 export const AREAS: Area[] = [
+  {
+    id: "termica",
+    name: "Termodinámica y estadística",
+    prefixes: ["te", "fe"],
+    topics: {
+      procesos: "Primera ley y procesos",
+      ciclos: "Ciclos y segunda ley",
+      entropia: "Entropía",
+      potenciales: "Potenciales termodinámicos",
+      cinetica: "Teoría cinética",
+      ensembles: "Ensembles",
+      "gases-cuanticos": "Gases cuánticos",
+      probabilidad: "Probabilidad y conteo",
+    },
+  },
   {
     id: "mecanica",
     name: "Mecánica clásica",
@@ -64,21 +80,6 @@ export const AREAS: Area[] = [
       perturbaciones: "Perturbaciones",
       evolucion: "Evolución temporal",
       identicas: "Partículas idénticas",
-    },
-  },
-  {
-    id: "termica",
-    name: "Termodinámica y física estadística",
-    prefixes: ["te", "fe"],
-    topics: {
-      procesos: "Primera ley y procesos",
-      ciclos: "Ciclos y segunda ley",
-      entropia: "Entropía",
-      potenciales: "Potenciales termodinámicos",
-      cinetica: "Teoría cinética",
-      ensembles: "Ensembles",
-      "gases-cuanticos": "Gases cuánticos",
-      probabilidad: "Probabilidad y conteo",
     },
   },
 ];
