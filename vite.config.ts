@@ -12,6 +12,9 @@ const CONTENT = resolve(import.meta.dirname, "content");
 export default defineConfig({
   // A paper is one chunk, loaded when it is opened: 850 kB of MathML, 65 kB gzipped.
   build: { chunkSizeWarningLimit: 2000 },
+  // Where `bun run dev:api` listens. The Worker answers only its own origin, so
+  // it has to see the host that the page was opened with.
+  server: { proxy: { "/api": { target: "http://localhost:8787", changeOrigin: false } } },
   plugins: [
     content(CONTENT),
     solid(),

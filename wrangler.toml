@@ -1,7 +1,33 @@
 name = "euf"
 account_id = "165a663123262d8ba6c08e92cff7e056"
 compatibility_date = "2026-12-01"
+main = "./worker/index.ts"
 
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[vars]
+# How long a practice stays after its last sync.
+KEEP_DAYS = 365
+
+[[durable_objects.bindings]]
+name = "PRACTICES"
+class_name = "Practice"
+
+[exports.Practice]
+type = "durable-object"
+storage = "sqlite"
+
+# Both count per network, in each Cloudflare location. A whole classroom may
+# share one network.
+[[ratelimits]]
+name = "REQUESTS"
+namespace_id = "3101"
+simple = { limit = 300, period = 60 }
+
+[[ratelimits]]
+name = "NEW_PRACTICES"
+namespace_id = "3102"
+simple = { limit = 30, period = 60 }
