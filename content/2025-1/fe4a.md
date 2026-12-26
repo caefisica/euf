@@ -1,0 +1,33 @@
+---
+title: Cambio de entropía cuando una partícula cambia de nivel
+topics: [entropia, ensembles]
+paper: true
+---
+# pt
+Considere uma coleção de $n$ sistemas distinguíveis de dois níveis, cada um constituído de uma única partícula. Nessa coleção, há inicialmente $n_1$ partículas no autoestado de energia $\varepsilon_1$ e $n_2$ partículas no autoestado de energia $\varepsilon_2$. Se ocorre uma única emissão quântica entre as populações, de forma que o número de partículas no autoestado $\varepsilon_1$ passa a ser $n_1+1$ e o número de partículas no autoestado $\varepsilon_2$ passa a ser $n_2-1$, a variação resultante na entropia microcanônica da coleção é:
+
+- [x] $\kB\ln\dfrac{n_2}{(n_1+1)}$.
+- [ ] $\kB$.
+- [ ] $\kB\ln2$.
+- [ ] $\kB\ln\dfrac{n_2}{n_1}$.
+- [ ] $\kB\ln\dfrac{n_1}{(n_2+1)}$.
+
+# es
+Considera una colección de $n$ sistemas distinguibles de dos niveles, cada uno formado por una sola partícula. En esa colección hay inicialmente $n_1$ partículas en el autoestado de energía $\varepsilon_1$ y $n_2$ partículas en el autoestado de energía $\varepsilon_2$. Si ocurre una única emisión cuántica entre las poblaciones, de forma que el número de partículas en el autoestado $\varepsilon_1$ pasa a ser $n_1+1$ y el número de partículas en el autoestado $\varepsilon_2$ pasa a ser $n_2-1$, la variación resultante de la entropía microcanónica de la colección es:
+
+# pistas
+1. ¿De cuántas formas se pueden elegir las $n_1$ partículas que están en el nivel 1?
+2. $\Delta S=\kB\ln(\Omega_f/\Omega_i)$. Casi todos los factoriales se cancelan.
+
+# solución
+El número de microestados es el número de formas de repartir las $n$ partículas en los dos niveles:
+
+$$\Omega_i=\frac{n!}{n_1!\,n_2!},\qquad \Omega_f=\frac{n!}{(n_1+1)!\,(n_2-1)!}$$
+
+La variación de entropía es
+
+$$\Delta S=\kB\ln\frac{\Omega_f}{\Omega_i}=\kB\ln\frac{n_1!\,n_2!}{(n_1+1)!\,(n_2-1)!}=\kB\ln\frac{n_2}{n_1+1}$$
+
+**Comprobación.** Si $n_2=n$ y $n_1=0$, al inicio hay un solo microestado y al final hay $n$. La fórmula da $\kB\ln n$, como debe ser.
+
+**Error común.** $\kB\ln(n_2/n_1)$ es la aproximación para poblaciones grandes. El resultado exacto lleva el $+1$.

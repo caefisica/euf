@@ -6,11 +6,11 @@ paper: true
 # pt
 Uma carga elétrica estática é distribuída em uma casca esférica de raio interno $R_1$ e raio externo $R_2$. A densidade de carga elétrica na casca é dada por $\rho=a+br$, sendo igual a zero para $r<R_1$ e $r>R_2$, em que $r$ é a distância até a origem. Aqui $a$ e $b$ são constantes positivas. Qual é o módulo do campo elétrico $\mathbf E$ na região $r>R_2$?
 
-- [x] $E(r)=\dfrac{1}{\epsilon_0r^2}\left[\dfrac a3\left(R_2^3-R_1^3\right)+\dfrac b4\left(R_2^4-R_1^4\right)\right]$
-- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}\left[\dfrac a3\left(R_2^2-R_1^2\right)+\dfrac b4\left(R_2^3-R_1^3\right)\right]$
-- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}\left[\dfrac a2\left(R_2^3-R_1^3\right)+\dfrac b3\left(R_2^4-R_1^4\right)\right]$
-- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}\left[\dfrac a2\left(R_2^2-R_1^2\right)+\dfrac b3\left(R_2^4-R_1^4\right)\right]$
-- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}\left[\dfrac a3\left(R_2^2-R_1^2\right)+\dfrac b3\left(R_2^2-R_1^2\right)\right]$
+- [x] $E(r)=\dfrac{1}{\epsilon_0r^2}$ $\left[\dfrac a3\left(R_2^3-R_1^3\right)+\dfrac b4\left(R_2^4-R_1^4\right)\right]$
+- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}$ $\left[\dfrac a3\left(R_2^2-R_1^2\right)+\dfrac b4\left(R_2^3-R_1^3\right)\right]$
+- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}$ $\left[\dfrac a2\left(R_2^3-R_1^3\right)+\dfrac b3\left(R_2^4-R_1^4\right)\right]$
+- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}$ $\left[\dfrac a2\left(R_2^2-R_1^2\right)+\dfrac b3\left(R_2^4-R_1^4\right)\right]$
+- [ ] $E(r)=\dfrac{1}{\epsilon_0r^2}$ $\left[\dfrac a3\left(R_2^2-R_1^2\right)+\dfrac b3\left(R_2^2-R_1^2\right)\right]$
 
 # es
 Una carga eléctrica estática está distribuida en una cáscara esférica de radio interno $R_1$ y radio externo $R_2$. La densidad de carga eléctrica en la cáscara es $\rho=a+br$, y vale cero para $r<R_1$ y $r>R_2$, donde $r$ es la distancia al origen. Aquí $a$ y $b$ son constantes positivas. ¿Cuál es el módulo del campo eléctrico $\mathbf E$ en la región $r>R_2$?

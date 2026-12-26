@@ -10,6 +10,8 @@ import { papers } from "./build/plugin.ts";
 const CONTENT = resolve(import.meta.dirname, "content");
 
 export default defineConfig({
+  // A paper is one chunk, loaded when it is opened: 850 kB of MathML, 65 kB gzipped.
+  build: { chunkSizeWarningLimit: 2000 },
   plugins: [
     papers(CONTENT),
     solid(),
