@@ -5,8 +5,8 @@
     "": {
       "name": "euf",
       "dependencies": {
-        "@fontsource-variable/ibm-plex-sans": "^6.0.0",
-        "@fontsource-variable/source-serif-4": "^6.0.0",
+        "@fontsource-variable/archivo": "^6.0.0",
+        "@fontsource-variable/stix-two-text": "^6.0.0",
         "@fontsource/ibm-plex-mono": "^6.0.0",
         "@fontsource/stix-two-math": "^6.0.0",
         "@risinghq/ui": "0.0.32",
@@ -42,9 +42,9 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g=="],
 
-    "@fontsource-variable/ibm-plex-sans": ["@fontsource-variable/ibm-plex-sans@6.0.0", "", {}, "sha512-XuTi4BvcZcSWqGz2nnmUUPUrX86DooWbYVTQ5118aBZ5EesQe+tzPw0si2eKUcDnzDtATSltPiwnAVYzj/RGXQ=="],
+    "@fontsource-variable/archivo": ["@fontsource-variable/archivo@6.0.0", "", {}, "sha512-dWLt400bTsv722kvSHbtY82TljY6zreUEJijKQtJfbrR3hv9jO/xknO0wrYQegcWAe0Ymf3HGjjJ6cuAb01QyA=="],
 
-    "@fontsource-variable/source-serif-4": ["@fontsource-variable/source-serif-4@6.0.0", "", {}, "sha512-i6JxhZAlKfcba3twICp/GYWIBB5Yg+0CipG0hugNdfsvAdSJe17LDbo8HGSpqJKQeV9MiGxlt7W6DvQq70OaBg=="],
+    "@fontsource-variable/stix-two-text": ["@fontsource-variable/stix-two-text@6.0.0", "", {}, "sha512-6RkO6cesPLQ2oodNorqighawG5T94jUmv3FwobcnP7jVxfhR2akVZP5oQP2J9Xiu4lV6VEsho/PIMIdBJQJ8YQ=="],
 
     "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@6.0.0", "", {}, "sha512-tx9ksbWJzCJLroqro+mscU1O82pkhY1EnMmzToY6GPJ+wmVPYiQfgykYzzk/XX59PP0PexpbpDZANHbidMAsQw=="],
 

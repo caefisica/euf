@@ -3,10 +3,12 @@ import "./listing.css";
 import { useParams } from "@solidjs/router";
 import { For, Show } from "solid-js";
 
-import { areaById, TOPICS } from "../content/areas.ts";
-import { PAPERS } from "../content/papers.ts";
-import { QuestionList } from "../parts/question-list.tsx";
+import { areaById, TOPICS, type Topic } from "../content/areas.ts";
+import { QUESTIONS } from "../content/papers.ts";
+import { Spectrum } from "../parts/spectrum.tsx";
+import { tally } from "../practice/progress.ts";
 import { paths } from "../router.ts";
+import { latest } from "../store/attempts.ts";
 import NotFound from "./not-found.tsx";
 
 export default function AreaPage() {
@@ -14,37 +16,40 @@ export default function AreaPage() {
   return (
     <Show when={areaById(params.area)} fallback={<NotFound />}>
       {(area) => (
-        <div class="page">
+        <div class="listing">
           <title>{`${area().name}: EUF`}</title>
-          <div class="listing">
-            <header>
-              <h1>{area().name}</h1>
-            </header>
-            <section>
-              <h2>Teoría</h2>
-              <ul class="topics">
-                <For each={TOPICS.filter((topic) => topic.area === area())}>
-                  {(topic) => (
-                    <li>
-                      <a href={paths.teoria(topic.id)}>{topic.name}</a>
-                    </li>
-                  )}
-                </For>
-              </ul>
-            </section>
-            <For each={PAPERS}>
-              {(paper) => (
-                <section>
-                  <h2>{paper.title}</h2>
-                  <QuestionList
-                    questions={paper.questions.filter((question) => question.area === area().id)}
-                  />
-                </section>
-              )}
+          <Spectrum
+            area={area().id}
+            questions={QUESTIONS.filter((question) => question.area === area().id)}
+          />
+          <header class="page">
+            <h1>{area().name}</h1>
+          </header>
+          <ul class="page topics">
+            <For each={TOPICS.filter((topic) => topic.area === area())}>
+              {(topic) => <TopicRow topic={topic} />}
             </For>
-          </div>
+          </ul>
         </div>
       )}
     </Show>
+  );
+}
+
+/** A topic with the lines of its questions. Its page has the theory too. */
+function TopicRow(props: { topic: Topic }) {
+  const questions = () => QUESTIONS.filter((question) => question.topics.includes(props.topic.id));
+  return (
+    <li>
+      <a class="topic" href={paths.teoria(props.topic.id)}>
+        <span class="topic-name">{props.topic.name}</span>
+        <Show when={questions().length} fallback={<span class="topic-count">Teoría</span>}>
+          <Spectrum area={props.topic.area.id} questions={questions()} />
+          <span class="topic-count">
+            {tally(questions(), latest()).right} de {questions().length}
+          </span>
+        </Show>
+      </a>
+    </li>
   );
 }

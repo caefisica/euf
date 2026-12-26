@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#f9f6f1"/>
-  <g fill="none" stroke="#7a2e1d" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M256 104V408"/>
-    <path d="M134 156C168 156 168 190 168 214C168 282 200 312 256 312C312 312 344 282 344 214C344 190 344 156 378 156"/>
-  </g>
+  <defs>
+    <linearGradient id="light">
+      <stop offset="0" stop-color="oklch(0.52 0.22 22)"/>
+      <stop offset="0.2" stop-color="oklch(0.7 0.2 45)"/>
+      <stop offset="0.4" stop-color="oklch(0.88 0.18 98)"/>
+      <stop offset="0.6" stop-color="oklch(0.76 0.18 155)"/>
+      <stop offset="0.8" stop-color="oklch(0.65 0.17 245)"/>
+      <stop offset="1" stop-color="oklch(0.42 0.22 298)"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#light)"/>
+  <path fill="#0b0a0f" d="M72 0h44v512h-44zM196 0h24v512h-24zM276 256h60v256h-60zM400 0h32v512h-32z"/>
 </svg>

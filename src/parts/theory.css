@@ -30,7 +30,7 @@
   overscroll-behavior: contain;
 }
 
-.theory-scroll .content > h2:first-child {
+.theory .content > h2:first-child {
   margin-block-start: 0;
 }
 

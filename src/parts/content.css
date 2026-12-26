@@ -3,7 +3,14 @@
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
+  font-family: var(--font-text);
+  font-size: 1.1875rem;
+  line-height: 1.5;
   overflow-wrap: break-word;
+}
+
+.content h2 {
+  font-family: var(--font-display);
 }
 
 .content ol,
@@ -33,7 +40,6 @@
 
 .content math {
   font-family: var(--font-math);
-  font-size: 1.08em;
 }
 
 .content .tied {
@@ -68,5 +74,5 @@
 }
 
 .content .figure .curve {
-  stroke: var(--accent);
+  stroke-width: 3;
 }

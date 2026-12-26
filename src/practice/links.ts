@@ -2,29 +2,34 @@ import { followingQuestion, QUESTIONS } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { paths } from "../router.ts";
 import { attempts } from "../store/attempts.ts";
-import { withoutPaper } from "../store/preferences.ts";
 import { pickNext } from "./picker.ts";
+
+const SERIES = ["practica", "sin-papel"] as const;
+
+/** A run of questions that the app chooses, all of them or those that need no paper. */
+export type Series = (typeof SERIES)[number];
+
+/** The series that an address names in `?serie=`. */
+export const seriesNamed = (name: unknown) => SERIES.find((series) => series === name);
 
 export const questionHref = (question: QuestionSummary) =>
   String(paths.pruebas(question.paper, question.code));
 
-/** Marks a question that the app chose, so the next one is chosen too. */
-export const SERIES = "?serie=practica";
-
-/** Where the practice goes on from here. */
-export function practiceHref(current?: string): string | undefined {
+/** Where a series goes on from here. */
+export function practiceHref(series: Series, current?: string): string | undefined {
   const next = pickNext({
     questions: QUESTIONS,
     attempts: attempts(),
     now: Date.now(),
     current,
-    withoutPaper: withoutPaper(),
+    withoutPaper: series === "sin-papel",
   });
-  return next && `${questionHref(next)}${SERIES}`;
+  return next && `${questionHref(next)}?serie=${series}`;
 }
 
-export function nextHref(question: QuestionSummary, inSeries: boolean): string {
-  if (inSeries) return practiceHref(question.id) ?? String(paths());
+/** The next question of the series, or of the paper when there is no series. */
+export function nextHref(question: QuestionSummary, series: Series | undefined): string {
+  if (series) return practiceHref(series, question.id) ?? String(paths());
   const next = followingQuestion(question);
   return next ? questionHref(next) : String(paths.pruebas(question.paper));
 }

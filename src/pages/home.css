@@ -1,39 +1,147 @@
-.home {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10);
-  padding-block: var(--space-10) var(--space-16);
+/* The light runs from edge to edge, so the page does too. */
+:root:has(.home) {
+  --page-width: 100vw;
 }
 
+/* The first screen is the headline and, from there to its foot, the light. */
 .home-start {
   display: flex;
   flex-direction: column;
-  align-items: start;
+  min-height: calc(100dvh - var(--header-height));
+}
+
+.home-lead {
+  display: flex;
+  flex-direction: column;
   gap: var(--space-5);
+  width: 100%;
+  padding-block: var(--space-6) var(--space-8);
 }
 
-.home-start h1 {
-  max-width: 24ch;
+.home-lead h1 {
+  font-size: var(--text-display);
 }
 
-.home-start p {
-  max-width: 40rem;
+.home-lead h1 span {
+  display: block;
   color: var(--fg-muted);
 }
 
-.home-paper {
+.home-lead p {
+  color: var(--fg-muted);
+  font-size: var(--text-xl);
+  text-wrap: balance;
+}
+
+.home-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.home-actions > * {
+  height: 3.5rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-lg);
+}
+
+.home-areas {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.home-area {
+  --spectrum-height: auto;
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(2rem, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.home-area .spectrum {
+  grid-column: 1 / -1;
+}
+
+.home-area-name {
+  padding: var(--space-2) 0 var(--space-3) var(--page-margin);
+  font-weight: var(--weight-medium);
+}
+
+.home-area .home-count {
+  padding: var(--space-2) var(--page-margin) var(--space-3) 0;
+}
+
+.home-area:hover .home-area-name,
+.home-paper:hover .home-paper-name {
+  text-decoration: underline;
+}
+
+.home-count {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-papers {
   display: flex;
   flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-12) var(--space-16);
+}
+
+.home-papers ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-paper {
+  --spectrum-height: 2rem;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem;
   gap: var(--space-4);
+  align-items: center;
+  padding-block: var(--space-2);
+  color: var(--fg);
+  text-decoration: none;
 }
 
-.home-paper h2 a {
-  color: inherit;
+.home-paper-name {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
 }
 
-@media (max-width: 40rem) {
-  .home {
-    gap: var(--space-8);
-    padding-block: var(--space-6) var(--space-10);
+.home-paper .home-count {
+  text-align: end;
+}
+
+/* One unbroken spectrum, from edge to edge. */
+@media (min-width: 60rem) {
+  .home-areas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: 16rem;
+  }
+
+  .home-area {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-area-name {
+    padding: var(--space-4) var(--space-3) 0 var(--space-4);
+  }
+
+  .home-area .home-count {
+    padding: 0 0 var(--space-5) var(--space-4);
+  }
+
+  .home-area:first-child > span {
+    padding-inline-start: var(--page-margin);
   }
 }

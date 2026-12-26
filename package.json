@@ -15,8 +15,8 @@
     "look": "bun scripts/look.ts"
   },
   "dependencies": {
-    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
-    "@fontsource-variable/source-serif-4": "^6.0.0",
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/stix-two-text": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.0",
     "@fontsource/stix-two-math": "^6.0.0",
     "@risinghq/ui": "0.0.32",
