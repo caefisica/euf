@@ -43,9 +43,9 @@ const statements: TokenizerAndRendererExtension = {
   level: "block",
   start: (source) => source.match(/^I\. /m)?.index,
   tokenizer(source) {
-    const match = /^I\. .+(?:\n[IV]+\. .+)*(?:\n|$)/.exec(source);
+    const match = /^I\. .+(?:\n+[IV]+\. .+)*(?:\n|$)/.exec(source);
     if (!match) return undefined;
-    const lines = match[0].trim().split("\n");
+    const lines = match[0].trim().split(/\n+/);
     const items = lines.map((line) => this.lexer.inlineTokens(line.replace(/^[IV]+\. /, "")));
     return { type: "statements", raw: match[0], items };
   },
