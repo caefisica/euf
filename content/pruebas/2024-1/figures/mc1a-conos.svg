@@ -1,0 +1,6 @@
+<svg viewBox="0 0 320 158" fill="none" stroke="currentColor" stroke-width="1.5">
+  <ellipse cx="62" cy="89" rx="49" ry="10"/><path d="M13 89L62 149L111 89"/>
+  <ellipse cx="218" cy="41" rx="88" ry="14"/><path d="M130 41L218 149L306 41"/>
+  <path d="M50.6 135A18 18 0 0 1 73.4 135M206.6 135A18 18 0 0 1 229.4 135" stroke-width="1"/>
+  <text x="62" y="125" text-anchor="middle">*α*</text><text x="218" y="125" text-anchor="middle">*α*</text>
+</svg>

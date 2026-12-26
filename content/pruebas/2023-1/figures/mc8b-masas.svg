@@ -1,0 +1,24 @@
+<svg viewBox="0 0 345 124" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <rect x="4" y="10" width="22" height="104" fill="currentColor" fill-opacity=".35" stroke="none"/>
+  <rect x="319" y="10" width="22" height="104" fill="currentColor" fill-opacity=".35" stroke="none"/>
+  <path d="M26 10V114M319 10V114"/>
+  <path d="M26.0 72.0L29.0 72.0L30.6 65.0L33.8 79.0L37.0 65.0L40.1 79.0L43.3 65.0L46.5 79.0L49.7 65.0L52.8 79.0L56.0 65.0L59.2 79.0L60.8 72.0L63.8 72.0" stroke-width="1.1"/>
+  <text x="44.9" y="50" text-anchor="middle">*k*_1</text>
+  <rect x="63.8" y="59" width="26" height="26" fill="currentColor" fill-opacity=".15"/>
+  <text x="76.8" y="104" text-anchor="middle">*m*_1</text>
+  <path d="M89.8 72.0L92.8 72.0L94.4 65.0L97.6 79.0L100.8 65.0L103.9 79.0L107.1 65.0L110.3 79.0L113.5 65.0L116.6 79.0L119.8 65.0L123.0 79.0L124.6 72.0L127.6 72.0" stroke-width="1.1"/>
+  <text x="108.7" y="50" text-anchor="middle">*k*_2</text>
+  <rect x="127.6" y="59" width="26" height="26" fill="currentColor" fill-opacity=".15"/>
+  <text x="140.6" y="104" text-anchor="middle">*m*_2</text>
+  <path d="M153.6 72.0L156.6 72.0L158.2 65.0L161.4 79.0L164.5 65.0L167.7 79.0L170.9 65.0L174.1 79.0L177.3 65.0L180.4 79.0L183.6 65.0L186.8 79.0L188.4 72.0L191.4 72.0" stroke-width="1.1"/>
+  <text x="172.5" y="50" text-anchor="middle">*k*_3</text>
+  <rect x="191.4" y="59" width="26" height="26" fill="currentColor" fill-opacity=".15"/>
+  <text x="204.4" y="104" text-anchor="middle">*m*_3</text>
+  <path d="M217.4 72.0L220.4 72.0L222.0 65.0L225.2 79.0L228.3 65.0L231.5 79.0L234.7 65.0L237.9 79.0L241.1 65.0L244.2 79.0L247.4 65.0L250.6 79.0L252.2 72.0L255.2 72.0" stroke-width="1.1"/>
+  <text x="236.3" y="50" text-anchor="middle">*k*_4</text>
+  <rect x="255.2" y="59" width="26" height="26" fill="currentColor" fill-opacity=".15"/>
+  <text x="268.2" y="104" text-anchor="middle">*m*_4</text>
+  <path d="M281.2 72.0L284.2 72.0L285.8 65.0L289.0 79.0L292.1 65.0L295.3 79.0L298.5 65.0L301.7 79.0L304.9 65.0L308.1 79.0L311.2 65.0L314.4 79.0L316.0 72.0L319.0 72.0" stroke-width="1.1"/>
+  <text x="300.1" y="50" text-anchor="middle">*k*_5</text>
+</svg>

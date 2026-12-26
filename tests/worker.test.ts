@@ -167,13 +167,15 @@ test("another site cannot use the API", async () => {
 
 test("one network can only start so many practices a minute", async () => {
   const from = newNetwork();
+  const allowance = 30;
+  // The count restarts with each clock minute, so a run can meet two allowances.
   const statuses = [];
-  for (let i = 0; i < 31; i++) {
+  for (let i = 0; i <= 2 * allowance; i++) {
     // oxlint-disable-next-line no-await-in-loop -- the order decides which one is refused.
     statuses.push((await send({ code: randomCode(), create: true }, from)).status);
   }
-  expect(statuses.filter((status) => status === 200)).toHaveLength(30);
-  expect(statuses.at(-1)).toBe(429);
+  expect(new Set(statuses.slice(0, allowance))).toEqual(new Set([200]));
+  expect(statuses).toContain(429);
   expect((await send({ code: randomCode(), create: true }, newNetwork())).status).toBe(200);
 });
 

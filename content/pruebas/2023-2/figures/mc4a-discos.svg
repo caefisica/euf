@@ -1,0 +1,11 @@
+<svg viewBox="0 0 240 236" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M62 56V70A58 8 0 0 0 178 70V56A58 8 0 0 1 62 56z" fill="currentColor" fill-opacity=".2"/><ellipse cx="120" cy="56" rx="58" ry="8" fill="currentColor" fill-opacity=".08"/>
+  <path d="M42 112V134A78 11 0 0 0 198 134V112A78 11 0 0 1 42 112z" fill="currentColor" fill-opacity=".2"/><ellipse cx="120" cy="112" rx="78" ry="11" fill="currentColor" fill-opacity=".08"/>
+  <path d="M115 145V193L120 199L125 193V145" fill="currentColor" fill-opacity=".45"/>
+  <path d="M120 6V56" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M120 80V112" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M120 199V228" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M182 149C222 144 222 128 198 127" stroke-width="1.2"/><path d="M42 127C18 128 18 144 64 150" stroke-width="1.2" marker-end="url(#flecha)"/>
+  <text x="154" y="177" text-anchor="middle">*ω*_0</text>
+</svg>

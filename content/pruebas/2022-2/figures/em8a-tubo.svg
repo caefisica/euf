@@ -1,0 +1,8 @@
+<svg viewBox="0 0 200 288" fill="none" stroke="currentColor" stroke-width="1.5">
+  <ellipse cx="59.500" cy="15" rx="49.500" ry="9.500"/><ellipse cx="59.500" cy="272" rx="49.500" ry="9.500"/>
+  <path d="M10 15V272M109 15V139M109 148V235M109 244V272"/>
+  <path d="M13 62V76A46.500 7 0 0 0 106 76V62A46.500 7 0 0 0 13 62A46.500 7 0 0 0 106 62" fill="currentColor" fill-opacity=".2"/>
+  <path d="M10 192A49.500 7.500 0 0 1 109 192" stroke-width="1.500" stroke-dasharray="3 3"/>
+  <g stroke-width="2.500"><path d="M10 192C24 202 44 199 56 202C66 204 74 206 74 212V239.500H174V232L167 225L181 218L167 211L181 204L167 197L181 190L174 183V143.500H74V194C74 201 80 200 86 198C96 195 106 196 109 192"/></g>
+  <text x="148" y="213">*R*</text>
+</svg>

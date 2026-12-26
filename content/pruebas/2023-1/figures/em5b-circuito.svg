@@ -1,0 +1,17 @@
+<svg viewBox="0 0 290 180" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M138 30H50V46L58 50L42 58L58 66L42 74L58 82L50 86V104"/>
+  <path d="M32 104H68"/>
+  <path d="M41 112H59" stroke-width="4"/>
+  <path d="M50 112V166H250"/>
+  <path d="M150 166V108M132 108H168M132 94H168M150 94V60"/>
+  <path d="M150 60L139 33" marker-end="url(#flecha)"/>
+  <path d="M164 30H250"/>
+  <path d="M250 30V46A8 8 0 0 1 250 62A8 8 0 0 1 250 78A8 8 0 0 1 250 94A8 8 0 0 1 250 110A8 8 0 0 1 250 126V166"/>
+  <text x="138" y="20" text-anchor="middle">1</text>
+  <text x="164" y="20" text-anchor="middle">2</text>
+  <text x="28" y="71" text-anchor="middle">*R*</text>
+  <text x="20" y="113" text-anchor="middle">*V*</text>
+  <text x="122" y="82" text-anchor="middle">*C*</text>
+  <text x="232" y="91" text-anchor="middle">*L*</text>
+</svg>

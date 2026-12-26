@@ -1,0 +1,36 @@
+---
+title: Masa de un cuerpo que explota en dos partes de 8 kg
+topics: [relatividad]
+paper: false
+---
+# pt
+Um corpo de massa $M$ encontra-se em repouso no referencial do laboratório quando sofre uma explosão. Após explodir, ele se divide em duas partes idênticas, cada uma com massa de $8{,}0\un{kg}$, que se movem com velocidade de módulo $v=3c/5$. Qual o valor de $M$?
+
+- [x] $20\un{kg}$
+- [ ] $10\un{kg}$
+- [ ] $16\un{kg}$
+- [ ] $13\un{kg}$
+- [ ] $3{,}6\un{kg}$
+
+# es
+Un cuerpo de masa $M$ está en reposo en el sistema de referencia del laboratorio cuando sufre una explosión. Después de explotar, se divide en dos partes idénticas, cada una con masa de $8{,}0\un{kg}$, que se mueven con velocidad de módulo $v=3c/5$. ¿Cuál es el valor de $M$?
+
+# pistas
+1. ¿La masa inicial es igual a la suma de las masas finales? Piensa de dónde sale la energía cinética.
+2. Iguala la energía total antes y después de la explosión.
+3. Cada parte tiene energía $\gamma mc^2$, y con $v=3c/5$ el factor $\gamma$ es una fracción sencilla.
+
+# solución
+La energía total se conserva. El cuerpo está en reposo al inicio y las dos partes tienen la misma rapidez:
+
+$$Mc^2=2\gamma mc^2\quad\Rightarrow\quad M=2\gamma m$$
+
+Con $v=3c/5$,
+
+$$\gamma=\frac{1}{\sqrt{1-9/25}}=\frac54$$
+
+$$M=2\cdot\frac54\cdot8{,}0\un{kg}=20\un{kg}$$
+
+**Comprobación.** Las partes suman $16\un{kg}$. Los $4\un{kg}$ restantes son la energía cinética dividida entre $c^2$: $2(\gamma-1)m=2\cdot\frac14\cdot8{,}0=4\un{kg}$.
+
+**Error común.** $16\un{kg}$ es la suma de las masas. En relatividad la masa total no se conserva cuando hay energía cinética en juego.

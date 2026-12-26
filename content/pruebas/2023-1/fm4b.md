@@ -1,0 +1,36 @@
+---
+title: Ancho en energía de un estado de vida larga
+topics: [atomos]
+paper: true
+---
+# pt
+O tempo de vida de um estado excitado de um átomo é $13{,}2\times10^{-3}\un{s}$. Qual a incerteza mínima na energia desse estado?
+
+- [x] $0{,}25\times10^{-13}\un{eV}$
+- [ ] $2{,}00\times10^{-14}\un{eV}$
+- [ ] $1{,}57\times10^{-12}\un{eV}$
+- [ ] $0{,}79\times10^{-15}\un{eV}$
+- [ ] $0{,}13\times10^{-11}\un{eV}$
+
+# es
+El tiempo de vida de un estado excitado de un átomo es $13{,}2\times10^{-3}\un{s}$. ¿Cuál es la incertidumbre mínima en la energía de ese estado?
+
+# pistas
+1. Cuanto más vive un estado, mejor definida está su energía. Usa la relación de incertidumbre entre energía y tiempo.
+2. El mínimo es $\Delta E=\hbar/(2\,\Delta t)$, con $\hbar\approx6{,}58\times10^{-16}\un{eV\,s}$.
+3. Las opciones usan potencias de diez distintas. Escribe todo con la misma antes de comparar.
+
+# solución
+La relación de incertidumbre entre energía y tiempo es
+
+$$\Delta E\,\Delta t\ge\frac\hbar2$$
+
+Con $\Delta t=13{,}2\times10^{-3}\un{s}$, el mínimo es
+
+$$\Delta E=\frac{\hbar}{2\,\Delta t}=\frac{6{,}58\times10^{-16}\un{eV\,s}}{2\,(13{,}2\times10^{-3}\un{s})}$$
+
+$$\Delta E\approx2{,}5\times10^{-14}\un{eV}=0{,}25\times10^{-13}\un{eV}$$
+
+**Comprobación.** Un estado que vive $3{,}3\times10^{-3}\un{s}$ tiene $\Delta E=1{,}0\times10^{-13}\un{eV}$. Este vive 4 veces más, y su incertidumbre es 4 veces menor.
+
+**Error común.** $2{,}00\times10^{-14}$ está cerca, pero no es el resultado: $0{,}25\times10^{-13}$ equivale a $2{,}5\times10^{-14}$. Hay que comparar con la misma potencia de diez.

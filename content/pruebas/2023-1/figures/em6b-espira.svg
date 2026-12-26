@@ -1,0 +1,18 @@
+<svg viewBox="0 0 336 306" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M73 112V296H263V112" stroke-width="1" stroke-dasharray="2 3"/>
+  <g stroke-width="1" opacity=".7"><circle cx="86" cy="122" r="6"/><circle cx="86" cy="176" r="6"/><circle cx="86" cy="230" r="6"/><circle cx="86" cy="284" r="6"/><circle cx="141" cy="122" r="6"/><circle cx="141" cy="176" r="6"/><circle cx="141" cy="230" r="6"/><circle cx="141" cy="284" r="6"/><circle cx="195" cy="122" r="6"/><circle cx="195" cy="176" r="6"/><circle cx="195" cy="230" r="6"/><circle cx="195" cy="284" r="6"/><circle cx="250" cy="122" r="6"/><circle cx="250" cy="176" r="6"/><circle cx="250" cy="230" r="6"/><circle cx="250" cy="284" r="6"/><path d="M83 119l6 6m0 -6l-6 6M83 173l6 6m0 -6l-6 6M83 227l6 6m0 -6l-6 6M83 281l6 6m0 -6l-6 6M138 119l6 6m0 -6l-6 6M138 173l6 6m0 -6l-6 6M138 227l6 6m0 -6l-6 6M138 281l6 6m0 -6l-6 6M192 119l6 6m0 -6l-6 6M192 173l6 6m0 -6l-6 6M192 227l6 6m0 -6l-6 6M192 281l6 6m0 -6l-6 6M247 119l6 6m0 -6l-6 6M247 173l6 6m0 -6l-6 6M247 227l6 6m0 -6l-6 6M247 281l6 6m0 -6l-6 6"/></g>
+  <circle cx="168" cy="34" r="26"/>
+  <path d="M136 50H159L150 22L158 31L163 22L168 31L173 22L178 31L186 22L177 50H200"/>
+  <path d="M136 50C70 50 22 60 22 90C22 106 34 112 52 112H158M200 50C266 50 314 60 314 90C314 106 302 112 284 112H178" stroke-width="2"/>
+  <circle cx="168" cy="184" r="72" stroke-width="2"/>
+  <path d="M156 112H180" stroke-width="2"/>
+  <path d="M52 112H14" marker-end="url(#flecha)"/>
+  <path d="M284 112H322" marker-end="url(#flecha)"/>
+  <path d="M168 115V253" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="168" y="78" text-anchor="middle">*R*</text>
+  <text x="20" y="130" text-anchor="middle">*v*</text>
+  <text x="316" y="130" text-anchor="middle">*v*</text>
+  <text x="108" y="130" text-anchor="middle">*B*</text>
+  <text x="176" y="202" text-anchor="start">*D*_0</text>
+</svg>

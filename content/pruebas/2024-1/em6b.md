@@ -1,0 +1,40 @@
+---
+title: Campo fuera de dos cáscaras esféricas cargadas
+topics: [electrostatica]
+paper: true
+---
+# pt
+Duas cascas esféricas concêntricas, a primeira com densidade superficial de cargas $\sigma_1$ e a segunda com $\sigma_2$, têm raios $r_1$ e $r_2=2r_1$, respectivamente. Determine o módulo do campo elétrico $E$ gerado por estas duas cascas a uma distância $r=3r_1$ do centro das cascas.
+
+- [x] $E=\dfrac{\sigma_1+4\sigma_2}{9\epsilon_0}$
+- [ ] $E=\dfrac{\sigma_1}{81\epsilon_0}$
+- [ ] $E=0$
+- [ ] $E=\dfrac59\dfrac{\sigma_1+\sigma_2}{\epsilon_0}$
+- [ ] $E=\dfrac95\dfrac{\sigma_1+\sigma_2}{\epsilon_0}$
+
+# es
+Dos cáscaras esféricas concéntricas, la primera con densidad superficial de carga $\sigma_1$ y la segunda con $\sigma_2$, tienen radios $r_1$ y $r_2=2r_1$, respectivamente. Determina el módulo del campo eléctrico $E$ que generan estas dos cáscaras a una distancia $r=3r_1$ de su centro.
+
+# pistas
+1. Ubica primero el punto: ¿está dentro o fuera de cada cáscara?
+2. Aplica la ley de Gauss a una esfera de radio $r$, concéntrica con las cáscaras. Solo cuenta la carga encerrada.
+3. La carga de una cáscara es su densidad superficial por su área, $4\pi r_i^2$. Las dos áreas son distintas.
+
+# solución
+El punto está fuera de las dos cáscaras, porque $3r_1>2r_1$. Una esfera de radio $r=3r_1$ encierra las dos cargas:
+
+$$Q=4\pi r_1^2\sigma_1+4\pi(2r_1)^2\sigma_2$$
+
+$$Q=4\pi r_1^2(\sigma_1+4\sigma_2)$$
+
+Por la ley de Gauss:
+
+$$E\cdot4\pi(3r_1)^2=\frac{Q}{\epsilon_0}$$
+
+$$E=\frac{\sigma_1+4\sigma_2}{9\epsilon_0}$$
+
+Si la suma es negativa, el módulo lleva $|\sigma_1+4\sigma_2|$.
+
+**Comprobación.** Con $\sigma_2=0$ queda $\sigma_1/9\epsilon_0$: el campo $\sigma_1/\epsilon_0$ de la superficie, reducido 9 veces al triplicar la distancia.
+
+**Error común.** Sumar las densidades como si fueran cargas. La segunda cáscara tiene 4 veces el área de la primera, así que $\sigma_2$ pesa 4 veces más.

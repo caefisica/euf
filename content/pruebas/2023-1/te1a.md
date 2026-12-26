@@ -1,0 +1,52 @@
+---
+title: Helio líquido para enfriar una bobina
+topics: [procesos]
+paper: true
+---
+# pt
+Os equipamentos médicos de ressonância magnética empregam como fonte de campo magnético bobinas construídas com uma liga Nb-Ti em seu estado supercondutor. Para atingir esse estado, elas operam em temperaturas tão baixas quanto a do hélio líquido. Quantos litros de hélio líquido são evaporados para resfriar uma bobina de 5,0 kg em temperatura ambiente de 31 °C até a temperatura de operação de aproximadamente 4,0 K, que é praticamente sua temperatura de ebulição?
+
+Dados:
+
+- calor específico do Nb-Ti: $400\un{J/kg\,{}^\circ C}$;
+- calor latente de vaporização do hélio: $2{,}00\times10^4\un{J/kg}$;
+- densidade do hélio líquido: $125\un{kg/m^3}$.
+
+- [x] 240 litros.
+- [ ] 0,24 litros.
+- [ ] 21,6 litros.
+- [ ] 2,16 litros.
+- [ ] 600 litros.
+
+# es
+Los equipos médicos de resonancia magnética usan como fuente de campo magnético bobinas hechas con una aleación de Nb-Ti en estado superconductor. Para alcanzar ese estado, operan a temperaturas tan bajas como la del helio líquido. ¿Cuántos litros de helio líquido se evaporan para enfriar una bobina de 5,0 kg desde la temperatura ambiente de 31 °C hasta la temperatura de operación de aproximadamente 4,0 K, que es prácticamente la temperatura de ebullición del helio?
+
+Datos:
+
+- calor específico del Nb-Ti: $400\un{J/kg\,{}^\circ C}$;
+- calor latente de vaporización del helio: $2{,}00\times10^4\un{J/kg}$;
+- densidad del helio líquido: $125\un{kg/m^3}$.
+
+# pistas
+1. El calor que pierde la bobina es el que evapora el helio.
+2. Las dos temperaturas están en escalas distintas. Pásalas a la misma antes de restar.
+3. La densidad da el volumen en metros cúbicos. Un metro cúbico son 1000 litros.
+
+# solución
+**Temperaturas.** $31\,{}^\circ\mathrm C$ son $304\un{K}$, así que la bobina baja $\Delta T=304-4=300\un{K}$.
+
+**Calor que cede la bobina.**
+
+$$Q=mc\,\Delta T=5{,}0\cdot400\cdot300=6{,}0\times10^5\un{J}$$
+
+**Helio evaporado.** Ese calor vaporiza una masa
+
+$$m_{\mathrm{He}}=\frac QL=\frac{6{,}0\times10^5}{2{,}00\times10^4}=30\un{kg}$$
+
+y su volumen es
+
+$$V=\frac{30}{125}=0{,}24\un{m^3}=240\text{ litros}$$
+
+**Comprobación.** Un litro de helio pesa solo $0{,}125\un{kg}$ y absorbe $2500\un{J}$ al evaporarse. Con $240$ litros son $6{,}0\times10^5\un{J}$, el calor de la bobina.
+
+**Error común.** Si restas $31-4=27$ sin pasar a kelvin, llegas a 21,6 litros. Y 0,24 es el volumen en metros cúbicos, no en litros.

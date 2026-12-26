@@ -1,0 +1,58 @@
+---
+title: Dos eventos separados en el espacio y en el tiempo
+topics: [relatividad]
+paper: false
+---
+# pt
+Em um certo referencial inercial, dois eventos são separados no tempo por um intervalo $\Delta t$ e no espaço por uma distância $\Delta x$. Sendo $c$ a velocidade da luz no vácuo, considere as seguintes afirmações:
+
+I. Se $\Delta x/\Delta t>c$, então existe um outro referencial inercial em que os dois eventos são simultâneos.
+II. Se $\Delta x/\Delta t<c$, então existe um outro referencial inercial em que os dois eventos ocorrem na mesma posição.
+III. Se $\Delta x/\Delta t<c$, então é possível que haja uma relação causal entre os eventos.
+
+Apenas as seguintes afirmações estão corretas
+
+- [x] I, II e III
+- [ ] II e III
+- [ ] II
+- [ ] III
+- [ ] I e II
+
+# es
+En cierto sistema de referencia inercial, dos eventos están separados en el tiempo por un intervalo $\Delta t$ y en el espacio por una distancia $\Delta x$. Si $c$ es la velocidad de la luz en el vacío, considera las siguientes afirmaciones:
+
+I. Si $\Delta x/\Delta t>c$, entonces existe otro sistema de referencia inercial en el que los dos eventos son simultáneos.
+II. Si $\Delta x/\Delta t<c$, entonces existe otro sistema de referencia inercial en el que los dos eventos ocurren en la misma posición.
+III. Si $\Delta x/\Delta t<c$, entonces es posible que haya una relación causal entre los eventos.
+
+Solo son correctas las siguientes afirmaciones
+
+- [x] I, II y III
+- [ ] II y III
+- [ ] II
+- [ ] III
+- [ ] I y II
+
+# pistas
+1. Escribe las transformaciones de Lorentz de $\Delta t'$ y $\Delta x'$, e iguala a cero cada una.
+2. La velocidad $v$ que obtienes para el otro sistema tiene que ser menor que $c$.
+3. Para que un evento cause otro, algo tiene que viajar entre los dos. ¿Con qué rapidez, como máximo?
+
+# solución
+Las transformaciones de Lorentz son
+
+$$\Delta t'=\gamma\left(\Delta t-\frac{v\,\Delta x}{c^2}\right)$$
+
+$$\Delta x'=\gamma\left(\Delta x-v\,\Delta t\right)$$
+
+**I es verdadera.** $\Delta t'=0$ pide $v=c^2\,\Delta t/\Delta x$. Como $\Delta x/\Delta t>c$, esa velocidad es menor que $c$ y el sistema existe.
+
+**II es verdadera.** $\Delta x'=0$ pide $v=\Delta x/\Delta t$. Como $\Delta x/\Delta t<c$, el sistema también existe.
+
+**III es verdadera.** Si $\Delta x/\Delta t<c$, una señal más lenta que la luz alcanza a ir de un evento al otro. El primero puede causar el segundo, y el orden temporal es el mismo en todos los sistemas inerciales.
+
+Las tres afirmaciones son correctas.
+
+**Comprobación.** El intervalo $c^2\Delta t^2-\Delta x^2$ es el mismo en todos los sistemas. Si es negativo, puede haber simultaneidad, pero nunca la misma posición. Si es positivo, pasa lo contrario.
+
+**Para recordar.** Separación de tipo espacio: hay un sistema donde son simultáneos y no hay causalidad. Separación de tipo tiempo: hay un sistema donde ocurren en el mismo lugar y puede haber causalidad.
