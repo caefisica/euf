@@ -16,6 +16,9 @@ export function App() {
                 EUF
               </a>
               <div class="site-actions">
+                <a class="site-link" href={paths.sincronizar()}>
+                  Sincronizar
+                </a>
                 <SchemeToggle />
               </div>
             </header>

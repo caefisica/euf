@@ -48,3 +48,17 @@ h1 {
   font-size: var(--text-lg);
   font-stretch: 112%;
 }
+
+.site-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  color: var(--fg);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.site-link:hover {
+  text-decoration: underline;
+}
