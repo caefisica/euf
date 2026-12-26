@@ -1,0 +1,50 @@
+---
+title: Normalización y energía en una caja centrada en el origen
+topics: [potenciales-1d]
+paper: true
+---
+# pt
+Uma partícula de massa $m$ move-se em uma dimensão sob a ação de um potencial $V(x)$. Esse potencial é do tipo caixa, sendo zero no intervalo $-a/2\le x\le a/2$ e infinito fora dele. A função de onda dessa partícula é
+
+$$\psi(x,t)=\begin{cases}N\cos\left(\frac{\pi x}{a}\right)\ee^{-iEt/\hbar},&-a/2\le x\le a/2,\\0,&|x|>a/2.\end{cases}$$
+
+Aqui, $x$ é a posição da partícula, $E$ é a energia da partícula, $t$ é o tempo e $N$ é uma constante de normalização da função de onda. Quais são os valores de $N$ e $E$?
+
+- [x] $N=\sqrt{2/a}$ e $E=\hbar^2\pi^2/2ma^2$.
+- [ ] $N=2/a$ e $E=\hbar^2\pi^2/2ma^2$.
+- [ ] $N=\sqrt{2/a}$ e $E=\hbar^2\pi^2/ma^2$.
+- [ ] $N=2/\sqrt a$ e $E=2\hbar^2\pi^2/ma^2$.
+- [ ] $N=\sqrt{2/a}$ e $E=2\hbar^2\pi^2/ma^2$.
+
+# es
+Una partícula de masa $m$ se mueve en una dimensión bajo la acción de un potencial $V(x)$. Ese potencial es de tipo caja: vale cero en el intervalo $-a/2\le x\le a/2$ e infinito fuera de él. La función de onda de la partícula es
+
+$$\psi(x,t)=\begin{cases}N\cos\left(\frac{\pi x}{a}\right)\ee^{-iEt/\hbar},&-a/2\le x\le a/2,\\0,&|x|>a/2.\end{cases}$$
+
+Aquí, $x$ es la posición de la partícula, $E$ es su energía, $t$ es el tiempo y $N$ es una constante de normalización de la función de onda. ¿Cuáles son los valores de $N$ y $E$?
+
+- [x] $N=\sqrt{2/a}$ y $E=\hbar^2\pi^2/2ma^2$.
+- [ ] $N=2/a$ y $E=\hbar^2\pi^2/2ma^2$.
+- [ ] $N=\sqrt{2/a}$ y $E=\hbar^2\pi^2/ma^2$.
+- [ ] $N=2/\sqrt a$ y $E=2\hbar^2\pi^2/ma^2$.
+- [ ] $N=\sqrt{2/a}$ y $E=2\hbar^2\pi^2/ma^2$.
+
+# pistas
+1. $N$ sale de pedir que $\int|\psi|^2\dd x=1$ en la caja.
+2. El promedio de un seno o un coseno al cuadrado sobre medias ondas completas es $1/2$.
+3. Dentro de la caja, $E=\hbar^2k^2/2m$. Lee $k$ en la función de onda.
+
+# solución
+**Normalización.** El factor temporal tiene módulo 1. En la caja caben medias ondas completas, así que el cuadrado promedia $\frac12$:
+
+$$\int_{-a/2}^{a/2}N^2\cos^2\left(\frac{\pi x}{a}\right)\dd x=N^2\,\frac a2=1$$
+
+$$N=\sqrt{\frac2a}$$
+
+**Energía.** Dentro de la caja $V=0$ y el número de onda es $k=\frac{\pi}{a}$:
+
+$$E=\frac{\hbar^2k^2}{2m}=\frac{\hbar^2\pi^2}{2ma^2}$$
+
+**Comprobación.** La función se anula en $x=\pm a/2$, como pide la pared infinita, y no tiene nodos dentro. Es el nivel fundamental. Con $E_n=n^2\pi^2\hbar^2/2ma^2$ y $n=1$ sale la misma energía.
+
+**Error común.** Olvidar la raíz y dar $N=2/a$, que es $N^2$. Las unidades lo delatan: en una dimensión $\psi$ lleva unidades de $1/\sqrt{\text{longitud}}$.

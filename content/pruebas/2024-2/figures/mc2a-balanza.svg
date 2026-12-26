@@ -1,0 +1,20 @@
+<svg viewBox="0 0 320 212" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M60 14H160" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <path d="M160 14H260" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="110" y="11" text-anchor="middle">*L*</text>
+  <text x="210" y="11" text-anchor="middle">*L*</text>
+  <g fill="currentColor" fill-opacity=".12"><path d="M152 52V176L90 204H230L168 176V52"/><rect x="46" y="38" width="228" height="14" rx="3"/></g>
+  <circle cx="160" cy="45" r="10"/><circle cx="160" cy="45" r="3" fill="currentColor"/>
+  <path d="M60 52V96M260 52V72M218 122L260 72L302 122"/>
+  <path d="M218 122L230 136H290L302 122" stroke-width="3"/>
+  <g fill="currentColor" fill-opacity=".3"><rect x="240" y="114" width="20" height="20"/><rect x="260" y="100" width="16" height="34"/></g>
+  <rect x="19" y="124" width="82" height="56" fill="currentColor" fill-opacity=".1" stroke="none"/>
+  <path d="M19 124H52M68 124H101"/>
+  <rect x="52" y="96" width="16" height="64" fill="currentColor" fill-opacity=".45"/>
+  <path d="M18 90V181H102V90" stroke-width="2.5"/>
+  <path d="M78 97V123" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <path d="M66 96H84" stroke-width="1"/>
+  <text x="90" y="115" text-anchor="middle">*h*</text>
+  <text x="36" y="172" text-anchor="middle">H_2O</text>
+</svg>

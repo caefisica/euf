@@ -1,0 +1,36 @@
+---
+title: El potencial entre dos cáscaras de radios a y 3a
+topics: [electrostatica]
+paper: true
+---
+# pt
+Considere um capacitor esférico com suas duas cascas esféricas concêntricas possuindo raios $a$ e $b$ ($b>a$). O potencial elétrico é tal que $V(a)=V_0$ e $V(b)=0$. No espaço entre as duas cascas há vácuo. Qual é o potencial elétrico na região entre as duas cascas no caso em que $b=3a$?
+
+- [x] $V(r)=\left(\dfrac{3a}{r}-1\right)\dfrac{V_0}{2}$
+- [ ] $V(r)=\left(\dfrac{3a}{r}-1\right)V_0$
+- [ ] $V(r)=\left(3-\dfrac ra\right)\dfrac{V_0}{2}$
+- [ ] $V(r)=\left(\dfrac{3r}{a}-1\right)V_0$
+- [ ] $V(r)=\left(\dfrac{a}{3r}-\dfrac13\right)V_0$
+
+# es
+Considera un capacitor esférico con dos cáscaras esféricas concéntricas de radios $a$ y $b$ ($b>a$). El potencial eléctrico es tal que $V(a)=V_0$ y $V(b)=0$. En el espacio entre las dos cáscaras hay vacío. ¿Cuál es el potencial eléctrico en la región entre las dos cáscaras en el caso en que $b=3a$?
+
+# pistas
+1. Entre las cáscaras no hay carga y el problema tiene simetría esférica. ¿Cómo depende el potencial de $r$?
+2. La forma general es $V(r)=\dfrac{\alpha}{r}+\beta$.
+3. Halla $\alpha$ y $\beta$ con los dos valores que da el enunciado.
+
+# solución
+Entre las cáscaras no hay carga. Con simetría esférica, la ecuación de Laplace da
+
+$$V(r)=\frac{\alpha}{r}+\beta$$
+
+La condición $V(3a)=0$ da $\beta=-\dfrac{\alpha}{3a}$. Con $V(a)=V_0$:
+
+$$\frac{\alpha}{a}-\frac{\alpha}{3a}=\frac{2\alpha}{3a}=V_0\quad\Rightarrow\quad\alpha=\frac{3aV_0}{2},\quad\beta=-\frac{V_0}{2}$$
+
+$$V(r)=\left(\frac{3a}{r}-1\right)\frac{V_0}{2}$$
+
+**Comprobación.** En $r=a$ da $(3-1)\frac{V_0}2=V_0$. En $r=3a$ da $(1-1)\frac{V_0}2=0$.
+
+**Error común.** Unir los dos valores con una recta, $\left(3-\frac ra\right)\frac{V_0}2$. También cumple las dos condiciones, pero eso vale entre placas planas. Entre esferas el potencial va como $1/r$.

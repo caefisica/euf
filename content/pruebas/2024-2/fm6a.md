@@ -1,0 +1,38 @@
+---
+title: Fotón de 3 pm dispersado a 60°
+topics: [cuantos]
+paper: true
+---
+# pt
+Radiação eletromagnética com comprimento de onda de $3\ \mathrm{pm}$ incide em elétrons estacionários. A interação da radiação com um dos elétrons resulta em um fóton espalhado que é detectado a $60^\circ$ da direção da radiação incidente. Qual foi, aproximadamente, a energia transferida para o elétron? (Observação: considere $h/mc=2\ \mathrm{pm}$, onde $h$ é a constante de Planck, $m$ é a massa do elétron e $c$ é a velocidade da luz no vácuo.)
+
+- [x] $100\ \mathrm{keV}$
+- [ ] $10\ \mathrm{keV}$
+- [ ] $50\ \mathrm{keV}$
+- [ ] $70\ \mathrm{keV}$
+- [ ] $300\ \mathrm{keV}$
+
+# es
+Radiación electromagnética con longitud de onda de $3\ \mathrm{pm}$ incide sobre electrones en reposo. La interacción de la radiación con uno de los electrones produce un fotón dispersado que se detecta a $60^\circ$ de la dirección de la radiación incidente. ¿Cuánta energía se transfirió, aproximadamente, al electrón? (Observación: considera $h/mc=2\ \mathrm{pm}$, donde $h$ es la constante de Planck, $m$ es la masa del electrón y $c$ es la velocidad de la luz en el vacío.)
+
+# pistas
+1. Es la dispersión de Compton: el fotón pierde energía y su longitud de onda crece.
+2. Halla la nueva longitud de onda con $\Delta\lambda=\dfrac{h}{mc}(1-\cos\theta)$.
+3. El electrón recibe la diferencia de energía entre los dos fotones. Usa $hc\approx1240\ \mathrm{keV\cdot pm}$.
+
+# solución
+La longitud de onda del fotón aumenta en
+
+$$\Delta\lambda=\frac{h}{mc}(1-\cos60^\circ)=2\left(1-\frac12\right)\mathrm{pm}=1\ \mathrm{pm}$$
+
+El fotón dispersado tiene $\lambda'=4\ \mathrm{pm}$. La energía que pierde el fotón la recibe el electrón:
+
+$$K=hc\left(\frac1\lambda-\frac1{\lambda'}\right)=1240\left(\frac13-\frac14\right)\mathrm{keV}$$
+
+$$K=\frac{1240}{12}\ \mathrm{keV}\approx103\ \mathrm{keV}$$
+
+La alternativa más cercana es $100\ \mathrm{keV}$.
+
+**Comprobación.** El fotón incidente tiene $1240/3\approx413\ \mathrm{keV}$ y el dispersado $1240/4\approx310\ \mathrm{keV}$. La diferencia es $103\ \mathrm{keV}$, menor que la energía inicial, como debe ser.
+
+**Error común.** Dar la energía del fotón dispersado, $\approx310\ \mathrm{keV}$, en lugar de la que recibe el electrón.
