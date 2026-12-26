@@ -1,0 +1,10 @@
+<svg viewBox="0 0 330 215" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M60 185V16" marker-end="url(#flecha)"/><path d="M60 185H305" marker-end="url(#flecha)"/>
+  <path d="M60 57.0H112.0M60 145.0H112.0M112.0 145.0V185M203.9 145.0V185" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M203.9 145.0L112.0 145.0L112.0 57.0L112.0 57.0L115.8 65.5L119.7 73.1L123.5 80.0L127.3 86.2L131.1 91.9L135.0 97.0L138.8 101.7L142.6 106.1L146.4 110.0L150.3 113.7L154.1 117.1L157.9 120.2L161.8 123.1L165.6 125.8L169.4 128.4L173.2 130.7L177.1 132.9L180.9 135.0L184.7 136.9L188.6 138.7L192.4 140.4L196.2 142.0L200.0 143.6L203.9 145.0" stroke-width="2" stroke-linejoin="round"/>
+  <text x="70" y="24">*P*</text><text x="308" y="205" text-anchor="middle">*V*</text>
+  <text x="52" y="62.0" text-anchor="end">*rP*_0</text><text x="52" y="150.0" text-anchor="end">*P*_0</text>
+  <text x="112.0" y="206" text-anchor="middle">*V*_0</text><text x="203.9" y="206" text-anchor="middle">*V*_{c}</text>
+  <text x="105.0" y="163.0" text-anchor="end">A</text><text x="118.0" y="52.0">B</text><text x="208.9" y="139.0">C</text>
+</svg>

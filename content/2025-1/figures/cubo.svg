@@ -1,0 +1,7 @@
+<svg viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M20 60L74 18H196V136L142 180H20z" fill="currentColor" fill-opacity=".1"/>
+  <path d="M20 60H142V180M142 60L196 18"/>
+  <path d="M74 18V136H196M74 136L20 180" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="108" cy="99" r="24" fill="currentColor" fill-opacity=".15"/><circle cx="108" cy="99" r="2.5" fill="currentColor"/>
+  <text x="114" y="96">*q*</text><text x="30" y="82">*Q*</text>
+</svg>

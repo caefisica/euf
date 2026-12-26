@@ -1,0 +1,8 @@
+<svg viewBox="0 0 290 210" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M155 21l6 6m0-6l-6 6M179 21l6 6m0-6l-6 6M203 21l6 6m0-6l-6 6M227 21l6 6m0-6l-6 6M251 21l6 6m0-6l-6 6M155 47l6 6m0-6l-6 6M179 47l6 6m0-6l-6 6M203 47l6 6m0-6l-6 6M227 47l6 6m0-6l-6 6M251 47l6 6m0-6l-6 6M155 73l6 6m0-6l-6 6M179 73l6 6m0-6l-6 6M203 73l6 6m0-6l-6 6M227 73l6 6m0-6l-6 6M251 73l6 6m0-6l-6 6M155 99l6 6m0-6l-6 6M179 99l6 6m0-6l-6 6M203 99l6 6m0-6l-6 6M227 99l6 6m0-6l-6 6M251 99l6 6m0-6l-6 6M155 125l6 6m0-6l-6 6M179 125l6 6m0-6l-6 6M203 125l6 6m0-6l-6 6M227 125l6 6m0-6l-6 6M251 125l6 6m0-6l-6 6M155 151l6 6m0-6l-6 6M179 151l6 6m0-6l-6 6M203 151l6 6m0-6l-6 6M227 151l6 6m0-6l-6 6M251 151l6 6m0-6l-6 6M155 177l6 6m0-6l-6 6M179 177l6 6m0-6l-6 6M203 177l6 6m0-6l-6 6M227 177l6 6m0-6l-6 6M251 177l6 6m0-6l-6 6" stroke-width="1" opacity=".6"/>
+  <path d="M146 14V188"/><path d="M20 154H146A52 52 0 0 0 146 50" stroke-width="2"/><circle cx="20" cy="154" r="3" fill="currentColor"/>
+  <path d="M112 50H146" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M124 52V152" marker-start="url(#flecha)" marker-end="url(#flecha)" stroke-width="1"/><path d="M22 176H144" marker-start="url(#flecha)" marker-end="url(#flecha)" stroke-width="1"/>
+  <text x="100" y="107">2*r*</text><text x="78" y="196">𝜙</text><text x="10" y="120">*m*, *q*</text><text x="10" y="142">*v*_i = 0</text><text x="266" y="192">𝐁</text>
+</svg>

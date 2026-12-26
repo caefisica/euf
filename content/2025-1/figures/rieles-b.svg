@@ -1,0 +1,9 @@
+<svg viewBox="0 0 350 200" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M21 19l6 6m0-6l-6 6M97 19l6 6m0-6l-6 6M135 19l6 6m0-6l-6 6M173 19l6 6m0-6l-6 6M211 19l6 6m0-6l-6 6M249 19l6 6m0-6l-6 6M21 72l6 6m0-6l-6 6M59 72l6 6m0-6l-6 6M97 72l6 6m0-6l-6 6M135 72l6 6m0-6l-6 6M173 72l6 6m0-6l-6 6M211 72l6 6m0-6l-6 6M249 72l6 6m0-6l-6 6M21 122l6 6m0-6l-6 6M59 122l6 6m0-6l-6 6M97 122l6 6m0-6l-6 6M135 122l6 6m0-6l-6 6M173 122l6 6m0-6l-6 6M211 122l6 6m0-6l-6 6M249 122l6 6m0-6l-6 6M21 175l6 6m0-6l-6 6M59 175l6 6m0-6l-6 6M97 175l6 6m0-6l-6 6M135 175l6 6m0-6l-6 6M173 175l6 6m0-6l-6 6M211 175l6 6m0-6l-6 6M249 175l6 6m0-6l-6 6" stroke-width="1" opacity=".6"/>
+  <path d="M14 50H300M14 150H300" stroke-width="3"/>
+  <path d="M300 50V94M300 104V150M286 94H314"/><path d="M293 104H307" stroke-width="3"/>
+  <rect x="78" y="48" width="12" height="104" fill="currentColor" fill-opacity=".45"/>
+  <path d="M90 100H142" marker-end="url(#flecha)"/><path d="M44 54V146" marker-start="url(#flecha)" marker-end="url(#flecha)" stroke-width="1"/>
+  <text x="28" y="105">*L*</text><text x="148" y="105">*v*</text><text x="322" y="105">*φ*_0</text><text x="57" y="28">𝐁</text>
+</svg>
