@@ -35,3 +35,6 @@ export type QuestionBody = {
 
 /** The bodies of one paper, by question code. */
 export type PaperBodies = Record<string, QuestionBody>;
+
+/** A page of theory as HTML, and the notes that go further. */
+export type TheorySheet = { html: string; notes: { title: string; href: string }[] };

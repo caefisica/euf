@@ -1,31 +1,50 @@
 // Serves content/ to the app: a small index of every question at once, and the
-// text of a paper when a question of it opens.
+// text of a paper or of a theory sheet when a page needs it.
 
-import { sep } from "node:path";
+import { join, sep } from "node:path";
 
 import type { Plugin } from "vite";
 
 import { compilePaper, paperIds } from "./content.ts";
+import { compileSheet, sheetTopics } from "./theory.ts";
 
-const INDEX = "virtual:papers";
-const BODY = "virtual:paper/";
 const RESOLVED = "\0";
 
-export function papers(root: string): Plugin {
+export function content(root: string): Plugin {
+  const papers = join(root, "pruebas");
+  const theory = join(root, "teoria");
+
+  /** The code of each module. A name that ends in "/" is followed by an id. */
+  const modules: Record<string, (id: string) => string> = {
+    "virtual:papers": () => {
+      const ids = paperIds(papers);
+      const summaries = ids.map((id) => compilePaper(papers, id).paper);
+      return [
+        `export const PAPERS = ${JSON.stringify(summaries)};`,
+        `export const BODIES = ${loaders("virtual:paper/", ids)};`,
+      ].join("\n");
+    },
+    "virtual:paper/": (id) => defaultExport(compilePaper(papers, id).bodies),
+    "virtual:theory": () =>
+      `export const SHEETS = ${loaders("virtual:sheet/", sheetTopics(theory))};`,
+    "virtual:sheet/": (topic) => defaultExport(compileSheet(theory, topic)),
+  };
+
+  const nameOf = (id: string) =>
+    Object.keys(modules).find((name) => (name.endsWith("/") ? id.startsWith(name) : id === name));
+
   return {
-    name: "euf-papers",
+    name: "euf-content",
 
     resolveId(id) {
-      return id === INDEX || id.startsWith(BODY) ? RESOLVED + id : undefined;
+      return nameOf(id) && RESOLVED + id;
     },
 
-    load(id) {
-      if (id === RESOLVED + INDEX) return indexModule(root);
-      if (id.startsWith(RESOLVED + BODY)) {
-        const paper = id.slice((RESOLVED + BODY).length);
-        return `export default ${JSON.stringify(compilePaper(root, paper).bodies)}`;
-      }
-      return undefined;
+    load(resolved) {
+      if (!resolved.startsWith(RESOLVED)) return undefined;
+      const id = resolved.slice(RESOLVED.length);
+      const name = nameOf(id);
+      return name && modules[name]!(id.slice(name.length));
     },
 
     configureServer(server) {
@@ -33,7 +52,7 @@ export function papers(root: string): Plugin {
       server.watcher.on("all", (_event, path) => {
         if (!path.startsWith(root + sep)) return;
         for (const module of server.moduleGraph.idToModuleMap.values()) {
-          if (module.id?.startsWith(RESOLVED + "virtual:paper")) {
+          if (module.id && nameOf(module.id.slice(RESOLVED.length))) {
             server.moduleGraph.invalidateModule(module);
           }
         }
@@ -43,12 +62,13 @@ export function papers(root: string): Plugin {
   };
 }
 
-function indexModule(root: string): string {
-  const ids = paperIds(root);
-  const summaries = ids.map((id) => compilePaper(root, id).paper);
-  const loaders = ids.map((id) => {
-    const quoted = JSON.stringify(id);
-    return `${quoted}: () => import(${JSON.stringify(BODY + id)}).then((module) => module.default)`;
+const defaultExport = (value: unknown) => `export default ${JSON.stringify(value)}`;
+
+/** An object with a function for each id, which imports that id's module. */
+function loaders(name: string, ids: string[]): string {
+  const entries = ids.map((id) => {
+    const load = `import(${JSON.stringify(name + id)}).then((module) => module.default)`;
+    return `${JSON.stringify(id)}: () => ${load}`;
   });
-  return `export const PAPERS = ${JSON.stringify(summaries)};\nexport const BODIES = {${loaders.join(",")}};`;
+  return `{${entries.join(",")}}`;
 }

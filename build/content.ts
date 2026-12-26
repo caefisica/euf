@@ -1,9 +1,7 @@
-// Reads the papers in content/ and refuses one that a reader could not practise.
+// Reads the papers in content/pruebas and refuses one that a reader could not practise.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-
-import { parse } from "yaml";
 
 import { areaOfCode } from "../src/content/areas.ts";
 import type {
@@ -13,6 +11,7 @@ import type {
   QuestionSummary,
   QuestionText,
 } from "../src/content/types.ts";
+import { naming, splitFront } from "./front.ts";
 import { markdownRenderer } from "./markdown.ts";
 
 type Render = (source: string) => string;
@@ -38,15 +37,11 @@ export function compilePaper(root: string, id: string): CompiledPaper {
   const bodies: PaperBodies = {};
   for (const [index, code] of file.questions.entries()) {
     const path = join(folder, `${code}.md`);
-    try {
-      const { front, sections } = readQuestion(readFileSync(path, "utf8"));
+    naming(path, () => {
+      const { front, text } = splitFront<Front>(readFileSync(path, "utf8"));
       questions.push(summarize(id, code, index + 1, front, file.questions));
-      bodies[code] = compileBody(sections, render);
-    } catch (error) {
-      throw new Error(`${path}: ${error instanceof Error ? error.message : error}`, {
-        cause: error,
-      });
-    }
+      bodies[code] = compileBody(splitSections(text), render);
+    });
   }
 
   return { paper: { id, title: file.title, source: file.source, questions }, bodies };
@@ -56,16 +51,13 @@ type Front = { title: string; topics: string[]; paper: boolean };
 
 type Sections = Record<string, string>;
 
-function readQuestion(source: string): { front: Front; sections: Sections } {
-  const match = /^---\n([\s\S]+?)\n---\n([\s\S]+)$/.exec(source);
-  if (!match) throw new Error("starts with no front matter");
-
+function splitSections(text: string): Sections {
   const sections: Sections = {};
-  for (const part of match[2]!.split(/^# /m).slice(1)) {
+  for (const part of text.split(/^# /m).slice(1)) {
     const end = part.indexOf("\n");
     sections[part.slice(0, end).trim()] = part.slice(end + 1).trim();
   }
-  return { front: parse(match[1]!) as Front, sections };
+  return sections;
 }
 
 function summarize(

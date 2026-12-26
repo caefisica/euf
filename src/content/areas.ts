@@ -87,3 +87,11 @@ export const areaById = (id: string) => AREAS.find((area) => area.id === id);
 
 export const areaOfCode = (code: string) =>
   AREAS.find((area) => area.prefixes.some((prefix) => code.startsWith(prefix)));
+
+export type Topic = { id: string; name: string; area: Area };
+
+export const TOPICS: Topic[] = AREAS.flatMap((area) =>
+  Object.entries(area.topics).map(([id, name]) => ({ id, name, area })),
+);
+
+export const topicById = (id: string) => TOPICS.find((topic) => topic.id === id);
