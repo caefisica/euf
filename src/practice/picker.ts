@@ -29,7 +29,7 @@ export function pickNext(practice: Practice): QuestionSummary | undefined {
   const others = pairs.filter((pair) => pair.versions.some((v) => v.id !== practice.current));
   const next =
     dueRetest(others, practice.now) ??
-    unseenInWeakestArea(others, practice) ??
+    unseenInNextArea(others, practice) ??
     longestUnpractised(others);
   return next && versionToServe(next, practice.current);
 }
@@ -56,23 +56,26 @@ const byAge = (a: Pair, b: Pair) => (a.last?.at ?? 0) - (b.last?.at ?? 0);
 const dueRetest = (pairs: Pair[], now: number) =>
   pairs.toSorted(byAge).find(({ last }) => last && !last.right && now - last.at >= RETEST_AFTER);
 
-function unseenInWeakestArea(pairs: Pair[], practice: Practice): Pair | undefined {
+function unseenInNextArea(pairs: Pair[], practice: Practice): Pair | undefined {
   const unseen = pairs.filter((pair) => !pair.last);
-  const scores = areaScores(practice);
-  return unseen.toSorted((a, b) => scores[a.area] - scores[b.area])[0];
+  const practised = areaPractice(practice);
+  return unseen.toSorted((a, b) => practised[a.area] - practised[b.area])[0];
 }
 
 const longestUnpractised = (pairs: Pair[]) => pairs.toSorted(byAge)[0];
 
-/** The share of right answers, near one half until an area has some. */
-function areaScores({ questions, attempts }: Practice): Record<AreaId, number> {
+/**
+ * How much each area has been practised. A right answer counts three times a
+ * miss, so the areas take turns and a weak one comes up to three times as often.
+ */
+function areaPractice({ questions, attempts }: Practice): Record<AreaId, number> {
   const areaOf = new Map(questions.map((question) => [question.id, question.area]));
-  const score = (area: AreaId) => {
-    const answered = attempts.filter((attempt) => areaOf.get(attempt.question) === area);
-    const right = answered.filter((attempt) => attempt.right).length;
-    return (right + 1) / (answered.length + 2);
-  };
-  return Object.fromEntries(AREAS.map(({ id }) => [id, score(id)])) as Record<AreaId, number>;
+  const practised = Object.fromEntries(AREAS.map(({ id }) => [id, 0])) as Record<AreaId, number>;
+  for (const attempt of attempts) {
+    const area = areaOf.get(attempt.question);
+    if (area) practised[area] += attempt.right ? 3 : 1;
+  }
+  return practised;
 }
 
 /** The version the reader did not see last. */
