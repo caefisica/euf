@@ -8,11 +8,11 @@ Uma barra condutora, de comprimento $L$, resistência elétrica $r$ e massa $M$,
 
 ![Vista de cima de dois trilhos horizontais com uma barra atravessada que se move para a direita com velocidade v. O campo B aponta para dentro da página. No extremo direito, a bateria liga os dois trilhos, com o polo positivo no trilho de cima.](rieles-b.svg)
 
-- [x] $F(v)=\dfrac{LB}{r}(\varphi_0-LBv);\ \ v=\dfrac{4\varphi_0}{5LB}$
-- [ ] $F(v)=\dfrac{LB}{r}(\varphi_0+LBv);\ \ v=\dfrac{4\varphi_0}{5LB}$
-- [ ] $F(v)=\dfrac{LB}{r}\varphi_0;\ \ v=\dfrac{4\varphi_0}{5LBM}$
-- [ ] $F(v)=-\dfrac{LB}{r}(LBv);\ \ v=\dfrac{\varphi_0}{5LB}$
-- [ ] $F(v)=\dfrac{LB}{r}(\varphi_0-LBv);\ \ v=\dfrac{\varphi_0}{5LBM}$
+- [x] $F(v)=\dfrac{LB}{r}(\varphi_0-LBv);$ $v=\dfrac{4\varphi_0}{5LB}$
+- [ ] $F(v)=\dfrac{LB}{r}(\varphi_0+LBv);$ $v=\dfrac{4\varphi_0}{5LB}$
+- [ ] $F(v)=\dfrac{LB}{r}\varphi_0;$ $v=\dfrac{4\varphi_0}{5LBM}$
+- [ ] $F(v)=-\dfrac{LB}{r}(LBv);$ $v=\dfrac{\varphi_0}{5LB}$
+- [ ] $F(v)=\dfrac{LB}{r}(\varphi_0-LBv);$ $v=\dfrac{\varphi_0}{5LBM}$
 
 # es
 Una barra conductora, de longitud $L$, resistencia eléctrica $r$ y masa $M$, puede deslizar sin fricción sobre un par de rieles conductores paralelos y horizontales de resistencia eléctrica despreciable (mira la figura). Un campo magnético $\mathbf B$ es perpendicular al plano de los rieles y la barra está inicialmente en reposo ($v_i=0$). En el instante $t=0$ se conecta entre los dos rieles una batería de fuerza electromotriz $\varphi_0$ y resistencia interna nula, que genera una corriente inicial $i_0$. Se pide: *i*) la fuerza $F(v)$ que actúa sobre la barra en función de su velocidad $v$; *ii*) la velocidad $v$ de la barra cuando la corriente sea $1/5$ de su valor inicial, es decir, cuando $i=i_0/5$.

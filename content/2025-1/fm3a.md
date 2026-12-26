@@ -1,0 +1,36 @@
+---
+title: Rotación de una molécula que absorbe un fotón
+topics: [moleculas]
+paper: true
+---
+# pt
+Uma molécula diatômica é composta por duas partículas pontuais idênticas de massa $m$ separadas por uma distância $d$. Suponha que a molécula está inicialmente em repouso e em seu estado fundamental. Qual é a energia **rotacional** da molécula após absorver um fóton de frequência $f$, supondo que o momento angular é conservado no processo? (A constante de Planck é $h$, com $\hbar=\frac{h}{2\pi}$, e $c$ é a velocidade da luz no vácuo.)
+
+- [x] $\dfrac{2\hbar^2}{md^2}$
+- [ ] $\dfrac{1}{2m}\left(\dfrac{hf}{c}\right)^2$
+- [ ] $\dfrac{\hbar c}{d}$
+- [ ] $hf$
+- [ ] $2mc^2$
+
+# es
+Una molécula diatómica está formada por dos partículas puntuales idénticas de masa $m$ separadas por una distancia $d$. Supón que la molécula está inicialmente en reposo y en su estado fundamental. ¿Cuál es la energía **rotacional** de la molécula después de absorber un fotón de frecuencia $f$, si el momento angular se conserva en el proceso? (La constante de Planck es $h$, con $\hbar=\frac{h}{2\pi}$, y $c$ es la velocidad de la luz en el vacío.)
+
+# pistas
+1. La energía de un rotor rígido es $L^2/(2I)$, y $L^2$ solo toma los valores $l(l+1)\hbar^2$.
+2. El fotón tiene espín 1. ¿Cuánto vale $l$ después de absorberlo?
+3. Las dos masas giran alrededor del centro, cada una a distancia $d/2$.
+
+# solución
+**Momento de inercia.** Respecto del centro de masa,
+
+$$I=2m\left(\frac d2\right)^2=\frac{md^2}{2}$$
+
+**Niveles.** La energía de rotación es
+
+$$E_l=\frac{l(l+1)\hbar^2}{2I}=\frac{l(l+1)\hbar^2}{md^2}$$
+
+**Momento angular.** En el estado fundamental $l=0$. El fotón tiene espín 1, y por conservación del momento angular la molécula pasa a $l=1$:
+
+$$E_{1}=\frac{1\cdot2\,\hbar^2}{md^2}=\frac{2\hbar^2}{md^2}$$
+
+**Error común.** La respuesta no es $hf$. Solo una parte de la energía del fotón va a la rotación; el resto queda en otras formas, como la traslación o la vibración.

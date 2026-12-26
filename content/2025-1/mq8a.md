@@ -1,0 +1,41 @@
+---
+title: Lo que siempre cumplen las autofunciones de H
+topics: [formalismo]
+paper: false
+---
+# pt
+Seja $\{\ket{n}\}$ um conjunto de autofunções reais e ortonormais de um hamiltoniano $\hat H$ em uma dimensão, correspondentes aos autovalores de energia $E_n$. Seja $\hat p$ o operador momento linear. Qual (ou quais) das seguintes afirmações deve ser sempre verdadeira?
+
+I. $\langle m|n\rangle\ne0$.
+II. $\ket{n}$ é uma autofunção de $\hat p^2$.
+III. $\langle m|\hat H|n\rangle=\delta_{mn}E_n$.
+
+- [x] Apenas III.
+- [ ] Apenas I.
+- [ ] Apenas II.
+- [ ] Apenas I e III.
+- [ ] Apenas II e III.
+
+# es
+Sea $\{\ket{n}\}$ un conjunto de autofunciones reales y ortonormales de un hamiltoniano $\hat H$ en una dimensión, correspondientes a los autovalores de energía $E_n$. Sea $\hat p$ el operador momento lineal. ¿Cuál (o cuáles) de las siguientes afirmaciones debe ser siempre verdadera?
+
+I. $\langle m|n\rangle\ne0$.
+II. $\ket{n}$ es una autofunción de $\hat p^2$.
+III. $\langle m|\hat H|n\rangle=\delta_{mn}E_n$.
+
+- [x] Solo III.
+- [ ] Solo I.
+- [ ] Solo II.
+- [ ] Solo I y III.
+- [ ] Solo II y III.
+
+# pistas
+1. ¿Qué quiere decir que el conjunto sea ortonormal?
+2. Para la afirmación sobre $\hat p^2$, busca un contraejemplo: el oscilador armónico.
+
+# solución
+- **I es falsa.** Ortonormal quiere decir $\langle m|n\rangle=\delta_{mn}$, que es cero si $m\ne n$.
+- **III es verdadera.** Como $\hat H\ket{n}=E_n\ket{n}$, resulta $\langle m|\hat H|n\rangle=E_n\langle m|n\rangle=\delta_{mn}E_n$.
+- **II no se cumple siempre.** Tenemos $\hat p^2=2m\,(\hat H-V(\hat x))$. Si el potencial no es constante, $\hat p^2$ no conmuta con $\hat H$ y $\ket{n}$ no es autofunción suya. En el oscilador armónico, por ejemplo, no lo es.
+
+**Error común.** La II parece cierta porque sí lo es para la partícula en una caja, donde $V=0$. El enunciado pide lo que vale **siempre**.
