@@ -15,6 +15,10 @@
   padding-inline-start: var(--space-6);
 }
 
+.content ol[type="I"] {
+  padding-inline-start: var(--space-8);
+}
+
 .content table {
   width: max-content;
   max-width: 100%;

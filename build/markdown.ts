@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
-import { Marked, type TokenizerAndRendererExtension } from "marked";
+import { Marked, type Token, type TokenizerAndRendererExtension } from "marked";
 
 import { drawingFromFile, figureHtml } from "./figure.ts";
 import { toMathML } from "./math.ts";
@@ -29,10 +29,29 @@ const inlineMath: TokenizerAndRendererExtension = {
   renderer: (token) => toMathML(token["tex"], false),
 };
 
+/** Lines that start with I., II., III.: the statements a question asks about. */
+const statements: TokenizerAndRendererExtension = {
+  name: "statements",
+  level: "block",
+  start: (source) => source.match(/^I\. /m)?.index,
+  tokenizer(source) {
+    const match = /^I\. .+(?:\n[IV]+\. .+)*(?:\n|$)/.exec(source);
+    if (!match) return undefined;
+    const lines = match[0].trim().split("\n");
+    const items = lines.map((line) => this.lexer.inlineTokens(line.replace(/^[IV]+\. /, "")));
+    return { type: "statements", raw: match[0], items };
+  },
+  renderer(token) {
+    const items: Token[][] = token["items"];
+    const list = items.map((item) => `<li>${this.parser.parseInline(item)}</li>`).join("");
+    return `<ol type="I">${list}</ol>`;
+  },
+};
+
 /** Turns the Markdown of a paper into HTML, with its figures drawn in place. */
 export function markdownRenderer(figures: string): (source: string) => string {
   const marked = new Marked({
-    extensions: [displayMath, inlineMath],
+    extensions: [displayMath, inlineMath, statements],
     renderer: {
       image: ({ href, text }) => figure(join(figures, href), text),
       code: ({ lang, text }) => {

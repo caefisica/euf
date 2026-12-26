@@ -20,6 +20,9 @@ type PlotSpec = {
   /** Axis names. */
   x: string;
   y: string;
+  /** Units of a measured axis. Its name then sits clear of the tick labels. */
+  xunit?: string;
+  yunit?: string;
   /** The range each axis covers. */
   xs: Point;
   ys: Point;
@@ -40,6 +43,7 @@ type PlotSpec = {
 };
 
 const MARGIN = { top: 26, right: 26, bottom: 30, left: 44 };
+const UNIT_LINE = 22;
 
 export function plot(source: string): string {
   const spec = parse(source) as PlotSpec;
@@ -65,10 +69,11 @@ type Place = (point: Point) => Point;
 function placer(spec: PlotSpec, width: number, height: number): Place {
   const [x0, x1] = spec.xs;
   const [y0, y1] = spec.ys;
-  const inner = [width - MARGIN.left - MARGIN.right, height - MARGIN.top - MARGIN.bottom] as const;
+  const bottom = MARGIN.bottom + (spec.xunit ? UNIT_LINE : 0);
+  const inner = [width - MARGIN.left - MARGIN.right, height - MARGIN.top - bottom] as const;
   return ([x, y]) => [
     round(MARGIN.left + ((x - x0) / (x1 - x0)) * inner[0]),
-    round(height - MARGIN.bottom - ((y - y0) / (y1 - y0)) * inner[1]),
+    round(height - bottom - ((y - y0) / (y1 - y0)) * inner[1]),
   ];
 }
 
@@ -79,8 +84,12 @@ function axes(spec: PlotSpec, place: Place): string {
   return [
     `<path d="M${left} ${tipY}V${bottom}H${tipX}" stroke-width="1.5"/>`,
     `<path d="M${left - 4} ${tipY + 8}L${left} ${tipY}L${left + 4} ${tipY + 8}M${tipX - 8} ${bottom - 4}L${tipX} ${bottom}L${tipX - 8} ${bottom + 4}" stroke-width="1.5"/>`,
-    text([left - 10, tipY + 6], spec.y, "end"),
-    text([tipX, bottom + 20], spec.x, "middle"),
+    spec.yunit
+      ? text([left + 12, tipY + 7], `${spec.y} (${spec.yunit})`)
+      : text([left - 10, tipY + 6], spec.y, "end"),
+    spec.xunit
+      ? text([(left + right) / 2, bottom + 20 + UNIT_LINE], `${spec.x} (${spec.xunit})`, "middle")
+      : text([tipX, bottom + 20], spec.x, "middle"),
   ].join("");
 }
 
