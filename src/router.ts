@@ -8,6 +8,7 @@ export const Router = createRouter({
     { path: "/pruebas/:paper", component: lazy(() => import("./pages/paper.tsx")) },
     { path: "/pruebas/:paper/:code", component: lazy(() => import("./pages/question.tsx")) },
     { path: "/teoria/:topic", component: lazy(() => import("./pages/theory.tsx")) },
+    { path: "/sincronizar", component: lazy(() => import("./pages/sync.tsx")) },
     { path: "*404", component: lazy(() => import("./pages/not-found.tsx")) },
   ],
   preloadLinks: intentPreload(),
