@@ -32,7 +32,7 @@ test("an answer is checked, explained, saved and followed by another question", 
   await page.getByRole("heading", { name: "Solución" }).waitFor();
 
   await page.getByRole("link", { name: "Siguiente" }).press("Enter");
-  await page.getByRole("button", { name: "Comprobar" }).waitFor();
+  await page.getByRole("button", { name: "No sé" }).waitFor();
   expect(page.url()).not.toContain("mc1a");
 
   await page.goto("/");
