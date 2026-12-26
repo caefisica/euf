@@ -56,14 +56,14 @@ const statements: TokenizerAndRendererExtension = {
   },
 };
 
-/** Turns the Markdown of a paper into HTML, with its figures drawn in place. */
+/** Turns the Markdown of content/ into HTML, with its figures drawn in place. */
 export function markdownRenderer(figures: string): (source: string) => string {
   const marked = new Marked({
     extensions: [displayMath, inlineMath, statements],
     renderer: {
       image: ({ href, text }) => figure(join(figures, href), text),
       code: ({ lang, text }) => {
-        if (lang !== "plot") throw new Error(`no code blocks in a question, found ${lang}`);
+        if (lang !== "plot") throw new Error(`the only code block is a plot, found ${lang}`);
         return plot(text);
       },
     },

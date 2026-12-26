@@ -4,12 +4,13 @@ import { SegmentedControl } from "@risinghq/ui/solid/choice";
 import { useParams, useSearchParams } from "@solidjs/router";
 import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 
-import { areaById } from "../content/areas.ts";
+import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, questionById } from "../content/papers.ts";
 import type { Language, QuestionSummary } from "../content/types.ts";
 import { Content } from "../parts/content.tsx";
 import { Options } from "../parts/options.tsx";
 import { Sheet } from "../parts/sheet.tsx";
+import { TheoryDrawer } from "../parts/theory.tsx";
 import { nextHref } from "../practice/links.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { paths } from "../router.ts";
@@ -66,6 +67,12 @@ function Practice(props: { question: QuestionSummary }) {
           onChoose={setChosen}
           checked={outcome() !== undefined}
         />
+        <div class="question-theory">
+          <span>Teoría:</span>
+          <For each={props.question.topics}>
+            {(topic) => <TheoryDrawer topic={topicById(topic)!} />}
+          </For>
+        </div>
 
         <Show when={hintsShown() > 0}>
           <section class="question-help" aria-live="polite">

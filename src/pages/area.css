@@ -1,0 +1,14 @@
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  column-gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topics a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}

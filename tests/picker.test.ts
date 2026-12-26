@@ -44,9 +44,12 @@ test("a miss brings back its other version once a day has passed", () => {
   expect(pick({ attempts: [missed] })).toBe("mc1b");
 });
 
-test("a fresh miss waits, and practice moves to the area with fewer right answers", () => {
-  const attempts = [attempt("em1a", true, 2), attempt("mc1a", false, 1)];
-  expect(pick({ attempts, current: "p/mc1a" })).toBe("mc2a");
+test("the areas take turns, and one with misses comes back sooner", () => {
+  const missed = attempt("mc1a", false, 2);
+  expect(pick({ attempts: [missed], current: "p/mc1a" })).toBe("em1a");
+
+  const known = attempt("em1a", true, 1);
+  expect(pick({ attempts: [missed, known], current: "p/em1a" })).toBe("mc2a");
 });
 
 test("without paper, only questions that need none come up", () => {
