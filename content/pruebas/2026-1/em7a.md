@@ -1,0 +1,38 @@
+---
+title: Carga inducida en la cara interna de un cilindro conductor
+topics: [electrostatica]
+paper: false
+---
+# pt
+A figura representa um corte transversal, perpendicular ao eixo comum de dois cilindros condutores coaxiais de mesmo comprimento. Os raios internos e externos de cada um dos cilindros estão indicados na figura. Os cilindros estão em equilíbrio eletrostático. Sobre a superfície condutora de raio $\rho=b$, existe uma densidade superficial de carga $\sigma_0$. A densidade superficial de carga na superfície $\rho=c$ é:
+
+![Corte de dois cilindros condutores coaxiais. O interno ocupa a região entre os raios a e b, e o externo, a região entre os raios c e d.](cilindros-coaxiales.svg)
+
+- [x] $-\sigma_0\dfrac bc$.
+- [ ] $\sigma_0\dfrac bc$.
+- [ ] $-\sigma_0\dfrac cb$.
+- [ ] $\sigma_0\dfrac cb$.
+- [ ] $0$.
+
+# es
+La figura representa un corte transversal, perpendicular al eje común de dos cilindros conductores coaxiales de igual longitud. Los radios internos y externos de cada cilindro están indicados en la figura. Los cilindros están en equilibrio electrostático. Sobre la superficie conductora de radio $\rho=b$ hay una densidad superficial de carga $\sigma_0$. La densidad superficial de carga en la superficie $\rho=c$ es:
+
+![Corte de dos cilindros conductores coaxiales. El interno ocupa la región entre los radios a y b, y el externo, la región entre los radios c y d.](cilindros-coaxiales.svg)
+
+# pistas
+1. ¿Cuánto vale el campo eléctrico dentro del material de un conductor en equilibrio?
+2. Dibuja una superficie de Gauss cilíndrica con radio entre $c$ y $d$. ¿Qué carga total encierra?
+3. Lo que se compensa son las cargas, no las densidades. En un largo $\ell$, el área de una superficie de radio $\rho$ es $2\pi\rho\ell$.
+
+# solución
+Tomamos una superficie de Gauss cilíndrica, de largo $\ell$ y radio entre $c$ y $d$, dentro del metal del cilindro externo. Allí el campo es cero, así que el flujo es cero y la carga encerrada también.
+
+Dentro de esa superficie están las cargas de $\rho=a$, $\rho=b$ y $\rho=c$. En $\rho=a$ no hay carga: una superficie de Gauss dentro del metal del cilindro interno muestra que la carga de esa cara es cero, porque el hueco está vacío. Queda
+
+$$\sigma_0(2\pi b\ell)+\sigma_c(2\pi c\ell)=0$$
+
+$$\sigma_c=-\sigma_0\frac bc$$
+
+**Comprobación.** Como $c>b$, la misma cantidad de carga se reparte en un área mayor y la densidad es menor en módulo.
+
+**Error común.** Igualar las densidades o invertir el cociente. Las cargas de las dos caras son opuestas, pero sus áreas son distintas.

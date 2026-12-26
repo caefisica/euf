@@ -1,0 +1,52 @@
+---
+title: Pared que se vuelve diatérmica y móvil, con n₁ = 2n₂
+topics: [entropia, procesos]
+paper: false
+---
+# pt
+Considere um sistema isolado, formado por duas partes 1 e 2 separadas inicialmente por uma parede adiabática, impermeável e fixa. As equações de estado que descrevem ambas as partes são
+
+$$U_i=\frac{3R}{2}n_iT_i\qquad\text{e}\qquad p_i=\frac{n_iRT_i}{V_i},$$
+
+onde $R$ é uma constante e $U_i$, $n_i$, $p_i$ e $T_i$ denotam, respectivamente, a energia interna, o número de mols, a pressão e a temperatura do subsistema $i\in\{1,2\}$. A partir de um certo instante, a parede torna-se diatérmica e móvel, permitindo troca de calor e variação de volume entre os subsistemas até o sistema atingir o novo estado de equilíbrio. Sendo $n_1=2n_2$, assinale a alternativa que indica relações corretas envolvendo as novas temperaturas e os novos volumes dos subsistemas.
+
+- [x] $T_1=T_2$ e $V_1=2V_2$
+- [ ] $T_1=2T_2$ e $V_1=2V_2$
+- [ ] $T_1=2T_2$ e $V_1=V_2$
+- [ ] $T_1=3T_2$ e $V_2=2V_1$
+- [ ] $T_1=T_2$ e $V_1=V_2$
+
+# es
+Considera un sistema aislado, formado por dos partes 1 y 2 separadas al inicio por una pared adiabática, impermeable y fija. Las ecuaciones de estado que describen ambas partes son
+
+$$U_i=\frac{3R}{2}n_iT_i\qquad\text{y}\qquad p_i=\frac{n_iRT_i}{V_i},$$
+
+donde $R$ es una constante y $U_i$, $n_i$, $p_i$ y $T_i$ son, respectivamente, la energía interna, el número de moles, la presión y la temperatura del subsistema $i\in\{1,2\}$. A partir de cierto instante, la pared se vuelve diatérmica y móvil, y permite intercambio de calor y variación de volumen entre los subsistemas hasta que el sistema alcanza el nuevo estado de equilibrio. Si $n_1=2n_2$, marca la alternativa que indica relaciones correctas entre las nuevas temperaturas y los nuevos volúmenes de los subsistemas.
+
+- [x] $T_1=T_2$ y $V_1=2V_2$
+- [ ] $T_1=2T_2$ y $V_1=2V_2$
+- [ ] $T_1=2T_2$ y $V_1=V_2$
+- [ ] $T_1=3T_2$ y $V_2=2V_1$
+- [ ] $T_1=T_2$ y $V_1=V_2$
+
+# pistas
+1. Cada cosa que la pared deja pasar iguala una magnitud entre los dos lados. ¿Qué iguala el paso de calor? ¿Y el movimiento de la pared?
+2. En el equilibrio final hay equilibrio térmico y mecánico. Escribe las dos condiciones y usa $p_i=n_iRT_i/V_i$.
+
+# solución
+La entropía total es máxima en el equilibrio. Cada intercambio permitido da una condición:
+
+- La pared deja pasar calor, así que las temperaturas se igualan: $T_1=T_2$.
+- La pared se mueve, así que las presiones se igualan: $p_1=p_2$.
+
+Con la ecuación de estado, la igualdad de presiones es
+
+$$\frac{n_1RT_1}{V_1}=\frac{n_2RT_2}{V_2}$$
+
+Como $T_1=T_2$,
+
+$$\frac{V_1}{V_2}=\frac{n_1}{n_2}=2\quad\Rightarrow\quad V_1=2V_2$$
+
+**Comprobación.** Con la misma temperatura y presión, cada mol ocupa el mismo volumen. El lado con el doble de moles ocupa el doble de volumen.
+
+**Error común.** $V_1=V_2$ sería cierto solo con $n_1=n_2$. La pared es impermeable: los moles no se reparten, y el lado con más moles necesita más espacio.

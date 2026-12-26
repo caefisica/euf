@@ -1,0 +1,66 @@
+---
+title: Oscilador con carga e en un campo eléctrico débil
+topics: [perturbaciones, oscilador]
+paper: true
+---
+# pt
+Uma partícula sem spin, de massa $m$ e carga $q=e$, está sujeita a um potencial harmônico unidimensional, de modo que seu hamiltoniano é
+
+$$H_0=\frac{P^2}{2m}+\frac12m\omega^2X^2,$$
+
+onde $\omega$ denota a frequência angular do oscilador. Aplica-se ao sistema um campo elétrico uniforme de intensidade $E$, que introduz no hamiltoniano a perturbação $H_1=-qEX$, onde $X$ denota o operador posição. Supondo que $E$ seja suficientemente pequeno para que a teoria de perturbações seja aplicável, calcule o módulo da correção na energia do estado fundamental do sistema em ordem mais baixa não nula em $E$.
+
+*Observação:* se necessário, use que os autoestados de energia e respectivos autovalores para o sistema não perturbado são $\ket n$ e $E_n=\hbar\omega\left(n+\frac12\right)$. No formalismo dos operadores de escada, o operador de abaixamento
+
+$$a=\sqrt{\frac{m\omega}{2\hbar}}X+i\sqrt{\frac1{2\hbar m\omega}}P,$$
+
+escrito em termos dos operadores de posição $X$ e momento $P$, e seu hermitiano conjugado $a^\dagger$, que é o operador de levantamento, atuam em $\ket n$ segundo $a\ket n=\sqrt n\ket{n-1}$ e $a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$.
+
+- [x] $\dfrac{e^2E^2}{2m\omega^2}$
+- [ ] $\dfrac{e^2E^2}{m\omega^2}$
+- [ ] $eE\sqrt{\dfrac{\hbar}{2m\omega}}$
+- [ ] $eE\sqrt{\dfrac{2\hbar}{m\omega}}$
+- [ ] $\dfrac{e^4E^4}{\hbar m^2\omega^5}$
+
+# es
+Una partícula sin espín, de masa $m$ y carga $q=e$, está sujeta a un potencial armónico unidimensional, de modo que su hamiltoniano es
+
+$$H_0=\frac{P^2}{2m}+\frac12m\omega^2X^2,$$
+
+donde $\omega$ es la frecuencia angular del oscilador. Se aplica al sistema un campo eléctrico uniforme de intensidad $E$, que agrega al hamiltoniano la perturbación $H_1=-qEX$, donde $X$ es el operador posición. Si $E$ es lo bastante pequeño para poder aplicar la teoría de perturbaciones, calcula el módulo de la corrección a la energía del estado fundamental en el orden más bajo en $E$ que no se anula.
+
+*Observación:* si lo necesitas, usa que los autoestados de energía del sistema sin perturbar y sus autovalores son $\ket n$ y $E_n=\hbar\omega\left(n+\frac12\right)$. En el formalismo de los operadores de escalera, el operador de bajada
+
+$$a=\sqrt{\frac{m\omega}{2\hbar}}X+i\sqrt{\frac1{2\hbar m\omega}}P,$$
+
+escrito con los operadores posición $X$ y momento $P$, y su conjugado hermítico $a^\dagger$, que es el operador de subida, actúan sobre $\ket n$ según $a\ket n=\sqrt n\ket{n-1}$ y $a^\dagger\ket n=\sqrt{n+1}\ket{n+1}$.
+
+# pistas
+1. ¿Cuánto vale $\langle0|X|0\rangle$? Mira la paridad del estado fundamental.
+2. Si el primer orden se anula, pasa al segundo: $\sum_{n\ne0}\dfrac{|\langle n|H_1|0\rangle|^2}{E_0-E_n}$.
+3. Escribe $X$ con $a$ y $a^\dagger$. ¿A qué estados lleva a $\ket0$?
+
+# solución
+Sumando $a$ y $a^\dagger$ se despeja la posición:
+
+$$X=\sqrt{\frac{\hbar}{2m\omega}}\left(a+a^\dagger\right)$$
+
+Sobre el estado fundamental, $X\ket0=\sqrt{\dfrac{\hbar}{2m\omega}}\ket1$.
+
+**Primer orden.** $\langle0|H_1|0\rangle=-qE\langle0|X|0\rangle=0$.
+
+**Segundo orden.** Solo contribuye $n=1$, con $E_0-E_1=-\hbar\omega$:
+
+$$\Delta E=\frac{|\langle1|H_1|0\rangle|^2}{E_0-E_1}=-\frac{q^2E^2}{\hbar\omega}\,\frac{\hbar}{2m\omega}$$
+
+$$\Delta E=-\frac{q^2E^2}{2m\omega^2}$$
+
+Con $q=e$, el módulo es $|\Delta E|=\dfrac{e^2E^2}{2m\omega^2}$.
+
+**Comprobación.** Este problema tiene solución exacta. Al completar el cuadrado,
+
+$$\frac12m\omega^2X^2-qEX=\frac12m\omega^2\left(X-\frac{qE}{m\omega^2}\right)^2-\frac{q^2E^2}{2m\omega^2}$$
+
+El oscilador solo se desplaza, y todos sus niveles bajan justo $q^2E^2/(2m\omega^2)$.
+
+**Error común.** Responder $eE\sqrt{\dfrac{\hbar}{2m\omega}}$. Eso es el módulo de $\langle1|H_1|0\rangle$, no una corrección a la energía: falta elevarlo al cuadrado y dividirlo entre $\hbar\omega$.

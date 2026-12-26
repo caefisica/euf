@@ -1,0 +1,42 @@
+---
+title: Intensidad de una onda plana a partir del campo magnético
+topics: [ondas]
+paper: false
+---
+# pt
+O campo magnético de uma onda eletromagnética plana, no vácuo, propagando-se na direção $+z$, é dado por
+
+$$\mathbf B(z,t)=B_0\cos(\omega t-\beta z)\,\hat x.$$
+
+Qual é o valor de $\langle S\rangle$, a média temporal do módulo do vetor de Poynting?
+
+- [x] $\langle S\rangle=\dfrac12\,\dfrac{cB_0^2}{\mu_0}$
+- [ ] $\langle S\rangle=\dfrac1{2\pi}\,\dfrac{cB_0^2}{\mu_0}$
+- [ ] $\langle S\rangle=\dfrac14\,\dfrac{cB_0^2}{\mu_0}$
+- [ ] $\langle S\rangle=\dfrac1{4\pi}\,\dfrac{cB_0^2}{\mu_0}$
+- [ ] $\langle S\rangle=\dfrac{cB_0^2}{\mu_0}$
+
+# es
+El campo magnético de una onda electromagnética plana, en el vacío, que se propaga en la dirección $+z$, está dado por
+
+$$\mathbf B(z,t)=B_0\cos(\omega t-\beta z)\,\hat x.$$
+
+¿Cuál es el valor de $\langle S\rangle$, el promedio temporal del módulo del vector de Poynting?
+
+# pistas
+1. Escribe el vector de Poynting en función de los dos campos. ¿Cuánto vale el campo eléctrico de esta onda?
+2. En una onda plana en el vacío, $E=cB$ y los dos campos son perpendiculares.
+3. El módulo de $\mathbf S$ queda proporcional a $\cos^2(\omega t-\beta z)$. ¿Cuál es el promedio de un coseno al cuadrado en un periodo?
+
+# solución
+El vector de Poynting es $\mathbf S=\dfrac1{\mu_0}\mathbf E\times\mathbf B$. En una onda plana en el vacío, $\mathbf E$ y $\mathbf B$ son perpendiculares, están en fase y cumplen $E=cB$. Entonces
+
+$$S=\frac{EB}{\mu_0}=\frac{cB_0^2}{\mu_0}\cos^2(\omega t-\beta z)$$
+
+El promedio de $\cos^2$ en un periodo es $\dfrac12$:
+
+$$\langle S\rangle=\frac12\,\frac{cB_0^2}{\mu_0}$$
+
+**Comprobación.** La densidad media de energía de la onda es $\dfrac{B_0^2}{2\mu_0}$, mitad eléctrica y mitad magnética. Multiplicada por la velocidad $c$ da el mismo resultado.
+
+**Error común.** Olvidar el promedio. Sin el factor $\dfrac12$ se obtiene el valor máximo de $S$.

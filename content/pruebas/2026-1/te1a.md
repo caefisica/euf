@@ -1,0 +1,56 @@
+---
+title: Expansión isotérmica de un gas de van der Waals, de 2b a 6b
+topics: [procesos]
+paper: true
+---
+# pt
+Um certo gás real tem inicialmente volume molar $v_0$ e temperatura $T$ (maior do que a temperatura crítica da transição líquido-gás). Ele pode ser tratado como um gás de van der Waals, cujas equações de estado para a pressão $p$ e para a energia interna molar $u$ são
+
+$$p=\frac{RT}{v-b}-\frac{a}{v^2}\qquad\text{e}\qquad u=RcT-\frac av,$$
+
+sendo $R$ a constante dos gases ideais e $a$, $b$ e $c$ constantes positivas. O gás realiza uma *expansão isotérmica* entre os volumes molares $v_0=2b$ e $v_f=6b$, com sua energia interna variando de $u_0$ até $u_f$. Nesse processo, o trabalho molar $W$ realizado pelo gás e a variação de energia interna molar $\Delta u=u_f-u_0$ são tais que:
+
+- [x] $W=RT\ln 5-\dfrac{a}{3b}$ e $\Delta u>0$.
+- [ ] $W=0$ e $\Delta u<0$.
+- [ ] $W=RT\ln 3$ e $\Delta u=0$.
+- [ ] $W=RT\ln 3-\dfrac{2a}{3b}$ e $\Delta u<0$.
+- [ ] $W=RT\ln 3+\dfrac{2a}{3b}$ e $\Delta u>0$.
+
+# es
+Cierto gas real tiene al inicio volumen molar $v_0$ y temperatura $T$ (mayor que la temperatura crítica de la transición líquido-gas). Se puede tratar como un gas de van der Waals, cuyas ecuaciones de estado para la presión $p$ y para la energía interna molar $u$ son
+
+$$p=\frac{RT}{v-b}-\frac{a}{v^2}\qquad\text{y}\qquad u=RcT-\frac av,$$
+
+donde $R$ es la constante de los gases ideales y $a$, $b$ y $c$ son constantes positivas. El gas realiza una *expansión isotérmica* entre los volúmenes molares $v_0=2b$ y $v_f=6b$, y su energía interna varía de $u_0$ a $u_f$. En este proceso, el trabajo molar $W$ realizado por el gas y la variación de energía interna molar $\Delta u=u_f-u_0$ son tales que:
+
+- [x] $W=RT\ln 5-\dfrac{a}{3b}$ y $\Delta u>0$.
+- [ ] $W=0$ y $\Delta u<0$.
+- [ ] $W=RT\ln 3$ y $\Delta u=0$.
+- [ ] $W=RT\ln 3-\dfrac{2a}{3b}$ y $\Delta u<0$.
+- [ ] $W=RT\ln 3+\dfrac{2a}{3b}$ y $\Delta u>0$.
+
+# pistas
+1. A temperatura constante, el trabajo por mol es $W=\displaystyle\int_{v_0}^{v_f}p\,\dd v$. El gas no es ideal: usa la $p$ del enunciado.
+2. La energía interna de este gas también depende del volumen. ¿Qué término de $u$ cambia si $T$ es constante?
+3. Al integrar el primer término de $p$ aparece $\ln(v-b)$, no $\ln v$.
+
+# solución
+**Trabajo.** Con $T$ constante,
+
+$$W=\int_{v_0}^{v_f}\left(\frac{RT}{v-b}-\frac{a}{v^2}\right)\dd v$$
+
+$$W=RT\ln\frac{v_f-b}{v_0-b}+a\left(\frac1{v_f}-\frac1{v_0}\right)$$
+
+Con $v_0=2b$ y $v_f=6b$,
+
+$$W=RT\ln 5+\frac ab\left(\frac{1}{6}-\frac12\right)=RT\ln 5-\frac{a}{3b}$$
+
+**Energía interna.** El término $RcT$ no cambia:
+
+$$\Delta u=-\frac{a}{v_f}+\frac{a}{v_0}=\frac ab\left(\frac12-\frac{1}{6}\right)=\frac{a}{3b}>0$$
+
+**Comprobación.** El calor recibido es $Q=W+\Delta u=RT\ln 5$. Los términos con $a$ se cancelan. Tiene sentido: la atracción entre moléculas guarda como energía interna justo lo que le resta al trabajo.
+
+**Error común.** Integrar $RT/v$ en lugar de $RT/(v-b)$ da $\ln 3$: es olvidar el volumen $b$ que ocupan las moléculas.
+
+**Un detalle del enunciado.** Esta pregunta fue anulada. La prueba publicada no dice por qué. El cálculo llega a la respuesta que está marcada, pero supone una expansión reversible, algo que el enunciado no aclara.
