@@ -1,0 +1,10 @@
+<svg viewBox="0 0 370 140" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M10 114H360" stroke-width="2.5"/>
+  <path d="M190 118l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6l6 6l6 -6" stroke-width="1"/>
+  <g fill="currentColor" fill-opacity=".15"><circle cx="62" cy="83" r="30"/><circle cx="252" cy="83" r="30"/></g>
+  <path d="M62 83H122" marker-end="url(#flecha)"/><path d="M252 83H312" marker-end="url(#flecha)"/>
+  <path d="M256 44A39 39 0 0 1 289 67" marker-end="url(#flecha)"/><path d="M225 111A39 39 0 0 1 218 65" marker-end="url(#flecha)"/>
+  <path d="M344 70L334 106" stroke-width="1" marker-end="url(#flecha)"/>
+  <text x="104" y="72">*V*_0</text><text x="272" y="36">*ω*(*t*)</text><text x="296" y="74">*V*(*t*)</text><text x="340" y="60">*μ*_c</text>
+</svg>

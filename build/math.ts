@@ -18,6 +18,14 @@ export function toMathML(tex: string, display: boolean): string {
       "\\un": "\\,\\mathrm{#1}",
     },
   });
+  const drawn = withRootStruts(math);
   // A formula wider than a phone scrolls inside its own block.
-  return display ? `<div class="formula" tabindex="0">${math}</div>` : math;
+  return display ? `<div class="formula" tabindex="0">${drawn}</div>` : drawn;
 }
+
+/**
+ * Gives every square root the height of a full line. Chrome hangs the root sign
+ * from its bar, so over a short letter the sign drops below the text.
+ */
+const withRootStruts = (math: string) =>
+  math.replaceAll("<msqrt>", '<msqrt><mspace height="0.8em" depth="0.2em"></mspace>');

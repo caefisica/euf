@@ -30,16 +30,21 @@ const shifted = (text: string, by: number) =>
 
 const ITALIC_CAPITALS = 0x1d434;
 const ITALIC_SMALL = 0x1d44e;
+const ITALIC_GREEK = 0x1d6fc;
 
 /** The same italic letters that formulas use, from the math font. */
 function mathItalic(name: string): string {
-  return name.replaceAll(/[A-Za-z]/g, (char) => {
+  return name.replaceAll(/[A-Za-zα-ω]/g, (char) => {
     if (char === "h") return "ℎ";
-    const isCapital = char <= "Z";
-    const offset = char.charCodeAt(0) - (isCapital ? "A" : "a").charCodeAt(0);
-    return String.fromCodePoint((isCapital ? ITALIC_CAPITALS : ITALIC_SMALL) + offset);
+    if (char >= "α") return shiftedLetter(char, "α", ITALIC_GREEK);
+    return char <= "Z"
+      ? shiftedLetter(char, "A", ITALIC_CAPITALS)
+      : shiftedLetter(char, "a", ITALIC_SMALL);
   });
 }
+
+const shiftedLetter = (char: string, first: string, italicFirst: number) =>
+  String.fromCodePoint(italicFirst + char.charCodeAt(0) - first.charCodeAt(0));
 
 export const escapeText = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
