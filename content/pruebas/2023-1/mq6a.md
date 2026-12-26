@@ -1,0 +1,42 @@
+---
+title: Armónicos esféricos y probabilidad de m = 2
+topics: [momento-angular, formalismo]
+paper: false
+---
+# pt
+A parte angular da função de onda de uma determinada partícula movendo-se em um potencial central é dada por
+
+$$\psi(\theta,\varphi)=\frac{1}{\sqrt{15}}\big[3Y_{42}(\theta,\varphi)-Y_{62}(\theta,\varphi)$$
+
+$$+\,Y_{31}(\theta,\varphi)-2Y_{10}(\theta,\varphi)\big],$$
+
+em que $Y_{lm}(\theta,\varphi)$ são os harmônicos esféricos, $\theta$ e $\varphi$ são os ângulos polar e azimutal, respectivamente, $l$ é o número quântico correspondente ao módulo do momento angular e $m$ o correspondente à projeção do momento angular ao longo do eixo $z$. A probabilidade de encontrarmos essa partícula em um estado com $m=2$ é
+
+- [x] $2/3$
+- [ ] $3/5$
+- [ ] $7/15$
+- [ ] $1/3$
+- [ ] $0$
+
+# es
+La parte angular de la función de onda de una partícula que se mueve en un potencial central está dada por
+
+$$\psi(\theta,\varphi)=\frac{1}{\sqrt{15}}\big[3Y_{42}(\theta,\varphi)-Y_{62}(\theta,\varphi)$$
+
+$$+\,Y_{31}(\theta,\varphi)-2Y_{10}(\theta,\varphi)\big],$$
+
+donde $Y_{lm}(\theta,\varphi)$ son los armónicos esféricos, $\theta$ y $\varphi$ son los ángulos polar y azimutal, respectivamente, $l$ es el número cuántico que corresponde al módulo del momento angular y $m$ el que corresponde a la proyección del momento angular a lo largo del eje $z$. La probabilidad de encontrar esa partícula en un estado con $m=2$ es
+
+# pistas
+1. En $Y_{lm}$ el segundo índice es $m$. Busca todos los términos con $m=2$.
+2. Los armónicos esféricos son ortonormales: la probabilidad de cada uno es el cuadrado de su coeficiente.
+3. Suma las probabilidades, no los coeficientes.
+
+# solución
+Los términos con $m=2$ son $Y_{42}$ e $Y_{62}$. Tienen distinto $l$, así que son ortogonales y sus probabilidades se suman:
+
+$$P(m=2)=\frac{3^2+(-1)^2}{15}=\frac{10}{15}=\frac23$$
+
+**Comprobación.** Los otros dos dan $P(m=1)=\frac{1}{15}$ y $P(m=0)=\frac{4}{15}$. El total es $\frac{10+1+4}{15}=1$.
+
+**Error común.** Contar solo $Y_{42}$, que da $\frac{9}{15}=\frac35$. La pregunta fija $m$, no $l$, y por eso $Y_{62}$ también cuenta.

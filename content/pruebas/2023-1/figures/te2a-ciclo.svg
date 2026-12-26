@@ -1,0 +1,12 @@
+<svg viewBox="0 0 330 225" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker><marker id="sentido" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M60 204V16" marker-end="url(#flecha)"/><path d="M46 190H305" marker-end="url(#flecha)"/>
+  <path d="M60 55H115M60 145H115M115 145V190M225 145V190" stroke-width="1" stroke-dasharray="3 4"/>
+  <path d="M225.0 145.0L220.4 143.7L215.8 142.4L211.3 140.9L206.7 139.4L202.1 137.7L197.5 136.0L192.9 134.1L188.3 132.1L183.8 130.0L179.2 127.7L174.6 125.2L170.0 122.5L165.4 119.6L160.8 116.4L156.3 112.9L151.7 109.0L147.1 104.7L142.5 100.0L137.9 94.7L133.3 88.8L128.8 82.0L124.2 74.3L119.6 65.4L115.0 55.0V145H225" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M115 85V104" stroke-width="2" marker-end="url(#sentido)"/><path d="M150 145H174" stroke-width="2" marker-end="url(#sentido)"/>
+  <path d="M156.3 112.9L148.0 105.6" stroke-width="2" marker-end="url(#sentido)"/>
+  <text x="70" y="24">*P*</text><text x="306" y="211" text-anchor="middle">*V*</text>
+  <text x="52" y="60" text-anchor="end">*P*_0</text><text x="52" y="150" text-anchor="end">*P*_0/3</text>
+  <text x="115" y="212" text-anchor="middle">*V*_0</text><text x="225" y="212" text-anchor="middle">3*V*_0</text>
+  <text x="122" y="48">(*P*_0, *V*_0, *T*_0)</text>
+</svg>

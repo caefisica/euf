@@ -1,0 +1,34 @@
+---
+title: Cronómetro a bordo de una nave a 4c/5
+topics: [relatividad]
+paper: false
+---
+# pt
+Uma nave se move com velocidade $4c/5$ em relação a um eixo $x$ fixo à Terra. Quando a nave passa por $x=0$, a leitura de um cronômetro na nave marca zero. Qual a leitura do cronômetro quando a nave estiver em $x=18000\un{km}$?
+
+- [x] $45\un{ms}$
+- [ ] $80\un{ms}$
+- [ ] $75\un{ms}$
+- [ ] $100\un{ms}$
+- [ ] $60\un{ms}$
+
+# es
+Una nave se mueve con velocidad $4c/5$ respecto de un eje $x$ fijo a la Tierra. Cuando la nave pasa por $x=0$, un cronómetro a bordo marca cero. ¿Cuánto marca el cronómetro cuando la nave está en $x=18000\un{km}$?
+
+# pistas
+1. ¿Quién mide el tiempo propio, la Tierra o la nave?
+2. Puedes mirar el viaje desde la nave: la distancia se contrae y la velocidad es la misma.
+3. El factor es $\sqrt{1-v^2/c^2}$, que con $4/5$ da un número exacto.
+
+# solución
+**En la Tierra.** La nave va a $v=\frac45c=2{,}4\times10^5\un{km/s}$, y el viaje dura
+
+$$\Delta t=\frac{18000\un{km}}{2{,}4\times10^5\un{km/s}}=0{,}075\un{s}=75\un{ms}$$
+
+**En la nave.** El cronómetro está presente en los dos eventos, así que mide el tiempo propio:
+
+$$\Delta\tau=\Delta t\sqrt{1-\frac{v^2}{c^2}}=75\cdot\frac35=45\un{ms}$$
+
+**Comprobación.** Desde la nave, la distancia se contrae a $18000\cdot\frac35=10800\un{km}$. A $2{,}4\times10^5\un{km/s}$ tarda $45\un{ms}$, el mismo resultado.
+
+**Error común.** $75\un{ms}$ es el tiempo que mide la Tierra. Y $60\un{ms}$ sale de multiplicar por $v/c$ en lugar de $\sqrt{1-v^2/c^2}$.

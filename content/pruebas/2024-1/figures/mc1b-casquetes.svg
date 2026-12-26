@@ -1,0 +1,7 @@
+<svg viewBox="0 0 335 208" fill="none" stroke="currentColor" stroke-width="1.5">
+  <g stroke-width="1" stroke-dasharray="2 3"><path d="M114 176A60 60 0 1 0 18 176M308 162A95 95 0 1 0 156 162"/><path d="M18 176L66 140L114 176M156 162L232 105L308 162"/></g>
+  <path d="M18 176A60 60 0 0 0 114 176M156 162A95 95 0 0 0 308 162"/>
+  <ellipse cx="66" cy="176" rx="48" ry="6"/><ellipse cx="232" cy="162" rx="76" ry="9"/>
+  <path d="M56.4 147.2A12 12 0 0 0 75.6 147.2M222.4 112.2A12 12 0 0 0 241.6 112.2" stroke-width="1"/>
+  <text x="66" y="167" text-anchor="middle">*α*</text><text x="232" y="133" text-anchor="middle">*α*</text>
+</svg>

@@ -1,0 +1,40 @@
+---
+title: Energía media con niveles pares
+topics: [ensembles]
+paper: false
+---
+# pt
+Considere um sistema formado por $N$ partículas independentes em contato com um reservatório térmico à temperatura $T$ ($\beta=1/k_BT$), no qual cada partícula pode assumir valores de energia $\epsilon_n=n\epsilon$, onde $\epsilon>0$ e $n=0,2,4,6,\ldots$. A expressão para a energia total média do sistema $U$ é dada por:
+
+- [x] $U=\dfrac{2N\epsilon}{e^{2\beta\epsilon}-1}$
+- [ ] $U=N\epsilon\left(\dfrac{e^{\beta\epsilon}-1}{e^{\beta\epsilon}+1}\right)$
+- [ ] $U=\dfrac{2N\epsilon}{e^{2\beta\epsilon}+1}$
+- [ ] $U=\dfrac{N\epsilon}{e^{\beta\epsilon}-1}$
+- [ ] $U=N\epsilon\left(\dfrac{e^{\beta\epsilon}+1}{e^{\beta\epsilon}-1}\right)$
+
+# es
+Considera un sistema de $N$ partículas independientes en contacto con un reservorio térmico a temperatura $T$ ($\beta=1/k_BT$), en el que cada partícula puede tomar valores de energía $\epsilon_n=n\epsilon$, donde $\epsilon>0$ y $n=0,2,4,6,\ldots$ La expresión de la energía total media del sistema, $U$, es:
+
+# pistas
+1. Las partículas son independientes: basta con resolver una y multiplicar por $N$.
+2. La función de partición de una partícula es una serie geométrica. ¿Cuál es su razón?
+3. La energía media es $u=-\dfrac{\partial\ln z}{\partial\beta}$.
+
+# solución
+Cada nivel se escribe $n=2k$, con $k=0,1,2,\ldots$ La función de partición de una partícula es una serie geométrica:
+
+$$z=\sum_{k=0}^\infty e^{-2k\beta\epsilon}=\frac1{1-e^{-2\beta\epsilon}}$$
+
+$$\ln z=-\ln\left(1-e^{-2\beta\epsilon}\right)$$
+
+La energía media de una partícula es $-\partial\ln z/\partial\beta$:
+
+$$u=\frac{2\epsilon\,e^{-2\beta\epsilon}}{1-e^{-2\beta\epsilon}}=\frac{2\epsilon}{e^{2\beta\epsilon}-1}$$
+
+Las $N$ partículas son independientes, así que
+
+$$U=\frac{2N\epsilon}{e^{2\beta\epsilon}-1}$$
+
+**Comprobación.** Si $T\to0$, todas caen al nivel $n=0$ y $U\to0$. Si $T\to\infty$, $U\to N\kB T$, el valor clásico para niveles muy juntos.
+
+**Error común.** Usar la separación $\epsilon$ da $N\epsilon/(e^{\beta\epsilon}-1)$, la respuesta cuando $n$ toma todos los enteros. Aquí solo hay $n$ pares y la separación es $2\epsilon$.

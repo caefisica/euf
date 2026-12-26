@@ -1,0 +1,59 @@
+---
+title: Estado de un sistema de tres niveles después de un tiempo dado
+topics: [evolucion, formalismo]
+paper: true
+---
+# pt
+Considere um sistema quântico cujo espaço de Hilbert é tridimensional, sendo que os vetores denotados como $\ket{\alpha_1}$, $\ket{\alpha_2}$ e $\ket{\alpha_3}$ constituem uma base ortonormal para esse espaço. O problema de autovalores do hamiltoniano $H$ desse sistema assume a forma
+
+$$H\ket{\phi_n}=2n\hbar\omega\ket{\phi_n},\quad n=1,2,3,$$
+
+onde $\omega$ é uma constante real e positiva e
+
+$$\begin{aligned}\ket{\phi_1}&=\frac12\ket{\alpha_1}+\frac{\sqrt3}{2}\ket{\alpha_3},\\\ket{\phi_2}&=\frac{\sqrt3}{2}\ket{\alpha_1}-\frac12\ket{\alpha_3}\quad\text{e}\\\ket{\phi_3}&=\ket{\alpha_2}.\end{aligned}$$
+
+No instante inicial $t=0$, o vetor de estado do sistema é $\ket{\psi(0)}=\ket{\alpha_3}$. Determine o vetor de estado do sistema no instante $t_1=\pi/(2\omega)$.
+
+- [x] $\ket{\psi(t_1)}=-\frac{\sqrt3}{2}\ket{\phi_1}-\frac12\ket{\phi_2}$
+- [ ] $\ket{\psi(t_1)}=+\frac{\sqrt3}{2}\ket{\phi_1}-\frac12\ket{\phi_2}$
+- [ ] $\ket{\psi(t_1)}=-\frac12\ket{\phi_1}-\frac{\sqrt3}{2}\ket{\phi_2}$
+- [ ] $\ket{\psi(t_1)}=+\frac12\ket{\phi_1}-\frac{\sqrt3}{2}\ket{\phi_2}$
+- [ ] $\ket{\psi(t_1)}=\ket{\phi_2}$
+
+# es
+Considera un sistema cuántico cuyo espacio de Hilbert es tridimensional. Los vectores $\ket{\alpha_1}$, $\ket{\alpha_2}$ y $\ket{\alpha_3}$ forman una base ortonormal de ese espacio. El problema de autovalores del hamiltoniano $H$ de ese sistema tiene la forma
+
+$$H\ket{\phi_n}=2n\hbar\omega\ket{\phi_n},\quad n=1,2,3,$$
+
+donde $\omega$ es una constante real y positiva y
+
+$$\begin{aligned}\ket{\phi_1}&=\frac12\ket{\alpha_1}+\frac{\sqrt3}{2}\ket{\alpha_3},\\\ket{\phi_2}&=\frac{\sqrt3}{2}\ket{\alpha_1}-\frac12\ket{\alpha_3}\quad\text{y}\\\ket{\phi_3}&=\ket{\alpha_2}.\end{aligned}$$
+
+En el instante inicial $t=0$, el vector de estado del sistema es $\ket{\psi(0)}=\ket{\alpha_3}$. Determina el vector de estado del sistema en el instante $t_1=\pi/(2\omega)$.
+
+# pistas
+1. El estado inicial no es un autoestado de $H$. Escríbelo como combinación de los $\ket{\phi_n}$.
+2. El coeficiente de cada autoestado es $\langle\phi_n|\psi(0)\rangle$.
+3. Multiplica cada término por $\ee^{-iE_nt_1/\hbar}$ con su propia energía.
+
+# solución
+Se escribe el estado inicial en los autoestados de $H$. Los coeficientes son $\langle\phi_n|\alpha_3\rangle$:
+
+$$\ket{\alpha_3}=\frac{\sqrt3}{2}\ket{\phi_1}-\frac12\ket{\phi_2}$$
+
+Cada autoestado gana su fase $\ee^{-iE_nt/\hbar}=\ee^{-i2n\omega t}$. En $t_1=\pi/(2\omega)$ vale $\ee^{-in\pi}$:
+
+- para $n=1$, $\ee^{-i\pi}=-1$;
+- para $n=2$, $\ee^{-i2\pi}=+1$.
+
+Solo cambia de signo el término de $\ket{\phi_1}$:
+
+$$\ket{\psi(t_1)}=-\frac{\sqrt3}{2}\ket{\phi_1}-\frac12\ket{\phi_2}$$
+
+**Comprobación.** Las probabilidades de las dos energías siguen siendo $\tfrac34$ y $\tfrac14$, y suman 1. Al volver a la base original,
+
+$$\ket{\psi(t_1)}=-\frac{\sqrt3}{2}\ket{\alpha_1}-\frac12\ket{\alpha_3}$$
+
+que también tiene norma 1. El sistema ya no está en $\ket{\alpha_3}$.
+
+**Error común.** Dejar el estado sin cambio de signo, como en $t=0$. El signo relativo entre los dos términos sí importa: cambia el estado físico.

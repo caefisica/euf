@@ -1,0 +1,38 @@
+---
+title: Momento angular y energía total de un satélite
+topics: [gravitacion]
+paper: true
+---
+# pt
+Um satélite de massa $m$ se move em uma órbita circular de raio $r$, medido em relação ao centro da Terra. Dado um eixo que é perpendicular ao plano do movimento e passa pela origem (centro da Terra), qual é o módulo do momento angular do satélite em relação ao eixo e a energia total do sistema em termos da constante gravitacional $G$, da massa da Terra $M$, da massa do satélite $m$ e do raio da órbita $r$? Considere o atrito com a atmosfera como sendo desprezível e adote o zero de energia potencial gravitacional como sendo no infinito.
+
+- [x] $L=\sqrt{GMm^2r}$; $E=-\dfrac12\dfrac{GMm}{r}$
+- [ ] $L=\sqrt{GMm^2r}$; $E=-\dfrac{GMm}{r}$
+- [ ] $L=\sqrt{GM^2mr}$; $E=\dfrac{GMm}{r}$
+- [ ] $L=\sqrt{GM^2mr}$; $E=-\dfrac12\dfrac{GMm}{r^2}$
+- [ ] $L=\sqrt{GMmr}$; $E=-\dfrac{GMm}{r^2}$
+
+# es
+Un satélite de masa $m$ se mueve en una órbita circular de radio $r$, medido desde el centro de la Tierra. Considera un eje perpendicular al plano del movimiento que pasa por el origen (el centro de la Tierra). ¿Cuáles son el módulo del momento angular del satélite respecto de ese eje y la energía total del sistema, en términos de la constante gravitacional $G$, la masa de la Tierra $M$, la masa del satélite $m$ y el radio de la órbita $r$? Desprecia el roce con la atmósfera y toma el cero de la energía potencial gravitatoria en el infinito.
+
+# pistas
+1. En una órbita circular, la gravedad es la fuerza centrípeta. De ahí sale la velocidad.
+2. Con $v$ conocida, $L=mvr$. Mete $m$ y $r$ dentro de la raíz.
+3. La energía total es $\frac12mv^2-\dfrac{GMm}{r}$. Escribe el primer término en función de $r$.
+
+# solución
+La gravedad da la aceleración centrípeta:
+
+$$\frac{GMm}{r^2}=\frac{mv^2}{r}\quad\Rightarrow\quad v^2=\frac{GM}{r}$$
+
+El momento angular es
+
+$$L=mvr=m\sqrt{GMr}=\sqrt{GMm^2r}$$
+
+La energía total suma la cinética y la potencial:
+
+$$E=\frac12mv^2-\frac{GMm}{r}=\frac{GMm}{2r}-\frac{GMm}{r}=-\frac12\frac{GMm}{r}$$
+
+**Comprobación.** La energía es negativa, como debe ser en una órbita ligada. Además, $E=-K$, que es lo que da el teorema del virial para una fuerza $1/r^2$.
+
+**Error común.** Quedarse solo con la energía potencial, $-GMm/r$, y olvidar que el satélite también tiene energía cinética.

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 366 206" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M160 39.1A75 75 0 1 0 160 150.9A75 75 0 0 1 160 39.1z" fill="currentColor" fill-opacity=".13"/><path d="M160 39.1A75 75 0 1 1 160 150.9A75 75 0 0 0 160 39.1z" fill="currentColor" fill-opacity=".13"/>
+  <circle cx="110" cy="95" r="1.8" fill="currentColor" stroke="none"/><circle cx="210" cy="95" r="1.8" fill="currentColor" stroke="none"/>
+  <path d="M57 42L110 95" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="98" y="62" text-anchor="middle">*R*</text>
+  <circle cx="84" cy="132" r="10"/><circle cx="84" cy="132" r="2.5" fill="currentColor" stroke="none"/>
+  <text x="108" y="146" text-anchor="middle">*J*</text><path d="M102 130H116" stroke-width="1" marker-end="url(#flecha)"/>
+  <circle cx="240" cy="132" r="10"/><path d="M232.9 124.9L247.1 139.1M247.1 124.9L232.9 139.1"/>
+  <text x="196" y="146" text-anchor="middle">−</text><text x="210" y="146" text-anchor="middle">*J*</text><path d="M204 130H218" stroke-width="1" marker-end="url(#flecha)"/>
+  <path d="M110 182H210" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="160" y="200" text-anchor="middle">*d*</text>
+  <path d="M300 170V124" marker-end="url(#flecha)"/><path d="M300 170H346" marker-end="url(#flecha)"/>
+  <text x="311" y="132" text-anchor="middle">*y*</text>
+  <text x="342" y="162" text-anchor="middle">*x*</text>
+  <path d="M160 64H306M210 95H306" stroke-width="1" stroke-dasharray="3 3"/>
+  <path d="M300 65V94" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <circle cx="160" cy="64" r="3.5" fill="currentColor"/>
+  <text x="152" y="82" text-anchor="middle">P</text>
+  <text x="312" y="84" text-anchor="middle">*a*</text>
+</svg>

@@ -1,0 +1,36 @@
+---
+title: Incertidumbre en la energía de un estado excitado
+topics: [atomos]
+paper: true
+---
+# pt
+O tempo de vida de um estado excitado de um átomo é $3{,}29\times10^{-3}\un{s}$. Qual a incerteza mínima na energia desse estado?
+
+- [x] $1{,}00\times10^{-13}\un{eV}$
+- [ ] $4{,}00\times10^{-14}\un{eV}$
+- [ ] $6{,}28\times10^{-12}\un{eV}$
+- [ ] $3{,}14\times10^{-15}\un{eV}$
+- [ ] $5{,}00\times10^{-11}\un{eV}$
+
+# es
+El tiempo de vida de un estado excitado de un átomo es $3{,}29\times10^{-3}\un{s}$. ¿Cuál es la incertidumbre mínima en la energía de ese estado?
+
+# pistas
+1. Un estado que dura poco no tiene una energía perfectamente definida. ¿Qué relación une $\Delta E$ con el tiempo?
+2. Usa $\Delta E\,\Delta t\ge\hbar/2$, con $\Delta t$ igual al tiempo de vida.
+3. Conviene tener $\hbar$ en las unidades de las opciones: $\hbar\approx6{,}58\times10^{-16}\un{eV\,s}$.
+
+# solución
+La relación de incertidumbre entre energía y tiempo es
+
+$$\Delta E\,\Delta t\ge\frac\hbar2$$
+
+El estado dura $\Delta t=3{,}29\times10^{-3}\un{s}$, así que la incertidumbre mínima es
+
+$$\Delta E=\frac{\hbar}{2\,\Delta t}=\frac{6{,}58\times10^{-16}\un{eV\,s}}{2\,(3{,}29\times10^{-3}\un{s})}$$
+
+$$\Delta E=1{,}00\times10^{-13}\un{eV}$$
+
+**Comprobación.** En joules, $\Delta E=1{,}055\times10^{-34}/(6{,}58\times10^{-3})\approx1{,}60\times10^{-32}\un{J}$. Al dividir entre $1{,}60\times10^{-19}$ sale $1{,}00\times10^{-13}\un{eV}$.
+
+**Error común.** Usar $h$ en lugar de $\hbar$ multiplica el resultado por $2\pi$, y olvidar el $1/2$ lo duplica.

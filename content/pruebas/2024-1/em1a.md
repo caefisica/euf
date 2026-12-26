@@ -1,0 +1,48 @@
+---
+title: Campo magnético de una onda plana que viaja en y
+topics: [ondas, maxwell]
+paper: false
+---
+# pt
+O campo elétrico de uma onda plana que se propaga no vácuo é dado por
+
+$$\mathbf E(\mathbf r,t)=E_0(\hat x+\hat z)e^{-i(\omega t-ky)},$$
+
+sendo $\mathbf k=k\hat y$ o vetor de onda. Determine o campo magnético $\mathbf B(\mathbf r,t)$.
+
+- [x] $\mathbf B(\mathbf r,t)=\dfrac{E_0}{c}$ $e^{-i(\omega t-ky)}(\hat x-\hat z)$
+- [ ] $\mathbf B(\mathbf r,t)=\dfrac{E_0}{c}$ $e^{-i(\omega t-ky)}(\hat y+\hat z)$
+- [ ] $\mathbf B(\mathbf r,t)=\dfrac{E_0}{c}$ $e^{-i(\omega t-ky)}(\hat x+\hat z)$
+- [ ] $\mathbf B(\mathbf r,t)=\dfrac{E_0}{c}$ $e^{-i(\omega t+ky)}\hat y$
+- [ ] $\mathbf B(\mathbf r,t)=\dfrac{E_0}{c}$ $e^{-i(\omega t+ky)}\hat x$
+
+# es
+El campo eléctrico de una onda plana que se propaga en el vacío es
+
+$$\mathbf E(\mathbf r,t)=E_0(\hat x+\hat z)e^{-i(\omega t-ky)},$$
+
+donde $\mathbf k=k\hat y$ es el vector de onda. Determina el campo magnético $\mathbf B(\mathbf r,t)$.
+
+# pistas
+1. En una onda plana en el vacío, $\mathbf E$, $\mathbf B$ y $\mathbf k$ son perpendiculares entre sí. $\mathbf E$ y $\mathbf B$ comparten la misma fase.
+2. La ley de Faraday, $\nabla\times\mathbf E=-\partial\mathbf B/\partial t$, se reduce a $\mathbf k\times\mathbf E=\omega\mathbf B$.
+3. Los productos que necesitas son $\hat y\times\hat x$ y $\hat y\times\hat z$. Cuida el signo de cada uno con el ciclo $x\to y\to z\to x$.
+
+# solución
+Para una onda plana, $\nabla\to i\mathbf k$ y $\partial/\partial t\to-i\omega$. La ley de Faraday queda
+
+$$\mathbf k\times\mathbf E=\omega\mathbf B$$
+
+Con $\omega=ck$:
+
+$$\mathbf B=\frac1c\,\hat y\times\mathbf E$$
+
+Los productos son $\hat y\times\hat x=-\hat z$ y $\hat y\times\hat z=\hat x$, así que
+
+$$\mathbf B=\frac{E_0}{c}\,e^{-i(\omega t-ky)}(\hat x-\hat z)$$
+
+La fase es la misma que la de $\mathbf E$.
+
+**Comprobación.** $(\hat x+\hat z)\cdot(\hat x-\hat z)=0$: los campos son perpendiculares. Además, $(\hat x+\hat z)\times(\hat x-\hat z)=2\hat y$, así que $\mathbf E\times\mathbf B$ apunta en el sentido de $\mathbf k$.
+
+**Error común.** Invertir el orden del producto y calcular $\mathbf E\times\mathbf k$. Eso cambia el signo de $\mathbf B$, y la energía viajaría en sentido contrario a la onda.

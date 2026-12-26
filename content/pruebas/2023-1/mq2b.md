@@ -1,0 +1,56 @@
+---
+title: Qué tan rápido varía la densidad en el pozo
+topics: [potenciales-1d, evolucion]
+paper: false
+---
+# pt
+Considere uma partícula num poço de potencial quadrado infinito unidimensional, denotando-se por $E_n$ os seus possíveis autovalores de energia e por $\psi_n$ as correspondentes autofunções. Analise as três afirmações abaixo sobre esse sistema e escolha a alternativa correta.
+
+I. Se o sistema é descrito pela função de onda $\psi_1$ no instante $t=0$, então a *densidade de probabilidade* de encontrar a partícula em uma determinada posição varia no tempo.
+II. Se o sistema é descrito pela função de onda $\frac{1}{\sqrt2}(\psi_1+\psi_2)$ no instante $t=0$, então a *densidade de probabilidade* de encontrar a partícula em uma determinada posição varia no tempo.
+III. A *densidade de probabilidade* de encontrar a partícula em uma determinada posição varia mais rapidamente no tempo se a função de onda em $t=0$ for $\frac{1}{\sqrt2}(\psi_1-\psi_4)$ do que se ela for $\frac{1}{\sqrt2}(\psi_2+\psi_3)$.
+
+- [x] Apenas as afirmações II e III estão corretas
+- [ ] Apenas a afirmação I está correta
+- [ ] Apenas a afirmação II está correta
+- [ ] Apenas a afirmação III está correta
+- [ ] Apenas as afirmações I e II estão corretas
+
+# es
+Considera una partícula en un pozo de potencial cuadrado infinito de una dimensión. Llamamos $E_n$ a sus posibles autovalores de energía y $\psi_n$ a las autofunciones correspondientes. Analiza las tres afirmaciones de abajo sobre ese sistema y elige la alternativa correcta.
+
+I. Si el sistema se describe por la función de onda $\psi_1$ en el instante $t=0$, entonces la *densidad de probabilidad* de encontrar la partícula en una posición determinada varía en el tiempo.
+II. Si el sistema se describe por la función de onda $\frac{1}{\sqrt2}(\psi_1+\psi_2)$ en el instante $t=0$, entonces la *densidad de probabilidad* de encontrar la partícula en una posición determinada varía en el tiempo.
+III. La *densidad de probabilidad* de encontrar la partícula en una posición determinada varía más rápido en el tiempo si la función de onda en $t=0$ es $\frac{1}{\sqrt2}(\psi_1-\psi_4)$ que si es $\frac{1}{\sqrt2}(\psi_2+\psi_3)$.
+
+- [x] Solo las afirmaciones II y III son correctas
+- [ ] Solo la afirmación I es correcta
+- [ ] Solo la afirmación II es correcta
+- [ ] Solo la afirmación III es correcta
+- [ ] Solo las afirmaciones I y II son correctas
+
+# pistas
+1. ¿Qué le pasa a $|\psi|^2$ cuando toda la función de onda se multiplica por una misma fase?
+2. En una mezcla de dos niveles, la densidad oscila con la frecuencia que da la diferencia de energías.
+3. Las energías del pozo infinito crecen como $n^2$. Calcula $4^2-1^2$ y $3^2-2^2$.
+
+# solución
+**I es falsa.** $\psi_1$ es un estado estacionario. Con el tiempo solo gana la fase $e^{-iE_1t/\hbar}$, y $|\psi|^2$ no cambia.
+
+**II es verdadera.** Cada término gana una fase distinta, y queda un término cruzado:
+
+$$|\psi|^2=\frac12\left(\psi_1^2+\psi_2^2\right)+\psi_1\psi_2\cos\omega_{21}t$$
+
+con $\omega_{21}=(E_2-E_1)/\hbar$.
+
+**III es verdadera.** Con $E_n=n^2E_1$,
+
+$$\omega_{41}=\frac{(16-1)E_1}{\hbar}=\frac{15E_1}{\hbar}$$
+
+$$\omega_{32}=\frac{(9-4)E_1}{\hbar}=\frac{5E_1}{\hbar}$$
+
+La mezcla de $\psi_1$ y $\psi_4$ oscila 3 veces más rápido.
+
+**Comprobación.** En $t=0$ el término cruzado de la II es $\psi_1\psi_2$, y medio período después es $-\psi_1\psi_2$. La densidad sí cambió: la partícula pasa de estar más probable en un lado del pozo a estarlo en el otro.
+
+**Error común.** Pensar que la I es verdadera porque la función de onda cambia con el tiempo. Cambia su fase, no su densidad.

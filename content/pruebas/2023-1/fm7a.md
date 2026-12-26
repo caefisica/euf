@@ -1,0 +1,56 @@
+---
+title: Dos electrones en un pozo infinito
+topics: [atomos]
+paper: false
+---
+# pt
+Quando um poço de potencial infinito contém apenas 1 elétron, suas autoenergias são $E_n$, com $n=1,2,3,\dots$ e $E_1< E_2< E_3<\dots$, enquanto suas respectivas autofunções são $\psi_n(x)$. Vamos analisar um sistema de 2 elétrons não interagentes nesse mesmo poço. Denotando como $x_1$ e $x_2$ as coordenadas espaciais do sistema de 2 elétrons, considere as afirmações abaixo.
+
+I. A parte espacial da função de onda do sistema no estado fundamental é $\psi_1(x_1)\psi_1(x_2)$.
+II. A parte espacial da função de onda do sistema no 1º estado excitado *não* pode ser $\psi_1(x_1)\psi_2(x_2)$.
+III. A parte espacial da função de onda do sistema no 1º estado excitado pode ser
+
+$$\frac{1}{\sqrt2}\left[\psi_1(x_1)\psi_2(x_2)+\psi_2(x_1)\psi_1(x_2)\right].$$
+
+Apenas estão corretas as afirmações
+
+- [x] I, II e III
+- [ ] I e II
+- [ ] I e III
+- [ ] II
+- [ ] III
+
+# es
+Cuando un pozo de potencial infinito contiene un solo electrón, sus autoenergías son $E_n$, con $n=1,2,3,\dots$ y $E_1< E_2< E_3<\dots$, y sus respectivas autofunciones son $\psi_n(x)$. Vamos a analizar un sistema de 2 electrones que no interactúan en ese mismo pozo. Llamamos $x_1$ y $x_2$ a las coordenadas espaciales del sistema de 2 electrones. Considera las afirmaciones de abajo.
+
+I. La parte espacial de la función de onda del sistema en el estado fundamental es $\psi_1(x_1)\psi_1(x_2)$.
+II. La parte espacial de la función de onda del sistema en el primer estado excitado *no* puede ser $\psi_1(x_1)\psi_2(x_2)$.
+III. La parte espacial de la función de onda del sistema en el primer estado excitado puede ser
+
+$$\frac{1}{\sqrt2}\left[\psi_1(x_1)\psi_2(x_2)+\psi_2(x_1)\psi_1(x_2)\right].$$
+
+Solo son correctas las afirmaciones
+
+- [x] I, II y III
+- [ ] I y II
+- [ ] I y III
+- [ ] II
+- [ ] III
+
+# pistas
+1. Los electrones son fermiones: la función de onda total, espacio por espín, cambia de signo al intercambiarlos.
+2. La parte espacial puede ser simétrica si la de espín es antisimétrica, y al revés.
+3. En cada afirmación intercambia $x_1$ y $x_2$. ¿La función queda igual, cambia de signo o se vuelve otra?
+
+# solución
+La función total debe ser antisimétrica. Con dos electrones, la parte espacial tiene que ser simétrica (con el singlete de espín) o antisimétrica (con el triplete).
+
+**I es verdadera.** $\psi_1(x_1)\psi_1(x_2)$ es simétrica y tiene la energía mínima, $2E_1$. Va con el singlete: los dos electrones comparten el nivel 1 con espines opuestos.
+
+**II es verdadera.** Al intercambiar los electrones, $\psi_1(x_1)\psi_2(x_2)$ se vuelve $\psi_2(x_1)\psi_1(x_2)$, que es otra función. No es simétrica ni antisimétrica, así que no sirve para partículas idénticas.
+
+**III es verdadera.** La suma no cambia al intercambiar $x_1$ y $x_2$. Es simétrica, tiene energía $E_1+E_2$ y va con el singlete.
+
+**Comprobación.** El primer nivel excitado tiene 4 estados: esta función simétrica con el singlete, y la resta, que es antisimétrica, con los 3 estados del triplete. Es lo mismo que elegir un espín para el electrón del nivel 1 y otro para el del nivel 2: $2\cdot2=4$.
+
+**Error común.** Rechazar la III porque los fermiones son antisimétricos. Lo antisimétrico es el producto de espacio por espín, no cada parte.
