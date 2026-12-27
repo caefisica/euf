@@ -44,6 +44,9 @@ Los pasos hasta la respuesta oficial.
   aplica, define cada símbolo, escribe cada línea de álgebra y justifica cada
   aproximación. No pone «al resolver» ni «se obtiene» en lugar de la cuenta.
   Las fórmulas del formulario del examen se pueden citar por su nombre.
+- `calculations/<prueba>.py` vuelve a calcular los resultados de las soluciones.
+  Corre `bun run calculate` cuando escribas o cambies una, o
+  `bun run calculate 2022-1` para una sola prueba.
 - En un celular, una fórmula en su propia línea se parte sola antes del segundo
   `=`, antes de `\Rightarrow` y entre las fórmulas de una lista. Una suma larga se
   parte donde lleve `\allowbreak`.

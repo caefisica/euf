@@ -13,6 +13,7 @@
     "test": "vitest run",
     "check": "bun run lint && bun run typecheck && bun run build && bun run test",
     "deploy": "bun run build && wrangler deploy",
+    "calculate": "cd calculations && uv run -q --no-project --with sympy==1.14.0 python run.py",
     "look": "bun scripts/look.ts"
   },
   "dependencies": {
