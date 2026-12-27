@@ -1,0 +1,16 @@
+.formulas-page {
+  padding-block-start: var(--space-10);
+}
+
+.formulas-columns {
+  display: grid;
+  gap: var(--space-10) var(--space-16);
+}
+
+/* What the sheet is stays beside it. */
+@media (min-width: 60rem) {
+  .formulas-columns {
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}

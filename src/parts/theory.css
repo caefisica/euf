@@ -15,33 +15,6 @@
   padding-inline-start: var(--space-6);
 }
 
-/* The drawer fills a phone. Anywhere wider, half the screen stays with the question. */
-[data-slot="drawer-content"]:has(.theory-scroll) {
-  width: 100vw;
-  max-width: none;
-  padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom));
-  font-size: inherit;
-}
-
-.theory-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
 .theory .content > h2:first-child {
   margin-block-start: 0;
-}
-
-@media (min-width: 40rem) {
-  [data-slot="drawer-content"]:has(.theory-scroll) {
-    width: min(36rem, 50vw);
-  }
-}
-
-@media (pointer: coarse) {
-  [data-slot="drawer-content"]:has(.theory-scroll) [data-slot="overlay-actions"] > * {
-    min-height: 2.75rem;
-  }
 }

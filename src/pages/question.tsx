@@ -7,6 +7,7 @@ import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { Content } from "../parts/content.tsx";
+import { FormulasDrawer } from "../parts/formulas.tsx";
 import { LanguageToggle } from "../parts/language-toggle.tsx";
 import { Options } from "../parts/options.tsx";
 import { Sheet, SheetToggle } from "../parts/sheet.tsx";
@@ -109,6 +110,7 @@ function Practice(props: { question: QuestionSummary }) {
             <For each={props.question.topics}>
               {(topic) => <TheoryDrawer topic={topicById(topic)!} />}
             </For>
+            <FormulasDrawer area={props.question.area} />
           </div>
         </div>
 

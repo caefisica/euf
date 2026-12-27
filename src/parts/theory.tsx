@@ -1,12 +1,11 @@
 import "./theory.css";
-import { LinkButton } from "@risinghq/ui/solid/button";
-import { Drawer, DrawerClose } from "@risinghq/ui/solid/overlay";
-import { createMemo, For, Loading, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 import { SHEETS } from "virtual:theory";
 
 import type { Topic } from "../content/areas.ts";
 import { paths } from "../router.ts";
 import { Content } from "./content.tsx";
+import { SideDrawer } from "./side-drawer.tsx";
 
 /** What to know about a topic, and the notes that go further. */
 export function Theory(props: { topic: Topic }) {
@@ -30,29 +29,15 @@ export function Theory(props: { topic: Topic }) {
   );
 }
 
-/** A button that opens the theory beside the page, which stays in use. */
+/** The theory of a topic beside a question. */
 export function TheoryDrawer(props: { topic: Topic }) {
   return (
-    <Drawer
-      side="end"
-      modal={false}
-      variant="ghost"
+    <SideDrawer
       trigger={props.topic.name}
       title={props.topic.name}
-      actions={
-        <>
-          <LinkButton variant="ghost" href={paths.teoria(props.topic.id)}>
-            Abrir en su página
-          </LinkButton>
-          <DrawerClose>Cerrar</DrawerClose>
-        </>
-      }
+      href={paths.teoria(props.topic.id)}
     >
-      <div class="theory-scroll">
-        <Loading>
-          <Theory topic={props.topic} />
-        </Loading>
-      </div>
-    </Drawer>
+      <Theory topic={props.topic} />
+    </SideDrawer>
   );
 }

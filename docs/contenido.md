@@ -44,6 +44,9 @@ Los pasos hasta la respuesta oficial.
   aplica, define cada símbolo, escribe cada línea de álgebra y justifica cada
   aproximación. No pone «al resolver» ni «se obtiene» en lugar de la cuenta.
   Las fórmulas del formulario del examen se pueden citar por su nombre.
+- En un celular, una fórmula en su propia línea se parte sola antes del segundo
+  `=`, antes de `\Rightarrow` y entre las fórmulas de una lista. Una suma larga se
+  parte donde lleve `\allowbreak`.
 - `mc1a` y `mc1b` son dos versiones de la misma idea. Quien falla una recibe la
   otra al día siguiente; quien la responde con pistas, a los tres días; y quien
   la responde sin ayuda, a las tres semanas.
@@ -77,3 +80,11 @@ notes:
   ninguno, se escribe `notes: {}`.
 - La hoja se lee al lado de la pregunta y también en un celular. Las fórmulas
   largas van en su propia línea, partidas en varias si hace falta.
+
+## El formulario
+
+`content/formulario.md` es la hoja oficial de 2017-2, con sus erratas corregidas
+y anotadas al principio. No se le agregan fórmulas, para que quien practica se
+acostumbre a lo que tendrá en el examen. Cada `##` es una sección que se abre
+sola. La de cada área lleva el nombre exacto del área, porque la pregunta la abre
+primero.

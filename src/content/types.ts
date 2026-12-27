@@ -40,3 +40,6 @@ export type PaperBodies = Record<string, QuestionBody>;
 
 /** A page of theory as HTML, and the notes that go further. */
 export type TheorySheet = { html: string; notes: { title: string; href: string }[] };
+
+/** The formula sheet as HTML: what it is, and its sections in the printed order. */
+export type FormulaSheet = { about: string; sections: { title: string; html: string }[] };

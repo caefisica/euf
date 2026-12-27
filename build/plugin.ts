@@ -6,6 +6,7 @@ import { join, sep } from "node:path";
 import type { Plugin } from "vite";
 
 import { compilePaper, paperIds } from "./content.ts";
+import { compileFormulas } from "./formulas.ts";
 import { compileSheet, sheetTopics } from "./theory.ts";
 
 const RESOLVED = "\0";
@@ -13,6 +14,7 @@ const RESOLVED = "\0";
 export function content(root: string): Plugin {
   const papers = join(root, "pruebas");
   const theory = join(root, "teoria");
+  const formulas = join(root, "formulario.md");
 
   /** The code of each module. A name that ends in "/" is followed by an id. */
   const modules: Record<string, (id: string) => string> = {
@@ -28,6 +30,7 @@ export function content(root: string): Plugin {
     "virtual:theory": () =>
       `export const SHEETS = ${loaders("virtual:sheet/", sheetTopics(theory))};`,
     "virtual:sheet/": (topic) => defaultExport(compileSheet(theory, topic)),
+    "virtual:formulas": () => defaultExport(compileFormulas(formulas)),
   };
 
   const nameOf = (id: string) =>
