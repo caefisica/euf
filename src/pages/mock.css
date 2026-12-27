@@ -1,0 +1,120 @@
+/* The colours of the areas. */
+@import "../parts/spectrum.css";
+
+.mock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.mock-lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mock-lead h1 {
+  margin-block-end: var(--space-2);
+  font-size: clamp(2.5rem, 1.25rem + 5vw, 5.5rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-lead h1 span {
+  display: block;
+  color: var(--fg-muted);
+}
+
+.mock-lead p {
+  max-width: 40rem;
+  color: var(--fg-muted);
+  font-size: var(--text-lg);
+}
+
+.mock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.mock-actions > :is(a, button) {
+  height: 3rem;
+  padding-inline: var(--space-5);
+  font-size: var(--text-base);
+}
+
+.mock-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-8);
+}
+
+.mock-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block-start: var(--space-4);
+  border-block-start: 0.5rem solid;
+  border-image: linear-gradient(to right in oklch, var(--area-from), var(--area-to)) 1;
+}
+
+.mock-area h2 {
+  font-size: var(--text-xl);
+}
+
+.mock-area p {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-area ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mock-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 3rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  color: var(--fg);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.mock-cell:hover {
+  text-decoration: underline;
+}
+
+.mock-cell[data-state="answered"] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+.mock-cell[data-state="right"] {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.mock-cell[data-state="wrong"] {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* The colours alone would not tell the two apart for everyone. */
+.mock-cell[data-state="right"]::after {
+  content: "✓" / "";
+}
+
+.mock-cell[data-state="wrong"]::after {
+  content: "✗" / "";
+}

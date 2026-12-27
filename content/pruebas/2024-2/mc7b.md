@@ -2,6 +2,7 @@
 title: Esfera que rueda unida a un resorte
 topics: [oscilaciones, cuerpo-rigido]
 paper: true
+annulled: true
 ---
 # pt
 A figura mostra um sistema composto por uma mola de massa desprezível, constante elástica $k$ e comprimento relaxado $L$, com uma das extremidades presa a uma parede fixa e a outra acoplada a um eixo leve que passa pelo centro de uma esfera maciça homogênea de massa $M$ e raio $R$. Sabendo que a esfera rola sem deslizar sobre uma superfície horizontal rugosa (i.e., sob a ação de atrito estático), determine a frequência angular $\omega_0$ de oscilação do sistema esfera-mola no regime de pequenas oscilações ($\Delta x\ll L$). O momento de inércia da esfera em relação ao eixo é $I_{CM}=\frac25MR^2$.

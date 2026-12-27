@@ -2,6 +2,7 @@
 title: Disco que rueda unido a un resorte
 topics: [oscilaciones, cuerpo-rigido]
 paper: true
+annulled: true
 ---
 # pt
 A figura mostra um sistema composto por uma mola de massa desprezível, constante elástica $k$ e comprimento relaxado $L$, com uma das extremidades presa a uma parede fixa e a outra ligada ao centro de um disco homogêneo de massa $M$ e raio $R$. Sabendo que o disco rola sem deslizar sobre uma superfície horizontal rugosa (i.e., sob a ação de atrito estático), determine a frequência angular $\omega_0$ de oscilação do sistema disco-mola no regime de pequenas oscilações ($\Delta x\ll L$). O momento de inércia do disco em relação ao eixo perpendicular a ele que passa por seu centro é $I_{CM}=\frac12MR^2$.

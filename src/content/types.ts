@@ -15,6 +15,8 @@ export type QuestionSummary = {
   /** The id of the other version of this question, on the same idea. */
   sibling: string | undefined;
   needsPaper: boolean;
+  /** The exam board annulled it, so everyone gets its mark. */
+  annulled: true | undefined;
 };
 
 export type Paper = {

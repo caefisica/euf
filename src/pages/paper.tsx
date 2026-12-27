@@ -7,6 +7,7 @@ import { paperById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { QuestionList } from "../parts/question-list.tsx";
 import { PaperSpectrum } from "../parts/spectrum.tsx";
+import { MOCK_PAPERS } from "../practice/mocks.ts";
 import { paths } from "../router.ts";
 import NotFound from "./not-found.tsx";
 
@@ -23,6 +24,11 @@ export default function PaperPage() {
             <p>
               <a href={paper().source}>Ver la prueba original (PDF)</a>
             </p>
+            <Show when={MOCK_PAPERS.has(paper().id)}>
+              <p>
+                <a href={paths.simulacros(paper().id)}>Hacerla como simulacro</a>
+              </p>
+            </Show>
           </header>
           <For each={asPrinted(paper().questions)}>
             {([area, questions]) => (

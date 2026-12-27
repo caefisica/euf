@@ -1,3 +1,4 @@
+import { Button } from "@risinghq/ui/solid/button";
 import { Ink } from "@risinghq/ui/solid/ink";
 import { createMemo, Loading, Show } from "solid-js";
 
@@ -30,5 +31,21 @@ export function Sheet(props: { question: string }) {
         )}
       </Show>
     </Loading>
+  );
+}
+
+/** Opens the sheet on a phone, which has no room for it beside the question. */
+export function SheetToggle(props: { open: boolean; onToggle: () => void }) {
+  return (
+    <Button
+      type="button"
+      size="lg"
+      variant="ghost"
+      class="question-sheet-toggle"
+      aria-expanded={props.open ? "true" : "false"}
+      onClick={() => props.onToggle()}
+    >
+      Hoja
+    </Button>
   );
 }

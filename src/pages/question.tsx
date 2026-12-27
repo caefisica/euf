@@ -5,10 +5,11 @@ import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack }
 
 import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
-import type { Language, QuestionSummary } from "../content/types.ts";
+import type { QuestionSummary } from "../content/types.ts";
 import { Content } from "../parts/content.tsx";
+import { LanguageToggle } from "../parts/language-toggle.tsx";
 import { Options } from "../parts/options.tsx";
-import { Sheet } from "../parts/sheet.tsx";
+import { Sheet, SheetToggle } from "../parts/sheet.tsx";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
 import { nextHref, seriesNamed } from "../practice/links.ts";
@@ -16,7 +17,7 @@ import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
 import { paths } from "../router.ts";
 import { attempts, recordAttempt } from "../store/attempts.ts";
-import { language, setLanguage } from "../store/preferences.ts";
+import { language } from "../store/preferences.ts";
 import NotFound from "./not-found.tsx";
 
 export default function QuestionPage() {
@@ -161,13 +162,6 @@ function Practice(props: { question: QuestionSummary }) {
 const visitSeed = (question: string) =>
   `${question}#${attempts().filter((attempt) => attempt.question === question).length}`;
 
-const OTHER_LANGUAGE: Record<Language, { value: Language; label: string }> = {
-  pt: { value: "es", label: "Español" },
-  es: { value: "pt", label: "Português" },
-};
-
-const other = () => OTHER_LANGUAGE[language()];
-
 /** Where the question comes from, and the other language to read it in. */
 function Place(props: { question: QuestionSummary }) {
   return (
@@ -178,25 +172,8 @@ function Place(props: { question: QuestionSummary }) {
       <a href={paths.pruebas(props.question.paper)}>
         {props.question.paper} · {props.question.number}
       </a>
-      <Button type="button" variant="ghost" onClick={() => setLanguage(other().value)}>
-        {other().label}
-      </Button>
+      <LanguageToggle />
     </div>
-  );
-}
-
-function SheetToggle(props: { open: boolean; onToggle: () => void }) {
-  return (
-    <Button
-      type="button"
-      size="lg"
-      variant="ghost"
-      class="question-sheet-toggle"
-      aria-expanded={props.open ? "true" : "false"}
-      onClick={() => props.onToggle()}
-    >
-      Hoja
-    </Button>
   );
 }
 
