@@ -38,6 +38,10 @@ Los pasos hasta la respuesta oficial.
 - `paper` dice si la pregunta necesita lápiz y papel. Las que no, salen en el
   modo sin papel.
 - El sitio mezcla las opciones, así que la solución no las nombra por su letra.
+- La solución muestra todo el camino. Nombra el principio y dice por qué se
+  aplica, define cada símbolo, escribe cada línea de álgebra y justifica cada
+  aproximación. No pone «al resolver» ni «se obtiene» en lugar de la cuenta.
+  Las fórmulas del formulario del examen se pueden citar por su nombre.
 - `mc1a` y `mc1b` son dos versiones de la misma idea. Quien falla una recibe la
   otra al día siguiente; quien la responde con pistas, a los tres días; y quien
   la responde sin ayuda, a las tres semanas.

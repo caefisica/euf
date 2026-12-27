@@ -21,13 +21,37 @@ Un capacitor de capacitancia $C$ está totalmente cargado con una carga $Q_0$ y 
 3. Iguala $e^{-2t'/\tau}$ con la fracción de energía que queda y toma logaritmos.
 
 # solución
-Al descargarse, la carga es $Q(t)=Q_0e^{-t/\tau}$. La energía del capacitor es
+Primero se halla cómo decae la carga $Q(t)$ y con ella la energía $U(t)$.
 
-$$U(t)=\frac{Q^2}{2C}=\frac{Q_0^2}{2C}\,e^{-2t/\tau}=U_0\,e^{-2t/\tau}$$
+**La carga.** Por la ley de mallas de Kirchhoff, el voltaje del capacitor es igual al del resistor:
 
-Pedimos $U(t')=U_0/3$:
+$$\frac QC=RI$$
 
-$$e^{-2t'/\tau}=\frac13\quad\Rightarrow\quad\frac{2t'}{\tau}=\ln3$$
+La corriente $I$ sale del capacitor, así que es lo que la carga pierde por segundo, $I=-\dfrac{\dd Q}{\dd t}$. Entonces
+
+$$\frac{\dd Q}{\dd t}=-\frac{Q}{RC}=-\frac Q\tau$$
+
+Se separan las variables y se integra desde $t=0$, cuando la carga es $Q_0$:
+
+$$\int_{Q_0}^{Q}\frac{\dd Q'}{Q'}=-\frac1\tau\int_0^t\dd t''$$
+
+$$\ln\frac{Q}{Q_0}=-\frac t\tau$$
+
+$$Q(t)=Q_0\,e^{-t/\tau}$$
+
+**La energía.** Un capacitor con carga $Q$ almacena $U=Q^2/2C$. Al inicio es $U_0=Q_0^2/2C$. En el instante $t$,
+
+$$U(t)=\frac{\left(Q_0\,e^{-t/\tau}\right)^2}{2C}=\frac{Q_0^2}{2C}\,e^{-2t/\tau}=U_0\,e^{-2t/\tau}$$
+
+**El instante $t'$.** Se pide $U(t')=U_0/3$:
+
+$$U_0\,e^{-2t'/\tau}=\frac{U_0}3$$
+
+$$e^{-2t'/\tau}=\frac13$$
+
+Se toma el logaritmo de los dos lados, con $\ln\frac13=-\ln3$:
+
+$$-\frac{2t'}{\tau}=-\ln3$$
 
 $$t'=\frac{\ln(3)}{2}\,\tau$$
 

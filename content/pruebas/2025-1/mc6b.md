@@ -24,16 +24,32 @@ Tres bloques, de masas $M$, $m_1$ y $m_2$, están sometidos a una fuerza horizon
 2. Falta $a$. La tensión sostiene a $m_2$ en la vertical y es la única fuerza horizontal sobre $m_1$.
 
 # solución
-Como $m_2$ no sube ni baja, $T=m_2g$. Esa misma tensión es la única fuerza horizontal sobre $m_1$, así que $T=m_1a$. Entonces
+No hay movimiento relativo, así que los tres bloques tienen la misma aceleración horizontal $a$ y ninguno se mueve en la vertical. Se aplica la segunda ley de Newton a cada parte. Suponemos una cuerda y una polea ideales, sin masa ni fricción, para que la tensión $T$ sea la misma en los dos extremos de la cuerda.
 
-$$a=\frac{m_2}{m_1}\,g$$
+**Bloque $m_2$, en la vertical.** La tensión tira hacia arriba y el peso hacia abajo. La cara de $M$ lo empuja solo en la horizontal, porque no hay fricción. Como no sube ni baja,
 
-Para el conjunto,
+$$T-m_2g=0\quad\Rightarrow\quad T=m_2g$$
 
-$$F=(M+m_1+m_2)\,a\quad\Rightarrow\quad M+m_1+m_2=\frac Fa=\frac{m_1}{m_2}\frac Fg$$
+**Bloque $m_1$, en la horizontal.** Sin fricción con $M$, la única fuerza horizontal es la tensión:
 
-y al despejar
+$$T=m_1a$$
+
+**La aceleración.** Se igualan las dos expresiones de $T$:
+
+$$m_1a=m_2g\quad\Rightarrow\quad a=\frac{m_2}{m_1}\,g$$
+
+**El conjunto, en la horizontal.** La tensión y las fuerzas de contacto entre los bloques son internas y se cancelan de a pares. El piso no tiene fricción, así que la única fuerza externa horizontal es $F$:
+
+$$F=(M+m_1+m_2)\,a$$
+
+Se divide entre $a$ y se reemplaza su valor:
+
+$$M+m_1+m_2=\frac Fa=\frac{F}{m_2g/m_1}=\frac{m_1}{m_2}\frac Fg$$
+
+Se restan $m_1$ y $m_2$:
 
 $$M=\frac{m_1}{m_2}\frac Fg-m_1-m_2$$
+
+**Comprobación.** Las fuerzas horizontales sobre $M$ son $F$, el empuje $m_2a$ con que $m_2$ lo frena y la tensión $T=m_1a$ que la cuerda ejerce hacia atrás sobre la polea. Queda $F-m_2a-m_1a=Ma$, que es la ecuación del conjunto.
 
 **Atajo.** $F/a$ es la masa **total**. Para quedarse con $M$ hay que restar las otras dos.
