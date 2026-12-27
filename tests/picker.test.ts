@@ -22,6 +22,7 @@ const question = (code: string, area: AreaId, given: Given = {}): QuestionSummar
     title: code,
     sibling: `${paper}/${twin}`,
     needsPaper,
+    annulled: undefined,
   };
 };
 
