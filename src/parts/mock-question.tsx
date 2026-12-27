@@ -12,6 +12,7 @@ import { paths } from "../router.ts";
 import { addMockSeconds, answerMock } from "../store/mocks.ts";
 import { language } from "../store/preferences.ts";
 import { Content } from "./content.tsx";
+import { FormulasDrawer } from "./formulas.tsx";
 import { LanguageToggle } from "./language-toggle.tsx";
 import { Options } from "./options.tsx";
 import { Sheet, SheetToggle } from "./sheet.tsx";
@@ -72,6 +73,9 @@ export function MockQuestion(props: MockQuestionProps) {
             <Content html={body().solution} />
           </section>
         </Show>
+        <div class="question-theory">
+          <FormulasDrawer area={props.question.area} />
+        </div>
 
         <div class="question-actions">
           <Show when={number() > 1}>

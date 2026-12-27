@@ -7,3 +7,8 @@ declare module "virtual:theory" {
   /** The theory sheets, by topic. */
   export const SHEETS: Record<string, () => Promise<import("./types.ts").TheorySheet>>;
 }
+
+declare module "virtual:formulas" {
+  const sheet: import("./types.ts").FormulaSheet;
+  export default sheet;
+}

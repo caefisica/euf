@@ -9,6 +9,7 @@ export const Router = createRouter({
     { path: "/pruebas/:paper/:code", component: lazy(() => import("./pages/question.tsx")) },
     { path: "/simulacros/:paper", component: lazy(() => import("./pages/mock.tsx")) },
     { path: "/teoria/:topic", component: lazy(() => import("./pages/theory.tsx")) },
+    { path: "/formulario", component: lazy(() => import("./pages/formulas.tsx")) },
     { path: "/sincronizar", component: lazy(() => import("./pages/sync.tsx")) },
     { path: "*404", component: lazy(() => import("./pages/not-found.tsx")) },
   ],
