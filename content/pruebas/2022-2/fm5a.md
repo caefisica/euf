@@ -21,16 +21,36 @@ Una de las líneas del espectro emitido por una estrella que se mueve respecto d
 3. Eleva al cuadrado la razón entre las dos longitudes de onda y despeja $\beta$.
 
 # solución
-La longitud de onda crece, así que la estrella se aleja. Para una fuente que se aleja en la línea de visión,
+La longitud de onda observada $\lambda=1500\un{nm}$ es mayor que la emitida $\lambda_0=500\un{nm}$, así que la estrella se aleja. Suponemos que lo hace en la línea de visión, con velocidad $v=\beta c$.
 
-$$\frac{\lambda}{\lambda_0}=\sqrt{\frac{1+\beta}{1-\beta}}=\frac{1500}{500}=3$$
+**De dónde sale la fórmula.** En el marco de la estrella pasa un tiempo $T_0=\lambda_0/c$ entre dos crestas. Visto desde la Tierra, ese tiempo se dilata:
 
-Al elevar al cuadrado, $1+\beta=9(1-\beta)$, y entonces
+$$\Delta t=\gamma T_0,\qquad\gamma=\frac1{\sqrt{1-\beta^2}}$$
 
-$$\beta=\frac{9-1}{9+1}=0{,}80$$
+En ese intervalo la primera cresta avanza $c\,\Delta t$ hacia la Tierra, y la estrella retrocede $v\,\Delta t$ antes de emitir la segunda. La distancia entre las dos crestas es la longitud de onda que se observa:
+
+$$\lambda=c\,\Delta t+v\,\Delta t=(1+\beta)\,c\,\gamma T_0=(1+\beta)\,\gamma\lambda_0$$
+
+Como $1-\beta^2=(1-\beta)(1+\beta)$,
+
+$$\frac{\lambda}{\lambda_0}=\frac{1+\beta}{\sqrt{(1-\beta)(1+\beta)}}=\sqrt{\frac{1+\beta}{1-\beta}}$$
+
+**Despejar $\beta$.** La razón observada es
+
+$$\frac{\lambda}{\lambda_0}=\frac{1500\un{nm}}{500\un{nm}}=3$$
+
+Se elevan al cuadrado los dos lados:
+
+$$\frac{1+\beta}{1-\beta}=9$$
+
+$$1+\beta=9-9\beta$$
+
+$$10\beta=8$$
+
+$$\beta=0{,}80$$
 
 La velocidad es $v=0{,}80c$.
 
 **Comprobación.** $\sqrt{1{,}8/0{,}2}=\sqrt{9}=3$, la razón observada.
 
-**Error común.** La fórmula clásica $\Delta\lambda/\lambda=v/c$ daría $v=2c$, que es imposible. Con un corrimiento tan grande hay que usar la fórmula relativista.
+**Error común.** La fórmula clásica $\Delta\lambda/\lambda_0=v/c$ daría $v=2c$, que es imposible. Con un corrimiento tan grande hay que usar la fórmula relativista.

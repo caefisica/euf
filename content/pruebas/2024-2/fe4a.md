@@ -37,9 +37,29 @@ $$\int_0^\infty e^{-ax}\dd x=\frac1a,\qquad\int_0^\infty xe^{-ax}\dd x=\frac1{a^
 3. Usa las dos integrales del enunciado.
 
 # solución
-A temperatura $T$, la distribución de alturas es $P(z)\propto\ee^{-mgz/\kB T}$. Con $a=mg/\kB T$,
+El gas está en equilibrio a temperatura $T$, así que vale la distribución de Boltzmann: la probabilidad de un estado de energía $E$ es proporcional a $\ee^{-E/\kB T}$, donde $\kB$ es la constante de Boltzmann.
 
-$$\mean z=\frac{\displaystyle\int_0^\infty z\,\ee^{-az}\dd z}{\displaystyle\int_0^\infty\ee^{-az}\dd z}=\frac{1/a^2}{1/a}=\frac1a$$
+**Distribución de alturas.** El gas es ideal, así que cada partícula se trata por separado. Su energía es la cinética más la potencial, y la exponencial de una suma es un producto:
+
+$$\ee^{-E/\kB T}=\ee^{-p^2/2m\kB T}\;\ee^{-mgz/\kB T}$$
+
+El primer factor no depende de $z$. Al sumar sobre todos los momentos $\vec p$ da una constante, la misma a cualquier altura. Queda
+
+$$P(z)=N\,\ee^{-az},\qquad a=\frac{mg}{\kB T}$$
+
+**Normalización.** La partícula está a alguna altura entre $z=0$, el suelo, e infinito. La probabilidad total es 1, y con la primera integral del enunciado
+
+$$1=\int_0^\infty P(z)\dd z=N\int_0^\infty\ee^{-az}\dd z=\frac Na$$
+
+$$N=a$$
+
+**Altura media.** Es el promedio de $z$ con esa distribución. Con la segunda integral del enunciado,
+
+$$\mean z=\int_0^\infty z\,P(z)\dd z=a\int_0^\infty z\,\ee^{-az}\dd z$$
+
+$$\mean z=a\cdot\frac1{a^2}=\frac1a$$
+
+Se reemplaza $a=mg/\kB T$:
 
 $$\mean z=\frac{\kB T}{mg}$$
 

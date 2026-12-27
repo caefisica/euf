@@ -27,16 +27,36 @@ El lagrangiano de un sistema descrito por la coordenada generalizada $q$ y su de
 3. No desarrolles el cuadrado. De la definición de $p$ sale $a\dot q+bq=\dfrac{p}{2a}$, y entonces $\mathcal L=\dfrac{p^2}{4a^2}$.
 
 # solución
-El momento canónico es
+El hamiltoniano se define a partir del lagrangiano como
 
-$$p=\frac{\partial\mathcal L}{\partial\dot q}=2a(a\dot q+bq)$$
+$$\mathcal H(q,p)=p\,\dot q-\mathcal L$$
 
-Al despejar la velocidad y el lagrangiano queda
+y se escribe en función de $q$ y $p$. Por eso hay que hallar $p$, despejar $\dot q$ y reemplazarla.
 
-$$\dot q=\frac{p}{2a^2}-\frac{bq}{a},\qquad \mathcal L=(a\dot q+bq)^2=\frac{p^2}{4a^2}$$
+**Momento canónico.** Se deriva $\mathcal L=(a\dot q+bq)^2$ respecto de $\dot q$, con $q$ fija. Por la regla de la cadena, es dos veces el paréntesis por la derivada del paréntesis, que es $a$:
 
-Entonces
+$$p=\frac{\partial\mathcal L}{\partial\dot q}=2(a\dot q+bq)\,a=2a(a\dot q+bq)$$
 
-$$\mathcal H=p\dot q-\mathcal L=\frac{p^2}{2a^2}-\frac{bpq}{a}-\frac{p^2}{4a^2}=\frac{p^2}{4a^2}-\frac{bpq}{a}$$
+**Despejar la velocidad.** Se divide entre $2a$:
+
+$$a\dot q+bq=\frac p{2a}$$
+
+Se resta $bq$ y se divide entre $a$:
+
+$$\dot q=\frac{p}{2a^2}-\frac{bq}{a}$$
+
+**El lagrangiano en función de $p$.** El paréntesis de $\mathcal L$ es justo $p/2a$:
+
+$$\mathcal L=(a\dot q+bq)^2=\left(\frac p{2a}\right)^2=\frac{p^2}{4a^2}$$
+
+**El hamiltoniano.** Se reemplazan $\dot q$ y $\mathcal L$ en la definición:
+
+$$\mathcal H=p\left(\frac{p}{2a^2}-\frac{bq}{a}\right)-\frac{p^2}{4a^2}$$
+
+$$\mathcal H=\frac{p^2}{2a^2}-\frac{bpq}{a}-\frac{p^2}{4a^2}$$
+
+Como $\dfrac12-\dfrac14=\dfrac14$, los dos términos en $p^2$ se juntan:
+
+$$\mathcal H=\frac{p^2}{4a^2}-\frac{bpq}{a}$$
 
 **Comprobación.** $\dfrac{\partial\mathcal H}{\partial p}=\dfrac{p}{2a^2}-\dfrac{bq}{a}$ es justo $\dot q$, como pide la ecuación de Hamilton. Con el otro signo no se cumple.
