@@ -4,66 +4,118 @@ import type { AreaId, QuestionSummary } from "../src/content/types.ts";
 import { pickNext, type Practice } from "../src/practice/picker.ts";
 
 const HOUR = 60 * 60 * 1000;
+const DAY = 24;
 const NOW = Date.UTC(2027, 0, 10, 12);
 
-const question = (code: string, area: AreaId, needsPaper = false): QuestionSummary => {
+type Given = { topic?: string; paper?: string; needsPaper?: boolean };
+
+const question = (code: string, area: AreaId, given: Given = {}): QuestionSummary => {
+  const { topic, paper = "p", needsPaper = false } = given;
   const twin = code.slice(0, -1) + (code.endsWith("a") ? "b" : "a");
   return {
-    id: `p/${code}`,
-    paper: "p",
+    id: `${paper}/${code}`,
+    paper,
     code,
     number: 1,
     area,
-    topics: [],
+    topics: topic ? [topic] : [],
     title: code,
-    sibling: `p/${twin}`,
+    sibling: `${paper}/${twin}`,
     needsPaper,
   };
 };
 
+const pair = (idea: string, area: AreaId, given?: Given) => [
+  question(`${idea}a`, area, given),
+  question(`${idea}b`, area, given),
+];
+
 const QUESTIONS = [
-  question("mc1a", "mecanica"),
-  question("mc1b", "mecanica"),
-  question("mc2a", "mecanica", true),
-  question("mc2b", "mecanica", true),
-  question("em1a", "electromagnetismo"),
-  question("em1b", "electromagnetismo"),
+  ...pair("mc1", "mecanica"),
+  ...pair("mc2", "mecanica", { needsPaper: true }),
+  ...pair("em1", "electromagnetismo"),
 ];
 
 const pick = (given: Partial<Practice>) =>
-  pickNext({ questions: QUESTIONS, attempts: [], now: NOW, withoutPaper: false, ...given })?.code;
+  pickNext({
+    questions: QUESTIONS,
+    attempts: [],
+    now: NOW,
+    withoutPaper: false,
+    reserved: new Set(),
+    ...given,
+  })?.id;
 
-const attempt = (code: string, right: boolean, hoursAgo: number) => ({
+const attempt = (code: string, right: boolean, hoursAgo: number, hints = 0) => ({
   question: `p/${code}`,
   right,
   at: NOW - hoursAgo * HOUR,
+  hints,
 });
 
-test("a miss brings back its other version once a day has passed", () => {
-  const missed = attempt("mc1a", false, 24);
-  expect(pick({ attempts: [missed] })).toBe("mc1b");
+test.each([
+  ["a miss", attempt("mc1a", false, 0), 1],
+  ["a right answer with hints", attempt("mc1a", true, 0, 1), 3],
+  ["a right answer alone", attempt("mc1a", true, 0), 21],
+])("%s brings back the other version after its wait", (_, answered, days) => {
+  const after = (time: number) => pick({ attempts: [answered], now: NOW + time * HOUR });
+  expect(after((days - 0.5) * DAY)).toBe("p/em1a");
+  expect(after(days * DAY)).toBe("p/mc1b");
+});
+
+test("reviews and new questions take turns while there are both", () => {
+  const questions = [...QUESTIONS, ...pair("te1", "termica")];
+  const misses = [attempt("mc1a", false, 50), attempt("mc2a", false, 49)];
+  expect(pick({ questions, attempts: misses })).toBe("p/mc1b");
+
+  const reviewed = [...misses, attempt("mc1b", false, 1)];
+  expect(pick({ questions, attempts: reviewed })).toBe("p/em1a");
+
+  const alternated = [...reviewed, attempt("em1a", true, 0)];
+  expect(pick({ questions, attempts: alternated })).toBe("p/mc2b");
 });
 
 test("the areas take turns, and one with misses comes back sooner", () => {
   const missed = attempt("mc1a", false, 2);
-  expect(pick({ attempts: [missed], current: "p/mc1a" })).toBe("em1a");
+  expect(pick({ attempts: [missed], current: "p/mc1a" })).toBe("p/em1a");
 
+  const questions = [...QUESTIONS, ...pair("em2", "electromagnetismo")];
   const known = attempt("em1a", true, 1);
-  expect(pick({ attempts: [missed, known], current: "p/em1a" })).toBe("mc2a");
+  expect(pick({ questions, attempts: [missed, known] })).toBe("p/mc2a");
+});
+
+test("within an area, new questions favour the topic that goes worst", () => {
+  const questions = [
+    ...pair("mc1", "mecanica", { topic: "newton" }),
+    ...pair("mc2", "mecanica", { topic: "lagrange" }),
+    ...pair("mc3", "mecanica", { topic: "newton" }),
+    ...pair("mc4", "mecanica", { topic: "lagrange" }),
+  ];
+  const attempts = [attempt("mc1a", true, 2), attempt("mc2a", false, 1)];
+  expect(pick({ questions, attempts })).toBe("p/mc4a");
+});
+
+test("a reserved paper brings nothing new, only what was answered in it", () => {
+  const mock = pair("fm1", "moderna", { paper: "mock" });
+  const given = { questions: [...mock, ...QUESTIONS], reserved: new Set(["mock"]) };
+  expect(pick(given)).toBe("p/mc1a");
+
+  const missed = { ...attempt("", false, DAY), question: "mock/fm1a" };
+  expect(pick({ ...given, attempts: [missed] })).toBe("mock/fm1b");
 });
 
 test("without paper, only questions that need none come up", () => {
   const attempts = [attempt("mc1a", true, 2)];
-  expect(pick({ attempts, withoutPaper: true })).toBe("em1a");
+  expect(pick({ attempts, withoutPaper: true })).toBe("p/em1a");
 });
 
-test("once every pair is seen, the one left alone longest comes back", () => {
+test("once every pair is seen and none is due, the one left alone longest comes back", () => {
   const attempts = [
     attempt("em1a", true, 90),
     attempt("mc1a", true, 60),
     attempt("mc2a", true, 30),
   ];
-  expect(pick({ attempts })).toBe("em1b");
+  expect(pick({ attempts })).toBe("p/em1b");
 });
 
 test("the question on screen never follows itself", () => {
