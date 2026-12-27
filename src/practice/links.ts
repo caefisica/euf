@@ -2,6 +2,7 @@ import { followingQuestion, QUESTIONS } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { paths } from "../router.ts";
 import { attempts } from "../store/attempts.ts";
+import { MOCK_PAPERS } from "./mocks.ts";
 import { pickNext } from "./picker.ts";
 
 const SERIES = ["practica", "sin-papel"] as const;
@@ -23,6 +24,7 @@ export function practiceHref(series: Series, current?: string): string | undefin
     now: Date.now(),
     current,
     withoutPaper: series === "sin-papel",
+    reserved: MOCK_PAPERS,
   });
   return next && `${questionHref(next)}?serie=${series}`;
 }

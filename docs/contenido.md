@@ -39,7 +39,10 @@ Los pasos hasta la respuesta oficial.
   modo sin papel.
 - El sitio mezcla las opciones, así que la solución no las nombra por su letra.
 - `mc1a` y `mc1b` son dos versiones de la misma idea. Quien falla una recibe la
-  otra al día siguiente.
+  otra al día siguiente; quien la responde con pistas, a los tres días; y quien
+  la responde sin ayuda, a las tres semanas.
+- La práctica no trae preguntas nuevas de las pruebas de `src/practice/mocks.ts`,
+  reservadas para los simulacros.
 - Un bloque `plot` dibuja un gráfico a partir de sus puntos. `build/plot.ts`
   describe sus campos.
 
