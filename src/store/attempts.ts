@@ -1,6 +1,7 @@
 import { createMemo, createRoot } from "solid-js";
 
 import { latestAttempts, type Attempt } from "../practice/progress.ts";
+import { plainAttempt } from "../sync/protocol.ts";
 import { savedSignal } from "./saved.ts";
 
 /** `synced` marks what the server is known to have. Without the mark, it is sent again. */
@@ -32,7 +33,7 @@ export function mergeSynced(known: readonly Attempt[]): boolean {
 
 /** For a server that has none of them yet. */
 export function forgetSynced(): void {
-  updateAttempts((saved) => saved.map(({ question, right, at }) => ({ question, right, at })));
+  updateAttempts((saved) => saved.map(plainAttempt));
 }
 
 const identity = ({ question, right, at }: Attempt) => `${at} ${question} ${right}`;

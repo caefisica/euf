@@ -6,7 +6,14 @@ import type { Env } from "./env.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-type Row = { seq: number; question: string; right: number; at: number };
+type Row = {
+  seq: number;
+  question: string;
+  right: number;
+  at: number;
+  hints: number | null;
+  seconds: number | null;
+};
 
 /** The attempts of one practice, in the order in which they reached the server. */
 export class Practice extends DurableObject<Env> {
@@ -15,6 +22,7 @@ export class Practice extends DurableObject<Env> {
     // costs no storage.
     const epoch = this.epoch() ?? (request.create ? this.start() : undefined);
     if (!epoch) return "unknown";
+    this.addMissingColumns();
 
     const after = request.epoch === epoch ? request.after : 0;
     const page = this.read(after);
@@ -46,6 +54,8 @@ export class Practice extends DurableObject<Env> {
         question TEXT NOT NULL,
         right INTEGER NOT NULL,
         at INTEGER NOT NULL,
+        hints INTEGER,
+        seconds INTEGER,
         UNIQUE (at, question, right)
       )
     `);
@@ -53,9 +63,19 @@ export class Practice extends DurableObject<Env> {
     return epoch;
   }
 
+  /** The first practices were stored without these columns. */
+  private addMissingColumns(): void {
+    const { sql } = this.ctx.storage;
+    const columns = sql.exec<{ name: string }>("PRAGMA table_info(attempts)").toArray();
+    for (const added of ["hints", "seconds"]) {
+      if (columns.some(({ name }) => name === added)) continue;
+      sql.exec(`ALTER TABLE attempts ADD COLUMN ${added} INTEGER`);
+    }
+  }
+
   private read(after: number): Row[] {
     const query =
-      "SELECT seq, question, right, at FROM attempts WHERE seq > ? ORDER BY seq LIMIT ?";
+      "SELECT seq, question, right, at, hints, seconds FROM attempts WHERE seq > ? ORDER BY seq LIMIT ?";
     return this.ctx.storage.sql.exec<Row>(query, after, MAX_PAGE).toArray();
   }
 
@@ -65,9 +85,11 @@ export class Practice extends DurableObject<Env> {
     if (unseen.length && this.last() + unseen.length > MAX_ATTEMPTS) return false;
 
     // A batch may repeat an attempt within itself.
-    const insert = "INSERT OR IGNORE INTO attempts (question, right, at) VALUES (?, ?, ?)";
-    for (const { question, right, at } of unseen) {
-      this.ctx.storage.sql.exec(insert, question, Number(right), at);
+    const insert =
+      "INSERT OR IGNORE INTO attempts (question, right, at, hints, seconds) VALUES (?, ?, ?, ?, ?)";
+    for (const { question, right, at, hints, seconds } of unseen) {
+      const values = [question, Number(right), at, hints ?? null, seconds ?? null];
+      this.ctx.storage.sql.exec(insert, ...values);
     }
     return true;
   }
@@ -93,4 +115,10 @@ export class Practice extends DurableObject<Env> {
   }
 }
 
-const toAttempt = ({ question, right, at }: Row): Attempt => ({ question, right: right === 1, at });
+const toAttempt = ({ question, right, at, hints, seconds }: Row): Attempt => ({
+  question,
+  right: right === 1,
+  at,
+  ...(hints !== null && { hints }),
+  ...(seconds !== null && { seconds }),
+});

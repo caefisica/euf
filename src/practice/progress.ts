@@ -5,6 +5,10 @@ export type Attempt = {
   right: boolean;
   /** Milliseconds since the epoch. */
   at: number;
+  /** Hints read before the answer. The first attempts saved lack this and `seconds`. */
+  hints?: number;
+  /** Time with the question on screen. */
+  seconds?: number;
 };
 
 export type Outcome = "unseen" | "right" | "wrong";
