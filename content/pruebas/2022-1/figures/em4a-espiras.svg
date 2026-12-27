@@ -1,0 +1,10 @@
+<svg viewBox="0 0 250 350" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M152 10V340" stroke-dasharray="5 4" stroke-width="1"/>
+  <ellipse cx="152" cy="77" rx="41" ry="12" stroke-width="2.2"/><ellipse cx="152" cy="279" rx="82" ry="20" stroke-width="2.2"/>
+  <path d="M152 27V77M193 27V66M152 229V279M234 229V268M11 77H62M11 279H62" stroke-width="1"/>
+  <path d="M152 47H193" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/><path d="M152 249H234" stroke-width="1" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <path d="M36 162V77" stroke-width="1" marker-end="url(#flecha)"/><path d="M36 196V279" stroke-width="1" marker-end="url(#flecha)"/>
+  <path d="M141 309Q184 311 222 302" marker-end="url(#flecha)"/>
+  <text x="172" y="40" text-anchor="middle">*a*</text><text x="194" y="242" text-anchor="middle">*b*</text><text x="36" y="185" text-anchor="middle">*D*</text><text x="180" y="330">*i*</text>
+</svg>
