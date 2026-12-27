@@ -107,6 +107,23 @@ test("a discarded run leaves nothing in the progress", async () => {
   expect(await savedAttempts(page)).toHaveLength(0);
 });
 
+test("the formula sheet opens at the question's area, and the question can still be answered", async () => {
+  const page = await openMock({ startedAt: Date.now(), answers: {}, seconds: {} });
+  await page.getByRole("link", { name: "Seguir" }).click();
+  await heading(page, 1).waitFor({ state: "attached" });
+  await page.getByRole("button", { name: "Formulario" }).click();
+
+  const sheet = page.getByRole("dialog", { name: "Formulario de 2017-2" });
+  const open = sheet.getByRole("button", { expanded: true });
+  await open.waitFor();
+  expect(await open.innerText()).toBe("Mecánica clásica");
+
+  const option = page.locator(".option").first();
+  await option.click({ position: { x: 20, y: 20 } });
+  expect(await option.getByRole("radio").isChecked()).toBe(true);
+  expect(await sheet.isVisible()).toBe(true);
+});
+
 test("the next question opens from its top", async () => {
   const page = await openMock({ startedAt: Date.now(), answers: {}, seconds: {} });
   await page.getByRole("link", { name: "Seguir" }).click();
