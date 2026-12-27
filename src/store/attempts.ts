@@ -13,8 +13,10 @@ export { attempts };
 
 export const latest = createRoot(() => createMemo(() => latestAttempts(attempts())));
 
-export function recordAttempt(attempt: Attempt): void {
-  updateAttempts((saved) => [...saved, attempt]);
+export const recordAttempt = (attempt: Attempt) => recordAttempts([attempt]);
+
+export function recordAttempts(added: Attempt[]): void {
+  updateAttempts((saved) => [...saved, ...added]);
   // Asks the browser not to clear the progress when the device runs low on space.
   void navigator.storage?.persist?.();
 }

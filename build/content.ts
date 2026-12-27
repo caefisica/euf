@@ -47,7 +47,7 @@ export function compilePaper(root: string, id: string): CompiledPaper {
   return { paper: { id, title: file.title, source: file.source, questions }, bodies };
 }
 
-type Front = { title: string; topics: string[]; paper: boolean };
+type Front = { title: string; topics: string[]; paper: boolean; annulled?: true };
 
 type Sections = Record<string, string>;
 
@@ -87,6 +87,7 @@ function summarize(
     title: front.title,
     sibling: codes.includes(twin) ? `${paper}/${twin}` : undefined,
     needsPaper: front.paper,
+    annulled: front.annulled,
   };
 }
 

@@ -75,6 +75,7 @@
 }
 
 .home-area:hover .home-area-name,
+.home-mock:hover .home-paper-name,
 .home-paper:hover .home-paper-name {
   text-decoration: underline;
 }
@@ -92,6 +93,10 @@
   padding-block: var(--space-12) var(--space-16);
 }
 
+.home-papers + .home-papers {
+  padding-block-start: 0;
+}
+
 .home-papers ul {
   display: flex;
   flex-direction: column;
@@ -107,6 +112,16 @@
   gap: var(--space-4);
   align-items: center;
   padding-block: var(--space-2);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.home-mock {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 3rem;
   color: var(--fg);
   text-decoration: none;
 }

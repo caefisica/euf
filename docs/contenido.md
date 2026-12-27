@@ -37,6 +37,8 @@ Los pasos hasta la respuesta oficial.
 - `topics` usa los identificadores de `src/content/areas.ts`.
 - `paper` dice si la pregunta necesita lápiz y papel. Las que no, salen en el
   modo sin papel.
+- `annulled: true` marca una pregunta que la prueba anuló. En un simulacro cuenta
+  como correcta.
 - El sitio mezcla las opciones, así que la solución no las nombra por su letra.
 - La solución muestra todo el camino. Nombra el principio y dice por qué se
   aplica, define cada símbolo, escribe cada línea de álgebra y justifica cada

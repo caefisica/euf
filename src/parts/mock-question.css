@@ -1,0 +1,31 @@
+/* The colours of the areas. */
+@import "./spectrum.css";
+
+.mock-strip {
+  display: flex;
+  gap: 1px;
+  height: var(--spectrum-height);
+  background: var(--surface);
+}
+
+.mock-strip > span {
+  position: relative;
+  flex: 1;
+  background: var(--border-strong);
+}
+
+.mock-strip > [data-lit] {
+  background: linear-gradient(to right in oklch, var(--area-from), var(--area-to));
+}
+
+.mock-strip > [data-current]::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.5rem;
+  translate: -50% 0;
+  background: var(--fg);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  content: "";
+}

@@ -2,6 +2,7 @@
 title: Expansión isotérmica de un gas de van der Waals, de 2b a 6b
 topics: [procesos]
 paper: true
+annulled: true
 ---
 # pt
 Um certo gás real tem inicialmente volume molar $v_0$ e temperatura $T$ (maior do que a temperatura crítica da transição líquido-gás). Ele pode ser tratado como um gás de van der Waals, cujas equações de estado para a pressão $p$ e para a energia interna molar $u$ são

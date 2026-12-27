@@ -3,7 +3,7 @@
 }
 
 /* The light stays in view, so a line is seen to go out. */
-.question > .spectrum {
+.question > :is(.spectrum, .mock-strip) {
   position: sticky;
   top: var(--header-height);
   z-index: var(--z-sticky);
@@ -159,7 +159,7 @@
     grid-template-columns: minmax(24rem, 5fr) 6fr;
   }
 
-  .question > .spectrum {
+  .question > :is(.spectrum, .mock-strip) {
     grid-column: 1 / -1;
   }
 

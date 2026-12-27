@@ -1,0 +1,119 @@
+// Sits a mock exam on the built site: `bun run build` comes first.
+import { chromium, type Browser, type Page } from "playwright";
+import { preview, type PreviewServer } from "vite";
+import { afterAll, beforeAll, expect, test } from "vitest";
+
+import type { MockRun } from "../src/practice/mock.ts";
+import type { Attempt } from "../src/practice/progress.ts";
+
+const HOUR = 60 * 60 * 1000;
+const PAPER = "2026-1";
+const ANNULLED = "2026-1/te1a";
+
+let server: PreviewServer;
+let browser: Browser;
+
+beforeAll(async () => {
+  server = await preview({ preview: { port: 0 }, logLevel: "silent" });
+  browser = await chromium.launch();
+});
+
+afterAll(async () => {
+  await browser.close();
+  await server.close();
+});
+
+/** Opens the mock, with a run already under way if one is given. */
+async function openMock(run?: MockRun): Promise<Page> {
+  const page = await browser.newPage({ baseURL: server.resolvedUrls!.local[0]! });
+  page.setDefaultTimeout(4000);
+  if (run) {
+    await page.goto("/");
+    await page.evaluate(
+      (runs) => localStorage.setItem("euf:mocks", runs),
+      JSON.stringify({ [PAPER]: run }),
+    );
+  }
+  await page.goto(`/simulacros/${PAPER}`);
+  return page;
+}
+
+const savedAttempts = (page: Page): Promise<Attempt[]> =>
+  page.evaluate(() => JSON.parse(localStorage.getItem("euf:attempts") ?? "[]"));
+
+const heading = (page: Page, number: number) =>
+  page.getByRole("heading", { name: `Pregunta ${number}`, exact: true });
+
+const handIn = async (page: Page) => {
+  await page.getByRole("button", { name: "Entregar" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Entregar" }).click();
+};
+
+test("an answer and the order of the options are still there after a reload", async () => {
+  const page = await openMock();
+  await page.getByRole("button", { name: "Empezar" }).click();
+  await heading(page, 1).waitFor({ state: "attached" });
+  await page.locator(".option").nth(2).click();
+  const options = await page.locator(".options").innerText();
+
+  await page.reload();
+  await heading(page, 1).waitFor({ state: "attached" });
+
+  expect(await page.locator(".options").innerText()).toBe(options);
+  expect(await page.locator(".option input").nth(2).isChecked()).toBe(true);
+  expect(await page.getByRole("button", { name: "Pista" }).count()).toBe(0);
+});
+
+test("the mark counts annulled questions, and practice learns every answer", async () => {
+  const page = await openMock({
+    startedAt: Date.now() - HOUR,
+    answers: { "2026-1/mc1a": 0, "2026-1/mc2a": 3 },
+    seconds: { "2026-1/mc1a": 120 },
+  });
+  await handIn(page);
+  await page.getByRole("heading", { name: /^2 de 40/ }).waitFor();
+
+  const attempts = await savedAttempts(page);
+  expect(attempts).toHaveLength(40);
+  expect(attempts.filter(({ right }) => right).map(({ question }) => question)).toEqual([
+    "2026-1/mc1a",
+  ]);
+  expect(attempts.find(({ question }) => question === "2026-1/mc1a")?.seconds).toBe(120);
+  expect(attempts.find(({ question }) => question === ANNULLED)?.right).toBe(false);
+});
+
+test("a run left open is handed in at its four hours, once", async () => {
+  const startedAt = Date.now() - 10 * HOUR;
+  const page = await openMock({ startedAt, answers: { "2026-1/mc1a": 0 }, seconds: {} });
+  await page.getByText("Terminaste en 4 h 00 min").waitFor();
+
+  await page.reload();
+  await page.getByText("Terminaste en 4 h 00 min").waitFor();
+
+  const attempts = await savedAttempts(page);
+  expect(attempts).toHaveLength(40);
+  expect(attempts[0]?.at).toBe(startedAt + 4 * HOUR);
+});
+
+test("a discarded run leaves nothing in the progress", async () => {
+  const page = await openMock({
+    startedAt: Date.now(),
+    answers: { "2026-1/mc1a": 0 },
+    seconds: {},
+  });
+  await page.getByRole("button", { name: "Descartar" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Descartar" }).click();
+  await page.getByRole("button", { name: "Empezar" }).waitFor();
+  expect(await savedAttempts(page)).toHaveLength(0);
+});
+
+test("the next question opens from its top", async () => {
+  const page = await openMock({ startedAt: Date.now(), answers: {}, seconds: {} });
+  await page.getByRole("link", { name: "Seguir" }).click();
+  await heading(page, 1).waitFor({ state: "attached" });
+  await page.mouse.wheel(0, 400);
+
+  await page.getByRole("link", { name: "Siguiente" }).click();
+  await heading(page, 2).waitFor({ state: "attached" });
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
