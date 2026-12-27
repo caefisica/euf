@@ -73,6 +73,19 @@ test("two devices end with the attempts of both, and a repeat changes nothing", 
   expect(all.attempts).toEqual([mine, other]);
 });
 
+test("a practice stored before hints and time were kept takes them from then on", async () => {
+  const code = randomCode();
+  const old = attempt("mc1a", 0);
+  await sync({ code, create: true, attempts: [old] });
+  const storage = await practiceStorage(code);
+  await storage.exec("ALTER TABLE attempts DROP COLUMN hints");
+  await storage.exec("ALTER TABLE attempts DROP COLUMN seconds");
+
+  const timed = { ...attempt("em1a", 1), hints: 0, seconds: 95 };
+  await sync({ code, attempts: [timed] });
+  expect((await sync({ code })).attempts).toEqual([old, timed]);
+});
+
 test("a long practice comes in pages, and what is sent meanwhile is not skipped", async () => {
   const code = randomCode();
   const attempts = batch(MAX_PAGE + 1);
@@ -147,8 +160,9 @@ test.each([
   ["a question that is not an id", { ...valid, attempts: [{ ...batch(1)[0], question: "Ana" }] }],
   ["an outcome that is not one", { ...valid, attempts: [{ ...batch(1)[0], right: "yes" }] }],
   ["a time that is not one", { ...valid, attempts: [{ ...batch(1)[0], at: 1.5 }] }],
+  ["hints that are not a count", { ...valid, attempts: [{ ...batch(1)[0], hints: -1 }] }],
   ["a batch that is too long", { ...valid, attempts: batch(MAX_BATCH + 1) }],
-  ["a body that is too long", { ...valid, padding: " ".repeat(64 * 1024) }],
+  ["a body that is too long", { ...valid, padding: " ".repeat(80 * 1024) }],
 ])("refuses %s", async (_, body) => {
   const response = await post(typeof body === "string" ? body : JSON.stringify(body));
   expect(response.status).toBe(400);
@@ -156,7 +170,13 @@ test.each([
 
 test("a full batch of the longest attempts fits in a body", async () => {
   const question = `${"a".repeat(16)}/${"b".repeat(8)}`;
-  const attempts = batch(MAX_BATCH).map(({ at }) => ({ question, right: false, at }));
+  const attempts = batch(MAX_BATCH).map(({ at }) => ({
+    question,
+    right: false,
+    at,
+    hints: 9,
+    seconds: 24 * 60 * 60,
+  }));
   await sync({ code: randomCode(), create: true, attempts });
 });
 

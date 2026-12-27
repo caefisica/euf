@@ -1,11 +1,18 @@
 // Decides which question comes next. Questions come in pairs, two versions of
-// one idea: a miss brings back the other version on a later day.
+// one idea. A pair comes back after a wait that depends on how its last try
+// went, and new pairs favour the topics that go worst.
 
-import { AREAS } from "../content/areas.ts";
-import type { AreaId, QuestionSummary } from "../content/types.ts";
-import { latestAttempts, type Attempt } from "./progress.ts";
+import type { QuestionSummary } from "../content/types.ts";
+import type { Attempt } from "./progress.ts";
 
-const RETEST_AFTER = 20 * 60 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
+
+/** A few hours short of whole days, so that an earlier start the next time still counts. */
+const WAIT = {
+  missed: 20 * HOUR,
+  helped: 3 * 24 * HOUR - 4 * HOUR,
+  alone: 21 * 24 * HOUR - 4 * HOUR,
+};
 
 export type Practice = {
   questions: QuestionSummary[];
@@ -16,70 +23,107 @@ export type Practice = {
   current?: string;
   /** Leaves out what needs pen and paper, for a phone on the bus. */
   withoutPaper: boolean;
+  /** Papers whose questions only come back, once they were answered elsewhere. */
+  reserved: ReadonlySet<string>;
 };
 
 type Pair = {
-  area: AreaId;
   versions: QuestionSummary[];
-  last: Attempt | undefined;
+  /** At either version, from old to new. */
+  tries: Attempt[];
 };
 
 export function pickNext(practice: Practice): QuestionSummary | undefined {
+  const { attempts, now, reserved } = practice;
   const pairs = pairUp(practice);
-  const others = pairs.filter((pair) => pair.versions.some((v) => v.id !== practice.current));
-  const next =
-    dueRetest(others, practice.now) ??
-    unseenInNextArea(others, practice) ??
-    longestUnpractised(others);
-  return next && versionToServe(next, practice.current);
+
+  const possible = pairs.filter((pair) => servable(pair, practice).length);
+  const seen = possible.filter(({ tries }) => tries.length);
+  const fresh = possible.filter(
+    ({ tries, versions }) => !tries.length && !reserved.has(versions[0]!.paper),
+  );
+
+  const review = mostOverdue(seen, now);
+  const unseen = pickUnseen(fresh, pairs);
+  // Reviews and new pairs take turns, so that misses never crowd out the rest.
+  const due = lastWasReview(pairs, attempts) ? (unseen ?? review) : (review ?? unseen);
+  const next = due ?? longestUnpractised(seen);
+
+  return next && versionToServe(next, practice);
 }
 
-function pairUp(practice: Practice): Pair[] {
-  const latest = latestAttempts(practice.attempts);
-  const pairs = new Map<string, Pair>();
+function pairUp({ questions, attempts }: Practice): Pair[] {
+  const pairOf = new Map<string, Pair>();
 
-  for (const question of practice.questions) {
-    if (practice.withoutPaper && question.needsPaper) continue;
-    const key = [question.id, question.sibling ?? question.id].toSorted()[0]!;
-    const pair = pairs.get(key) ?? { area: question.area, versions: [], last: undefined };
-    const attempt = latest.get(question.id);
+  for (const question of questions) {
+    const pair = pairOf.get(question.sibling ?? "") ?? { versions: [], tries: [] };
     pair.versions.push(question);
-    if (attempt && attempt.at > (pair.last?.at ?? 0)) pair.last = attempt;
-    pairs.set(key, pair);
+    pairOf.set(question.id, pair);
   }
+  for (const attempt of attempts) pairOf.get(attempt.question)?.tries.push(attempt);
 
-  return [...pairs.values()];
+  return [...new Set(pairOf.values())];
 }
 
-const byAge = (a: Pair, b: Pair) => (a.last?.at ?? 0) - (b.last?.at ?? 0);
+const servable = ({ versions }: Pair, { current, withoutPaper }: Practice) =>
+  versions.filter(({ id, needsPaper }) => id !== current && !(withoutPaper && needsPaper));
 
-const dueRetest = (pairs: Pair[], now: number) =>
-  pairs.toSorted(byAge).find(({ last }) => last && !last.right && now - last.at >= RETEST_AFTER);
-
-function unseenInNextArea(pairs: Pair[], practice: Practice): Pair | undefined {
-  const unseen = pairs.filter((pair) => !pair.last);
-  const practised = areaPractice(practice);
-  return unseen.toSorted((a, b) => practised[a.area] - practised[b.area])[0];
+/** The version that the reader did not see last, when there is a choice. */
+function versionToServe(pair: Pair, practice: Practice): QuestionSummary {
+  const versions = servable(pair, practice);
+  return versions.find(({ id }) => id !== pair.tries.at(-1)?.question) ?? versions[0]!;
 }
 
-const longestUnpractised = (pairs: Pair[]) => pairs.toSorted(byAge)[0];
+function lastWasReview(pairs: Pair[], attempts: readonly Attempt[]): boolean {
+  const last = attempts.at(-1);
+  return pairs.some(({ tries }) => tries.length > 1 && tries.at(-1) === last);
+}
+
+function resultOf({ right, hints }: Attempt): keyof typeof WAIT {
+  if (!right) return "missed";
+  return hints ? "helped" : "alone";
+}
+
+/** The pair that has let its wait pass the most times, or undefined when none is due. */
+function mostOverdue(seen: Pair[], now: number): Pair | undefined {
+  const waits = ({ tries }: Pair) => {
+    const last = tries.at(-1)!;
+    return (now - last.at) / WAIT[resultOf(last)];
+  };
+  const due = seen.filter((pair) => waits(pair) >= 1);
+  return due.toSorted((a, b) => waits(b) - waits(a))[0];
+}
+
+const longestUnpractised = (seen: Pair[]): Pair | undefined =>
+  seen.toSorted((a, b) => a.tries.at(-1)!.at - b.tries.at(-1)!.at)[0];
+
+const areaOf = ({ versions }: Pair) => versions[0]!.area;
+const mainTopicOf = ({ versions }: Pair) => versions[0]!.topics[0] ?? "";
+
+/** From the area that is furthest behind, a pair of its topic that is furthest behind. */
+function pickUnseen(fresh: Pair[], pairs: Pair[]): Pair | undefined {
+  const inArea = furthestBehind(fresh, pairs, areaOf);
+  return furthestBehind(inArea, pairs, mainTopicOf)[0];
+}
+
+/** The fresh pairs of the group with the fewest seen for how many it deserves. */
+function furthestBehind(fresh: Pair[], pairs: Pair[], groupOf: (pair: Pair) => string): Pair[] {
+  const progress = (group: string) => {
+    const tried = pairs.filter((pair) => pair.tries.length && groupOf(pair) === group);
+    return tried.length / share(tried);
+  };
+  const groups = [...new Set(fresh.map(groupOf))].map((id) => ({ id, progress: progress(id) }));
+  const behind = groups.toSorted((a, b) => a.progress - b.progress)[0];
+  return fresh.filter((pair) => groupOf(pair) === behind?.id);
+}
+
+const LOST = { missed: 1, helped: 0.5, alone: 0 };
 
 /**
- * How much each area has been practised. A right answer counts three times a
- * miss, so the areas take turns and a weak one comes up to three times as often.
+ * How many new pairs a group deserves, from 1 when all goes well to 3 when
+ * nothing does. Two imagined tries, one of them missed, steady the first few.
  */
-function areaPractice({ questions, attempts }: Practice): Record<AreaId, number> {
-  const areaOf = new Map(questions.map((question) => [question.id, question.area]));
-  const practised = Object.fromEntries(AREAS.map(({ id }) => [id, 0])) as Record<AreaId, number>;
-  for (const attempt of attempts) {
-    const area = areaOf.get(attempt.question);
-    if (area) practised[area] += attempt.right ? 3 : 1;
-  }
-  return practised;
-}
-
-/** The version the reader did not see last. */
-function versionToServe({ versions, last }: Pair, current: string | undefined): QuestionSummary {
-  const fresh = versions.find(({ id }) => id !== current && id !== last?.question);
-  return fresh ?? versions.find(({ id }) => id !== current)!;
+function share(tried: Pair[]): number {
+  const lost = tried.reduce((sum, { tries }) => sum + LOST[resultOf(tries.at(-1)!)], 0);
+  return 1 + (2 * (lost + 1)) / (tried.length + 2);
 }

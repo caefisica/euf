@@ -1,7 +1,7 @@
 import "./question.css";
 import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useParams, useSearchParams } from "@solidjs/router";
-import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
+import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 
 import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
@@ -13,6 +13,7 @@ import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
 import { nextHref, seriesNamed } from "../practice/links.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
+import { startStopwatch } from "../practice/stopwatch.ts";
 import { paths } from "../router.ts";
 import { attempts, recordAttempt } from "../store/attempts.ts";
 import { language, setLanguage } from "../store/preferences.ts";
@@ -50,10 +51,19 @@ function Practice(props: { question: QuestionSummary }) {
   const [hintsShown, setHintsShown] = createSignal(0);
   const [sheetOpen, setSheetOpen] = createSignal(false);
 
+  const stopwatch = startStopwatch();
+  onSettled(() => stopwatch.stop);
+
   const answer = () => {
     const right = chosen() === 0;
     setOutcome(right ? "right" : "wrong");
-    recordAttempt({ question: props.question.id, right, at: Date.now() });
+    recordAttempt({
+      question: props.question.id,
+      right,
+      at: Date.now(),
+      hints: hintsShown(),
+      seconds: stopwatch.seconds(),
+    });
   };
 
   return (

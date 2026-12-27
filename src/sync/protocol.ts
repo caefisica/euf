@@ -61,21 +61,25 @@ export function parseAnswer(value: unknown): SyncAnswer | undefined {
 
 export function isAttempt(value: unknown): value is Attempt {
   if (!isRecord(value)) return false;
-  const { question, right, at } = value;
+  const { question, right, at, hints, seconds } = value;
   return (
     typeof question === "string" &&
     QUESTION.test(question) &&
     typeof right === "boolean" &&
     isCount(at) &&
-    at < YEAR_2100
+    at < YEAR_2100 &&
+    (hints === undefined || isCount(hints)) &&
+    (seconds === undefined || isCount(seconds))
   );
 }
 
 /** The attempt without any other field that came with it. */
-export const plainAttempt = ({ question, right, at }: Attempt): Attempt => ({
+export const plainAttempt = ({ question, right, at, hints, seconds }: Attempt): Attempt => ({
   question,
   right,
   at,
+  ...(hints !== undefined && { hints }),
+  ...(seconds !== undefined && { seconds }),
 });
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
