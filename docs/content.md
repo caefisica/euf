@@ -1,0 +1,97 @@
+# Add questions and theory
+
+The build rejects an incomplete file and says what is missing.
+
+Docs, code and commit messages are in English. What the site shows is in
+Spanish, and each question is also in its original Portuguese.
+
+## A question
+
+Each paper is a folder in `content/pruebas/`. Its `paper.json` lists the
+questions in printed order, and each question is a Markdown file:
+
+```md
+---
+title: Soga levantada con velocidad constante
+topics: [muchas-particulas, newton]
+paper: false
+---
+
+# pt
+
+The original question, with formulas between $ and figures from `figures/`.
+
+- [x] The official answer, always first
+- [ ] The other four
+
+# es
+
+The translation. Leave out the options when they are only formulas.
+
+# pistas
+
+1. From the most general hint to the most specific.
+
+# solución
+
+The steps to the official answer.
+```
+
+- `topics` uses the identifiers in `src/content/areas.ts`.
+- `paper` says whether the question needs pencil and paper. Questions that do
+  not need it appear in the paper-free mode.
+- `annulled: true` marks a question that the exam annulled. It counts as correct
+  in a mock exam.
+- The site shuffles the options, so a solution never refers to one by its
+  letter.
+- A solution shows the whole path. It names the principle and says why it
+  applies, defines each symbol, writes every line of algebra and justifies each
+  approximation. It never puts "al resolver" or "se obtiene" in place of the
+  work. It can quote a formula from the exam's formula sheet by name.
+- `calculations/<paper>.py` recalculates the results in the solutions. Run
+  `bun run calculate` when you write or change one, or
+  `bun run calculate 2022-1` for a single paper.
+- On a phone, a formula on its own line breaks before the second `=`, before
+  `\Rightarrow` and between the formulas of a list. A long sum breaks wherever
+  it has `\allowbreak`.
+- `mc1a` and `mc1b` are two versions of the same idea. After a wrong answer, the
+  other version comes up the next day. After a right answer with hints, it comes
+  up in three days, and after a right answer without help, in three weeks.
+- Practice never gives new questions from the papers in `src/practice/mocks.ts`,
+  which are kept for mock exams.
+- A `plot` block draws a graph from its points. `build/plot.ts` describes its
+  fields.
+
+## The theory of a topic
+
+Each topic in `src/content/areas.ts` has a sheet in `content/teoria/`, named
+after the topic's identifier:
+
+```md
+---
+notes:
+  Leyes de Kepler: mecánica-analítica/7-fuerzas-centrales
+---
+
+## Ideas
+
+## Fórmulas
+
+## Cómo atacar un problema
+
+## Cuidado
+```
+
+- `notes` links to the [@caefisica](https://web.caefisica.workers.dev/apuntes/)
+  notes. Each entry has a title and the part of the address after `/apuntes/`.
+  If there are none, write `notes: {}`.
+- The sheet is read beside the question and also on a phone. Put a long formula
+  on its own line, and split it over several lines if needed.
+
+## The formula sheet
+
+`content/formulario.md` is the official 2017-2 sheet, with its misprints
+corrected and listed at the top. Do not add formulas to it, so that people
+practise with what they will have in the exam. Each `##` is a section that opens
+on its own. An area's section has the exact name of the area, because a question
+opens that section first.

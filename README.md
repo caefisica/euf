@@ -1,16 +1,17 @@
 # euf
 
-Preguntas del EUF, el examen unificado de ingreso a los posgrados en física de
-Brasil, para practicar en la computadora, la tablet o el celular. Cada pregunta
-trae pistas, una solución paso a paso en español y la teoría de su tema.
+Practise past questions from the EUF, the entrance exam that physics graduate
+programmes in Brazil share, on a computer, tablet or phone. Each question comes
+with hints, a step-by-step solution and the theory behind it. The questions are
+in Portuguese and Spanish, and the rest of the site is in Spanish.
 
-El sitio está en <https://euf.caefisica.workers.dev>. Funciona sin conexión
-después de la primera visita. Tu progreso y tus hojas se guardan en tu
-dispositivo. Si entras a una cuenta, el progreso pasa a los demás.
+The site is at <https://euf.caefisica.workers.dev>. It works offline after the
+first visit. Your progress and your working sheets stay on your device. If you
+sign in, your progress follows you to your other devices.
 
-## Correrlo
+## Run it
 
-[mise](https://mise.jdx.dev) instala las herramientas:
+[mise](https://mise.jdx.dev) installs the tools:
 
 ```sh
 mise install
@@ -18,13 +19,12 @@ bun install
 bun run dev
 ```
 
-## Colaborar
+## Contribute
 
-- [Agregar preguntas y teoría](docs/contenido.md)
-- [Revisar un cambio](docs/desarrollo.md)
+- [Add questions and theory](docs/content.md)
+- [Check a change](docs/development.md)
 
-## Licencia
+## Licence
 
-El código, las traducciones, las soluciones y la teoría usan la licencia Apache
-2.0. Los enunciados son de los autores del examen. Los detalles están en
-[NOTICE](NOTICE).
+The code, translations, solutions and theory are under the Apache 2.0 licence.
+The questions belong to the exam's authors. See [NOTICE](NOTICE).
