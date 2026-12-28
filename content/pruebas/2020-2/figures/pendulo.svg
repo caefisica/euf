@@ -1,0 +1,8 @@
+<svg viewBox="0 0 280 215" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M35 32H190"/><circle cx="26" cy="32" r="9"/><circle cx="190" cy="32" r="4" fill="currentColor"/>
+  <path d="M190 36V177" stroke-width="1" stroke-dasharray="2 3"/><path d="M26 43A164 164 0 0 0 179 186" stroke-dasharray="7 4" marker-end="url(#flecha)"/>
+  <circle cx="190" cy="187" r="9" stroke-dasharray="3 2"/><rect x="200" y="172" width="34" height="24"/>
+  <path d="M12 196H270"/><path d="M12 206L22 196M19 206L29 196M26 206L36 196M33 206L43 196M40 206L50 196M47 206L57 196M54 206L64 196M61 206L71 196M68 206L78 196M75 206L85 196M82 206L92 196M89 206L99 196M96 206L106 196M103 206L113 196M110 206L120 196M117 206L127 196M124 206L134 196M131 206L141 196M138 206L148 196M145 206L155 196M152 206L162 196M159 206L169 196M166 206L176 196M173 206L183 196M180 206L190 196M187 206L197 196M194 206L204 196M201 206L211 196M208 206L218 196M215 206L225 196M222 206L232 196M229 206L239 196M236 206L246 196M243 206L253 196M250 206L260 196M257 206L267 196" stroke-width="1"/>
+  <text x="26" y="17" text-anchor="middle">*m*</text><text x="110" y="25" text-anchor="middle">*L*</text><text x="217" y="165" text-anchor="middle">2*m*</text>
+</svg>
