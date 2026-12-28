@@ -1,0 +1,20 @@
+/* The tools stand on the same line as the place of the question, and the paper
+   runs to the edges. */
+.sheet {
+  border: 0;
+  border-radius: 0;
+}
+
+.sheet [data-slot="ink-bar"] {
+  --radius-inner: var(--radius-md);
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0 var(--space-4);
+  border: 0;
+}
+
+@media (max-width: 39.99rem) {
+  .sheet [data-slot="ink-bar"] {
+    padding-inline: var(--space-2);
+  }
+}

@@ -5,6 +5,13 @@
   min-width: 0;
 }
 
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
 .links {
   margin: 0;
   padding-inline-start: var(--space-6);

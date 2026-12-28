@@ -1,4 +1,6 @@
+/* A page that takes the whole screen sets `--header-display`. */
 .header {
+  display: var(--header-display, flex);
   border-bottom: 0;
 }
 

@@ -9,7 +9,7 @@ import styles from "./spectrum.module.css";
 type SpectrumProps = {
   area: AreaId;
   questions: QuestionSummary[];
-  /** The question on screen, pointed at from below. */
+  /** The question on screen, whose line reaches out of the light. */
   current?: string;
   class?: string;
 };
@@ -46,7 +46,10 @@ export function Spectrum(props: SpectrumProps) {
         {(line) => (
           <span
             class={styles.pointer}
-            style={{ left: `${((line().x + line().width / 2) / SPAN) * 100}%` }}
+            style={{
+              left: `${((line().x + line().width / 2) / SPAN) * 100}%`,
+              width: `${(line().width / SPAN) * 100}%`,
+            }}
           />
         )}
       </Show>

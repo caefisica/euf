@@ -17,7 +17,6 @@ import { Options } from "./options.tsx";
 import { QuestionDesk } from "./question-desk.tsx";
 import { QuestionHelp } from "./question-help.tsx";
 import { QuestionPlace } from "./question-place.tsx";
-import { ReadingLinks } from "./reading-links.tsx";
 import { ReportLink } from "./report-link.tsx";
 import { VideoLinks } from "./video-links.tsx";
 
@@ -54,11 +53,26 @@ export function MockQuestion(props: MockQuestionProps) {
   return (
     <QuestionDesk
       light={<MockStrip questions={props.questions} run={props.run} current={props.question} />}
+      place={
+        <QuestionPlace
+          name={`${number()} de ${props.questions.length}`}
+          href={mockHref(paper)}
+          detail={finished() ? verdict(props.question, props.run) : props.timeLeft}
+        />
+      }
       sheet={sitting}
+      links={
+        <>
+          <FormulasDrawer area={props.question.area} />
+          <Show when={!finished()}>
+            <MockMark question={props.question} run={props.run} />
+          </Show>
+        </>
+      }
       start={
         <Show when={previous()}>
           {(question) => (
-            <LinkButton variant="ghost" size="lg" href={hrefOf(question())}>
+            <LinkButton variant="ghost" href={hrefOf(question())}>
               Anterior
             </LinkButton>
           )}
@@ -86,11 +100,6 @@ export function MockQuestion(props: MockQuestionProps) {
       }
     >
       <title>{`Simulacro ${paper}: EUF`}</title>
-      <QuestionPlace
-        name={`${number()} de ${props.questions.length}`}
-        href={mockHref(paper)}
-        detail={finished() ? verdict(props.question, props.run) : props.timeLeft}
-      />
       <h1 class="visually-hidden">Pregunta {number()}</h1>
       <Content size="large" html={text().statement} />
       <Options
@@ -107,12 +116,6 @@ export function MockQuestion(props: MockQuestionProps) {
           <ReportLink question={props.question} />
         </QuestionHelp>
       </Show>
-      <ReadingLinks>
-        <FormulasDrawer area={props.question.area} />
-        <Show when={!finished()}>
-          <MockMark question={props.question} run={props.run} />
-        </Show>
-      </ReadingLinks>
     </QuestionDesk>
   );
 }

@@ -29,14 +29,14 @@
   }
 }
 
+/* The line of the question on screen goes on below the light. */
 .pointer {
   position: absolute;
   top: 100%;
-  width: 0.75rem;
-  height: 0.5rem;
+  min-width: 0.25rem;
+  height: 0.625rem;
   translate: -50% 0;
   background: var(--fg);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .row {

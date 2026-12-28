@@ -4,8 +4,8 @@ import styles from "./section.module.css";
 
 type SectionProps = {
   title: string;
-  /** Small is for a section beside a text with headings of its own. */
-  size?: "small";
+  /** Small is for a section beside a text with headings of its own, medium for one around it. */
+  size?: "small" | "medium";
   class?: string;
   children: JSX.Element;
 };

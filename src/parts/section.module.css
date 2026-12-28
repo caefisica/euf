@@ -5,6 +5,10 @@
   min-width: 0;
 }
 
+.section[data-size="medium"] > .title {
+  font-size: var(--text-xl);
+}
+
 .section[data-size="small"] > .title {
   font-size: var(--text-lg);
 }

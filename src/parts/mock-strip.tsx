@@ -8,33 +8,44 @@ import styles from "./mock-strip.module.css";
 type MockStripProps = {
   questions: QuestionSummary[];
   run: MockRun;
-  /** The question on screen, pointed at from below. */
+  /** The question on screen, whose line reaches out of the light. */
   current: QuestionSummary;
 };
 
 /**
- * The forty questions as one spectrum. Each lights up when it is answered, and a
- * mouse or a pen opens it. The index has the same links for the keyboard, for
+ * The forty questions as one spectrum, with a dark line for each. An answer
+ * clears its line, and a mark to come back leaves half of it. A mouse or a pen
+ * opens a question here. The index has the same links for the keyboard, for
  * screen readers and for fingers, which are wider than a question here.
  */
 export function MockStrip(props: MockStripProps) {
+  const areas = () => [...new Set(props.questions.map((question) => question.area))];
   const lit = (question: QuestionSummary) =>
     props.run.finishedAt ? earnsMark(question, props.run) : isAnswered(question, props.run);
+  const numberOf = (question: QuestionSummary) => props.questions.indexOf(question) + 1;
   return (
     <div class={styles.strip} aria-hidden="true">
-      <For each={props.questions}>
-        {(question, place) => (
-          <a
-            class={styles.question}
-            href={mockHref(question.paper, place() + 1)}
-            title={`Pregunta ${place() + 1}`}
-            tabindex="-1"
-            data-area={question.area}
-            data-lit={lit(question) ? "" : undefined}
-            data-marked={isMarked(question, props.run) ? "" : undefined}
-            data-current={question.id === props.current.id ? "" : undefined}
-          />
-        )}
+      <For each={areas()}>
+        {(area) => {
+          const questions = () => props.questions.filter((question) => question.area === area);
+          return (
+            <div class={styles.area} data-area={area} style={{ "flex-grow": questions().length }}>
+              <For each={questions()}>
+                {(question) => (
+                  <a
+                    class={styles.question}
+                    href={mockHref(question.paper, numberOf(question))}
+                    title={`Pregunta ${numberOf(question)}`}
+                    tabindex="-1"
+                    data-lit={lit(question) ? "" : undefined}
+                    data-marked={isMarked(question, props.run) ? "" : undefined}
+                    data-current={question.id === props.current.id ? "" : undefined}
+                  />
+                )}
+              </For>
+            </div>
+          );
+        }}
       </For>
     </div>
   );

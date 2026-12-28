@@ -1,17 +1,17 @@
 import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useParams, useSearchParams } from "@solidjs/router";
-import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
+import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 
 import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { Content } from "../parts/content.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
+import { Hints } from "../parts/hints.tsx";
 import { Options } from "../parts/options.tsx";
 import { QuestionDesk } from "../parts/question-desk.tsx";
 import { QuestionHelp } from "../parts/question-help.tsx";
 import { QuestionPlace } from "../parts/question-place.tsx";
-import { ReadingLinks } from "../parts/reading-links.tsx";
 import { ReportLink } from "../parts/report-link.tsx";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
@@ -44,6 +44,7 @@ function Practice(props: { question: QuestionSummary }) {
   const [chosen, setChosen] = createSignal<number>();
   const [outcome, setOutcome] = createSignal<"right" | "wrong">();
   const [hintsShown, setHintsShown] = createSignal(0);
+  const [solution, setSolution] = createSignal<HTMLElement>();
 
   const stopwatch = startStopwatch();
   onSettled(() => stopwatch.stop);
@@ -70,18 +71,40 @@ function Practice(props: { question: QuestionSummary }) {
           current={props.question.id}
         />
       }
+      place={
+        <QuestionPlace
+          name={areaById(props.question.area)!.name}
+          href={paths.areas(props.question.area)}
+          detail={`${props.question.paper} · ${props.question.number}`}
+          detailHref={paths.pruebas(props.question.paper)}
+        />
+      }
       sheet={props.question.id}
       outcome={outcome()}
       onSubmit={answer}
+      links={
+        <>
+          <TheoryDrawer topics={props.question.topics.map((topic) => topicById(topic)!)} />
+          <FormulasDrawer area={props.question.area} />
+        </>
+      }
       start={
-        <Show when={hintsShown() < body().hints.length}>
-          <Button
-            type="button"
-            size="lg"
-            variant="ghost"
-            onClick={() => setHintsShown((shown) => shown + 1)}
-          >
-            {hintsShown() ? "Otra pista" : "Pista"}
+        <Show
+          when={outcome()}
+          fallback={
+            <Show when={hintsShown() < body().hints.length}>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setHintsShown((shown) => shown + 1)}
+              >
+                {hintsShown() ? "Otra pista" : "Pista"}
+              </Button>
+            </Show>
+          }
+        >
+          <Button type="button" variant="ghost" onClick={() => solution()?.scrollIntoView()}>
+            Solución
           </Button>
         </Show>
       }
@@ -92,12 +115,6 @@ function Practice(props: { question: QuestionSummary }) {
       }
     >
       <title>{`${props.question.title}: EUF`}</title>
-      <QuestionPlace
-        name={areaById(props.question.area)!.name}
-        href={paths.areas(props.question.area)}
-        detail={`${props.question.paper} · ${props.question.number}`}
-        detailHref={paths.pruebas(props.question.paper)}
-      />
       <h1 class="visually-hidden">{props.question.title}</h1>
       <Content size="large" html={text().statement} />
       <Options
@@ -109,23 +126,15 @@ function Practice(props: { question: QuestionSummary }) {
       />
 
       <Show when={hintsShown() > 0}>
-        <QuestionHelp title="Pistas" live>
-          <For each={body().hints.slice(0, hintsShown())}>{(hint) => <Content html={hint} />}</For>
-        </QuestionHelp>
+        <Hints hints={body().hints.slice(0, hintsShown())} />
       </Show>
       <Show when={outcome()}>
-        <QuestionHelp title="Solución">
+        <QuestionHelp ref={setSolution} title="Solución">
           <Content html={body().solution} />
           <VideoLinks videos={body().videos} />
           <ReportLink question={props.question} />
         </QuestionHelp>
       </Show>
-      <ReadingLinks label="Teoría">
-        <For each={props.question.topics}>
-          {(topic) => <TheoryDrawer topic={topicById(topic)!} />}
-        </For>
-        <FormulasDrawer area={props.question.area} />
-      </ReadingLinks>
     </QuestionDesk>
   );
 }

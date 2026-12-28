@@ -1,7 +1,7 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
 import { Drawer, DrawerClose } from "@risinghq/ui/solid/overlay";
 import type { JSX } from "@solidjs/web";
-import { type ComponentProps, Loading } from "solid-js";
+import { type ComponentProps, Loading, Show } from "solid-js";
 
 import styles from "./side-drawer.module.css";
 
@@ -9,8 +9,8 @@ type SideDrawerProps = {
   /** The label of the button that opens it. */
   trigger: string;
   title: string;
-  /** The page that shows the same text by itself. */
-  href: ComponentProps<typeof LinkButton>["href"];
+  /** The page that shows the same text by itself, if there is one. */
+  href?: ComponentProps<typeof LinkButton>["href"];
   children: JSX.Element;
 };
 
@@ -25,9 +25,13 @@ export function SideDrawer(props: SideDrawerProps) {
       title={props.title}
       actions={
         <>
-          <LinkButton variant="ghost" href={props.href}>
-            Abrir en su página
-          </LinkButton>
+          <Show when={props.href}>
+            {(href) => (
+              <LinkButton variant="ghost" href={href()}>
+                Abrir en su página
+              </LinkButton>
+            )}
+          </Show>
           <DrawerClose>Cerrar</DrawerClose>
         </>
       }
