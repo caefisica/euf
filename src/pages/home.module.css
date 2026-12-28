@@ -1,0 +1,26 @@
+/* The light runs from edge to edge, so the page does too. */
+:root:has(.home) {
+  --page-width: 100vw;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-block-end: var(--space-16);
+}
+
+/* The first screen is the headline and, from there to its foot, the light. */
+.start {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--header-height));
+}
+
+.lead {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.areas {
+  flex: 1;
+}

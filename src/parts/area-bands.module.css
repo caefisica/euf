@@ -1,0 +1,64 @@
+.bands {
+  display: flex;
+  flex-direction: column;
+}
+
+.band {
+  --spectrum-height: auto;
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(2rem, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.light {
+  grid-column: 1 / -1;
+}
+
+.name {
+  padding: var(--space-2) 0 var(--space-3) var(--page-margin);
+  font-weight: var(--weight-medium);
+}
+
+.band:hover .name {
+  text-decoration: underline;
+}
+
+.count {
+  padding: var(--space-2) var(--page-margin) var(--space-3) 0;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* One unbroken spectrum, from edge to edge. */
+@media (min-width: 60rem) {
+  .bands {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: 16rem;
+  }
+
+  /* The areas share their rows, so a name on two lines keeps the light level. */
+  .band {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .name {
+    padding: var(--space-4) var(--space-3) 0 var(--space-4);
+  }
+
+  .count {
+    padding: 0 0 var(--space-5) var(--space-4);
+  }
+
+  .band:first-child > :is(.name, .count) {
+    padding-inline-start: var(--page-margin);
+  }
+}

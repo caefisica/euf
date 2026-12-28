@@ -1,0 +1,26 @@
+/* The ui library takes no class for the panel, so it is found by what it holds.
+   It fills a phone. Anywhere wider, half the screen stays with the question. */
+[data-slot="drawer-content"]:has(.scroll) {
+  width: 100vw;
+  max-width: none;
+  padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom));
+  font-size: inherit;
+}
+
+/* Larger than the titles inside. */
+[data-slot="drawer-content"]:has(.scroll) [data-slot="drawer-title"] {
+  font-size: var(--text-xl);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (min-width: 40rem) {
+  [data-slot="drawer-content"]:has(.scroll) {
+    width: min(36rem, 50vw);
+  }
+}

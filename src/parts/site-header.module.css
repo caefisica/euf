@@ -1,0 +1,22 @@
+.header {
+  border-bottom: 0;
+}
+
+.logo {
+  font-size: var(--text-lg);
+  font-stretch: 112%;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  color: var(--fg);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

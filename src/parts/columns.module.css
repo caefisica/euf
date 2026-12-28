@@ -1,0 +1,11 @@
+.columns {
+  display: grid;
+  gap: var(--space-10) var(--space-16);
+}
+
+@media (min-width: 60rem) {
+  .columns {
+    grid-template-columns: minmax(0, var(--_first)) minmax(0, 1fr);
+    align-items: start;
+  }
+}

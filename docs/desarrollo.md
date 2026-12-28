@@ -7,6 +7,15 @@ antes `bunx playwright install chromium-headless-shell`.
 tema claro y oscuro. Con `!` al final de la ruta, la captura muestra la pregunta
 ya respondida.
 
+## Estilos
+
+Cada componente de `src/parts/` tiene sus estilos al lado, en
+`<componente>.module.css`, y ningún otro archivo los importa. Desde afuera solo
+se le pasa un `class` para ubicarlo o una propiedad que él lee, como
+`--spectrum-height`. Una página junta componentes y no tiene más estilos que los
+de su propia distribución. `src/theme.css` y `src/areas.css` guardan los colores
+y tamaños que todos comparten.
+
 ## Cuentas
 
 Una cuenta es un correo que Google o GitHub ya verificó. Quien usa el mismo

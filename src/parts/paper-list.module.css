@@ -1,0 +1,39 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  --spectrum-height: 2rem;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: center;
+  min-height: 3rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.name {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-medium);
+}
+
+.row:hover .name {
+  text-decoration: underline;
+}
+
+.count {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Beside a spectrum the counts share a width, so the spectra end together. */
+.spectrum + .count {
+  min-width: 4.5rem;
+  text-align: end;
+}

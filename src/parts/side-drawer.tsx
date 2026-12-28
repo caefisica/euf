@@ -1,8 +1,9 @@
-import "./side-drawer.css";
 import { LinkButton } from "@risinghq/ui/solid/button";
 import { Drawer, DrawerClose } from "@risinghq/ui/solid/overlay";
 import type { JSX } from "@solidjs/web";
 import { type ComponentProps, Loading } from "solid-js";
+
+import styles from "./side-drawer.module.css";
 
 type SideDrawerProps = {
   /** The label of the button that opens it. */
@@ -31,7 +32,7 @@ export function SideDrawer(props: SideDrawerProps) {
         </>
       }
     >
-      <div class="side-drawer-scroll">
+      <div class={styles.scroll}>
         <Loading>{props.children}</Loading>
       </div>
     </Drawer>

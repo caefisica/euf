@@ -16,6 +16,10 @@ export const seriesNamed = (name: unknown) => SERIES.find((series) => series ===
 export const questionHref = (question: QuestionSummary) =>
   String(paths.pruebas(question.paper, question.code));
 
+/** A question of the mock by its place in it, from 1, or its index without one. */
+export const mockHref = (paper: string, number?: number) =>
+  `${paths.simulacros(paper)}${number ? `?pregunta=${number}` : ""}`;
+
 /** Where a series goes on from here. */
 export function practiceHref(series: Series, current?: string): string | undefined {
   const next = pickNext({

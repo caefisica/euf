@@ -1,0 +1,87 @@
+import { For } from "solid-js";
+
+import type { QuestionSummary } from "../content/types.ts";
+import { mockHref } from "../practice/links.ts";
+import {
+  byArea,
+  earnsMark,
+  formatMinutes,
+  isAnswered,
+  markOf,
+  secondsOn,
+  type AreaPart,
+  type MockRun,
+} from "../practice/mock.ts";
+import styles from "./mock-index.module.css";
+
+type MockIndexProps = { questions: QuestionSummary[]; run: MockRun };
+
+/** Every question of a mock by its number, under its area. */
+export function MockIndex(props: MockIndexProps & { class?: string }) {
+  return (
+    <div class={[styles.index, props.class]}>
+      <For each={byArea(props.questions)}>
+        {(part) => <AreaIndex part={part} questions={props.questions} run={props.run} />}
+      </For>
+    </div>
+  );
+}
+
+function AreaIndex(props: MockIndexProps & { part: AreaPart }) {
+  const summary = () => {
+    const { questions } = props.part;
+    const time = formatMinutes(secondsOn(questions, props.run) * 1000);
+    const count = props.run.finishedAt
+      ? markOf(questions, props.run)
+      : questions.filter((question) => isAnswered(question, props.run)).length;
+    return `${count} de ${questions.length} · ${time}`;
+  };
+  return (
+    <section class={styles.area} data-area={props.part.area.id}>
+      <h2 class={styles.name}>{props.part.area.name}</h2>
+      <p class={styles.summary}>{summary()}</p>
+      <ul class={styles.cells}>
+        <For each={props.part.questions}>
+          {(question) => (
+            <li>
+              <Cell
+                question={question}
+                number={props.questions.indexOf(question) + 1}
+                run={props.run}
+              />
+            </li>
+          )}
+        </For>
+      </ul>
+    </section>
+  );
+}
+
+type CellState = "blank" | "answered" | "right" | "wrong";
+
+const CELL_LABEL: Record<CellState, string> = {
+  blank: "en blanco",
+  answered: "respondida",
+  right: "correcta",
+  wrong: "incorrecta",
+};
+
+function cellState(question: QuestionSummary, run: MockRun): CellState {
+  if (run.finishedAt && earnsMark(question, run)) return "right";
+  if (!isAnswered(question, run)) return "blank";
+  return run.finishedAt ? "wrong" : "answered";
+}
+
+function Cell(props: { question: QuestionSummary; number: number; run: MockRun }) {
+  const state = () => cellState(props.question, props.run);
+  return (
+    <a
+      class={styles.cell}
+      data-state={state()}
+      href={mockHref(props.question.paper, props.number)}
+      aria-label={`Pregunta ${props.number}, ${CELL_LABEL[state()]}`}
+    >
+      {props.number}
+    </a>
+  );
+}

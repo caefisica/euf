@@ -1,0 +1,110 @@
+/* The build writes the HTML inside, so its elements are styled from here. */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  font-family: var(--font-text);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.content[data-size="large"] {
+  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  line-height: 1.45;
+}
+
+.content :is(h2, h3) {
+  margin-block-start: var(--space-4);
+  font-family: var(--font-display);
+}
+
+.content h2 {
+  font-size: var(--text-lg);
+}
+
+.content h2:first-child {
+  margin-block-start: 0;
+}
+
+.content h3 {
+  font-size: var(--text-base);
+}
+
+.content :is(ol, ul) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-inline-start: var(--space-6);
+}
+
+.content ol[type="I"] {
+  padding-inline-start: var(--space-8);
+}
+
+/* Whoever places a table can set `--table-edge`, the space at its sides, and
+   `--table-first-align`, how its first column lines up. */
+.content table {
+  width: max-content;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.content :is(th, td) {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.content :is(th, td):first-child {
+  padding-inline-start: var(--table-edge, var(--space-3));
+}
+
+.content :is(th, td):last-child {
+  padding-inline-end: var(--table-edge, var(--space-3));
+}
+
+.content td:first-child {
+  text-align: var(--table-first-align, center);
+}
+
+.content math {
+  font-family: var(--font-math);
+}
+
+.content :global(.tied) {
+  white-space: nowrap;
+}
+
+.content :global(.formula) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.content :global(.formula) math {
+  margin-block: var(--space-1);
+}
+
+.content :global(.figure) {
+  display: block;
+}
+
+.content :global(.figure) svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.content :global(.figure) text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font-math);
+  font-size: 17px;
+}
+
+.content :global(.figure) :global(.curve) {
+  stroke-width: 3;
+}

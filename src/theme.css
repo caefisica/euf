@@ -5,6 +5,7 @@
 @import "@fontsource-variable/stix-two-text";
 @import "@fontsource-variable/stix-two-text/wght-italic.css";
 @import "@fontsource/stix-two-math";
+@import "./areas.css";
 
 /* Black on white, or white on black. Colour comes only from the spectrum and
    from the verdict on an answer. */
@@ -38,27 +39,4 @@ h2 {
 h1 {
   line-height: 0.98;
   text-wrap: balance;
-}
-
-.site-header {
-  border-bottom: 0;
-}
-
-.site-logo {
-  font-size: var(--text-lg);
-  font-stretch: 112%;
-}
-
-.site-link {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding-inline: var(--space-3);
-  color: var(--fg);
-  font-weight: var(--weight-medium);
-  text-decoration: none;
-}
-
-.site-link:hover {
-  text-decoration: underline;
 }

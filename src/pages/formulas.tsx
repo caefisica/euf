@@ -1,22 +1,21 @@
-import "./listing.css";
-import "./formulas.css";
 import { createMemo } from "solid-js";
 
+import { Columns } from "../parts/columns.tsx";
 import { Content } from "../parts/content.tsx";
 import { FormulaSections, loadFormulas } from "../parts/formulas.tsx";
+import { Lead } from "../parts/lead.tsx";
+import { PageLayout } from "../parts/page-layout.tsx";
 
+/** What the sheet is stays beside it. */
 export default function FormulasPage() {
   const sheet = createMemo(() => loadFormulas());
   return (
-    <div class="listing formulas-page">
-      <title>Formulario: EUF</title>
-      <header class="page">
-        <h1>Formulario</h1>
-      </header>
-      <div class="page formulas-columns">
+    <PageLayout title="Formulario">
+      <Lead title="Formulario" />
+      <Columns class="page" first="22rem">
         <Content html={sheet().about} />
         <FormulaSections sheet={sheet()} open={[]} />
-      </div>
-    </div>
+      </Columns>
+    </PageLayout>
   );
 }

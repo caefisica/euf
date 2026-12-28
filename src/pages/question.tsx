@@ -1,4 +1,3 @@
-import "./question.css";
 import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useParams, useSearchParams } from "@solidjs/router";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
@@ -8,10 +7,12 @@ import { loadBody, paperById, questionById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { Content } from "../parts/content.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
-import { LanguageToggle } from "../parts/language-toggle.tsx";
 import { Options } from "../parts/options.tsx";
+import { QuestionDesk } from "../parts/question-desk.tsx";
+import { QuestionHelp } from "../parts/question-help.tsx";
+import { QuestionPlace } from "../parts/question-place.tsx";
+import { ReadingLinks } from "../parts/reading-links.tsx";
 import { ReportLink } from "../parts/report-link.tsx";
-import { Sheet, SheetToggle } from "../parts/sheet.tsx";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
 import { nextHref, seriesNamed } from "../practice/links.ts";
@@ -27,20 +28,10 @@ export default function QuestionPage() {
   const question = createMemo(() => questionById(`${params.paper}/${params.code}`));
   return (
     <Show when={question()} keyed fallback={<NotFound />}>
-      {(shown) => (
-        <div class="question">
-          <title>{`${shown.title}: EUF`}</title>
-          <Spectrum area={shown.area} questions={neighbours(shown)} current={shown.id} />
-          <Practice question={shown} />
-        </div>
-      )}
+      {(shown) => <Practice question={shown} />}
     </Show>
   );
 }
-
-/** The questions of the same area in the same paper. */
-const neighbours = ({ paper, area }: QuestionSummary) =>
-  paperById(paper)!.questions.filter((question) => question.area === area);
 
 /** One question from its statement to its solution. Each visit is a new try. */
 function Practice(props: { question: QuestionSummary }) {
@@ -52,12 +43,12 @@ function Practice(props: { question: QuestionSummary }) {
   const [chosen, setChosen] = createSignal<number>();
   const [outcome, setOutcome] = createSignal<"right" | "wrong">();
   const [hintsShown, setHintsShown] = createSignal(0);
-  const [sheetOpen, setSheetOpen] = createSignal(false);
 
   const stopwatch = startStopwatch();
   onSettled(() => stopwatch.stop);
 
   const answer = () => {
+    if (outcome()) return;
     const right = chosen() === 0;
     setOutcome(right ? "right" : "wrong");
     recordAttempt({
@@ -70,114 +61,86 @@ function Practice(props: { question: QuestionSummary }) {
   };
 
   return (
-    <>
-      <form
-        class="question-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (!outcome()) answer();
-        }}
-      >
-        <Place question={props.question} />
-        <h1 class="visually-hidden">{props.question.title}</h1>
-        <div class="question-statement">
-          <Content html={text().statement} />
-        </div>
-        <Options
-          options={text().options}
-          order={order}
-          chosen={chosen()}
-          onChoose={setChosen}
-          checked={outcome() !== undefined}
+    <QuestionDesk
+      light={
+        <Spectrum
+          area={props.question.area}
+          questions={neighbours(props.question)}
+          current={props.question.id}
         />
-
-        <Show when={hintsShown() > 0}>
-          <section class="question-help" aria-live="polite">
-            <h2>Pistas</h2>
-            <For each={body().hints.slice(0, hintsShown())}>
-              {(hint) => <Content html={hint} />}
-            </For>
-          </section>
-        </Show>
-        <Show when={outcome()}>
-          <section class="question-help">
-            <h2>Solución</h2>
-            <Content html={body().solution} />
-            <ReportLink question={props.question} />
-          </section>
-        </Show>
-        <div class="question-theory">
-          <span>Teoría</span>
-          <div class="question-theory-topics">
-            <For each={props.question.topics}>
-              {(topic) => <TheoryDrawer topic={topicById(topic)!} />}
-            </For>
-            <FormulasDrawer area={props.question.area} />
-          </div>
-        </div>
-
-        <div class="question-actions" data-outcome={outcome()}>
-          <Show
-            when={outcome()}
-            fallback={
-              <>
-                <Show when={hintsShown() < body().hints.length}>
-                  <Button
-                    type="button"
-                    size="lg"
-                    variant="ghost"
-                    onClick={() => setHintsShown((shown) => shown + 1)}
-                  >
-                    {hintsShown() ? "Otra pista" : "Pista"}
-                  </Button>
-                </Show>
-                <SheetToggle open={sheetOpen()} onToggle={() => setSheetOpen((open) => !open)} />
-                <Button
-                  type="submit"
-                  size="lg"
-                  class="question-main"
-                  variant={chosen() === undefined ? "secondary" : "primary"}
-                >
-                  {chosen() === undefined ? "No sé" : "Comprobar"}
-                </Button>
-              </>
-            }
+      }
+      sheet={props.question.id}
+      outcome={outcome()}
+      onSubmit={answer}
+      start={
+        <Show when={hintsShown() < body().hints.length}>
+          <Button
+            type="button"
+            size="lg"
+            variant="ghost"
+            onClick={() => setHintsShown((shown) => shown + 1)}
           >
-            {(result) => (
-              <>
-                <span class="question-verdict" role="status">
-                  {result() === "right" ? "Correcto" : "Incorrecto"}
-                </span>
-                <SheetToggle open={sheetOpen()} onToggle={() => setSheetOpen((open) => !open)} />
-                <NextLink href={nextHref(props.question, seriesNamed(search["serie"]))} />
-              </>
-            )}
-          </Show>
-        </div>
-      </form>
-      <aside class="question-sheet" data-open={sheetOpen() ? "" : undefined}>
-        <Sheet question={props.question.id} />
-      </aside>
-    </>
+            {hintsShown() ? "Otra pista" : "Pista"}
+          </Button>
+        </Show>
+      }
+      main={
+        <Show when={outcome()} fallback={<AnswerButton blank={chosen() === undefined} />}>
+          <NextLink href={nextHref(props.question, seriesNamed(search["serie"]))} />
+        </Show>
+      }
+    >
+      <title>{`${props.question.title}: EUF`}</title>
+      <QuestionPlace
+        name={areaById(props.question.area)!.name}
+        href={paths.areas(props.question.area)}
+        detail={`${props.question.paper} · ${props.question.number}`}
+        detailHref={paths.pruebas(props.question.paper)}
+      />
+      <h1 class="visually-hidden">{props.question.title}</h1>
+      <Content size="large" html={text().statement} />
+      <Options
+        options={text().options}
+        order={order}
+        chosen={chosen()}
+        onChoose={setChosen}
+        checked={outcome() !== undefined}
+      />
+
+      <Show when={hintsShown() > 0}>
+        <QuestionHelp title="Pistas" live>
+          <For each={body().hints.slice(0, hintsShown())}>{(hint) => <Content html={hint} />}</For>
+        </QuestionHelp>
+      </Show>
+      <Show when={outcome()}>
+        <QuestionHelp title="Solución">
+          <Content html={body().solution} />
+          <ReportLink question={props.question} />
+        </QuestionHelp>
+      </Show>
+      <ReadingLinks label="Teoría">
+        <For each={props.question.topics}>
+          {(topic) => <TheoryDrawer topic={topicById(topic)!} />}
+        </For>
+        <FormulasDrawer area={props.question.area} />
+      </ReadingLinks>
+    </QuestionDesk>
   );
 }
+
+/** The questions of the same area in the same paper. */
+const neighbours = ({ paper, area }: QuestionSummary) =>
+  paperById(paper)!.questions.filter((question) => question.area === area);
 
 /** Every try shows the options in another order. */
 const visitSeed = (question: string) =>
   `${question}#${attempts().filter((attempt) => attempt.question === question).length}`;
 
-/** Where the question comes from, and the other language to read it in. */
-function Place(props: { question: QuestionSummary }) {
+function AnswerButton(props: { blank: boolean }) {
   return (
-    <div class="question-place">
-      <a class="question-area" href={paths.areas(props.question.area)}>
-        {areaById(props.question.area)!.name}
-      </a>
-      <a href={paths.pruebas(props.question.paper)}>
-        {props.question.paper} · {props.question.number}
-      </a>
-      <LanguageToggle />
-    </div>
+    <Button type="submit" size="lg" variant={props.blank ? "secondary" : "primary"}>
+      {props.blank ? "No sé" : "Comprobar"}
+    </Button>
   );
 }
 
@@ -186,7 +149,7 @@ function NextLink(props: { href: string }) {
   const [link, setLink] = createSignal<HTMLAnchorElement>();
   createEffect(link, (element) => element?.focus({ preventScroll: true }));
   return (
-    <LinkButton ref={setLink} size="lg" class="question-main" variant="primary" href={props.href}>
+    <LinkButton ref={setLink} size="lg" variant="primary" href={props.href}>
       Siguiente
     </LinkButton>
   );

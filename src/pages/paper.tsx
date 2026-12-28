@@ -1,12 +1,15 @@
-import "./listing.css";
 import { useParams } from "@solidjs/router";
 import { For, Show } from "solid-js";
 
 import { areaById } from "../content/areas.ts";
 import { paperById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
+import { Lead } from "../parts/lead.tsx";
+import { PageLayout } from "../parts/page-layout.tsx";
 import { QuestionList } from "../parts/question-list.tsx";
+import { Section } from "../parts/section.tsx";
 import { PaperSpectrum } from "../parts/spectrum.tsx";
+import { mockHref } from "../practice/links.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
 import { paths } from "../router.ts";
 import NotFound from "./not-found.tsx";
@@ -16,29 +19,25 @@ export default function PaperPage() {
   return (
     <Show when={paperById(params.paper)} fallback={<NotFound />}>
       {(paper) => (
-        <div class="listing">
-          <title>{`${paper().title}: EUF`}</title>
-          <PaperSpectrum questions={paper().questions} />
-          <header class="page">
-            <h1>{paper().title}</h1>
+        <PageLayout title={paper().title} light={<PaperSpectrum questions={paper().questions} />}>
+          <Lead title={paper().title}>
             <p>
               <a href={paper().source}>Ver la prueba original (PDF)</a>
             </p>
             <Show when={MOCK_PAPERS.has(paper().id)}>
               <p>
-                <a href={paths.simulacros(paper().id)}>Hacerla como simulacro</a>
+                <a href={mockHref(paper().id)}>Hacerla como simulacro</a>
               </p>
             </Show>
-          </header>
+          </Lead>
           <For each={asPrinted(paper().questions)}>
             {([area, questions]) => (
-              <section class="page">
-                <h2>{areaById(area)!.name}</h2>
+              <Section class="page" title={areaById(area)!.name}>
                 <QuestionList questions={questions} />
-              </section>
+              </Section>
             )}
           </For>
-        </div>
+        </PageLayout>
       )}
     </Show>
   );
