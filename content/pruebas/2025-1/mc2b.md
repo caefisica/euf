@@ -109,7 +109,15 @@ curves: [{smooth: true, points: [[0, 0], [2.5, -0.95], [5, -1.3], [7.5, -0.95], 
 3. Compara las áreas: la de la segunda mitad, que es positiva, es mayor que la de la primera.
 
 # solución
-Como $F=\dfrac{\dd P}{\dd t}$ y la partícula parte del reposo, $P(t)=\displaystyle\int_0^tF\,\dd t'$.
+La segunda ley de Newton dice que la fuerza resultante es la derivada del momento lineal:
+
+$$F=\frac{\dd P}{\dd t}$$
+
+Se integra desde $t=0$. La partícula parte del reposo, así que $P(0)=0$:
+
+$$P(t)=\int_0^tF\,\dd t'$$
+
+La primera ecuación dice que $F$ es la **pendiente** del gráfico de $P$. La segunda dice que $P$ es el **área** acumulada bajo el gráfico de $F$, con signo. De ahí se leen cuatro condiciones:
 
 - $P(0)=0$ y al principio $P$ **disminuye**, porque $F<0$ en la primera mitad.
 - $P$ tiene un **mínimo** en la mitad del tiempo, donde $F=0$.

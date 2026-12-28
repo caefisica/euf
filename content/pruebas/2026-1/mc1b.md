@@ -29,11 +29,17 @@ Un recipiente de masa $m_0$ se mueve sobre un plano horizontal sin fricción con
 
 $$\frac{\dd}{\dd t}\big[(m_0-\gamma t)\,\dot x\big]=0$$
 
+Por la regla del producto, con $-\gamma$ como derivada de $m_0-\gamma t$:
+
 $$(m_0-\gamma t)\,\ddot x-\gamma\dot x=0$$
 
-**Un detalle del enunciado.** Esa suposición no corresponde a la situación descrita. Si el líquido sale en vertical *respecto al recipiente*, en el marco del suelo conserva la velocidad horizontal $\dot x$ y se lleva su momento:
+**Un detalle del enunciado.** Esa suposición no corresponde a la situación descrita. Si el líquido sale en vertical *respecto al recipiente*, en el marco del suelo conserva la velocidad horizontal $\dot x$. En cada unidad de tiempo sale una masa $\gamma$, que se lleva un momento $\gamma\dot x$:
 
 $$\frac{\dd}{\dd t}\big[(m_0-\gamma t)\,\dot x\big]=-\gamma\dot x$$
+
+Se deriva el lado izquierdo:
+
+$$(m_0-\gamma t)\,\ddot x-\gamma\dot x=-\gamma\dot x$$
 
 El término $-\gamma\dot x$ aparece en los dos lados y se cancela. Queda
 

@@ -25,11 +25,15 @@ Un recipiente muy largo de masa $m_0$ se mueve sobre un plano horizontal sin fri
 3. La masa en movimiento en el instante $t$ es $m(t)=m_0+\gamma t$. Al derivar el momento, recuerda que la masa también cambia.
 
 # solución
-En el instante $t$, el recipiente y el líquido que ya cayó tienen masa $m(t)=m_0+\gamma t$ y se mueven juntos con velocidad $\dot x$. No hay fuerzas externas horizontales y el líquido cae sin velocidad horizontal, así que el momento lineal horizontal se conserva:
+La masa que se mueve cambia, así que no sirve $F=ma$ con masa fija. Se usa el momento lineal horizontal del sistema completo: el recipiente y todo el líquido, también el que todavía no cayó.
+
+**Por qué se conserva.** El plano no tiene fricción, y el peso y la normal son verticales. No hay fuerzas externas horizontales. Las fuerzas del choque entre el líquido y el recipiente son internas.
+
+**Momento en el instante $t$.** Cayó una masa $\gamma t$ de líquido. El choque es perfectamente inelástico: ese líquido y el recipiente se mueven juntos con velocidad $\dot x$, y su masa es $m(t)=m_0+\gamma t$. El líquido que todavía cae no tiene velocidad horizontal y no aporta. Al inicio solo se movía el recipiente:
 
 $$p=(m_0+\gamma t)\,\dot x=m_0v_0$$
 
-Derivamos respecto al tiempo:
+**Ecuación de movimiento.** Se deriva respecto al tiempo con la regla del producto. El lado derecho es constante, y la derivada de $m_0+\gamma t$ es $\gamma$:
 
 $$(m_0+\gamma t)\,\ddot x+\gamma\dot x=0$$
 

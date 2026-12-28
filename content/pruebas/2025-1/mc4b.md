@@ -35,15 +35,25 @@ donde $x_i(t)$ es la posición de la $i$-ésima partícula y $\omega_0$ es una c
 3. En una matriz de $2\times2$, los autovalores suman la traza y multiplicados dan el determinante.
 
 # solución
-Con $x_i=A_i\cos\omega t$ la ecuación queda $M\mathbf A=\lambda\mathbf A$, con $\lambda=\omega^2/\omega_0^2$. De la matriz se leen
+En un modo normal, las dos partículas oscilan con la misma frecuencia $\omega$. Esas son las frecuencias naturales.
 
-$$\operatorname{tr}M=\frac85+\frac45=\frac{12}5,\qquad \det M=\frac{32}{25}-\frac{12}{25}=\frac45$$
+**Problema de autovalores.** Se prueba $x_i=A_i\cos\omega t$. Derivar dos veces multiplica por $-\omega^2$. Con $M$ como la matriz de números,
 
-Los autovalores cumplen $\lambda^2-\frac{12}5\lambda+\frac45=0$:
+$$-\omega^2\mathbf A=-\omega_0^2M\mathbf A\quad\Rightarrow\quad M\mathbf A=\lambda\mathbf A,\quad\lambda=\frac{\omega^2}{\omega_0^2}$$
+
+Hay solución con $\mathbf A\ne0$ solo si $\det(M-\lambda\mathbb 1)=0$:
+
+$$\left(\frac85-\lambda\right)\left(\frac45-\lambda\right)-\left(-\frac35\right)\left(-\frac45\right)=0$$
+
+**Ecuación para $\lambda$.** Se desarrolla el producto, con $\frac{32}{25}-\frac{12}{25}=\frac{20}{25}=\frac45$:
+
+$$\lambda^2-\frac{12}5\lambda+\frac45=0$$
+
+**Solución.** El discriminante es $\frac{144}{25}-\frac{16}5=\frac{64}{25}$, y su raíz es $\frac85$:
 
 $$\lambda=\frac12\left(\frac{12}5\pm\frac85\right)\quad\Rightarrow\quad\lambda=\frac25\ \text{ o }\ \lambda=2$$
 
-Como $\omega=\sqrt\lambda\omega_0$, las frecuencias son
+**Frecuencias.** De $\lambda=\omega^2/\omega_0^2$ sale $\omega=\sqrt\lambda\,\omega_0$:
 
 $$\omega_-=\sqrt{\frac25}\,\omega_0,\qquad\omega_+=\sqrt2\omega_0$$
 

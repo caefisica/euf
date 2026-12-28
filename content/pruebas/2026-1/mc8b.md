@@ -25,19 +25,29 @@ Un proyectil de masa $m$, que se mueve en horizontal con velocidad de módulo $v
 3. En el choque se conserva el momento lineal: $\dfrac{v_0}v=\dfrac{m+M}m=1+\dfrac Mm$.
 
 # solución
-**Punto más alto.** Un hilo solo puede jalar. En el límite la tensión se anula y el peso basta como fuerza centrípeta:
+Se resuelve de atrás hacia adelante: la velocidad mínima arriba, la que hace falta abajo y la masa que el proyectil puede llevar con esa velocidad.
+
+**Punto más alto.** Sean $v_{\mathrm s}$ la velocidad y $T$ la tensión en ese punto. El peso y la tensión apuntan hacia abajo, que es hacia el centro del círculo:
+
+$$T+(m+M)g=\frac{(m+M)v_{\mathrm s}^2}L$$
+
+Un hilo solo puede jalar, así que $T\ge0$. La menor velocidad corresponde a $T=0$:
 
 $$(m+M)g=\frac{(m+M)v_{\mathrm s}^2}L\quad\Rightarrow\quad v_{\mathrm s}^2=gL$$
 
-**Subida.** El conjunto sube $2L$. Por conservación de la energía, justo después del choque necesita
+**Subida.** La tensión es perpendicular a la velocidad y no hace trabajo. Se conserva la energía. El conjunto sube $2L$ desde que sale con velocidad $v$:
 
-$$v^2=v_{\mathrm s}^2+2g(2L)=5gL$$
+$$\frac12(m+M)v^2=\frac12(m+M)v_{\mathrm s}^2+(m+M)g(2L)$$
 
-**Choque.** Es perfectamente inelástico, así que se conserva el momento lineal y no la energía:
+Se multiplica por $2/(m+M)$:
+
+$$v^2=v_{\mathrm s}^2+4gL=5gL$$
+
+**Choque.** Es perfectamente inelástico, así que la energía no se conserva. Es muy corto, y en ese instante el hilo y el peso son verticales. No hay fuerza externa horizontal, y se conserva el momento lineal horizontal:
 
 $$mv_0=(m+M)v$$
 
-De ahí sale $1+\dfrac Mm=\dfrac{v_0}v$. La mayor razón corresponde a la menor velocidad permitida, $v=\sqrt{5gL}$:
+Se divide entre $mv$, y sale $1+\dfrac Mm=\dfrac{v_0}v$. La mayor razón corresponde a la menor velocidad permitida, $v=\sqrt{5gL}$:
 
 $$\frac Mm=\frac{v_0}{\sqrt{5Lg}}-1$$
 

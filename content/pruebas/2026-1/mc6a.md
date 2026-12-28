@@ -28,15 +28,23 @@ donde $V_0$ y $V_1$ son constantes positivas y $r=|\mathbf r|$. Supón que el mo
 2. $V_{\mathrm{ef}}(r)=V(r)+\dfrac{L^2}{2mr^2}$. En una órbita circular, $r$ no cambia: ¿qué condición cumple $V_{\mathrm{ef}}$?
 
 # solución
-El movimiento radial ocurre en el potencial efectivo
+En un potencial central el momento angular se conserva. Eso permite tratar el movimiento de $r$ como si fuera en una sola dimensión.
+
+**Potencial efectivo.** La energía cinética tiene una parte radial y una angular:
+
+$$E=\frac12m\dot r^2+\frac12mr^2\dot\phi^2+V(r)$$
+
+Con $L=mr^2\dot\phi$, la parte angular solo depende de $r$: $\frac12mr^2\dot\phi^2=\dfrac{L^2}{2mr^2}$. Se junta con $V(r)$:
 
 $$V_{\mathrm{ef}}(r)=-\frac{V_0}r+\frac{V_1}{r^2}+\frac{L^2}{2mr^2}$$
 
-En una órbita circular $r$ es constante, así que $V_{\mathrm{ef}}'(r_0)=0$:
+**Órbita circular.** En ella $r$ es constante, y la fuerza radial efectiva $-V_{\mathrm{ef}}'(r_0)$ es cero. Se deriva con $(r^{-1})'=-r^{-2}$ y $(r^{-2})'=-2r^{-3}$:
 
 $$\frac{V_0}{r_0^2}-\frac{2V_1}{r_0^3}-\frac{L^2}{mr_0^3}=0$$
 
-Multiplicamos por $r_0^3$ y despejamos:
+**Radio.** Se multiplica por $r_0^3$:
+
+$$V_0r_0-2V_1-\frac{L^2}m=0$$
 
 $$r_0=\frac1{V_0}\left(\frac{L^2}m+2V_1\right)$$
 

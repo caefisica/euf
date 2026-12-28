@@ -43,17 +43,20 @@ III. El bloque desliza solo después de que la capa de líquido sumerge $1/2$ de
 3. Compara la fricción que hace falta para sostener el bloque con la máxima disponible, $\mu N$. ¿Depende esa comparación de $P-E$?
 
 # solución
-Sea $P$ el peso y $E$ el empuje, que crece con la fracción sumergida. Los dos son verticales, así que el bloque se comporta como si pesara $P-E$. En el equilibrio:
+Sea $P$ el peso y $E$ el empuje, que crece con la fracción sumergida. Los dos son verticales y de sentido opuesto, así que el bloque se comporta como si pesara $P-E$.
 
-$$N=(P-E)\cos\alpha$$
+**Equilibrio.** Con el bloque quieto, las fuerzas suman cero en cada dirección. El peso aparente $P-E$ se descompone según el plano:
 
-$$F_\text{fr}=(P-E)\sen\alpha$$
+- Perpendicular al plano, la normal sostiene la componente con el coseno: $N=(P-E)\cos\alpha$.
+- A lo largo del plano, la fricción sostiene la componente con el seno: $F_\text{fr}=(P-E)\sen\alpha$.
 
-**I es verdadera.** Cuando el líquido alcanza el bloque, $E$ empieza a crecer y $N$ disminuye.
+**I es verdadera.** Por el principio de Arquímedes, $E$ es el peso del líquido desplazado. Cuando el líquido alcanza el bloque, $E$ empieza a crecer y $N$ disminuye.
 
-**II y III son falsas.** El bloque no desliza mientras $F_\text{fr}\le\mu N$:
+**II y III son falsas.** La fricción estática llega como máximo a $\mu N$. El bloque no desliza mientras $F_\text{fr}\le\mu N$:
 
 $$(P-E)\sen\alpha\le\mu(P-E)\cos\alpha$$
+
+Como $P-E>0$, se divide entre $(P-E)\cos\alpha$ sin cambiar el sentido de la desigualdad:
 
 $$\tan\alpha\le\mu$$
 

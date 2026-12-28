@@ -21,13 +21,19 @@ Algunas nebulosas brillan a costa de la energía de rotación de su estrella de 
 3. Deriva $T^{-2}$ con la regla de la cadena.
 
 # solución
-La energía de rotación, con $I=\frac25MR^2$ y $\omega=2\pi/T$, es
+La nebulosa brilla con la energía de rotación que pierde la estrella. Se escribe esa energía en función del período y se deriva en el tiempo.
+
+**Energía de rotación.** Es $E=\frac12I\omega^2$. Para una esfera homogénea que gira alrededor de un diámetro, $I=\frac25MR^2$. En un período da una vuelta completa, así que $\omega=2\pi/T$:
 
 $$E=\frac12\cdot\frac25MR^2\cdot\frac{4\pi^2}{T^2}=\frac{4\pi^2MR^2}{5T^2}$$
 
-La nebulosa emite lo que la estrella pierde:
+**Potencia.** La nebulosa emite lo que la estrella pierde por unidad de tiempo, $P=-\dd E/\dd t$. La masa y el radio no cambian. Solo cambia $T$, y por la regla de la cadena
 
-$$P=-\frac{\dd E}{\dd t}=-\frac{4\pi^2MR^2}{5}\left(-\frac{2}{T^3}\right)\frac{\dd T}{\dd t}$$
+$$\frac{\dd}{\dd t}\left(\frac1{T^2}\right)=-\frac{2}{T^3}\frac{\dd T}{\dd t}$$
+
+$$P=-\frac{4\pi^2MR^2}{5}\left(-\frac{2}{T^3}\right)\frac{\dd T}{\dd t}$$
+
+Los dos signos menos se cancelan, y $\dd T/\dd t=\gamma$:
 
 $$P=\frac{8\pi^2\gamma MR^2}{5T^3}$$
 

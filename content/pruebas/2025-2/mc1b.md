@@ -27,16 +27,25 @@ En un plano inclinado hay dos bloques: uno baja con velocidad inicial $v_1$ y el
 3. Con $\theta=\pi/4$, $\sen\theta=\cos\theta$, y ese factor común se cancela.
 
 # solución
-Halla la desaceleración de cada bloque a lo largo del plano.
+Se halla la desaceleración de cada bloque a lo largo del plano y se relaciona con la distancia que recorre.
 
-- **El que baja:** la fricción lo frena y el peso lo empuja, así que $a_1=g(\mu\cos\theta-\sen\theta)$.
-- **El que sube:** la fricción y el peso lo frenan, así que $a_2=g(\mu\cos\theta+\sen\theta)$.
+**Fuerzas.** Para un bloque de masa $m$, la normal equilibra la componente del peso perpendicular al plano: $N=mg\cos\theta$. La fricción cinética vale $\mu N=\mu mg\cos\theta$ y siempre se opone al movimiento. La componente del peso a lo largo del plano vale $mg\sen\theta$ y siempre apunta hacia abajo.
 
-Los dos recorren la misma distancia $d$, con $v^2=2ad$. Entonces
+**El que baja.** La fricción lo frena y el peso lo empuja:
+
+$$ma_1=\mu mg\cos\theta-mg\sen\theta$$
+
+$$a_1=g(\mu\cos\theta-\sen\theta)$$
+
+**El que sube.** La fricción apunta ahora hacia abajo, igual que el peso, y los dos lo frenan:
+
+$$a_2=g(\mu\cos\theta+\sen\theta)$$
+
+**Distancia.** Un cuerpo que frena con desaceleración constante $a$ hasta detenerse cumple $0=v^2-2ad$, es decir, $v^2=2ad$. La distancia $d$ es la misma para los dos y se cancela:
 
 $$\frac{v_1^2}{v_2^2}=\frac{a_1}{a_2}=\frac{\mu\cos\theta-\sen\theta}{\mu\cos\theta+\sen\theta}$$
 
-Con $\theta=\pi/4$ y $\mu=3/2$:
+**Datos.** Con $\theta=\pi/4$, el seno y el coseno son iguales y se cancelan. Con $\mu=3/2$:
 
 $$\frac{v_1^2}{v_2^2}=\frac{\mu-1}{\mu+1}=\frac{1/2}{5/2}=\frac15\quad\Rightarrow\quad\frac{v_1}{v_2}=\sqrt{\frac15}$$
 

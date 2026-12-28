@@ -26,15 +26,29 @@ La figura muestra un sistema formado por un resorte de masa despreciable, consta
 3. Escribe la energía como $\frac12M_{\text{ef}}\,\dot x^2+\frac12kx^2$ y compárala con la de una masa en un resorte.
 
 # solución
-Sea $x$ el estiramiento del resorte. Rodar sin resbalar da $\omega=\dot x/R$, donde $\omega$ es la velocidad de giro. La energía cinética es
+Se escribe la energía con una sola coordenada y se compara con la de una masa unida a un resorte.
 
-$$\frac12M\dot x^2+\frac12\left(\frac12MR^2\right)\frac{\dot x^2}{R^2}=\frac12\left(\frac32M\right)\dot x^2$$
+**Rodadura.** Sea $x$ el estiramiento del resorte, que es también lo que avanza el centro. Rodar sin resbalar quiere decir que el punto de contacto está en reposo. Eso da $\omega=\dot x/R$, donde $\omega$ es la velocidad de giro.
 
-La fricción estática no hace trabajo, así que la energía total se conserva:
+**Energía cinética.** Se suman la traslación del centro y el giro alrededor de él, $\frac12I_{CM}\omega^2$:
+
+$$K=\frac12M\dot x^2+\frac12\left(\frac12MR^2\right)\frac{\dot x^2}{R^2}$$
+
+El radio se cancela, y $1+\frac12=\frac32$:
+
+$$K=\frac12\left(\frac32M\right)\dot x^2$$
+
+**Energía total.** La fricción estática actúa sobre un punto en reposo y no hace trabajo, así que la energía se conserva:
 
 $$E=\frac12\left(\frac32M\right)\dot x^2+\frac12kx^2$$
 
-Es la energía de una masa $\frac32M$ unida a un resorte $k$. Entonces
+**Frecuencia.** La derivada de $E$ en el tiempo es cero:
+
+$$\dot E=\frac32M\dot x\ddot x+kx\dot x=0$$
+
+$$\ddot x=-\frac{2k}{3M}\,x$$
+
+Es un oscilador armónico, $\ddot x=-\omega_0^2x$:
 
 $$\omega_0=\sqrt{\frac23\,\frac kM}$$
 

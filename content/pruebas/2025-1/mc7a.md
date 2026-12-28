@@ -80,16 +80,32 @@ Un disco homogéneo de masa $M$ y radio $R$ se pone a girar con velocidad angula
 3. Rodar sin resbalar significa $V=R\omega$. A partir de ahí, ¿qué hace la fricción sobre un piso horizontal?
 
 # solución
-Mientras resbala, la fricción es **constante**: $f=\mu_cMg$. Acelera el centro y frena el giro:
+Se aplica la segunda ley de Newton al centro y al giro, y se busca cuándo $V=R\omega$.
+
+**Fricción.** El disco no se mueve en la vertical, así que la normal es $N=Mg$. Mientras resbala, la fricción cinética es **constante**: $f=\mu_cN=\mu_cMg$.
+
+**Traslación.** La fricción es la única fuerza horizontal y acelera el centro:
+
+$$M\dot V=\mu_cMg\quad\Rightarrow\quad\dot V=\mu_cg$$
+
+Parte con $V=0$, así que
 
 $$V(t)=\mu_cg\,t$$
 
-$$\frac12MR^2\,\dot\omega=-\mu_cMgR\quad\Rightarrow\quad R\omega(t)=R\omega_0-2\mu_cg\,t$$
+**Rotación.** Respecto del centro, la fricción tiene brazo $R$ y su torque frena el giro. Con $I=\frac12MR^2$,
 
-Las dos son **líneas rectas**. Se encuentran cuando $V=R\omega$:
+$$\frac12MR^2\,\dot\omega=-\mu_cMgR$$
 
-$$\Delta t=\frac{R\omega_0}{3\mu_cg},\qquad V=\frac{R\omega_0}3$$
+Se multiplica por $2/(MR)$:
 
-Desde ese instante el disco rueda sin resbalar. La fricción desaparece y las dos velocidades siguen **iguales y constantes**.
+$$R\dot\omega=-2\mu_cg\quad\Rightarrow\quad R\omega(t)=R\omega_0-2\mu_cg\,t$$
+
+**Encuentro.** Las dos son **líneas rectas**. Se cruzan cuando $V=R\omega$:
+
+$$\mu_cg\,\Delta t=R\omega_0-2\mu_cg\,\Delta t$$
+
+$$\Delta t=\frac{R\omega_0}{3\mu_cg},\qquad V=\mu_cg\,\Delta t=\frac{R\omega_0}3$$
+
+**Después.** Desde ese instante el punto de contacto está en reposo y el disco rueda sin resbalar. La fricción desaparece y las dos velocidades siguen **iguales y constantes**.
 
 Las curvas necesitarían una fuerza que cambie con el tiempo, y las rectas que se cruzan y se separan no cumplen $V=R\omega$ después de $\Delta t$.

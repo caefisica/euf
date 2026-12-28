@@ -25,15 +25,29 @@ Considera un péndulo invertido formado por un globo de volumen $V$ inmerso en e
 3. El gas es más liviano que el aire, así que $\rho_a/\rho_g$ tiene que ser mayor que 1 para cualquier valor de $\omega_0$.
 
 # solución
-La fuerza neta vertical, sin contar la tensión, es $(\rho_a-\rho_g)Vg$ hacia arriba. Su componente perpendicular al hilo da
+Es un péndulo al revés: la fuerza que lo devuelve al equilibrio apunta hacia arriba. Se halla la frecuencia en función de las densidades y luego se despeja la razón.
+
+**Fuerzas.** Sobre el globo actúan tres:
+
+- El empuje, $\rho_aVg$ hacia arriba: es el peso del aire desplazado.
+- El peso del gas, $\rho_gVg$ hacia abajo.
+- La tensión, a lo largo del hilo.
+
+El empuje y el peso suman $(\rho_a-\rho_g)Vg$ hacia arriba.
+
+**Movimiento.** El globo se mueve en un arco de radio $L$, con aceleración tangencial $L\ddot\theta$. La tensión es perpendicular al arco y no cuenta. La componente de la fuerza neta a lo largo del arco lleva $\sen\theta\approx\theta$, y apunta hacia la vertical. Con la masa del gas, $\rho_gV$,
 
 $$\rho_gV\,L\ddot\theta=-(\rho_a-\rho_g)Vg\,\theta$$
 
-De ahí se lee la frecuencia:
+**Frecuencia.** Se divide entre $\rho_gVL$:
+
+$$\ddot\theta=-\left(\frac{\rho_a}{\rho_g}-1\right)\frac gL\,\theta$$
+
+Es la ecuación del oscilador armónico, $\ddot\theta=-\omega_0^2\theta$, con
 
 $$\omega_0^2=\left(\frac{\rho_a}{\rho_g}-1\right)\frac gL$$
 
-y al despejar la razón
+**Razón de densidades.** Se multiplica por $L/g$ y se suma $1$:
 
 $$\frac{\rho_a}{\rho_g}=\frac{\omega_0^2L}{g}+1$$
 

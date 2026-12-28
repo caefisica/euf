@@ -53,7 +53,7 @@ Marca la alternativa verdadera.
 # solución
 **I es verdadera.** Un cuerpo rígido en un plano necesita dos coordenadas para un punto y un ángulo para la orientación.
 
-**II es verdadera.** El punto de apoyo está fijo, así que solo queda $\theta$. La varilla gira alrededor de su extremo:
+**II es verdadera.** El punto de apoyo está fijo, y eso quita dos grados de libertad: solo queda $\theta$. La varilla gira alrededor de su extremo, donde su momento de inercia es $\frac13mL^2$:
 
 $$T=\frac12\left(\frac13mL^2\right)\dot\theta^2=\frac16mL^2\dot\theta^2$$
 
@@ -61,10 +61,10 @@ El centro de masa está a la altura $\frac L2\sen\theta$, así que $V=\frac12mgL
 
 **III es falsa.** Los grados de libertad sí son 2, $x_{\mathrm{cm}}$ y $\theta$, pero el lagrangiano falla por dos razones:
 
-- La energía cinética debe incluir el movimiento horizontal. Con $y_{\mathrm{cm}}=\frac L2\sen\theta$,
+- La energía cinética debe incluir el movimiento horizontal. Es la del centro de masa más la del giro alrededor de él, con momento de inercia $\frac1{12}mL^2$. El extremo toca el piso, así que $y_{\mathrm{cm}}=\frac L2\sen\theta$ y $\dot y_{\mathrm{cm}}=\frac L2\cos\theta\,\dot\theta$:
 
 $$T=\frac m2\dot x_{\mathrm{cm}}^2+\frac{mL^2}{8}\cos^2\theta\,\dot\theta^2+\frac{mL^2}{24}\dot\theta^2$$
 
 - La fricción cinética disipa energía. Su sentido depende de la velocidad y la normal no vale $mg$ mientras la varilla cae. No sale de un potencial $\mu mgx_{\mathrm{cm}}$: entra como fuerza generalizada en las ecuaciones de Lagrange.
 
-**Comprobación.** Con el lagrangiano de III, la ecuación para $x_{\mathrm{cm}}$ sería $0=-\mu mg$, que es imposible.
+**Comprobación.** Con el lagrangiano de III, $\dot x_{\mathrm{cm}}$ no aparece y $\partial\mathcal L/\partial x_{\mathrm{cm}}=-\mu mg$. La ecuación para $x_{\mathrm{cm}}$ sería $0=-\mu mg$, que es imposible.

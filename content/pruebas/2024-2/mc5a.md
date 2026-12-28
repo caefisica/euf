@@ -29,15 +29,19 @@ Un péndulo simple de masa $m_1=2M$ se suelta desde el reposo a una altura $H$ d
 3. En la subida, la altura es proporcional al cuadrado de la velocidad.
 
 # solución
-**Bajada.** Se conserva la energía mecánica, y $m_1$ llega abajo con
+El movimiento tiene tres etapas, y en cada una se conserva algo distinto.
 
-$$v=\sqrt{2gH}$$
+**Bajada.** La tensión es perpendicular a la velocidad y no hace trabajo. Se conserva la energía mecánica de $m_1$, que parte del reposo:
 
-**Choque.** Se conserva el momento lineal horizontal:
+$$m_1gH=\frac12m_1v^2\quad\Rightarrow\quad v=\sqrt{2gH}$$
+
+**Choque.** Las masas quedan juntas, así que se pierde energía. El choque es muy corto y ocurre en el punto más bajo, donde el hilo y el peso son verticales. No hay fuerza externa horizontal, y se conserva el momento lineal horizontal:
 
 $$2M\,v=(2M+M)\,v'\quad\Rightarrow\quad v'=\frac23\,v$$
 
-**Subida.** Otra vez se conserva la energía mecánica:
+**Subida.** Otra vez se conserva la energía mecánica, ahora de las dos masas, que se detienen a la altura $h$:
+
+$$\frac12(3M)v'^2=(3M)gh$$
 
 $$h=\frac{v'^2}{2g}=\left(\frac23\right)^2\frac{v^2}{2g}=\frac{4}{9}H$$
 

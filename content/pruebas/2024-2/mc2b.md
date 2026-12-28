@@ -31,13 +31,17 @@ La figura muestra una balanza de brazos de longitud $L=40\ \mathrm{cm}$, una bar
 3. Piensa en los dos extremos: la barra toda fuera del agua y la barra toda sumergida.
 
 # solución
-Como los brazos son iguales, la balanza queda horizontal cuando la mercadería, de masa $m$, pesa lo mismo que la barra menos el empuje $E$:
+Se busca qué masa $m$ equilibra la balanza en los dos casos extremos: la barra toda fuera y toda dentro del agua.
 
-$$mg=Mg-E$$
+**Equilibrio.** La balanza queda horizontal cuando los torques de los dos lados son iguales. Del lado de la barra jala su peso menos el empuje $E$ del agua. Del otro lado jala el peso de la mercadería. Los brazos son iguales y $L$ se cancela:
+
+$$mg\,L=(Mg-E)\,L\quad\Rightarrow\quad mg=Mg-E$$
+
+Por el principio de Arquímedes, $E$ es el peso del agua desplazada. Crece con la parte sumergida, así que $m$ baja al sumergir la barra.
 
 **Barra toda fuera del agua.** No hay empuje, y $m=M=6{,}0\ \mathrm{kg}$. Es el valor máximo.
 
-**Barra toda sumergida.** El agua desplazada ocupa el volumen de la barra, $M/\rho$. Su masa es
+**Barra toda sumergida.** El empuje es el mayor posible. El agua desplazada ocupa el volumen de la barra, $M/\rho$. Su masa es
 
 $$\rho_{\text{agua}}\frac M\rho=\frac{1{,}0}{3{,}0}\,(6{,}0\ \mathrm{kg})=2{,}0\ \mathrm{kg}$$
 

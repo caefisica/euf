@@ -25,15 +25,23 @@ Una configuración central es aquella en que la atracción gravitatoria mutua de
 3. La fuerza total es la fuerza centrípeta $M\omega^2R$. El radio de la órbita es $R$, no $a$.
 
 # solución
-Cada uno de los otros dos cuerpos atrae con una fuerza $GM^2/a^2$. Las dos fuerzas forman $30^\circ$ con la línea que va al centro. Las componentes perpendiculares a esa línea se cancelan y las otras se suman:
+Se calcula la fuerza total sobre uno de los cuerpos y se iguala a la que hace falta para girar en un círculo de radio $R$. Por simetría, los otros dos cumplen lo mismo.
+
+**Fuerza de cada vecino.** Los tres cuerpos están a una distancia $a$ entre sí. Cada vecino atrae con
+
+$$F_1=\frac{GM^2}{a^2}$$
+
+**Suma.** El ángulo del triángulo equilátero en cada vértice es $60^\circ$, y la línea al centro lo divide en dos. Cada fuerza forma $30^\circ$ con esa línea. Las componentes perpendiculares a la línea se cancelan, y las otras se suman. Con $\cos30^\circ=\sqrt3/2$,
 
 $$F=2\,\frac{GM^2}{a^2}\cos30^\circ=\frac{\sqrt3\,GM^2}{a^2}$$
 
-Esta es la fuerza centrípeta, con $R=a/\sqrt3$:
+**Órbita circular.** Esta fuerza apunta al centro y da la aceleración centrípeta $\omega^2R$. Del enunciado, $R=a/\sqrt3$:
 
-$$\frac{\sqrt3\,GM^2}{a^2}=M\omega^2\frac{a}{\sqrt3}\quad\Rightarrow\quad \omega^2=\frac{3GM}{a^3}$$
+$$\frac{\sqrt3\,GM^2}{a^2}=M\omega^2\frac{a}{\sqrt3}$$
 
-Entonces
+Se multiplica por $\sqrt3/(Ma)$, con $\sqrt3\cdot\sqrt3=3$:
+
+$$\omega^2=\frac{3GM}{a^3}$$
 
 $$\omega=\sqrt{\frac{3GM}{a^3}}$$
 

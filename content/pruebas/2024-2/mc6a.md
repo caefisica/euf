@@ -35,15 +35,19 @@ Supón que el centro de masa del sistema "disco + proyectil" después del choque
 3. Antes del choque, el momento angular respecto al centro es $mv_0$ por la distancia entre el centro y la recta en que viaja el proyectil.
 
 # solución
-No hay fuerzas externas en el plano. Se conservan el momento lineal y el momento angular.
+La superficie no tiene fricción y no hay fuerzas externas en el plano. La fuerza entre el proyectil y el disco es interna. Por eso se conservan el momento lineal y el momento angular del sistema. La energía cinética no, porque el choque es inelástico.
 
-**Traslación.**
+**Traslación.** Antes solo se mueve el proyectil. Después, todo el sistema avanza con $V_f$. Con $M+m\approx M$,
 
 $$mv_0=(M+m)V_f\approx MV_f\quad\Rightarrow\quad V_f=\frac mMv_0$$
 
-**Rotación.** Respecto al centro del disco, el proyectil llega con momento angular $mv_0R$. Después del choque ese momento angular es $I\omega$:
+**Rotación.** Se toma el momento angular respecto al punto donde está el centro del disco, que es también el centro de masa del sistema. La recta del proyectil pasa a una distancia $r\approx R$ de ese punto, así que llega con $mv_0R$. Después del choque, el centro de masa avanza sobre una recta que pasa por ese punto y no aporta. Queda solo el giro, $I\omega$:
 
-$$mv_0R=\frac{MR^2}{2}\,\omega\quad\Rightarrow\quad\omega=2\,\frac mM\,\frac{v_0}{R}$$
+$$mv_0R=\frac{MR^2}{2}\,\omega$$
+
+Se multiplica por $2/(MR^2)$:
+
+$$\omega=2\,\frac mM\,\frac{v_0}{R}$$
 
 **Comprobación.** La energía cinética final es
 

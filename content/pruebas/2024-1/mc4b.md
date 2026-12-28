@@ -53,11 +53,17 @@ curves: [{smooth: true, points: [[0, 3.3], [0.41, 2.42], [0.82, 1.29], [1.23, 0.
 3. La aceleración máxima es $\omega A$, y $A$ se lee en el eje vertical.
 
 # solución
-Los máximos están cerca de $7{,}2$ s y $15{,}2$ s, así que el período es $T=8$ s:
+Del gráfico se leen dos datos: el período, que da $\omega$, y la velocidad máxima, que aquí es $A$.
 
-$$\omega=\frac{2\pi}{T}=\frac{\pi}{4}\ \mathrm{rad/s}$$
+**Frecuencia.** El período es el tiempo entre dos máximos seguidos. Están cerca de $7{,}2$ s y $15{,}2$ s, así que $T=8$ s:
 
-La aceleración es $a(t)=-\omega A\sen(\omega t+\delta)$. En el gráfico, $A=4$ cm/s:
+$$\omega=\frac{2\pi}{T}=\frac{2\pi}{8\ \mathrm s}=\frac{\pi}{4}\ \mathrm{rad/s}$$
+
+**Aceleración.** Se deriva $v(t)=A\cos(\omega t+\delta)$:
+
+$$a(t)=\frac{\dd v}{\dd t}=-\omega A\sen(\omega t+\delta)$$
+
+El seno llega como máximo a $1$, así que la aceleración máxima es $\omega A$. En este enunciado $A$ es la amplitud de la velocidad, y en el gráfico vale $4$ cm/s:
 
 $$a_\text{max}=\omega A=\frac{\pi}{4}\cdot4=\pi\ \mathrm{cm/s^2}$$
 

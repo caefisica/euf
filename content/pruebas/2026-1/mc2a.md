@@ -25,16 +25,24 @@ Un vagón de masa $M$ puede moverse sin fricción a lo largo de rieles horizonta
 3. Escribe la ecuación de movimiento de cada cuerpo y réstalas para obtener una sola ecuación para la posición relativa.
 
 # solución
-Sean $x$ y $X$ los desplazamientos del bloque y del vagón desde el equilibrio, y $u=x-X$ el desplazamiento relativo. Cuando un resorte se comprime $u$, el otro se estira $u$, y los dos empujan en el mismo sentido. Actúan como un resorte de constante $2k$:
+Se mueven los dos cuerpos, el bloque y el vagón. Se escribe la segunda ley para cada uno y se busca una ecuación para la distancia entre ellos.
+
+**Coordenadas.** Sean $x$ y $X$ los desplazamientos del bloque y del vagón desde el equilibrio, y $u=x-X$ el desplazamiento relativo. Los resortes solo sienten $u$.
+
+**Fuerzas.** Cuando un resorte se comprime $u$, el otro se estira $u$, y los dos empujan al bloque en el mismo sentido: $-ku-ku=-2ku$. Por la tercera ley de Newton, sobre las paredes del vagón actúa la fuerza opuesta. No hay fricción, así que
 
 $$m\ddot x=-2ku,\qquad M\ddot X=+2ku$$
 
-Dividimos cada ecuación por su masa y las restamos:
+**Movimiento relativo.** Se divide cada ecuación entre su masa y se restan. Como $\ddot u=\ddot x-\ddot X$,
 
-$$\ddot u=-2k\left(\frac1m+\frac1M\right)u$$
+$$\ddot u=-\frac{2k}m\,u-\frac{2k}M\,u=-2k\left(\frac1m+\frac1M\right)u$$
 
-Es un oscilador armónico con
+**Frecuencia.** Es un oscilador armónico, $\ddot u=-\omega^2u$:
 
-$$\omega=\sqrt{2k\left(\frac1m+\frac1M\right)}=\sqrt{\left(1+\frac mM\right)\frac{2k}{m}}$$
+$$\omega=\sqrt{2k\left(\frac1m+\frac1M\right)}$$
+
+Se saca $1/m$ como factor común, $\frac1m+\frac1M=\frac1m\left(1+\frac mM\right)$:
+
+$$\omega=\sqrt{\left(1+\frac mM\right)\frac{2k}{m}}$$
 
 **Comprobación.** Si $M\to\infty$, el vagón no se mueve y queda $\sqrt{2k/m}$. Si $m\to\infty$, el que oscila es el vagón y queda $\sqrt{2k/M}$. Las opciones con $1+m/M$ fuera de la raíz no cumplen este segundo límite.
