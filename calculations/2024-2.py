@@ -4,7 +4,8 @@ from itertools import combinations, combinations_with_replacement
 
 import sympy as sp
 from canonical import partition
-from check import near, same
+from check import near, same, same_matrix
+from states import mean, spin
 
 R = sp.Rational
 
@@ -163,5 +164,40 @@ def modern():
         near(f"fm8{version}", level, stated, tolerance=0.02)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    a, w, t = positive("a w t")
+    position = sp.symbols("x", real=True)
+
+    first, second = R(3, 5), R(4, 5)
+    state = (first * sp.Matrix([1, 1]) + second * sp.Matrix([-1, 1])) / sp.sqrt(2)
+    same("mq2 first", state[0] ** 2, R(1, 2) - first * second)
+    same("mq2 second", state[1] ** 2, R(1, 2) + first * second)
+
+    same("mq3", R(1, 2) * R(1, 2) + R(1, 2) * R(5, 2), R(3, 2))
+
+    x, y, z = spin(R(1, 2))
+    root = sp.sqrt(3)
+    state = sp.Matrix([sp.exp(sp.I * w * t / 2), root * sp.exp(-sp.I * w * t / 2)]) / 2
+    same("mq4 z", mean(z, state), -R(1, 4))
+    same("mq4a", mean(x, state), root / 4 * sp.cos(w * t))
+    same("mq4b", mean(y, state), -root / 4 * sp.sin(w * t))
+
+    observable = sp.Matrix([[0, 2], [2, 0]])
+    for version, state, value in (("a", sp.Matrix([1, -1]), -2), ("b", sp.Matrix([1, 1]), 2)):
+        same_matrix(f"mq5{version}", observable * state, value * state)
+
+    for version, wave, energy in (
+        ("a", sp.sin(2 * sp.pi * position / a), 2 * sp.pi**2 / a**2),
+        ("b", sp.cos(sp.pi * position / a), sp.pi**2 / (2 * a**2)),
+    ):
+        same(f"mq6{version} N", sp.integrate(wave**2, (position, -a / 2, a / 2)), a / 2)
+        same(f"mq6{version} E", -sp.diff(wave, position, 2) / (2 * wave), energy)
+
+    for version, levels in (("a", (1, -1, 2)), ("b", (1, 2, -2))):
+        state = sp.Matrix([sp.exp(-sp.I * level * w * t) for level in levels])
+        energy = w * sp.diag(*levels)
+        same_matrix(f"mq8{version}", sp.I * sp.diff(state, t), energy * state)
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

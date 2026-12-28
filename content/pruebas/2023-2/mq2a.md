@@ -27,7 +27,7 @@ Considera la dinámica cuántica de una partícula en un pozo de potencial infin
 # solución
 **Valores nulos.** La densidad $|\Psi|^2$ es par, así que $x|\Psi|^2$ es impar y $\mean x=0$. La función es real y par, y su derivada es impar, así que $\Psi\Psi'$ es impar y $\mean p=0$.
 
-**Momento al cuadrado.** Al derivar dos veces, $\Psi''=-\left(\frac{\pi}{L}\right)^2\Psi$. Entonces
+**Momento al cuadrado.** Al derivar dos veces, $\Psi''=-\left(\frac{\pi}{L}\right)^2\Psi$. Como $\Psi$ está normalizada, $\int\Psi^2\,\dd x=1$, y entonces
 
 $$\mean{p^2}=-\hbar^2\int\Psi\Psi''\,\dd x=\frac{\pi^2\hbar^2}{L^2}$$
 
@@ -35,7 +35,19 @@ $$\mean{p^2}=-\hbar^2\int\Psi\Psi''\,\dd x=\frac{\pi^2\hbar^2}{L^2}$$
 
 $$\mean{x^2}=\frac1L\int_{-L/2}^{L/2}x^2\left(1+\cos\frac{2\pi x}{L}\right)\dd x$$
 
-El primer término da $L^2/12$. El segundo, integrado por partes, es negativo:
+El primer término es la integral de $x^2$:
+
+$$\frac1L\cdot\frac23\left(\frac L2\right)^3=\frac{L^2}{12}$$
+
+El segundo se integra por partes dos veces. Con $k=2\pi/L$, la primitiva es
+
+$$\frac{x^2\sen kx}{k}+\frac{2x\cos kx}{k^2}-\frac{2\sen kx}{k^3}$$
+
+En los bordes $kx=\pm\pi$: el seno vale 0 y el coseno, $-1$. Solo queda el término del medio:
+
+$$\frac1L\cdot\frac{2L(-1)}{k^2}=-\frac{2L^2}{4\pi^2}=-\frac{L^2}{2\pi^2}$$
+
+Sumamos los dos:
 
 $$\mean{x^2}=\frac{L^2}{12}-\frac{L^2}{2\pi^2}$$
 

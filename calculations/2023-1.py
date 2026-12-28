@@ -4,7 +4,8 @@ from itertools import product
 
 import sympy as sp
 from canonical import average, mean_energy
-from check import near, same
+from check import near, same, same_matrix
+from states import lowering, mean, probability, spin
 
 R = sp.Rational
 
@@ -172,5 +173,46 @@ def modern():
     same("fm8", beams, 4)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    alpha, beta, w, t = positive("alpha beta w t")
+
+    x, y, z = spin(R(1, 2))
+    for version, component in (("a", y), ("b", x)):
+        for first in (sp.Matrix([1, 0]), sp.Matrix([0, 1])):
+            same(f"mq1{version}", probability(component, R(1, 2), first), R(1, 2))
+
+    same("mq2", R(4**2 - 1, 3**2 - 2**2), 3)
+
+    for j in (R(1, 2), 1, R(3, 2)):
+        x, y, z = spin(j)
+        energy = alpha * (x**2 + y**2) + beta * z**2
+        same_matrix("mq3 I", energy, alpha * j * (j + 1) * sp.eye(z.rows) + (beta - alpha) * z**2)
+        same("mq3 II", max(abs(x[row, row]) for row in range(z.rows)), 0)
+
+    state = sp.Matrix([sp.sqrt(2), 1, 1]) / 2
+    swap_last = sp.Matrix([[1, 0, 0], [0, 0, 1], [0, 1, 0]])
+    swap_first = sp.Matrix([[0, 1, 0], [1, 0, 0], [0, 0, 1]])
+    same("mq4a", probability(sp.diag(1, 2, 2), 1, state), R(1, 2))
+    same("mq4b", probability(sp.diag(2, 2, 1), 1, state), R(1, 4))
+    same("mq4 certain", probability(swap_last, 1, state), 1)
+    near("mq4 swap", probability(swap_first, -1, state), 0.02, tolerance=0.1)
+
+    heights = (1, 1, 2, 3, 1)
+    total = sum(height**2 for height in heights)
+    same("mq5a", R(heights[2] ** 2 + heights[3] ** 2, total), R(13, 16))
+    same("mq5b", R(heights[1] ** 2 + heights[2] ** 2, total), R(5, 16))
+
+    same("mq6a", R(3**2 + 1, 3**2 + 1 + 1 + 2**2), R(2, 3))
+    same("mq6b", R(4**2 + 2**2, 4**2 + 2**2 + 1 + 2**2), R(4, 5))
+
+    for version, level, stated in (("a", 2, -R(1, 8)), ("b", 3, -R(1, 18))):
+        same(f"mq7{version}", -R(1, 2) / level**2, stated)
+
+    a = lowering(3)
+    state = sp.Matrix([1, sp.exp(-sp.I * w * t), 0])
+    same("mq8a", mean(a + a.H, state), sp.cos(w * t))
+    same("mq8b", mean(-sp.I * (a - a.H), state), -sp.sin(w * t))
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

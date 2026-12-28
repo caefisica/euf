@@ -43,7 +43,7 @@ representado en la misma base. Se mide la magnitud física asociada al operador 
 3. La probabilidad de cada valor de $J$ se calcula con el estado nuevo, no con el inicial.
 
 # solución
-**Primera medida.** El operador es
+**Primera medida.** Los autovalores de $J$ son $+a$, $0$ y $-a$. Al elevar al cuadrado, los dos extremos dan $a^2$:
 
 $$J^2=a^2\begin{bmatrix}1&0&0\\0&0&0\\0&0&1\end{bmatrix}$$
 

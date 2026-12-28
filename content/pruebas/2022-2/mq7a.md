@@ -37,7 +37,11 @@ En el instante inicial $t=0$, el vector de estado del sistema es $\ket{\psi(0)}=
 3. Multiplica cada término por $\ee^{-iE_nt_1/\hbar}$ con su propia energía.
 
 # solución
-Se escribe el estado inicial en los autoestados de $H$. Los coeficientes son $\langle\phi_n|\alpha_1\rangle$:
+La evolución es simple en los autoestados de $H$, así que escribimos en ellos el estado inicial. Los coeficientes son los productos escalares $\langle\phi_n|\alpha_1\rangle$, es decir, lo que cada $\ket{\phi_n}$ tiene de $\ket{\alpha_1}$:
+
+$$\langle\phi_1|\alpha_1\rangle=\frac12,\qquad\langle\phi_2|\alpha_1\rangle=\frac{\sqrt3}{2}$$
+
+El tercero es $\langle\phi_3|\alpha_1\rangle=0$. Entonces
 
 $$\ket{\alpha_1}=\frac12\ket{\phi_1}+\frac{\sqrt3}{2}\ket{\phi_2}$$
 

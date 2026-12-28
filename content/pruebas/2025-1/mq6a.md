@@ -36,7 +36,7 @@ donde los $c_n$ son constantes, ¿cuál es la probabilidad de obtener un valor m
 2. La probabilidad de obtener $E_n$ es $|c_n|^2$, y todas suman 1.
 
 # solución
-Se obtiene un valor menor que el límite si
+Al medir la energía solo se obtienen los valores $E_n$. Comparamos cada uno con el límite, $E_n<6\pi^2\hbar^2/m^2a^2$. El factor $\pi^2\hbar^2/m^2a^2$ está en los dos lados y se cancela:
 
 $$\frac{n^2}{2}< 6\quad\Rightarrow\quad n^2< 12\quad\Rightarrow\quad n=1,2,3$$
 

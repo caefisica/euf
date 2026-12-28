@@ -5,6 +5,7 @@ from itertools import combinations, combinations_with_replacement, product
 import sympy as sp
 from canonical import average, partition
 from check import near, same
+from states import mean, probability, spin
 
 R = sp.Rational
 
@@ -183,5 +184,38 @@ def modern():
     near("fm8b", 50 * planck_light / 450e-9, 2.2e-17)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    u = sp.symbols("u", real=True)
+    x, y, z = spin(R(1, 2))
+    up, down = sp.Matrix([1, 0]), sp.Matrix([0, 1])
+
+    first, second = 1 + 2 * sp.I, 3 - sp.I
+    state = sp.Matrix([first, second])
+    norm = sp.expand(first * sp.conjugate(first) + second * sp.conjugate(second))
+    cross = sp.expand(first * sp.conjugate(second)) / norm
+    same("mq3 z", mean(z, state), R(5 - 10, 2 * 15))
+    same("mq3a", mean(x, state), sp.re(cross))
+    same("mq3b", mean(y, state), -sp.im(cross))
+
+    same("mq4a", R(4, 10) * R(5, 2) + R(6, 10) * R(7, 2), R(31, 10))
+    same("mq4b", R(3, 10) * R(5, 2) + R(7, 10) * R(7, 2), R(32, 10))
+
+    same("mq5a", probability(x, R(1, 2), sp.Matrix([1, -sp.I])), R(1, 2))
+    same("mq5b", probability(y, -R(1, 2), sp.Matrix([1, 1])), R(1, 2))
+
+    for version, width, stated in (("a", 2, 8 / (3 * sp.pi)), ("b", 3, 9 / (4 * sp.pi))):
+        overlap = sp.integrate(sp.cos(u) * sp.cos(u / width), (u, -sp.pi / 2, sp.pi / 2))
+        same(f"mq6{version}", 2 / (sp.pi * sp.sqrt(width)) * overlap, stated)
+        if version == "b":
+            printed = 9 * sp.sqrt(6) / (8 * sp.pi)
+            same("mq6b printed", 2 / (sp.pi * sp.sqrt(2)) * overlap, printed)
+
+    half_turn = (-sp.I * x * sp.pi).exp()
+    whole_turn = (-sp.I * x * 2 * sp.pi).exp()
+    same("mq8a", probability(z, -R(1, 2), half_turn * up), 1)
+    same("mq8b", probability(z, -R(1, 2), whole_turn * down), 1)
+    same("mq8b too early", probability(z, -R(1, 2), half_turn * down), 0)
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

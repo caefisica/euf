@@ -45,13 +45,21 @@ $$\ket{\psi(0)}=\frac{1}{\sqrt2}\ket{1}-\frac{1}{\sqrt2}\ket{2},$$
 3. $\mean{A}=a\left(c_1^*c_2+c_2^*c_1\right)$, donde $c_1$ y $c_2$ son los coeficientes en el instante $t$.
 
 # solución
-$\ket{1}$ y $\ket{2}$ son autoestados de $H$ con energías $+\hbar\omega$ y $-\hbar\omega$. Cada coeficiente gana su fase:
+$\ket{1}$ y $\ket{2}$ son autoestados de $H$ con energías $+\hbar\omega$ y $-\hbar\omega$. Cada coeficiente se multiplica por su fase $\ee^{-iEt/\hbar}$:
 
 $$\ket{\psi(t)}=\frac{1}{\sqrt2}\left(\ee^{-i\omega t}\ket{1}-\ee^{i\omega t}\ket{2}\right)$$
 
-$A$ intercambia los dos estados, así que
+Llamamos $c_1$ y $c_2$ a los dos coeficientes. $A$ intercambia los estados: $A\ket{1}=a\ket{2}$ y $A\ket{2}=a\ket{1}$. Entonces
 
-$$\mean{A}=a\left(c_1^*c_2+c_2^*c_1\right)=-\frac a2\left(\ee^{2i\omega t}+\ee^{-2i\omega t}\right)=-a\cos(2\omega t)$$
+$$\mean{A}=a\left(c_1^*c_2+c_2^*c_1\right)$$
+
+El primer producto es
+
+$$c_1^*c_2=-\frac12\,\ee^{i\omega t}\,\ee^{i\omega t}=-\frac12\,\ee^{2i\omega t}$$
+
+y el segundo es su conjugado. La suma de los dos da un coseno:
+
+$$\mean{A}=-\frac a2\left(\ee^{2i\omega t}+\ee^{-2i\omega t}\right)=-a\cos(2\omega t)$$
 
 **Comprobación.** En $t=0$ el estado es autoestado de $A$ con autovalor $-a$, y la fórmula da $-a$. Eso descarta los senos.
 

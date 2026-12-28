@@ -39,9 +39,17 @@ Las componentes son $c_1=\frac12\ee^{i\omega t/2}$ y $c_2=\frac{\sqrt3}{2}\ee^{-
 
 $$\mean{S_z}=\frac\hbar2\left(\frac14-\frac34\right)=-\frac\hbar4$$
 
-Para la otra componente hace falta $c_1^*c_2=\frac{\sqrt3}{4}\ee^{-i\omega t}$:
+Para la otra componente, $\sigma_x$ intercambia $c_1$ y $c_2$:
 
-$$\mean{S_x}=\hbar\,\mathrm{Re}(c_1^*c_2)=\frac{\sqrt3}{4}\hbar\cos\omega t$$
+$$\mean{S_x}=\frac\hbar2\left(c_1^*c_2+c_2^*c_1\right)=\hbar\,\mathrm{Re}(c_1^*c_2)$$
+
+Los dos términos son conjugados, y por eso suman dos veces la parte real. El producto es
+
+$$c_1^*c_2=\frac12\ee^{-i\omega t/2}\cdot\frac{\sqrt3}{2}\ee^{-i\omega t/2}=\frac{\sqrt3}{4}\ee^{-i\omega t}$$
+
+y su parte real da
+
+$$\mean{S_x}=\frac{\sqrt3}{4}\hbar\cos\omega t$$
 
 Esta componente oscila y $\mean{S_z}$ es constante. Entonces $\mean{\mathbf S}$ gira alrededor de $z$, la dirección del campo, con un ángulo fijo.
 

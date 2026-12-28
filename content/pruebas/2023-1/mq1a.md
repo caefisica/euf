@@ -27,7 +27,11 @@ Supón que se preparan átomos con momento angular orbital total nulo y espín t
 
 $$\ket{\mathord{+}}_y=\frac{1}{\sqrt2}\left(\ket{\mathord{+}}+i\ket{\mathord{-}}\right)$$
 
-Sus dos coeficientes tienen módulo $1/\sqrt2$. Entonces, desde $\ket{\mathord{+}}$ o desde $\ket{\mathord{-}}$, la probabilidad es $\frac12$. En total,
+Se confirma con la matriz de $\hat S_y$:
+
+$$\frac\hbar2\begin{pmatrix}0&-i\\i&0\end{pmatrix}\begin{pmatrix}1\\i\end{pmatrix}=\frac\hbar2\begin{pmatrix}1\\i\end{pmatrix}$$
+
+La probabilidad es el módulo al cuadrado del producto escalar con el estado que dejó la primera medición. Los productos son $1/\sqrt2$ desde $\ket{\mathord{+}}$ y $-i/\sqrt2$ desde $\ket{\mathord{-}}$. En los dos casos el módulo al cuadrado es $\frac12$. En total,
 
 $$P=\cos^2\theta\cdot\frac12+\sen^2\theta\cdot\frac12=\frac12$$
 

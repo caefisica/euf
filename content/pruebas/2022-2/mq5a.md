@@ -41,6 +41,12 @@ $$\bra\Phi=2\bra1+i\bra2$$
 
 El elemento $O_{jk}$ es la componente $j$ de $\ket\Psi$ por la componente $k$ de $\bra\Phi$:
 
+$$O_{11}=1\cdot2,\qquad O_{12}=1\cdot i$$
+
+$$O_{21}=i\cdot2,\qquad O_{22}=i\cdot i=-1$$
+
+En forma de matriz,
+
 $$\hat O=\begin{pmatrix}2&i\\2i&-1\end{pmatrix}$$
 
 **I es falsa.** Un operador hermítico cumple $O_{12}=O_{21}^*$. Aquí $O_{12}=i$ y $O_{21}^*=-2i$.

@@ -35,9 +35,19 @@ $$A+B=C$$
 
 $$k_L(A-B)=k_RC$$
 
-Al resolver,
+La segunda sale de $\psi_L'(0)=ik_L(A-B)$ y $\psi_R'(0)=ik_RC$, después de dividir entre $i$.
 
-$$\frac BA=\frac{k_L-k_R}{k_L+k_R},\qquad\frac CA=\frac{2k_L}{k_L+k_R}$$
+**Despejar $B/A$.** Se reemplaza $C=A+B$ en la segunda condición y se juntan los términos con $A$ y con $B$:
+
+$$k_LA-k_LB=k_RA+k_RB$$
+
+$$(k_L-k_R)A=(k_L+k_R)B$$
+
+$$\frac BA=\frac{k_L-k_R}{k_L+k_R}$$
+
+**Despejar $C/A$.** Se divide $C=A+B$ entre $A$:
+
+$$\frac CA=1+\frac BA=\frac{2k_L}{k_L+k_R}$$
 
 El flujo de una onda plana es $\dfrac{\hbar k}m$ por su amplitud al cuadrado. La onda incidente y la reflejada tienen el mismo $k_L$, que se cancela:
 

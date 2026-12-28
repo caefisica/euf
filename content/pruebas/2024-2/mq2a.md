@@ -31,13 +31,17 @@ En la base $\{\ket{A},\ket{B}\}$ las amplitudes son $a$ y $b$, así que las prob
 
 Para la otra base, sustituye $\ket{A}$ y $\ket{B}$:
 
+$$\ket\Psi=a\,\frac{\ket1+\ket2}{\sqrt2}+b\,\frac{-\ket1+\ket2}{\sqrt2}$$
+
+Junta los términos de cada estado:
+
 $$\ket\Psi=\frac{a-b}{\sqrt2}\ket1+\frac{a+b}{\sqrt2}\ket2$$
 
-Con $a^2+b^2=1$,
+Cada probabilidad es la amplitud al cuadrado. El estado está normalizado, así que $a^2+b^2=1$:
 
-$$P_1=\frac{(a-b)^2}{2}=\frac12-ab$$
+$$P_1=\frac{(a-b)^2}{2}=\frac{a^2+b^2-2ab}{2}=\frac12-ab$$
 
-$$P_2=\frac{(a+b)^2}{2}=\frac12+ab$$
+$$P_2=\frac{(a+b)^2}{2}=\frac{a^2+b^2+2ab}{2}=\frac12+ab$$
 
 **Comprobación.** $P_1+P_2=1$. Además, si $a=b=1/\sqrt2$, el estado es $\ket2$, y las fórmulas dan $P_1=0$ y $P_2=1$.
 

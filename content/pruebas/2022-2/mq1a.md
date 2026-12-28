@@ -45,11 +45,17 @@ La densidad de probabilidad no cambia.
 
 $$E=\mean{T}+\mean{V},\qquad \mean{V}\ge V_{\min}$$
 
+La energía cinética media es
+
+$$\mean{T}=-\frac{\hbar^2}{2m}\int\phi^*\,\frac{\dd^2\phi}{\dd x^2}\,\dd x$$
+
+Integramos por partes. El término de borde es cero, porque $\phi$ se anula lejos:
+
 $$\mean{T}=\frac{\hbar^2}{2m}\int\left|\frac{\dd\phi}{\dd x}\right|^2\dd x>0$$
 
 La energía cinética media solo sería cero con $\phi$ constante en toda la recta, y esa función no se puede normalizar. Entonces $E>V_{\min}$, nunca igual.
 
-**III es falsa.** Con $V$ constante las ondas planas son soluciones, pero también lo es cualquier superposición de ellas. Un paquete gaussiano es una solución válida y no es una onda plana.
+**III es falsa.** Con $V$ constante las ondas planas son soluciones, pero también lo es cualquier superposición de ellas, porque la ecuación de Schrödinger es lineal. Un paquete gaussiano es una solución válida y no es una onda plana.
 
 Solo I es correcta.
 

@@ -29,15 +29,25 @@ con las condiciones de contorno $\psi(0)=\psi(L)=0$ para la autofunción de ener
 3. $\sen^2\theta=\frac12(1-\cos2\theta)$.
 
 # solución
-La autofunción normalizada del estado fundamental es
+La probabilidad de estar en una región es la integral de $|\psi|^2$ en ella.
+
+**Estado fundamental.** Las soluciones que se anulan en $0$ y en $L$ son senos con un número entero de medias ondas. La de menor energía tiene una sola, y normalizada es
 
 $$\psi(x)=\sqrt{\frac2L}\,\sen\frac{\pi x}{L}$$
 
-La probabilidad de estar entre $0$ y $b$ es
+**Integral.** La probabilidad de estar entre $0$ y $b$ es
 
-$$P=\frac2L\int_0^b\sen^2\frac{\pi x}{L}\,\dd x=\frac1L\int_0^b\left(1-\cos\frac{2\pi x}{L}\right)\dd x=\frac bL-\frac{1}{2\pi}\sen\frac{2\pi b}{L}$$
+$$P=\frac2L\int_0^b\sen^2\frac{\pi x}{L}\,\dd x$$
 
-Con $b=L/4$, $\sen(\pi/2)=1$ y
+Usamos $\sen^2\theta=\frac12(1-\cos2\theta)$:
+
+$$P=\frac1L\int_0^b\left(1-\cos\frac{2\pi x}{L}\right)\dd x$$
+
+La primitiva del coseno es $\frac{L}{2\pi}\sen\frac{2\pi x}{L}$, que vale cero en $x=0$:
+
+$$P=\frac bL-\frac{1}{2\pi}\sen\frac{2\pi b}{L}$$
+
+**Región pedida.** Con $b=L/4$, $\sen(\pi/2)=1$ y
 
 $$P=\frac14-\frac1{2\pi}\approx0{,}09$$
 

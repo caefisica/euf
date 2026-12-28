@@ -4,7 +4,8 @@ from itertools import permutations, product
 
 import sympy as sp
 from canonical import average
-from check import near, same
+from check import near, same, same_matrix
+from states import mean, spin
 
 R = sp.Rational
 
@@ -154,5 +155,31 @@ def modern():
         near(f"fm8{version}", 5 - R(1240, threshold), stated, tolerance=0.05)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    w, t = positive("w t")
+    position = sp.symbols("x", real=True)
+
+    density = 2 * sp.sin(sp.pi * position) ** 2
+    for version, end, stated in (
+        ("a", R(1, 4), R(1, 4) - 1 / (2 * sp.pi)),
+        ("b", R(3, 4), R(3, 4) + 1 / (2 * sp.pi)),
+    ):
+        same(f"mq2{version}", sp.integrate(density, (position, 0, end)), stated)
+
+    x, _, _ = spin(R(1, 2))
+    up, down = sp.Matrix([1, 0]), sp.Matrix([0, 1])
+    for version, state, flipped in (("a", up, down), ("b", down, up)):
+        same_matrix(f"mq3{version}", x * state, flipped / 2)
+        same(f"mq3{version} mean", mean(x, state), 0)
+
+    for version, limit, levels in (("a", 6, 3), ("b", 3, 2)):
+        same(f"mq6{version}", sum(1 for n in range(1, 5) if R(n**2, 2) < limit), levels)
+
+    swap = sp.Matrix([[0, 1], [1, 0]])
+    for version, sign in (("a", 1), ("b", -1)):
+        state = sp.Matrix([sp.exp(-sp.I * w * t), sign * sp.exp(sp.I * w * t)])
+        same(f"mq7{version}", mean(swap, state), sign * sp.cos(2 * w * t))
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

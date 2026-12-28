@@ -43,7 +43,9 @@ son los autoestados de $S_z$ con autovalores $\pm\hbar/2$, respectivamente. Si $
 3. Para un complejo $w$, $w-w^*=2i\,\mathrm{Im}(w)$. Usa $w=ab^*$.
 
 # solución
-**Eje z.** $S_z$ es diagonal, y cada estado aporta su autovalor por su probabilidad:
+El valor esperado de un operador $S$ es $\bra{\chi}S\ket{\chi}$. El estado está normalizado: $|a|^2+|b|^2=1$.
+
+**Eje z.** $S_z$ es diagonal, y cada estado aporta su autovalor por su probabilidad. $\ket{\mathord{\uparrow}}$ tiene probabilidad $|a|^2$ y autovalor $+\hbar/2$; $\ket{\mathord{\downarrow}}$ tiene probabilidad $|b|^2$ y autovalor $-\hbar/2$:
 
 $$\mean{S_z}=\frac\hbar2\left(|a|^2-|b|^2\right)$$
 
@@ -51,7 +53,11 @@ $$\mean{S_z}=\frac\hbar2\left(|a|^2-|b|^2\right)$$
 
 $$S_y\ket{\chi}=\frac\hbar2\begin{bmatrix}-ib\\ia\end{bmatrix}$$
 
-$$\mean{S_y}=\frac{i\hbar}2\left(ab^*-a^*b\right)=\frac{i\hbar}{2}\,2i\,\mathrm{Im}(ab^*)=-\hbar\,\mathrm{Im}(ab^*)$$
+$$\mean{S_y}=\frac\hbar2\left(-ia^*b+iab^*\right)=\frac{i\hbar}2\left(ab^*-a^*b\right)$$
+
+Los dos términos son conjugados entre sí. Un número menos su conjugado es $2i$ veces su parte imaginaria:
+
+$$\mean{S_y}=\frac{i\hbar}{2}\,2i\,\mathrm{Im}(ab^*)=-\hbar\,\mathrm{Im}(ab^*)$$
 
 **Comprobación.** El autoestado de $S_y$ con autovalor $+\hbar/2$ tiene $a=1/\sqrt2$ y $b=i/\sqrt2$. Entonces $ab^*=-i/2$ y sale $\mean{S_y}=+\hbar/2$.
 

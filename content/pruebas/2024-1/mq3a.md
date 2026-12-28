@@ -43,7 +43,9 @@ son los autoestados de $S_z$ con autovalores $\pm\hbar/2$, respectivamente. Si $
 3. Para un complejo $w$, $w+w^*=2\,\mathrm{Re}(w)$. Usa $w=ab^*$.
 
 # solución
-**Eje z.** $S_z$ es diagonal, y cada estado aporta su autovalor por su probabilidad:
+El valor esperado de un operador $S$ es $\bra{\chi}S\ket{\chi}$. El estado está normalizado: $|a|^2+|b|^2=1$.
+
+**Eje z.** $S_z$ es diagonal, y cada estado aporta su autovalor por su probabilidad. $\ket{\mathord{\uparrow}}$ tiene probabilidad $|a|^2$ y autovalor $+\hbar/2$; $\ket{\mathord{\downarrow}}$ tiene probabilidad $|b|^2$ y autovalor $-\hbar/2$:
 
 $$\mean{S_z}=\frac\hbar2\left(|a|^2-|b|^2\right)$$
 

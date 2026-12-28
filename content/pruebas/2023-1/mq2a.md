@@ -37,7 +37,11 @@ III. La *densidad de probabilidad* de encontrar la partícula en una posición d
 # solución
 **I es verdadera.** $\psi_1$ solo gana una fase global, $e^{-iE_1t/\hbar}$, que desaparece en $|\psi|^2$. Es un estado estacionario.
 
-**II es verdadera.** Con dos niveles, y autofunciones reales, queda un término cruzado:
+**II es verdadera.** Con dos niveles, cada término gana su propia fase:
+
+$$\psi=\frac{1}{\sqrt2}\left(\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}\right)$$
+
+Al calcular $\psi^*\psi$, las fases se cancelan en $\psi_1^2$ y $\psi_2^2$. En los dos productos cruzados queda la diferencia de fases, y como $\psi_1$ y $\psi_2$ son reales, suman $e^{i\omega_{21}t}+e^{-i\omega_{21}t}=2\cos\omega_{21}t$:
 
 $$|\psi|^2=\frac12\left(\psi_1^2+\psi_2^2\right)+\psi_1\psi_2\cos\omega_{21}t$$
 

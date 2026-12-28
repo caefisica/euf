@@ -45,15 +45,25 @@ $$\begin{aligned}&\int\cos(x)\cos(x/3)\,dx\\&\quad=3\sen(2x/3)/4+3\sen(4x/3)/8\e
 3. La función de onda vale cero fuera de $|x|<a/2$. Eso fija los límites de la integral.
 
 # solución
-**Fundamental del pozo nuevo.** Con ancho $3a$,
+La probabilidad de encontrar un estado es el cuadrado de la proyección de la función de onda sobre él. La función de onda sigue siendo $\psi_0$, y el estado que buscamos es el fundamental del pozo nuevo.
+
+**Fundamental del pozo nuevo.** Es la misma función, con $3a$ en el lugar de $a$:
 
 $$\phi_0(x)=\sqrt{\frac{2}{3a}}\cos\left(\frac{\pi x}{3a}\right)$$
 
-**Proyección.** $\psi_0$ solo existe en $|x|<a/2$. Con $u=\pi x/a$,
+**Proyección.** $\psi_0$ vale cero fuera de $|x|<a/2$, así que basta integrar ahí:
 
-$$c=\int_{-a/2}^{a/2}\phi_0\psi_0\,\dd x=\frac{2}{\sqrt3\,\pi}\int_{-\pi/2}^{\pi/2}\cos u\cos\frac u3\,\dd u$$
+$$c=\int_{-a/2}^{a/2}\phi_0\psi_0\,\dd x$$
 
-Con la integral dada, el valor es $2\left(\frac34\sen\frac\pi3+\frac38\sen\frac{2\pi}3\right)=\frac{9\sqrt3}{8}$. Entonces
+El producto de las constantes es $\sqrt{\frac{2}{3a}}\sqrt{\frac2a}=\frac{2}{\sqrt3\,a}$. Cambiamos a $u=\pi x/a$, con $\dd x=\frac a\pi\,\dd u$ y límites $\pm\pi/2$:
+
+$$c=\frac{2}{\sqrt3\,\pi}\int_{-\pi/2}^{\pi/2}\cos u\cos\frac u3\,\dd u$$
+
+**Integral.** La primitiva dada es impar, así que entre $-\pi/2$ y $\pi/2$ vale el doble que en $\pi/2$. Los dos senos valen $\frac{\sqrt3}{2}$:
+
+$$2\left(\frac34\sen\frac\pi3+\frac38\sen\frac{2\pi}3\right)=2\cdot\frac{\sqrt3}{2}\cdot\frac98=\frac{9\sqrt3}{8}$$
+
+Entonces
 
 $$c=\frac{2}{\sqrt3\,\pi}\cdot\frac{9\sqrt3}{8}=\frac{9}{4\pi}$$
 

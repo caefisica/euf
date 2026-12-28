@@ -2,7 +2,8 @@
 
 import sympy as sp
 from canonical import average
-from check import near, same
+from check import near, same, same_matrix
+from states import lowering
 
 R = sp.Rational
 
@@ -182,5 +183,36 @@ def modern():
         near(f"fm8{version}", found, stated, tolerance=0.001)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    m, w, t, e, field = positive("m w t e E")
+
+    second = sp.diag(1, -1, -1)
+    third = sp.Matrix([[1, 0, 0], [0, 0, 1], [0, 1, 0]])
+    same_matrix("mq1 II", second * third, third * second)
+    same_matrix("mq1 IV", second**2, sp.eye(3))
+
+    evolution = (-sp.I * w * t / 2 * sp.Matrix([[0, 1], [1, 0]])).exp()
+    amplitudes = (evolution * sp.Matrix([1, 0])).applyfunc(lambda value: value.rewrite(sp.cos))
+    same("mq2a", amplitudes[0] * sp.conjugate(amplitudes[0]), sp.cos(w * t / 2) ** 2)
+    same("mq2b", amplitudes[1] * sp.conjugate(amplitudes[1]), sp.sin(w * t / 2) ** 2)
+
+    same("mq3a", sum(2 * j + 1 for j in (0, 2)), R(3 * 4, 2))
+    same("mq3b", 2 * 0 + 1, R(2 * 1, 2))
+
+    a = lowering(4)
+    position = (a + a.H) / sp.sqrt(2 * m * w)
+    for version, charge, stated in (
+        ("a", e, e**2 * field**2 / (2 * m * w**2)),
+        ("b", 2 * e, 2 * e**2 * field**2 / (m * w**2)),
+    ):
+        push = -charge * field * position
+        shift = sum(push[n, 0] ** 2 / (-n * w) for n in range(1, 4))
+        same(f"mq4{version} first order", push[0, 0], 0)
+        same(f"mq4{version}", shift, -stated)
+
+    same("mq7a", R(3 * 4 + 2 * 3, 2), 9)
+    same("mq7b", R(4 * 5 + 2 * 3, 2), 13)
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

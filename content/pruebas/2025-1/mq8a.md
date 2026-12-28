@@ -36,6 +36,6 @@ III. $\langle m|\hat H|n\rangle=\delta_{mn}E_n$.
 # solución
 - **I es falsa.** Ortonormal quiere decir $\langle m|n\rangle=\delta_{mn}$, que es cero si $m\ne n$.
 - **III es verdadera.** Como $\hat H\ket{n}=E_n\ket{n}$, resulta $\langle m|\hat H|n\rangle=E_n\langle m|n\rangle=\delta_{mn}E_n$.
-- **II no se cumple siempre.** Tenemos $\hat p^2=2m\,(\hat H-V(\hat x))$. Si el potencial no es constante, $\hat p^2$ no conmuta con $\hat H$ y $\ket{n}$ no es autofunción suya. En el oscilador armónico, por ejemplo, no lo es.
+- **II no se cumple siempre.** De $\hat H=\hat p^2/2m+V(\hat x)$ sale $\hat p^2=2m\,(\hat H-V(\hat x))$. Al aplicarlo queda $\hat p^2\ket{n}=2m\,(E_n-V(x))\ket{n}$. El factor $E_n-V(x)$ cambia de un punto a otro si el potencial no es constante, así que no es un autovalor. Es lo que pasa en el oscilador armónico.
 
 **Error común.** La II parece cierta porque sí lo es para la partícula en una caja, donde $V=0$. El enunciado pide lo que vale **siempre**.

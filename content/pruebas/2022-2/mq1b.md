@@ -45,6 +45,12 @@ La probabilidad no cambia. Si cambia, el estado no puede ser estacionario.
 
 $$E=\mean{T}+\mean{V},\qquad \mean{V}\ge V_{\min}$$
 
+La energía cinética media es
+
+$$\mean{T}=-\frac{\hbar^2}{2m}\int\phi^*\,\frac{\dd^2\phi}{\dd x^2}\,\dd x$$
+
+Integramos por partes. El término de borde es cero, porque $\phi$ se anula lejos:
+
 $$\mean{T}=\frac{\hbar^2}{2m}\int\left|\frac{\dd\phi}{\dd x}\right|^2\dd x>0$$
 
 La energía cinética media solo sería cero con $\phi$ constante en toda la recta, y esa función no se puede normalizar. Entonces $E>V_{\min}$, nunca igual.

@@ -37,9 +37,13 @@ donde $\lambda$ es una constante. Marca la alternativa que da, a primer orden en
 3. ¿Cuánto vale $\sen(n\pi x/a)$ en el centro del pozo?
 
 # solución
-La corrección a primer orden es el valor medio de la perturbación:
+La corrección a primer orden es el valor medio de la perturbación en el estado sin perturbar:
 
-$$\Delta E_n=\int|\psi_n|^2\,\lambda\delta(x)\,\dd x=\lambda|\psi_n(0)|^2$$
+$$\Delta E_n=\int|\psi_n(x)|^2\,\lambda\delta(x)\,\dd x$$
+
+La delta vale cero fuera de $x=0$ y su integral es 1. Por eso la integral toma el valor de $|\psi_n|^2$ en ese punto:
+
+$$\Delta E_n=\lambda|\psi_n(0)|^2$$
 
 Con $n$ par, $\psi_n(0)=C\sen0=0$. Entonces
 

@@ -3,6 +3,7 @@
 import sympy as sp
 from canonical import average, mean_energy
 from check import near, same
+from states import probability, spin
 
 R = sp.Rational
 
@@ -170,5 +171,46 @@ def modern():
         near(f"fm8{version}", 2.9e-3 * stretch / observed, stated)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    peak, end, width = positive("peak end L")
+    position = sp.symbols("x", real=True)
+
+    rising, falling = position / peak, (end - position) / (end - peak)
+    area = sp.integrate(rising, (position, 0, peak)) + sp.integrate(falling, (position, peak, end))
+    moment = sp.integrate(position * rising, (position, 0, peak)) + sp.integrate(
+        position * falling, (position, peak, end)
+    )
+    same("mq1", moment / area, (peak + end) / 3)
+
+    for version, waves, stated, product in (
+        ("a", 1, R(1, 12) - 1 / (2 * sp.pi**2), 0.57),
+        ("b", 3, R(1, 12) - 1 / (18 * sp.pi**2), 2.6),
+    ):
+        wave = sp.sqrt(2 / width) * sp.cos(waves * sp.pi * position / width)
+        inside = (position, -width / 2, width / 2)
+        square = sp.integrate(position**2 * wave**2, inside)
+        momentum = -sp.integrate(wave * sp.diff(wave, position, 2), inside)
+        same(f"mq2{version} position", square, stated * width**2)
+        same(f"mq2{version} momentum", momentum, (waves * sp.pi / width) ** 2)
+        near(f"mq2{version} product", sp.sqrt(sp.simplify(square * momentum)), product, tolerance=0.02)
+
+    for version, weights, stated in (("a", (5, 3, 2), R(12, 10)), ("b", (3, 2, 5), R(17, 10))):
+        same(f"mq4{version}", sum(R(weight, 10) * (n + R(1, 2)) for n, weight in enumerate(weights)), stated)
+
+    coupling = sum((sp.kronecker_product(part, part) for part in spin(R(1, 2))), sp.zeros(4))
+    same("mq7 lowest", min(coupling.eigenvals()), -R(3, 4))
+    same("mq7 highest", max(coupling.eigenvals()), R(1, 4))
+
+    root = sp.sqrt(2)
+    observable = sp.diag(1, 0, -1)
+    for version, state, stated in (
+        ("a", sp.Matrix([R(1, 2), R(1, 2), 1 / root]), R(1, 3)),
+        ("b", sp.Matrix([1 / root, R(1, 2), R(1, 2)]), R(2, 3)),
+    ):
+        after = observable**2 * state
+        same(f"mq8{version}", probability(observable, 1, after), stated)
+        same(f"mq8{version} zero", probability(observable, 0, after), 0)
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

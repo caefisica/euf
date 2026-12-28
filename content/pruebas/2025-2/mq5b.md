@@ -29,11 +29,15 @@ donde $\gamma$ es una constante (la razón giromagnética). Para un campo $\vec 
 3. También puedes elegir el eje $z$ a lo largo de $\vec B$: solo importa $|\vec B|$.
 
 # solución
-Con $S_x=\tfrac\hbar2\sigma_x$, $S_z=\tfrac\hbar2\sigma_z$ y $\omega_0=\gamma B_0/2$,
+**Hamiltoniano.** El campo tiene componentes en $x$ y en $z$:
 
-$$H=-\hbar\omega_0\begin{pmatrix}1&\sqrt2\\\sqrt2&-1\end{pmatrix}$$
+$$H=-\gamma\left(\sqrt2B_0S_x+B_0S_z\right)$$
 
-La traza es cero, así que los autovalores son $\pm E$. El determinante da $-E^2$:
+Con $S_x=\tfrac\hbar2\sigma_x$ y $S_z=\tfrac\hbar2\sigma_z$, el factor común es $\gamma B_0\hbar/2=\hbar\omega_0$:
+
+$$H=-\hbar\omega_0\left(\sqrt2\sigma_x+\sigma_z\right)=-\hbar\omega_0\begin{pmatrix}1&\sqrt2\\\sqrt2&-1\end{pmatrix}$$
+
+**Autovalores.** Su suma es la traza, que vale cero, así que son $\pm E$. Su producto, $-E^2$, es el determinante:
 
 $$-E^2=(\hbar\omega_0)^2\,(-1-2)$$
 

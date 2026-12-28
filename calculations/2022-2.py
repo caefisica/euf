@@ -2,7 +2,8 @@
 
 import sympy as sp
 from canonical import average, mean_energy
-from check import near, same
+from check import near, same, same_matrix
+from states import lowering, mean, probability, spin
 
 R = sp.Rational
 
@@ -153,5 +154,52 @@ def modern():
         near(f"fm8{version}", 1240 * (1 + R(1, 4)) / energy, stated)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    w, t = positive("w t")
+
+    a = lowering(3)
+    state = sp.Matrix([1, sp.exp(-sp.I * w * t), 0])
+    same("mq2a", mean(a + a.H, state), sp.cos(w * t))
+    same("mq2b", mean(-sp.I * (a - a.H), state), -sp.sin(w * t))
+
+    energy = sp.Matrix([[3, 4, 0], [4, -3, 0], [0, 0, 10]]) / 5
+    for version, level, chances in (("a", -1, (1, 4, 0)), ("b", 1, (4, 1, 0))):
+        for position, chance in enumerate(chances):
+            basis = sp.eye(3)[:, position]
+            same(f"mq3{version}", probability(energy, level, basis), R(chance, 5))
+
+    x, y, z = spin(R(1, 2))
+    state = sp.Matrix([sp.exp(-sp.I * w * t / 2), sp.exp(sp.I * w * t / 2)])
+    same("mq4a", mean(x, state), sp.cos(w * t) / 2)
+    same("mq4b", mean(y, state), sp.sin(w * t) / 2)
+    same("mq4 z", mean(z, state), 0)
+    same_matrix("mq4a III", state.subs(t, t + 6 * sp.pi / w), -state)
+    same_matrix("mq4b III", state.subs(t, t + 2 * sp.pi / w), -state)
+
+    chi = sp.Matrix([1, -2 * sp.I])
+    for version, psi, phi, trace, factor in (
+        ("a", sp.Matrix([1, sp.I]), sp.Matrix([2, -sp.I]), 1, 4),
+        ("b", sp.Matrix([2, sp.I]), sp.Matrix([1, sp.I]), 3, -1),
+    ):
+        operator = psi * phi.H
+        same(f"mq5{version} II", operator.trace(), trace)
+        same_matrix(f"mq5{version} III", operator * chi, factor * psi)
+
+    root = sp.sqrt(3)
+    observable = sp.Matrix([[1, 0, 0], [0, 1, root], [0, root, -1]])
+    for version, state, value in (("a", sp.Matrix([0, -1, root]), -2), ("b", sp.Matrix([0, root, 1]), 2)):
+        same_matrix(f"mq6{version}", observable * state, value * state)
+
+    levels = (sp.Matrix([1, 0, root]) / 2, sp.Matrix([root, 0, -1]) / 2)
+    for version, start, stated in (("a", 0, (-R(1, 2), root / 2)), ("b", 2, (-root / 2, -R(1, 2)))):
+        for number, level in enumerate(levels, start=1):
+            phase = sp.exp(-sp.I * 2 * number * sp.pi / 2)
+            same(f"mq7{version}", level[start] * phase, stated[number - 1])
+
+    for version, weights, stated in (("a", (R(1, 2), R(1, 4)), (R(2, 3), R(1, 3))), ("b", (R(3, 5), R(1, 5)), (R(3, 4), R(1, 4)))):
+        for weight, after in zip(weights, stated):
+            same(f"mq8{version}", weight / sum(weights), after)
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

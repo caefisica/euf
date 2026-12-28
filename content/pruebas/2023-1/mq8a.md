@@ -51,11 +51,21 @@ $$\ket{\psi(t)}=\frac{1}{\sqrt2}\left(\ket0+e^{-i\omega t}\ket1\right)$$
 
 **Posición.** Al sumar $a$ y $a^\dagger$ se cancela $\hat p$:
 
+$$a+a^\dagger=2\sqrt{\frac{m\omega}{2\hbar}}\,\hat x$$
+
+Despejamos $\hat x$:
+
 $$\hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(a+a^\dagger\right)$$
 
-**Valor medio.** Como $a\ket1=\ket0$ y $a\ket0=0$,
+**Valor medio.** El operador $a$ baja un nivel: $a\ket1=\ket0$ y $a\ket0=0$. Entonces
+
+$$a\ket{\psi(t)}=\frac{1}{\sqrt2}e^{-i\omega t}\ket0$$
+
+Al multiplicar por $\bra{\psi(t)}$ solo cuenta su parte $\bra0$, con coeficiente $1/\sqrt2$. El valor medio de $a^\dagger$ es el conjugado:
 
 $$\mean a=\frac12e^{-i\omega t},\qquad\mean{a^\dagger}=\frac12e^{i\omega t}$$
+
+La suma de las dos exponenciales es $\cos(\omega t)$:
 
 $$\mean{\hat x(t)}=\sqrt{\frac{\hbar}{2m\omega}}\cos(\omega t)$$
 

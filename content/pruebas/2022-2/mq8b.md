@@ -59,7 +59,11 @@ Los tres términos son autofunciones distintas. La probabilidad de cada uno es e
 
 **II es falsa.** El valor $+\hbar$ pide $m=1$. Solo lo tiene el tercer término, y su probabilidad es $1/5$. El valor $3/5$ es la probabilidad de $-\hbar$.
 
-**III es verdadera.** El valor $2\hbar^2=l(l+1)\hbar^2$ corresponde a $l=1$. Quedan los dos primeros términos, con probabilidad total $\tfrac35+\tfrac15=\tfrac45$. Hay que dividirlos por la raíz de ese número:
+**III es verdadera.** El valor $2\hbar^2=l(l+1)\hbar^2$ corresponde a $l=1$. Quedan los dos primeros términos, con probabilidad total $\tfrac35+\tfrac15=\tfrac45$. Hay que dividirlos por la raíz de ese número, $2/\sqrt5$, para que la norma vuelva a ser 1:
+
+$$\frac{\sqrt3/\sqrt5}{2/\sqrt5}=\frac{\sqrt3}{2},\qquad\frac{1/\sqrt5}{2/\sqrt5}=\frac12$$
+
+El estado después de la medida es
 
 $$\Psi(\mathbf r)=\begin{aligned}&\frac{\sqrt3}{2}R_{1,1}(r)Y_{1,-1}(\theta,\varphi)\\&+\frac12R_{2,1}(r)Y_{1,0}(\theta,\varphi)\end{aligned}$$
 

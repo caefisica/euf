@@ -1,10 +1,11 @@
 """Recalculates the 2025-2 solutions."""
 
-from itertools import product
+from itertools import combinations, combinations_with_replacement, product
 
 import sympy as sp
 from canonical import average
-from check import near, same
+from check import near, same, same_matrix
+from states import spin
 
 R = sp.Rational
 
@@ -169,5 +170,40 @@ def modern():
         near(f"fm8{version}", 4.14e-15 * frequency - work, stated, tolerance=0.05)
 
 
-for area in (mechanics, electromagnetism, thermal, modern):
+def quantum():
+    states = ((0, 0), (1, 0), (0, 1))
+    same("mq1a both", R(sum(1 for n, m in states if n + m == 0), 3), R(1, 3))
+    same("mq1a first", R(sum(1 for n, m in states if n == 0), 3), R(2, 3))
+    same("mq1b both", R(sum(1 for n, m in states if n + m == 1), 3), R(2, 3))
+    same("mq1b second", R(sum(1 for n, m in states if m == 1), 3), R(1, 3))
+
+    levels = (-1, 0, 0, 1)
+    for question, pairs, stated in (
+        ("mq3 distinguishable", product(levels, repeat=2), R(1, 4)),
+        ("mq3a fermions", combinations(levels, 2), R(1, 3)),
+        ("mq3b bosons", combinations_with_replacement(levels, 2), R(1, 5)),
+    ):
+        totals = [sum(pair) for pair in pairs]
+        same(question, R(totals.count(-1), len(totals)), stated)
+
+    x, y, z = spin(R(1, 2))
+    for version, across, stated in (("a", 2, sp.sqrt(5)), ("b", sp.sqrt(2), sp.sqrt(3))):
+        energies = (-2 * (across * x + z)).eigenvals()
+        same(f"mq5{version}", max(energies), stated)
+        same(f"mq5{version} pair", sum(energies), 0)
+
+    coupling = sum((sp.kronecker_product(part, part) for part in (x, y, z)), sp.zeros(4))
+    energies = coupling.eigenvals()
+    same("mq7 singlet", energies[-R(3, 4)], 1)
+    same("mq7 triplet", energies[R(1, 4)], 3)
+
+    for version, corner, state, value in (
+        ("a", -1, sp.Matrix([1, -1, 1]), -1),
+        ("b", 1, sp.Matrix([1, 1, 1]), 1),
+    ):
+        observable = sp.Matrix([[0, 1, 0], [1, 0, 0], [0, 0, corner]])
+        same_matrix(f"mq8{version}", observable * state, value * state)
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum):
     area()

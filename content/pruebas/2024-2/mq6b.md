@@ -35,13 +35,17 @@ Aquí, $x$ es la posición de la partícula, $E$ es su energía, $t$ es el tiemp
 3. Dentro de la caja, $E=\hbar^2k^2/2m$. Lee $k$ en la función de onda.
 
 # solución
-**Normalización.** El factor temporal tiene módulo 1. En la caja caben medias ondas completas, así que el cuadrado promedia $\frac12$:
+**Normalización.** La probabilidad total debe ser 1. El factor temporal tiene módulo 1 y no cuenta. Para el coseno usamos
+
+$$\cos^2\left(\frac{\pi x}{a}\right)=\frac12\left[1+\cos\left(\frac{2\pi x}{a}\right)\right]$$
+
+El último coseno da una vuelta completa en la caja y su integral es cero. Queda $\frac12$ por el ancho $a$:
 
 $$\int_{-a/2}^{a/2}N^2\cos^2\left(\frac{\pi x}{a}\right)\dd x=N^2\,\frac a2=1$$
 
 $$N=\sqrt{\frac2a}$$
 
-**Energía.** Dentro de la caja $V=0$ y el número de onda es $k=\frac{\pi}{a}$:
+**Energía.** Dentro de la caja $V=0$ y solo hay energía cinética, $-\frac{\hbar^2}{2m}\psi''=E\psi$. Derivar el coseno dos veces da $\psi''=-k^2\psi$, con $k=\frac{\pi}{a}$:
 
 $$E=\frac{\hbar^2k^2}{2m}=\frac{\hbar^2\pi^2}{2ma^2}$$
 

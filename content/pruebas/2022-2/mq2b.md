@@ -35,7 +35,11 @@ III. El valor medio del momento lineal de la partícula, $\mean{p}(t)=\int_{-\in
 3. Imagina un paquete que oscila de un lado a otro, como la partícula clásica. ¿Qué magnitudes cambian y cuáles se conservan?
 
 # solución
-**I es verdadera.** Se desarrolla $\psi$ en autoestados, con $E_n=\hbar\omega\left(n+\tfrac12\right)$. Al pasar un tiempo $2\pi/\omega$, cada término gana la fase
+**I es verdadera.** Cualquier estado es una suma de autoestados $\phi_n$, con $E_n=\hbar\omega\left(n+\tfrac12\right)$:
+
+$$\psi(x,t)=\sum_n c_n\,\phi_n(x)\,\ee^{-iE_nt/\hbar}$$
+
+Al pasar un tiempo $2\pi/\omega$, cada término gana la fase
 
 $$\ee^{-iE_n(2\pi/\omega)/\hbar}=\ee^{-i2\pi n}\,\ee^{-i\pi}=-1$$
 
@@ -43,7 +47,15 @@ Es la misma para todo $n$. La función de onda completa cambia de signo y $|\psi
 
 **II es falsa.** Solo se conserva la suma $\mean{T}+\mean{V}$. En general las dos partes se intercambian energía, como en el oscilador clásico. En un paquete que oscila, $\mean{T}$ es mayor al pasar por el centro y menor en los extremos.
 
-**III es falsa.** Basta un ejemplo. Con $\psi=(\phi_0+\phi_1)/\sqrt2$ en $t=0$,
+**III es falsa.** Basta un ejemplo. Tomamos $\psi=(\phi_0+\phi_1)/\sqrt2$ en $t=0$. Como $E_1-E_0=\hbar\omega$, sin la fase común queda
+
+$$\psi(x,t)=\frac{1}{\sqrt2}\left(\phi_0+\ee^{-i\omega t}\phi_1\right)$$
+
+El momento se escribe con los operadores de escalera:
+
+$$\hat p=-i\sqrt{\frac{m\hbar\omega}{2}}\left(a-a^\dagger\right)$$
+
+Con $a\phi_1=\phi_0$ y $a\phi_0=0$ sale $\mean{a}=\frac12\ee^{-i\omega t}$, y $\mean{a^\dagger}$ es su conjugado. La resta es $-i\sen\omega t$, y $(-i)(-i)=-1$:
 
 $$\mean{p}(t)=-\sqrt{\frac{m\hbar\omega}{2}}\,\sen\omega t$$
 

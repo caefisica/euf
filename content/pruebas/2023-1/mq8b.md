@@ -49,11 +49,19 @@ el valor esperado $\mean{\hat p(t)}\equiv\bra{\psi(t)}\hat p\ket{\psi(t)}$ es
 
 $$\ket{\psi(t)}=\frac{1}{\sqrt2}\left(\ket0+e^{-i\omega t}\ket1\right)$$
 
-**Momento.** Con la definición correcta de $a$, que lleva $+i$ delante de $\hat p$,
+**Momento.** Usamos la definición correcta de $a$, que lleva $+i$ delante de $\hat p$. Al restar $a^\dagger$ se cancela $\hat x$:
+
+$$a-a^\dagger=2i\sqrt{\frac{1}{2m\omega\hbar}}\,\hat p$$
+
+Despejamos $\hat p$, con $1/i=-i$:
 
 $$\hat p=-i\sqrt{\frac{m\omega\hbar}{2}}\left(a-a^\dagger\right)$$
 
-**Valor medio.** Como $a\ket1=\ket0$ y $a\ket0=0$,
+**Valor medio.** El operador $a$ baja un nivel: $a\ket1=\ket0$ y $a\ket0=0$. Entonces
+
+$$a\ket{\psi(t)}=\frac{1}{\sqrt2}e^{-i\omega t}\ket0$$
+
+Al multiplicar por $\bra{\psi(t)}$ solo cuenta su parte $\bra0$, con coeficiente $1/\sqrt2$. El valor medio de $a^\dagger$ es el conjugado:
 
 $$\mean a=\frac12e^{-i\omega t},\qquad\mean{a^\dagger}=\frac12e^{i\omega t}$$
 
