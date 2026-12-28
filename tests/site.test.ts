@@ -75,6 +75,54 @@ test("the theory opens beside a question, which can still be answered", async ()
   await theory.waitFor({ state: "hidden" });
 });
 
+test("a question is answered and left with the keyboard alone", async () => {
+  const page = await open("/pruebas/2023-2/mc1a");
+  await optionsOf(page).first().waitFor();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("b");
+  expect(await optionsOf(page).nth(1).getByRole("radio").isChecked()).toBe(true);
+
+  await page.keyboard.press("Enter");
+  await page.getByRole("status").waitFor();
+
+  await page.keyboard.press("ArrowRight");
+  await page.waitForURL("**/pruebas/2023-2/mc1b");
+});
+
+test("the panel of a paper goes to another of its questions and closes", async () => {
+  const page = await open("/pruebas/2023-2/mc1a");
+  const panel = page.getByRole("dialog", { name: "Prueba 2023-2" });
+  const trigger = page.getByRole("button", { name: "2023-2 · 1" });
+  await trigger.click();
+  await panel.locator('[aria-current="page"]').click();
+  await panel.waitFor({ state: "hidden" });
+
+  await trigger.click();
+  await panel.getByRole("link").nth(3).click();
+  await page.getByRole("button", { name: "2023-2 · 4" }).waitFor();
+  await panel.waitFor({ state: "hidden" });
+});
+
+test("a paper goes on where it was left, and keeps its filter on the way back", async () => {
+  const page = await open("/pruebas/2023-2");
+  await page.getByRole("link", { name: "Empezar" }).click();
+  await page.getByRole("button", { name: "No sé" }).click();
+  await page.getByRole("status").waitFor();
+
+  await page.goto("/pruebas/2023-2");
+  await page.getByText("Malas 1").click();
+  const rows = page.getByRole("main").getByRole("listitem");
+  await expect.poll(() => rows.count()).toBe(1);
+
+  await rows.getByRole("link").click();
+  await page.getByRole("button", { name: "2023-2 · 1" }).waitFor();
+  await page.goBack();
+  await expect.poll(() => rows.count()).toBe(1);
+
+  await page.getByRole("link", { name: "Continuar" }).click();
+  await page.getByRole("button", { name: "2023-2 · 2" }).waitFor();
+});
+
 test("a line of the light names its question and opens it", async () => {
   const page = await open("/");
   const light = page.locator("nav a[aria-hidden]").first();

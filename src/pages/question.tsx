@@ -9,10 +9,12 @@ import { Content } from "../parts/content.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
 import { Hints } from "../parts/hints.tsx";
 import { Options } from "../parts/options.tsx";
+import { PaperDrawer } from "../parts/paper-drawer.tsx";
 import { QuestionDesk } from "../parts/question-desk.tsx";
 import { QuestionHelp } from "../parts/question-help.tsx";
 import { QuestionPlace } from "../parts/question-place.tsx";
 import { ReportLink } from "../parts/report-link.tsx";
+import { onPageKey } from "../parts/shortcuts.ts";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
 import { VideoLinks } from "../parts/video-links.tsx";
@@ -75,8 +77,7 @@ function Practice(props: { question: QuestionSummary }) {
         <QuestionPlace
           name={areaById(props.question.area)!.name}
           href={paths.areas(props.question.area)}
-          detail={`${props.question.paper} · ${props.question.number}`}
-          detailHref={paths.pruebas(props.question.paper)}
+          detail={<PaperDrawer question={props.question} />}
         />
       }
       sheet={props.question.id}
@@ -109,7 +110,10 @@ function Practice(props: { question: QuestionSummary }) {
         </Show>
       }
       main={
-        <Show when={outcome()} fallback={<AnswerButton blank={chosen() === undefined} />}>
+        <Show
+          when={outcome()}
+          fallback={<AnswerButton blank={chosen() === undefined} onBlank={answer} />}
+        >
           <NextLink href={nextHref(props.question, seriesNamed(search["serie"]))} />
         </Show>
       }
@@ -147,18 +151,33 @@ const neighbours = ({ paper, area }: QuestionSummary) =>
 const visitSeed = (question: string) =>
   `${question}#${attempts().filter((attempt) => attempt.question === question).length}`;
 
-function AnswerButton(props: { blank: boolean }) {
+/** Only a press gives up: Enter on an option checks nothing until one is chosen. */
+function AnswerButton(props: { blank: boolean; onBlank: () => void }) {
   return (
-    <Button type="submit" size="lg" variant={props.blank ? "secondary" : "primary"}>
-      {props.blank ? "No sé" : "Comprobar"}
-    </Button>
+    <Show
+      when={props.blank}
+      fallback={
+        <Button type="submit" size="lg" variant="primary">
+          Comprobar
+        </Button>
+      }
+    >
+      <Button type="button" size="lg" variant="ghost" onClick={() => props.onBlank()}>
+        No sé
+      </Button>
+    </Show>
   );
 }
 
-/** Takes the focus from the button it replaces, so Enter goes on. */
+/** Takes the focus from the button it replaces, so Enter goes on. So does the right arrow. */
 function NextLink(props: { href: string }) {
   const [link, setLink] = createSignal<HTMLAnchorElement>();
   createEffect(link, (element) => element?.focus({ preventScroll: true }));
+  onPageKey((event) => {
+    // Anywhere else the arrow may be scrolling a long formula.
+    const isFree = event.target === document.body || event.target === link();
+    if (event.key === "ArrowRight" && isFree) link()?.click();
+  });
   return (
     <LinkButton ref={setLink} size="lg" variant="primary" href={props.href}>
       Siguiente

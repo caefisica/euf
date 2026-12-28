@@ -8,7 +8,9 @@ Spanish, and each question is also in its original Portuguese.
 ## A question
 
 Each paper is a folder in `content/pruebas/`. Its `paper.json` lists the
-questions in printed order, and each question is a Markdown file:
+questions in printed order. When the PDF prints codes such as "EM4A" and no
+numbers, `"unnumbered": true` makes the site show the codes too. Each question
+is a Markdown file:
 
 ```md
 ---

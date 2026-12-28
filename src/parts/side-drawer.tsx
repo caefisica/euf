@@ -5,7 +5,9 @@ import { type ComponentProps, Loading, Show } from "solid-js";
 
 import styles from "./side-drawer.module.css";
 
-type SideDrawerProps = {
+type SideDrawerProps = Pick<ComponentProps<typeof Drawer>, "open" | "onOpenChange"> & {
+  /** The edge it comes from. */
+  side?: "start" | "end";
   /** The label of the button that opens it. */
   trigger: string;
   title: string;
@@ -18,7 +20,9 @@ type SideDrawerProps = {
 export function SideDrawer(props: SideDrawerProps) {
   return (
     <Drawer
-      side="end"
+      side={props.side ?? "end"}
+      open={props.open}
+      onOpenChange={props.onOpenChange}
       modal={false}
       variant="ghost"
       trigger={props.trigger}

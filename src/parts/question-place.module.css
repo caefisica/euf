@@ -6,8 +6,7 @@
 
 /* The space between the links belongs to them, so a finger can press it. */
 .home,
-.name,
-.detail {
+.name {
   padding: var(--space-3) var(--space-1);
   color: var(--fg);
   text-decoration: none;
@@ -26,10 +25,12 @@
 }
 
 .detail {
+  flex: none;
+  padding-inline: var(--space-1);
   color: var(--fg-muted);
 }
 
-a:is(.home, .name, .detail):hover {
+:is(.home, .name):hover {
   text-decoration: underline;
 }
 

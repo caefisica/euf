@@ -1,23 +1,18 @@
-/* A band of light across the top, then a title and what it holds. */
+/* A band of light across the top, then a title and what it holds. The band is
+   as low as a finger can still press: only the home page shows it large. */
 .layout {
-  --spectrum-height: 5rem;
+  --spectrum-height: 2.75rem;
   display: flex;
   flex-direction: column;
-  gap: var(--space-10);
-  padding-block: var(--space-10) var(--space-16);
+  gap: var(--space-8);
+  padding-block: var(--space-8) var(--space-16);
 }
 
 /* The light starts at the header. */
 .light {
-  margin-block-start: calc(-1 * var(--space-10));
+  margin-block-start: calc(-1 * var(--space-8));
 }
 
 .light:empty {
   display: none;
-}
-
-@media (min-width: 60rem) {
-  .layout {
-    --spectrum-height: 9rem;
-  }
 }

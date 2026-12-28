@@ -17,8 +17,14 @@ import { areaVideos, questionVideos, readVideos } from "./videos.ts";
 
 type Render = (source: string) => string;
 
-/** paper.json: the paper's name, its source and the codes in the printed order. */
-type PaperFile = { title: string; source: string; questions: string[] };
+/** paper.json: the paper's name, its source and the codes in the order to solve them. */
+type PaperFile = {
+  title: string;
+  source: string;
+  /** The PDF names its questions by their codes and prints no numbers. */
+  unnumbered?: true;
+  questions: string[];
+};
 
 export type CompiledPaper = { paper: Paper; bodies: PaperBodies };
 
@@ -41,7 +47,12 @@ export function compilePaper(root: string, id: string): CompiledPaper {
     const path = join(folder, `${code}.md`);
     naming(path, () => {
       const { front, text } = splitFront<Front>(readFileSync(path, "utf8"));
-      questions.push(summarize(id, code, index + 1, front, file.questions));
+      const label = file.unnumbered ? code.toUpperCase() : String(index + 1);
+      questions.push({
+        ...summarize(id, code, front, file.questions),
+        number: index + 1,
+        label,
+      });
       bodies[code] = {
         ...compileBody(splitSections(text), render),
         videos: questionVideos(videos, code),
@@ -69,10 +80,9 @@ function splitSections(text: string): Sections {
 function summarize(
   paper: string,
   code: string,
-  number: number,
   front: Front,
   codes: string[],
-): QuestionSummary {
+): Omit<QuestionSummary, "number" | "label"> {
   const area = areaOfCode(code);
   if (!area) throw new Error(`no area has questions like ${code}`);
   if (!front.title) throw new Error("has no title");
@@ -87,7 +97,6 @@ function summarize(
     id: `${paper}/${code}`,
     paper,
     code,
-    number,
     area: area.id,
     topics: front.topics,
     title: front.title,

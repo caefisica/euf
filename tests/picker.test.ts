@@ -17,6 +17,7 @@ const question = (code: string, area: AreaId, given: Given = {}): QuestionSummar
     paper,
     code,
     number: 1,
+    label: "1",
     area,
     topics: topic ? [topic] : [],
     title: code,

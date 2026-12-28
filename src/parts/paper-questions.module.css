@@ -1,0 +1,26 @@
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.filters {
+  --control: 2.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* As tall as the select beside it, with the 3px that surround each item. */
+.filters [data-slot="segmented-control-item"] {
+  height: calc(var(--control) - 6px);
+  font-size: var(--text-base);
+}
+
+.filters [data-slot="select-trigger"] {
+  font-size: var(--text-base);
+}
+
+.empty {
+  color: var(--fg-muted);
+}

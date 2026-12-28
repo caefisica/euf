@@ -1,5 +1,4 @@
 import type { JSX } from "@solidjs/web";
-import { Show } from "solid-js";
 
 import { paths } from "../router.ts";
 import { LanguageToggle } from "./language-toggle.tsx";
@@ -11,8 +10,8 @@ type QuestionPlaceProps = {
   /** What the question belongs to, and where to see the rest of it. */
   name: string;
   href: Href;
-  detail: string;
-  detailHref?: Href;
+  /** Where it is in that, or a button that shows it. */
+  detail: JSX.Element;
 };
 
 /**
@@ -28,13 +27,7 @@ export function QuestionPlace(props: QuestionPlaceProps) {
       <a class={styles.name} href={props.href}>
         {props.name}
       </a>
-      <Show when={props.detailHref} fallback={<span class={styles.detail}>{props.detail}</span>}>
-        {(href) => (
-          <a class={styles.detail} href={href()}>
-            {props.detail}
-          </a>
-        )}
-      </Show>
+      <div class={styles.detail}>{props.detail}</div>
       <LanguageToggle class={styles.language} />
     </div>
   );

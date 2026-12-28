@@ -2,33 +2,34 @@
   container: question-list / inline-size;
   margin: 0;
   padding: 0;
+  border-block-start: 1px solid var(--border);
   list-style: none;
 }
 
-/* The two versions of a question sit side by side. */
-@container question-list (min-width: 44rem) {
-  .item {
-    display: inline-block;
-    width: 50%;
-    padding-inline-end: var(--space-6);
-    vertical-align: top;
-  }
+.item {
+  border-block-end: 1px solid var(--border);
 }
 
 .row {
-  display: flex;
-  gap: var(--space-4);
+  display: grid;
+  grid-template-columns: 0.375rem auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--space-3);
   min-height: 2.75rem;
-  padding-block: var(--space-2);
   color: var(--fg);
   text-decoration: none;
+}
+
+.row:hover,
+.row[aria-current] {
+  /* Darkens whatever is under it: the page, or the raised gray of a panel. */
+  background: color-mix(in oklch, var(--fg) 8%, transparent);
 }
 
 /* The question's own line: dark until it is right, half lit after a miss. */
 .mark {
   --_light: linear-gradient(var(--area-from), var(--area-to));
-  flex: none;
-  width: 0.375rem;
+  align-self: stretch;
   background: var(--border-strong);
 }
 
@@ -42,25 +43,60 @@
     var(--border-strong);
 }
 
-.text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.label {
+  min-width: 1.5rem;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 
 .title {
-  font-size: var(--text-lg);
+  padding-block: var(--space-2);
   font-weight: var(--weight-medium);
 }
 
-.row:hover .title {
-  text-decoration: underline;
+.row[aria-current] .title {
+  font-weight: var(--weight-strong);
 }
 
-.topics {
+.details {
+  display: none;
+  overflow: hidden;
   color: var(--fg-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.paperless {
+.outcome {
+  padding-inline-end: var(--space-2);
+  font-weight: var(--weight-medium);
+}
+
+.outcome[data-outcome="right"] {
+  color: var(--success);
+}
+
+.outcome[data-outcome="wrong"] {
+  color: var(--danger);
+}
+
+/* Most rows are unseen at first, so only a reader is told. */
+.outcome[data-outcome="unseen"] {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@container question-list (min-width: 44rem) {
+  .row {
+    grid-template-columns: 0.375rem auto minmax(0, 3fr) minmax(0, 2fr) 3rem;
+  }
+
+  .details {
+    display: block;
+  }
 }
