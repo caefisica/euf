@@ -85,6 +85,11 @@ notes:
 - `notes` links to the [@caefisica](https://web.caefisica.workers.dev/apuntes/)
   notes. Each entry has a title and the part of the address after `/apuntes/`.
   If there are none, write `notes: {}`.
+- `proofs` is optional. It links to results of the topic that are proved in
+  [caefisica/lean](https://github.com/caefisica/lean), each with a title and its
+  file inside `Caefisica/`, without `.lean`. Prove a result there when many
+  questions rely on it, or when a solution says that a printed answer is wrong
+  and the reason is mathematical.
 - The sheet is read beside the question and also on a phone. Put a long formula
   on its own line, and split it over several lines if needed.
 

@@ -31,6 +31,20 @@ test("a sheet becomes HTML with links to its notes", () => {
   ]);
 });
 
+test("a sheet links to its proofs, when it has any", () => {
+  const proofs = "proofs:\n  Momento angular: Mechanics/CentralForce\n";
+  write("newton", `---\nnotes: {}\n${proofs}---\n## Ideas\n`);
+  write("ondas", "---\nnotes: {}\n---\n## Ideas\n");
+
+  expect(compileSheet(folder, "newton").proofs).toEqual([
+    {
+      title: "Momento angular",
+      href: "https://github.com/caefisica/lean/blob/master/Caefisica/Mechanics/CentralForce.lean",
+    },
+  ]);
+  expect(compileSheet(folder, "ondas").proofs).toEqual([]);
+});
+
 test("each topic has one sheet, and a sheet needs a topic", () => {
   for (const { id } of TOPICS) write(id, "");
   expect(sheetTopics(folder)).toHaveLength(TOPICS.length);

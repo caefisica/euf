@@ -1,6 +1,8 @@
 ---
 notes:
   Operadores de posición y de momento: cuántica/1-operadores-de-posición-y-momento
+proofs:
+  Medir un espín 1/2 en cualquier eje: QuantumMechanics/SpinHalf
 ---
 ## Ideas
 

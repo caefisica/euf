@@ -1,6 +1,8 @@
 ---
 notes:
   Fuerzas centrales: mecánica-analítica/7-fuerzas-centrales
+proofs:
+  Momento angular y plano del movimiento en una fuerza central: AnalyticalMechanics/CentralForce
 ---
 ## Ideas
 

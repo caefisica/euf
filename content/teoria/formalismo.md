@@ -1,6 +1,9 @@
 ---
 notes:
   Operadores de posición y de momento: cuántica/1-operadores-de-posición-y-momento
+proofs:
+  El conmutador de la posición y el momento: QuantumMechanics/CanonicalCommutation
+  Los estados de momento definido son ondas planas: QuantumMechanics/PlaneWaves
 ---
 ## Ideas
 

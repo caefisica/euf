@@ -52,7 +52,7 @@ Los aportes son $1$, $3x$ y $(3+3)x^2=6x^2$, todos con el factor $(1-x)^3$. La p
 
 $$P=(1-x)^3(1+3x+6x^2)$$
 
-**Un detalle del enunciado.** Este resultado no está entre las opciones. La respuesta oficial, $(1-x)^3(1+3x+3x^2)$, solo cuenta 3 de las 6 configuraciones con total 2. La marcamos porque es la que dio la prueba, pero el coeficiente correcto de $x^2$ es 6.
+**Un detalle del enunciado.** Este resultado no está entre las opciones. La respuesta oficial, $(1-x)^3(1+3x+3x^2)$, solo cuenta 3 de las 6 configuraciones con total 2. La marcamos porque es la que dio la prueba, pero el coeficiente correcto de $x^2$ es 6, como está [demostrado en Lean](https://github.com/caefisica/lean/blob/master/Caefisica/StatisticalPhysics/OscillatorQuanta.lean).
 
 **Comprobación.** La suma sobre todos los totales debe dar 1, así que los números de configuraciones son los coeficientes de
 
