@@ -1,0 +1,8 @@
+<svg viewBox="0 0 340 165" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M32.0 151.6L326.0 35.2L326.0 151.6z" stroke-width="2"/>
+  <path d="M160.8 91.6L144.0 48.0L149.2 36.0L186.4 21.2L198.8 26.8L216.0 70.4z" fill="currentColor" fill-opacity=".12"/>
+  <path d="M152.0 67.6L154.4 61.2L200.0 43.6L206.0 46.4"/>
+  <path d="M164.4 90.4L167.2 98.0M175.2 86.4L178.0 93.6M201.2 76.4L204.0 83.6M212.4 72.0L215.2 79.2"/>
+  <path d="M228.4 73.8A211.2 211.2 0 0 1 243.2 151.6" stroke-dasharray="5 5"/>
+  <text x="256" y="104" text-anchor="middle">*θ*</text>
+</svg>
