@@ -61,4 +61,4 @@ $$\sigma_x\sigma_p=\sqrt{0{,}767}\frac L\pi\cdot\frac{3\pi\hbar}{L}\approx2{,}6\
 
 **Error común.** Dar a $\mean p$ un valor distinto de cero. Un estado ligado con función de onda real siempre tiene $\mean p=0$: la partícula va igual hacia los dos lados.
 
-**Un detalle del enunciado.** El coeficiente exacto de $\mean{x^2}$ es $\frac{\pi^2}{12}-\frac1{18}=0{,}767$, que se redondea a $0{,}77$. La opción oficial escribe $0{,}75$. El producto $2{,}6\hbar$ sí coincide con el valor exacto, y ninguna otra opción se acerca más.
+**Un detalle del enunciado.** El coeficiente exacto de $\mean{x^2}$ es $\frac{\pi^2}{12}-\frac1{18}=0{,}767$, que se redondea a $0{,}77$. Está [demostrado en Lean](https://github.com/caefisica/lean/blob/master/Caefisica/QuantumMechanics/InfiniteWell.lean). La opción oficial escribe $0{,}75$. El producto $2{,}6\hbar$ sí coincide con el valor exacto, y ninguna otra opción se acerca más.
