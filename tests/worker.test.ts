@@ -199,14 +199,30 @@ test("one network can only start so many practices a minute", async () => {
   expect((await send({ code: randomCode(), create: true }, newNetwork())).status).toBe(200);
 });
 
-test("only the API reaches the Worker, and the site opens at any other address", async () => {
-  const headers = { "Sec-Fetch-Mode": "navigate" };
+test.each([
+  ["a browser that says so", { "Sec-Fetch-Mode": "navigate" }],
+  ["an old browser", {}],
+])("the site opens at the address of a question in %s", async (_, headers) => {
   const page = await server.fetch("/pruebas/2025-1/mc1a", { headers });
+  expect(page.status).toBe(200);
   expect(await page.text()).toContain("<title>EUF");
+});
 
-  const api = await server.fetch("/api/other", { headers });
-  expect(api.status).toBe(404);
-  expect(api.headers.get("Cache-Control")).toBe("no-store");
+test.each(["/api/other", "/files/2025-1-removed.js", "/assets/2025-1-removed.js"])(
+  "%s is missing, and no browser keeps that answer",
+  async (path) => {
+    const missing = await server.fetch(path, { headers: { "Sec-Fetch-Mode": "cors" } });
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get("Cache-Control")).toBe("no-store");
+  },
+);
+
+test("a browser keeps the files of the site", async () => {
+  const page = await (await server.fetch("/")).text();
+  const [script] = page.match(/\/files\/[^"]+\.js/) ?? [];
+  const file = await server.fetch(script!);
+  expect(file.headers.get("Content-Type")).toContain("javascript");
+  expect(file.headers.get("Cache-Control")).toContain("immutable");
 });
 
 async function practiceStorage(code: string) {
