@@ -5,10 +5,10 @@ import { topicById, type Topic } from "../content/areas.ts";
 import { QUESTIONS } from "../content/papers.ts";
 import { Columns } from "../parts/columns.tsx";
 import { Lead } from "../parts/lead.tsx";
+import { LiveSpectrum } from "../parts/live-spectrum.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
 import { QuestionList } from "../parts/question-list.tsx";
 import { Section } from "../parts/section.tsx";
-import { Spectrum } from "../parts/spectrum.tsx";
 import { Theory } from "../parts/theory.tsx";
 import { paths } from "../router.ts";
 import NotFound from "./not-found.tsx";
@@ -29,17 +29,17 @@ function TopicPage(props: { topic: Topic }) {
   return (
     <PageLayout
       title={props.topic.name}
-      light={<Spectrum area={props.topic.area.id} questions={questions()} />}
+      light={<LiveSpectrum areas={[props.topic.area.id]} questions={questions()} />}
     >
       <Lead
         title={props.topic.name}
-        above={<a href={paths.areas(props.topic.area.id)}>{props.topic.area.name}</a>}
+        above={{ name: props.topic.area.name, href: paths.areas(props.topic.area.id) }}
       />
       <Columns class="page" first="40rem">
         <Theory topic={props.topic} />
         <Show when={questions().length}>
           <Section title="Preguntas" size="small">
-            <QuestionList questions={questions()} />
+            <QuestionList questions={questions()} under={props.topic.id} />
           </Section>
         </Show>
       </Columns>

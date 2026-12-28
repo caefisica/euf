@@ -38,7 +38,7 @@ function AreaIndex(props: MockIndexProps & { part: AreaPart }) {
   };
   return (
     <section class={styles.area} data-area={props.part.area.id}>
-      <h2 class={styles.name}>{props.part.area.name}</h2>
+      <h2>{props.part.area.name}</h2>
       <p class={styles.summary}>{summary()}</p>
       <ul class={styles.cells}>
         <For each={props.part.questions}>

@@ -1,4 +1,4 @@
-import type { QuestionSummary } from "../content/types.ts";
+import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { seededRandom } from "./random.ts";
 
 /** The width that the lines are laid out on. */
@@ -11,6 +11,29 @@ const WIDEST = 36;
 const MOST_LINES = 48;
 
 export type Line = { questions: string[]; x: number; width: number };
+
+/** A line in a row of areas, as fractions of the row's width. */
+export type PlacedLine = { questions: string[]; from: number; width: number };
+
+/** The lines of several areas side by side, each area with an equal stretch. */
+export function placeLines(areas: AreaId[], questions: QuestionSummary[]): PlacedLine[] {
+  return areas.flatMap((area, place) =>
+    spectrumLines(questions.filter((question) => question.area === area)).map((line) => ({
+      questions: line.questions,
+      from: (place + line.x / SPAN) / areas.length,
+      width: line.width / SPAN / areas.length,
+    })),
+  );
+}
+
+/** The line closest to a point of the row, given as a fraction of its width. */
+export function nearestLine(lines: PlacedLine[], at: number): PlacedLine | undefined {
+  const distance = ({ from, width }: PlacedLine) => Math.max(from - at, at - from - width, 0);
+  return lines.reduce<PlacedLine | undefined>(
+    (nearest, line) => (nearest && distance(nearest) <= distance(line) ? nearest : line),
+    undefined,
+  );
+}
 
 /**
  * A dark line for each question, uneven in place and width like those of a

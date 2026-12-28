@@ -5,13 +5,13 @@
   gap: var(--space-3);
   min-width: 0;
   font-family: var(--font-text);
-  font-size: 1.1875rem;
-  line-height: 1.5;
+  font-size: 1.25rem;
+  line-height: 1.45;
   overflow-wrap: break-word;
 }
 
 .content[data-size="large"] {
-  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  font-size: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5625rem);
   line-height: 1.45;
 }
 

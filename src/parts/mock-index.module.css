@@ -13,10 +13,6 @@
   border-image: linear-gradient(to right in oklch, var(--area-from), var(--area-to)) 1;
 }
 
-.name {
-  font-size: var(--text-xl);
-}
-
 .summary {
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;

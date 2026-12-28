@@ -4,6 +4,17 @@
   gap: var(--space-4);
 }
 
+.above {
+  align-self: start;
+  color: var(--fg);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.above:hover {
+  text-decoration: underline;
+}
+
 .title {
   margin-block-end: var(--space-1);
   font-size: clamp(2.5rem, 1.25rem + 5vw, 5.5rem);

@@ -75,6 +75,29 @@ test("the theory opens beside a question, which can still be answered", async ()
   await theory.waitFor({ state: "hidden" });
 });
 
+test("a line of the light names its question and opens it", async () => {
+  const page = await open("/");
+  const light = page.locator("nav a[aria-hidden]").first();
+  await light.hover();
+  const paper = /\d{4}-\d/.exec(await light.innerText())![0];
+
+  await light.click();
+  await page.waitForURL(`**/pruebas/${paper}/*`);
+});
+
+test("a finger reads a line before it opens the question", async () => {
+  const page = await browser.newPage({ baseURL: server.resolvedUrls!.local[0]!, hasTouch: true });
+  await page.goto("/");
+  const light = page.locator("nav a[aria-hidden]").first();
+  await light.tap();
+  const label = light.getByText(/\d{4}-\d/);
+  const paper = /\d{4}-\d/.exec(await label.innerText())![0];
+  expect(new URL(page.url()).pathname).toBe("/");
+
+  await label.tap();
+  await page.waitForURL(`**/pruebas/${paper}/*`);
+});
+
 /** Serves the built site as an older version until `publish` is called. */
 const serveWithUpdate = async () => {
   let isPublished = false;

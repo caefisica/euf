@@ -26,14 +26,11 @@
   text-decoration: underline;
 }
 
+/* The counts share a width, so the spectra end together. */
 .count {
+  min-width: 4.5rem;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Beside a spectrum the counts share a width, so the spectra end together. */
-.spectrum + .count {
-  min-width: 4.5rem;
   text-align: end;
+  white-space: nowrap;
 }

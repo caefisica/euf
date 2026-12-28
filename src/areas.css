@@ -1,5 +1,9 @@
 /* The areas run from red to violet, from heat to quanta. Each ends on the
    colour the next one starts with, so side by side they are one spectrum. */
+:root {
+  --spectrum-dark: #0b0a0f;
+}
+
 [data-area="termica"] {
   --area-from: oklch(0.52 0.22 22);
   --area-to: oklch(0.7 0.2 45);
