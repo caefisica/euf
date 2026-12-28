@@ -141,9 +141,23 @@
   }
 }
 
+/* A phone docks the sheet at its foot. The question scrolls above it, with the
+   answer still in reach. */
 @media (max-width: 39.99rem) {
+  .question-sheet {
+    --ink-height: 50dvh;
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-sticky);
+  }
+
   .question-sheet:not([data-open]) {
     display: none;
+  }
+
+  .question:has(> .question-sheet[data-open]) .question-actions {
+    bottom: 50dvh;
+    padding-block-end: var(--space-3);
   }
 }
 
