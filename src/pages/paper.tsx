@@ -11,6 +11,7 @@ import { LiveSpectrum } from "../parts/live-spectrum.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
 import { QuestionList } from "../parts/question-list.tsx";
 import { Section } from "../parts/section.tsx";
+import { VideoLinks } from "../parts/video-links.tsx";
 import { mockHref } from "../practice/links.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
 import { paths } from "../router.ts";
@@ -39,6 +40,7 @@ export default function PaperPage() {
           <For each={asPrinted(paper().questions)}>
             {([area, questions]) => (
               <Section class="page" title={areaById(area)!.name}>
+                <VideoLinks videos={paper().videos.filter((video) => video.area === area)} />
                 <QuestionList questions={questions} />
               </Section>
             )}

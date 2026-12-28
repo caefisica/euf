@@ -62,6 +62,34 @@ The steps to the official answer.
 - A `plot` block draws a graph from its points. `build/plot.ts` describes its
   fields.
 
+## Solutions on YouTube
+
+A paper's `videos.json` lists the videos that solve it. The paper page links to
+them under each area, and a question links to them after its solution:
+
+```json
+[
+  {
+    "id": "WauWel65Vy8",
+    "channel": "Uai Física",
+    "subjects": ["mc"],
+    "starts": { "mc1": 21, "mc2": 157 }
+  }
+]
+```
+
+- `subjects` holds the first letters of the codes that the video covers.
+- `starts` holds the second at which each question begins. `mc1` stands for both
+  `mc1a` and `mc1b`. Check that the author numbers the questions as the paper
+  does. Leave `starts` out when you cannot tell.
+- `part` numbers the videos that share a subject.
+- `incomplete` marks a video whose other parts are not public.
+
+## The exam page
+
+`content/examen.md` explains the exam and how to apply. Update its dates when a
+new notice comes out, and check then how each programme uses the score.
+
 ## The theory of a topic
 
 Each topic in `src/content/areas.ts` has a sheet in `content/teoria/`, named

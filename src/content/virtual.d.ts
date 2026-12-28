@@ -8,6 +8,12 @@ declare module "virtual:theory" {
   export const SHEETS: Record<string, () => Promise<import("./types.ts").TheorySheet>>;
 }
 
+declare module "virtual:exam" {
+  /** What the exam is and how to apply, as HTML. */
+  const html: string;
+  export default html;
+}
+
 declare module "virtual:formulas" {
   const sheet: import("./types.ts").FormulaSheet;
   export default sheet;

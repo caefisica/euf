@@ -13,6 +13,7 @@ import type {
 } from "../src/content/types.ts";
 import { naming, splitFront } from "./front.ts";
 import { markdownRenderer } from "./markdown.ts";
+import { areaVideos, questionVideos, readVideos } from "./videos.ts";
 
 type Render = (source: string) => string;
 
@@ -32,6 +33,7 @@ export function compilePaper(root: string, id: string): CompiledPaper {
   const folder = join(root, id);
   const file = JSON.parse(readFileSync(join(folder, "paper.json"), "utf8")) as PaperFile;
   const render = markdownRenderer(join(folder, "figures"));
+  const videos = readVideos(folder, file.questions);
 
   const questions: QuestionSummary[] = [];
   const bodies: PaperBodies = {};
@@ -40,11 +42,15 @@ export function compilePaper(root: string, id: string): CompiledPaper {
     naming(path, () => {
       const { front, text } = splitFront<Front>(readFileSync(path, "utf8"));
       questions.push(summarize(id, code, index + 1, front, file.questions));
-      bodies[code] = compileBody(splitSections(text), render);
+      bodies[code] = {
+        ...compileBody(splitSections(text), render),
+        videos: questionVideos(videos, code),
+      };
     });
   }
 
-  return { paper: { id, title: file.title, source: file.source, questions }, bodies };
+  const { title, source } = file;
+  return { paper: { id, title, source, questions, videos: areaVideos(videos) }, bodies };
 }
 
 type Front = { title: string; topics: string[]; paper: boolean; annulled?: true };
@@ -91,7 +97,7 @@ function summarize(
   };
 }
 
-function compileBody(sections: Sections, render: Render): QuestionBody {
+function compileBody(sections: Sections, render: Render): Omit<QuestionBody, "videos"> {
   const pt = compileText(section(sections, "pt"), render);
   const es = compileText(section(sections, "es"), render, pt.options);
   const hints = splitItems(section(sections, "pistas"), /^\d+\. /m).map(render);

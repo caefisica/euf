@@ -44,8 +44,9 @@
   padding-inline-start: var(--space-8);
 }
 
-/* Whoever places a table can set `--table-edge`, the space at its sides, and
-   `--table-first-align`, how its first column lines up. */
+/* Whoever places a table can set `--table-edge`, the space at its sides,
+   `--table-align`, how its text lines up, and `--table-first-align`, how that of
+   its first column does. */
 .content table {
   width: max-content;
   max-width: 100%;
@@ -55,7 +56,7 @@
 .content :is(th, td) {
   padding: var(--space-1) var(--space-3);
   border-bottom: 1px solid var(--border);
-  text-align: center;
+  text-align: var(--table-align, center);
 }
 
 .content :is(th, td):first-child {
@@ -67,7 +68,7 @@
 }
 
 .content td:first-child {
-  text-align: var(--table-first-align, center);
+  text-align: var(--table-first-align, var(--table-align, center));
 }
 
 .content math {

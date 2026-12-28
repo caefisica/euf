@@ -5,11 +5,8 @@ export function Footer() {
     <footer class={styles.footer}>
       <div class="page">
         <p class={styles.text}>
-          Las preguntas son del{" "}
-          <a href="https://www1.fisica.org.br/~euf/">Exame Unificado de Pós-Graduações em Física</a>
-          . Las traducciones, pistas y soluciones son de{" "}
-          <a href="https://web.caefisica.workers.dev/">@caefisica</a> y no son oficiales. ¿Viste un
-          error? <a href="https://github.com/caefisica/euf/issues">Avísanos</a>.
+          Hecho por <a href="https://web.caefisica.workers.dev/">@caefisica</a>. No es un sitio
+          oficial del <a href="https://www1.fisica.org.br/~euf/">EUF</a>.
         </p>
       </div>
     </footer>

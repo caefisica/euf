@@ -11,10 +11,13 @@ export function SiteHeader() {
         EUF
       </a>
       <div class="site-actions">
+        <a class={styles.link} href={paths.examen()}>
+          El examen
+        </a>
         <a class={styles.link} href={paths.cuenta()}>
           {accountEmail() ? "Cuenta" : "Entrar"}
         </a>
-        <SchemeToggle />
+        <SchemeToggle label="Cambiar entre claro y oscuro" />
       </div>
     </header>
   );

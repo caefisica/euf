@@ -1,4 +1,4 @@
-import { AREAS, type Area } from "../content/areas.ts";
+import { areaById, type Area } from "../content/areas.ts";
 import type { Paper, QuestionSummary } from "../content/types.ts";
 import type { Attempt } from "./progress.ts";
 
@@ -7,6 +7,8 @@ export type MockRun = {
   startedAt: number;
   answers: Record<string, number>;
   seconds: Record<string, number>;
+  /** The questions to come back to, answered or not. */
+  marked?: string[];
   finishedAt?: number;
 };
 
@@ -33,12 +35,24 @@ export const markOf = (questions: QuestionSummary[], run: MockRun) =>
 export const isAnswered = (question: QuestionSummary, run: MockRun) =>
   run.answers[question.id] !== undefined;
 
+export const isMarked = ({ id }: QuestionSummary, run: MockRun) =>
+  run.marked?.includes(id) ?? false;
+
+/** Whether the question was on screen in this run. Leaving it saves its seconds, even 0. */
+export const isSeen = (question: QuestionSummary, run: MockRun) =>
+  isAnswered(question, run) || run.seconds[question.id] !== undefined;
+
+/** Whether the question waits for a second round: it was skipped, or marked to come back to. */
+export const isPending = (question: QuestionSummary, run: MockRun) =>
+  isMarked(question, run) || (isSeen(question, run) && !isAnswered(question, run));
+
 export type AreaPart = { area: Area; questions: QuestionSummary[] };
 
+/** The areas in the order the exam reaches them. */
 export const byArea = (questions: QuestionSummary[]): AreaPart[] =>
-  AREAS.map((area) => ({
-    area,
-    questions: questions.filter((question) => question.area === area.id),
+  [...new Set(questions.map((question) => question.area))].map((id) => ({
+    area: areaById(id)!,
+    questions: questions.filter((question) => question.area === id),
   }));
 
 export const secondsOn = (questions: QuestionSummary[], run: MockRun) =>

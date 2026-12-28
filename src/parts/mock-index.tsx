@@ -7,6 +7,8 @@ import {
   earnsMark,
   formatMinutes,
   isAnswered,
+  isMarked,
+  isSeen,
   markOf,
   secondsOn,
   type AreaPart,
@@ -57,10 +59,11 @@ function AreaIndex(props: MockIndexProps & { part: AreaPart }) {
   );
 }
 
-type CellState = "blank" | "answered" | "right" | "wrong";
+type CellState = "unseen" | "skipped" | "answered" | "right" | "wrong";
 
 const CELL_LABEL: Record<CellState, string> = {
-  blank: "en blanco",
+  unseen: "sin ver",
+  skipped: "en blanco",
   answered: "respondida",
   right: "correcta",
   wrong: "incorrecta",
@@ -68,18 +71,24 @@ const CELL_LABEL: Record<CellState, string> = {
 
 function cellState(question: QuestionSummary, run: MockRun): CellState {
   if (run.finishedAt && earnsMark(question, run)) return "right";
-  if (!isAnswered(question, run)) return "blank";
+  if (!isAnswered(question, run)) return isSeen(question, run) ? "skipped" : "unseen";
   return run.finishedAt ? "wrong" : "answered";
 }
 
 function Cell(props: { question: QuestionSummary; number: number; run: MockRun }) {
   const state = () => cellState(props.question, props.run);
+  const marked = () => isMarked(props.question, props.run);
+  const label = () =>
+    [`Pregunta ${props.number}`, CELL_LABEL[state()], marked() && "marcada"]
+      .filter(Boolean)
+      .join(", ");
   return (
     <a
       class={styles.cell}
       data-state={state()}
+      data-marked={marked() ? "" : undefined}
       href={mockHref(props.question.paper, props.number)}
-      aria-label={`Pregunta ${props.number}, ${CELL_LABEL[state()]}`}
+      aria-label={label()}
     >
       {props.number}
     </a>

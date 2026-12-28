@@ -1,0 +1,120 @@
+[
+  {
+    "channel": "Uai Física",
+    "id": "2bqNUK8ljME",
+    "starts": {
+      "mc1": 0,
+      "mc3": 505,
+      "mc4": 795,
+      "mc5": 1158,
+      "mc6": 1419,
+      "mc7": 1745,
+      "mc8": 1950
+    },
+    "subjects": ["mc"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "9tALO7GZWI4",
+    "part": 1,
+    "starts": {
+      "em1": 0,
+      "em2": 216,
+      "em3": 882,
+      "em4": 1985,
+      "em5": 2743,
+      "em6": 2946
+    },
+    "subjects": ["em"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "9Izsq6tmnhQ",
+    "part": 2,
+    "starts": {
+      "em7": 61,
+      "em8": 663
+    },
+    "subjects": ["em"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "8C0LSS6OQwQ",
+    "starts": {
+      "te1": 0,
+      "te2": 421,
+      "te3": 763,
+      "te4": 1074,
+      "te5": 1793,
+      "te6": 2091,
+      "te7": 2350,
+      "te8": 3576
+    },
+    "subjects": ["te", "fe"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "s1bTmvqE_68",
+    "starts": {
+      "fm1": 0,
+      "fm2": 260,
+      "fm3": 662,
+      "fm4": 923,
+      "fm5": 1117,
+      "fm6": 1305,
+      "fm7": 1566,
+      "fm8": 1833
+    },
+    "subjects": ["fm"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "ctU3tGiP4Nk",
+    "starts": {
+      "mq1": 0,
+      "mq2": 514,
+      "mq3": 852,
+      "mq4": 1492,
+      "mq5": 2137,
+      "mq6": 2446,
+      "mq7": 2745,
+      "mq8": 2941
+    },
+    "subjects": ["mq"]
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "M7y8CSc1hrk",
+    "starts": {
+      "em1": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "mW2uVlEbWxk",
+    "starts": {
+      "em6": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "1O_b8qZYa2I",
+    "starts": {
+      "em7": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "SlHtKAtH-ao",
+    "starts": {
+      "mq1": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "4qGJ06fiK-4",
+    "starts": {
+      "mc6": 0
+    }
+  }
+]

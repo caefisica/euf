@@ -16,9 +16,18 @@ export const seriesNamed = (name: unknown) => SERIES.find((series) => series ===
 export const questionHref = (question: QuestionSummary) =>
   String(paths.pruebas(question.paper, question.code));
 
+/** The way through a mock exam: every question in order, or only those left for later. */
+export type Round = "all" | "pending";
+
+/** The round that an address names in `?ronda=`. */
+export const roundNamed = (name: unknown): Round => (name === "pendientes" ? "pending" : "all");
+
 /** A question of the mock by its place in it, from 1, or its index without one. */
-export const mockHref = (paper: string, number?: number) =>
-  `${paths.simulacros(paper)}${number ? `?pregunta=${number}` : ""}`;
+export function mockHref(paper: string, number?: number, round: Round = "all"): string {
+  const index = String(paths.simulacros(paper));
+  if (!number) return index;
+  return `${index}?pregunta=${number}${round === "pending" ? "&ronda=pendientes" : ""}`;
+}
 
 /** Where a series goes on from here. */
 export function practiceHref(series: Series, current?: string): string | undefined {
