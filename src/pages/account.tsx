@@ -1,15 +1,15 @@
-import { Button } from "@risinghq/ui/solid/button";
 import { useLocation, useNavigate } from "@solidjs/router";
 import { createSignal, onSettled, Show } from "solid-js";
 
 import { AREA_IDS } from "../content/areas.ts";
 import { QUESTIONS } from "../content/papers.ts";
-import { Actions } from "../parts/actions.tsx";
+import { AccountText } from "../parts/account-text.tsx";
+import { ButtonStack } from "../parts/button-stack.tsx";
+import { CenteredLayout } from "../parts/centered-layout.tsx";
 import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
 import { Failure } from "../parts/failure.tsx";
-import { Lead } from "../parts/lead.tsx";
 import { LiveSpectrum } from "../parts/live-spectrum.tsx";
-import { PageLayout } from "../parts/page-layout.tsx";
+import { ProviderButton } from "../parts/provider-button.tsx";
 import { paths } from "../router.ts";
 import {
   accountEmail,
@@ -55,28 +55,24 @@ export default function AccountPage() {
   });
 
   return (
-    <PageLayout title="Tu cuenta" light={<LiveSpectrum areas={AREA_IDS} questions={QUESTIONS} />}>
-      <Lead
-        title={accountEmail() ? "Tu cuenta" : "Sigue en otro dispositivo"}
-        titleRef={setHeading}
-      >
-        <p role="status">{busy() && !accountEmail() ? "Entrando…" : stateText()}</p>
-        <p>
-          {accountEmail() ??
-            "Puedes practicar sin cuenta. Si entras, el servidor guarda qué respondiste y cuándo, pero no tu correo."}
-        </p>
-      </Lead>
-      <Actions class="page">
+    <CenteredLayout
+      title={accountEmail() ? "Tu cuenta" : "Entrar"}
+      titleRef={setHeading}
+      light={<LiveSpectrum areas={AREA_IDS} questions={QUESTIONS} />}
+    >
+      <Show when={accountEmail()}>
+        {(email) => <AccountText look="strong">{email()}</AccountText>}
+      </Show>
+      <AccountText role="status">
+        {busy() && !accountEmail() ? "Entrando…" : stateText()}
+      </AccountText>
+      <ButtonStack>
         <Show
           when={accountEmail()}
           fallback={
             <>
-              <Button disabled={busy()} onClick={() => enter("google")}>
-                Entrar con Google
-              </Button>
-              <Button disabled={busy()} onClick={() => enter("github")}>
-                Entrar con GitHub
-              </Button>
+              <ProviderButton provider="google" disabled={busy()} onClick={() => enter("google")} />
+              <ProviderButton provider="github" disabled={busy()} onClick={() => enter("github")} />
             </>
           }
         >
@@ -97,9 +93,14 @@ export default function AccountPage() {
             onConfirm={() => run(deleteAccount, {})}
           />
         </Show>
-      </Actions>
+      </ButtonStack>
       <Failure message={failure()} />
-    </PageLayout>
+      <Show when={!accountEmail()}>
+        <AccountText look="note">
+          Puedes practicar sin cuenta. Si entras, el servidor guarda tus respuestas, no tu correo.
+        </AccountText>
+      </Show>
+    </CenteredLayout>
   );
 }
 
@@ -109,7 +110,7 @@ function stateText(): string {
     case "off":
       return state.ended
         ? "Tu sesión terminó. Entra otra vez para seguir sincronizando."
-        : "Entra con la misma cuenta en cada uno. Lo que respondes en uno aparece en todos.";
+        : "Guarda tu progreso y sigue en otro dispositivo.";
     case "syncing":
       return "Sincronizando…";
     case "synced":

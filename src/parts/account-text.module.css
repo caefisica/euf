@@ -1,0 +1,14 @@
+.text {
+  color: var(--fg-muted);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.text[data-look="strong"] {
+  color: var(--fg);
+  font-weight: var(--weight-medium);
+}
+
+.text[data-look="note"] {
+  font-size: var(--text-sm);
+}
