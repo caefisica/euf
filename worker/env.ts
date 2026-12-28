@@ -1,6 +1,6 @@
 import type { Practice } from "./practice.ts";
 
-/** The bindings of wrangler.toml, and the secrets that docs/desarrollo.md lists. */
+/** The bindings of wrangler.toml, and the secrets that docs/development.md lists. */
 export type Env = {
   ASSETS: Fetcher;
   PRACTICES: DurableObjectNamespace<Practice>;
