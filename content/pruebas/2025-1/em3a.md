@@ -20,13 +20,23 @@ Una carga eléctrica estática está distribuida en una cáscara esférica de ra
 2. Halla la carga total sumando capas delgadas de volumen $4\pi r^2\dd r$.
 
 # solución
-La carga total es la suma de capas delgadas de radio $r$ y espesor $\dd r$:
+La densidad depende solo de $r$, así que la carga tiene simetría esférica. El campo es radial y su módulo depende solo de $r$. Conviene la ley de Gauss, y para eso hace falta la carga total.
 
-$$Q=\int_{R_1}^{R_2}(a+br)\,4\pi r^2\dd r=4\pi\left[\frac a3\left(R_2^3-R_1^3\right)+\frac b4\left(R_2^4-R_1^4\right)\right]$$
+**La carga total.** Dividimos la cáscara en capas delgadas de radio $r$ y espesor $\dd r$. Cada una tiene volumen $4\pi r^2\dd r$:
 
-Por la ley de Gauss, con una esfera de radio $r>R_2$, $E\,(4\pi r^2)=Q/\epsilon_0$. Entonces
+$$Q=\int_{R_1}^{R_2}(a+br)\,4\pi r^2\dd r=4\pi\int_{R_1}^{R_2}\left(ar^2+br^3\right)\dd r$$
 
-$$E(r)=\frac{Q}{4\pi\epsilon_0r^2}=\frac{1}{\epsilon_0r^2}\left[\frac a3\left(R_2^3-R_1^3\right)+\frac b4\left(R_2^4-R_1^4\right)\right]$$
+Las primitivas de $r^2$ y $r^3$ son $r^3/3$ y $r^4/4$:
+
+$$Q=4\pi\left[\frac a3\left(R_2^3-R_1^3\right)+\frac b4\left(R_2^4-R_1^4\right)\right]$$
+
+**La ley de Gauss.** Una esfera de radio $r>R_2$ encierra toda la carga, y su área es $4\pi r^2$:
+
+$$E\,(4\pi r^2)=\frac{Q}{\epsilon_0}\quad\Rightarrow\quad E(r)=\frac{Q}{4\pi\epsilon_0r^2}$$
+
+Al reemplazar $Q$ se cancela el $4\pi$:
+
+$$E(r)=\frac{1}{\epsilon_0r^2}\left[\frac a3\left(R_2^3-R_1^3\right)+\frac b4\left(R_2^4-R_1^4\right)\right]$$
 
 **Comprobación.** Con $b=0$ queda $Q=a\cdot\frac43\pi\left(R_2^3-R_1^3\right)$, la densidad por el volumen de la cáscara.
 

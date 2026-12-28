@@ -25,11 +25,19 @@ La sangre que fluye por una arteria de diámetro $d=9{,}0\un{mm}$ puede alcanzar
 3. La diferencia de potencial es $E\,d$. Pasa todo a metros y a metros por segundo antes de multiplicar.
 
 # solución
-Es el efecto Hall. La fuerza magnética empuja los iones positivos hacia la pared de arriba, y entre las paredes crece un campo eléctrico. La acumulación se detiene cuando las dos fuerzas se equilibran:
+Es el efecto Hall. Los iones se mueven con la sangre dentro de un campo magnético, y la fuerza $q\,\vec v\times\vec B$ los desvía.
+
+**La dirección.** Tomamos $\hat x$ hacia la derecha, $\hat y$ hacia arriba y $\hat z$ hacia afuera de la página. La velocidad es $v\,\hat x$ y el campo, $-B\,\hat z$:
+
+$$\vec v\times\vec B=-vB\,\hat x\times\hat z=vB\,\hat y$$
+
+Los iones positivos van hacia la pared de arriba y los negativos hacia la de abajo. Entre las paredes crece un campo eléctrico que se opone a la acumulación.
+
+**El equilibrio.** La acumulación se detiene cuando la fuerza eléctrica iguala a la magnética. Ahí el voltaje es el máximo:
 
 $$qE=qvB\quad\Rightarrow\quad E=vB$$
 
-La diferencia de potencial entre las paredes es $V=Ed=vBd$. Con los datos en unidades del SI:
+**El voltaje.** Entre las paredes hay una distancia $d$, así que $V=Ed=vBd$. Usamos la velocidad máxima, porque se pide la mayor diferencia de potencial. Los datos en el SI son $v=0{,}70\un{m/s}$ y $d=9{,}0\times10^{-3}\un{m}$:
 
 $$V=(0{,}70\un{m/s})(0{,}10\un{T})(9{,}0\times10^{-3}\un{m})$$
 

@@ -20,11 +20,13 @@ Un alambre de longitud $L_0$ y resistencia $R_0$ se estira hasta que su nueva lo
 2. El volumen $LA$ se mantiene. ¿Qué le pasa al área cuando crece la longitud?
 
 # solución
-El volumen no cambia, así que el área se reduce en la misma proporción en que crece la longitud:
+La resistencia de un alambre de longitud $L$, área de sección $A$ y resistividad $\rho$ es $R=\rho L/A$. Al inicio vale $R_0=\rho L_0/A_0$. Al estirarlo cambian la longitud y también el área.
+
+**La nueva área.** El volumen es la longitud por el área, y no cambia:
 
 $$L_0A_0=(2L_0)A\quad\Rightarrow\quad A=\frac{A_0}{2}$$
 
-La nueva resistencia es
+**La nueva resistencia.** Con el doble de longitud y la mitad de área,
 
 $$R=\rho\frac{L}{A}=\rho\frac{2L_0}{A_0/2}=4\,\rho\frac{L_0}{A_0}=4R_0$$
 

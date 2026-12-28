@@ -27,11 +27,21 @@ El potencial vectorial de cierta distribución de corriente eléctrica en una re
 3. Fíjate en la dirección del campo y en cómo cambia con $\rho$. ¿Qué distribución de corriente da un campo así?
 
 # solución
-El campo es $\mathbf B=\nabla\times\mathbf A$. Con $\mathbf A=A_z(\rho)\,\hat z$ solo queda la componente $\varphi$:
+El campo magnético es el rotacional del potencial vectorial, $\mathbf B=\nabla\times\mathbf A$. Lo calculamos en coordenadas cilíndricas y después buscamos qué corriente produce ese campo.
 
-$$\mathbf B=-\frac{\dd A_z}{\dd\rho}\,\hat\varphi=C_0\,\frac{\dd}{\dd\rho}\ln\left(\frac\rho a\right)\hat\varphi=\frac{C_0}\rho\,\hat\varphi$$
+**El rotacional.** Aquí $\mathbf A$ solo tiene la componente $A_z=-C_0\ln(\rho/a)$. Las componentes del rotacional que la contienen son
 
-El campo rodea el eje $z$ y disminuye como $1/\rho$. Es el campo en las **cercanías de un hilo recto largo**, con $C_0=\mu_0I/2\pi$.
+$$B_\rho=\frac1\rho\,\frac{\partial A_z}{\partial\varphi},\qquad B_\varphi=-\frac{\partial A_z}{\partial\rho}$$
+
+$A_z$ no depende de $\varphi$, así que $B_\rho=0$. Para la otra, escribimos $\ln(\rho/a)=\ln\rho-\ln a$. El segundo término es constante y la derivada del primero es $1/\rho$:
+
+$$B_\varphi=C_0\,\frac{\partial}{\partial\rho}\left(\ln\rho-\ln a\right)=\frac{C_0}\rho$$
+
+$$\mathbf B=\frac{C_0}\rho\,\hat\varphi$$
+
+**La corriente.** El campo rodea el eje $z$ y disminuye como $1/\rho$. Es el campo en las **cercanías de un hilo recto largo**: ahí la ley de Ampère da $B\,(2\pi\rho)=\mu_0I$, es decir $B=\mu_0I/(2\pi\rho)$. Entonces $C_0=\mu_0I/2\pi$.
+
+En el eje de una espira y dentro de un solenoide el campo es paralelo al eje, no lo rodea.
 
 **Comprobación.** $\mathbf A$ se mide en $\mathrm{T\cdot m}$, igual que $C_0$. Entonces $C_0/\rho$ da teslas, y $C_0a/\rho$ no.
 

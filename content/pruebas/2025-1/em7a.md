@@ -25,16 +25,22 @@ Una barra conductora, de longitud $a$, resistencia eléctrica $R$ y masa $m$, pu
 3. Al inicio $v=0$, y eso da $i_0$.
 
 # solución
-La barra que se mueve con velocidad $v$ genera una fem $aBv$. Por la ley de Lenz, se opone a la corriente que la empuja. La corriente es entonces
+La batería empuja una corriente por la barra, y el campo ejerce una fuerza sobre esa corriente. Al moverse, la barra genera una fem que reduce la corriente.
+
+**La fem inducida.** Cuando la barra avanza $v\,\dd t$, el área del circuito cambia en $av\,\dd t$ y el flujo en $Bav\,\dd t$. Por la ley de Faraday, la fem tiene módulo $aBv$. Por la ley de Lenz, se opone a la corriente que empuja la barra.
+
+**La corriente.** Por la ley de mallas, $V_0-aBv=iR$:
 
 $$i=\frac{V_0-aBv}{R}$$
 
-y la fuerza magnética sobre la barra vale
+**La fuerza.** La barra, de longitud $a$, es perpendicular a $\mathbf B$, así que la fuerza vale
 
 $$F(v)=iaB=\frac{aB}{R}(V_0-aBv)$$
 
-Al inicio $v=0$ e $i_0=V_0/R$. Cuando $i=i_0/4$,
+**La velocidad pedida.** Al inicio $v=0$ e $i_0=V_0/R$. Cuando $i=i_0/4$,
 
-$$V_0-aBv=\frac{V_0}{4}\quad\Rightarrow\quad v=\frac{3V_0}{4aB}$$
+$$\frac{V_0-aBv}{R}=\frac{V_0}{4R}\quad\Rightarrow\quad aBv=V_0-\frac{V_0}{4}=\frac{3V_0}{4}$$
+
+$$v=\frac{3V_0}{4aB}$$
 
 **Comprobación.** La barra se acelera hasta que su fem iguala a la de la batería, en $v=V_0/(aB)$. Ahí la corriente y la fuerza se anulan. La velocidad hallada es menor que ese límite, como debe ser, y no depende de la masa.

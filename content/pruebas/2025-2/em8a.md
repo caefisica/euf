@@ -79,9 +79,11 @@ Indica el gráfico que mejor representa cómo depende del tiempo la corriente en
 3. Usa la ley de Lenz al acercarse la barra. Con la regla de la mano derecha, la corriente positiva de la figura crea un campo hacia arriba dentro de la espira.
 
 # solución
-Con la regla de la mano derecha, la corriente positiva de la figura crea dentro de la espira un campo **hacia arriba**.
+La barra cambia el flujo magnético por la espira, y eso induce una corriente. Por la ley de Lenz, el campo de esa corriente se opone al **cambio** del flujo.
 
-El polo N está abajo, así que el campo de la barra atraviesa la espira **hacia abajo**, tanto al acercarse como al alejarse.
+**El signo de la corriente.** Con la regla de la mano derecha, la corriente positiva de la figura crea dentro de la espira un campo **hacia arriba**.
+
+**El campo de la barra.** Fuera de la barra las líneas salen del polo N, y dentro van de S a N. El polo N está abajo, así que el campo de la barra atraviesa la espira **hacia abajo**, tanto al acercarse como al alejarse.
 
 1. **La barra se acerca.** El flujo hacia abajo crece. La corriente inducida se opone y crea un campo hacia arriba: $i>0$.
 2. **La barra está a la mitad.** El flujo es máximo y por un instante no cambia: $i=0$.

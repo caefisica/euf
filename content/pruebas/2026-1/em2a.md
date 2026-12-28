@@ -21,15 +21,19 @@ Dos cascarones cilíndricos largos y concéntricos tienen radios $a$ y $b$, con 
 3. Integra el campo entre los dos radios. Cuida el signo: el potencial baja cuando avanzas en el sentido del campo.
 
 # solución
-**Campo.** Entre los cascarones, un cilindro de radio $\rho$ y largo $\ell$ encierra solo la carga $\lambda\ell$ del cascarón interno. Por la ley de Gauss,
+La diferencia de potencial es la integral del campo entre los dos cascarones, con signo negativo. Hallamos primero el campo.
 
-$$E(\rho)=\frac\lambda{2\pi\varepsilon_0\rho}$$
+**Campo.** Los cascarones son largos, así que el campo es radial y su módulo depende solo de la distancia $\rho$ al eje. Tomamos un cilindro cerrado de radio $\rho$, con $a<\rho< b$, y largo $\ell$. Encierra solo la carga $\lambda\ell$ del cascarón interno. El flujo sale por la pared lateral, de área $2\pi\rho\ell$, y la ley de Gauss da
 
-y apunta hacia afuera si $\lambda>0$. El cascarón externo no aporta campo en su interior.
+$$E\,(2\pi\rho\ell)=\frac{\lambda\ell}{\varepsilon_0}\quad\Rightarrow\quad E(\rho)=\frac\lambda{2\pi\varepsilon_0\rho}$$
 
-**Potencial.**
+El campo apunta hacia afuera si $\lambda>0$. El cascarón externo no aporta campo en su interior.
 
-$$\Delta V=-\int_a^bE\,\dd\rho=-\frac\lambda{2\pi\varepsilon_0}\ln\frac ba$$
+**Potencial.** Integramos de $a$ a $b$. La primitiva de $1/\rho$ es $\ln\rho$:
+
+$$\Delta V=-\int_a^bE\,\dd\rho=-\frac\lambda{2\pi\varepsilon_0}\int_a^b\frac{\dd\rho}\rho$$
+
+$$\Delta V=-\frac\lambda{2\pi\varepsilon_0}\left(\ln b-\ln a\right)=-\frac\lambda{2\pi\varepsilon_0}\ln\frac ba$$
 
 Con $b=2a$:
 

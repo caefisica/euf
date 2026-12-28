@@ -13,6 +13,54 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    V0, a, r, radius, eps, m, e, v0, C, ohms, t = positive("V0 a r radius eps m e v0 C ohms t")
+    s1, s2 = positive("s1 s2")
+    theta, alpha, beta, gamma, delta = sp.symbols("theta alpha beta gamma delta", real=True)
+
+    for version, wave, electric, stated in (
+        ("a", (0, 1, 0), (1, 0, 1), (1, 0, -1)),
+        ("b", (1, 0, 0), (0, 1, 1), (0, -1, 1)),
+    ):
+        for found, expected in zip(sp.Matrix(wave).cross(sp.Matrix(electric)), stated):
+            same(f"em1{version}", found, expected)
+
+    inside = V0 * r / a * sp.cos(theta)
+    outside = V0 * radius**3 / (a * r**2) * sp.cos(theta)
+    for name, potential in (("inside", inside), ("outside", outside)):
+        radial = sp.diff(r**2 * sp.diff(potential, r), r) / r**2
+        polar = sp.diff(sp.sin(theta) * sp.diff(potential, theta), theta) / (r**2 * sp.sin(theta))
+        same(f"em2 Laplace {name}", radial + polar, 0)
+        same(f"em2 border {name}", potential.subs(r, radius), V0 * radius / a * sp.cos(theta))
+    same("em2a", inside.subs(r, radius / 2), V0 * radius * sp.cos(theta) / (2 * a))
+    same("em2b", outside.subs(r, 2 * radius), V0 * radius * sp.cos(theta) / (4 * a))
+
+    # Components along rho, phi and z.
+    flow = sp.Matrix([alpha, 0, beta]).cross(sp.Matrix([0, gamma, delta]))
+    same("em3a", flow[2], alpha * gamma)
+    same("em3b", flow[1], -alpha * delta)
+
+    for version, stretch, answer in (("a", 2, 4), ("b", 3, 9)):
+        section = R(1, stretch)
+        same(f"em4{version}", stretch / section, answer)
+
+    for version, energy_growth, factor in (("a", 25, 48), ("b", 3, 4)):
+        kept = m * v0**2 / 2 * (energy_growth - 1) - e**2 / (4 * sp.pi * eps * r)
+        same(f"em5{version}", sp.solve(kept, r)[0], e**2 / (factor * sp.pi * eps * m * v0**2))
+
+    same("em6a", s1 * 4 * sp.pi * radius**2 / (4 * sp.pi * eps * (2 * radius) ** 2), s1 / (4 * eps))
+    shells = s1 * 4 * sp.pi * radius**2 + s2 * 4 * sp.pi * (2 * radius) ** 2
+    same("em6b", shells / (4 * sp.pi * eps * (3 * radius) ** 2), (s1 + 4 * s2) / (9 * eps))
+
+    charge = C * V0
+    same("em7a", charge**2 / (2 * C) + charge**2 / (4 * C), R(3, 4) * C * V0**2)
+    same("em7b", charge / C + charge / (2 * C), R(3, 2) * V0)
+
+    left = sp.exp(-t / (ohms * C))
+    for version, part, stated in (("a", R(1, 2), sp.log(R(3, 2))), ("b", 1, sp.log(2))):
+        same(f"em8{version}", (1 - left - part * left).subs(t, stated * ohms * C), 0)
+
+
 def thermal():
     beta, T, g, h, c = positive("beta T g h c")
     x = sp.symbols("x")
@@ -94,5 +142,5 @@ def mechanics():
     same("mc8b", found * radius, sp.sqrt(4 * g * H / 3))
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()

@@ -131,7 +131,11 @@ La figura muestra un imán ancho y corto que cae por la gravedad dentro de un tu
 3. El imán es corto. ¿Cuánto tiempo se queda quieto el valor del flujo cuando es máximo?
 
 # solución
-La fem inducida es $\varepsilon=-\dfrac{\dd\Phi}{\dd t}$, y la corriente es $I=\varepsilon/R$.
+El imán que cae cambia el flujo magnético $\Phi$ por la espira. Por la ley de Faraday aparece una fem $\varepsilon=-\dfrac{\dd\Phi}{\dd t}$, y por la ley de Ohm la corriente es
+
+$$I=\frac{\varepsilon}{R}=-\frac1R\,\frac{\dd\Phi}{\dd t}$$
+
+La forma de $I(t)$ es entonces la pendiente de $\Phi(t)$ con el signo cambiado. El flujo es una sola joroba: casi cero con el imán lejos, máximo cuando está en la espira y casi cero otra vez cuando se aleja. Vemos su pendiente en cada etapa.
 
 - **El imán se acerca.** El módulo del flujo por la espira crece. Aparece un pulso de un signo.
 - **El imán cruza el plano de la espira.** El flujo llega a su máximo y su derivada es cero: $I=0$ en ese instante.

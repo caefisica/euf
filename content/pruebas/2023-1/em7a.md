@@ -21,15 +21,27 @@ El campo eléctrico en el interior de un cilindro en el que se hizo vacío es $\
 3. El vector de Poynting es $\vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$. Usa $\hat e_z\times\hat e_\varphi=-\hat e_\rho$.
 
 # solución
-**El campo magnético.** Por simetría, $\vec B$ da vueltas alrededor del eje. En un círculo de radio $\rho$, sin corriente,
+El vector de Poynting es $\vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$. Falta el campo magnético, que nace del campo eléctrico variable según la ley de Ampère-Maxwell.
+
+**El campo magnético.** Por simetría, $\vec B$ da vueltas alrededor del eje y su módulo depende solo de $\rho$. Tomamos un círculo de radio $\rho$ alrededor del eje. En el vacío no hay corriente, y el flujo eléctrico por el círculo es $\pi\rho^2E$:
 
 $$B_\varphi\,(2\pi\rho)=\mu_0\epsilon_0\,\pi\rho^2\,\frac{\dd E}{\dd t}$$
 
+Dividimos entre $2\pi\rho$:
+
+$$B_\varphi=\frac{\mu_0\epsilon_0\rho}{2}\,\frac{\dd E}{\dd t}$$
+
+La derivada de $E_0e^{-t/\tau}$ es $-\dfrac{E_0}{\tau}e^{-t/\tau}$:
+
 $$B_\varphi=-\frac{\mu_0\epsilon_0\rho}{2\tau}\,E_0e^{-t/\tau}$$
 
-**El vector de Poynting.** Con $\hat e_z\times\hat e_\varphi=-\hat e_\rho$,
+**El vector de Poynting.** Los dos campos son perpendiculares:
 
-$$\vec S=\frac{1}{\mu_0}E\,B_\varphi\,(\hat e_z\times\hat e_\varphi)=\frac{\epsilon_0\rho}{2\tau}\,E_0^2e^{-2t/\tau}\,\hat e_\rho$$
+$$\vec S=\frac{1}{\mu_0}E\,B_\varphi\,(\hat e_z\times\hat e_\varphi)$$
+
+En coordenadas cilíndricas $\hat e_z\times\hat e_\varphi=-\hat e_\rho$. Ese signo se cancela con el de $B_\varphi$, y $\mu_0$ también se cancela. Las dos exponenciales se multiplican:
+
+$$\vec S=\frac{\epsilon_0\rho}{2\tau}\,E_0^2e^{-2t/\tau}\,\hat e_\rho$$
 
 **Comprobación.** El campo decae, así que la energía debe salir, y $\vec S$ apunta hacia fuera. Por unidad de longitud sale $2\pi\rho S=\pi\rho^2\,\dfrac{\epsilon_0E_0^2}{\tau}e^{-2t/\tau}$. Es justo lo que pierde la energía eléctrica $\pi\rho^2\,\frac12\epsilon_0E^2$ por unidad de tiempo.
 

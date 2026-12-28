@@ -29,13 +29,21 @@ $$\begin{aligned}\vec B=B_0\big[&e^{-\alpha x}\cos(ky-\omega t)\,\hat x\\&+2e^{-
 3. La suma de los términos debe anularse para todo $x$, $y$ y $t$.
 
 # solución
-Como no hay cargas magnéticas, $\nabla\cdot\vec B=0$. La componente $z$ no depende de $z$ y no aporta. Las otras dos dan
+No existen cargas magnéticas, así que todo campo magnético cumple la ley de Gauss del magnetismo:
+
+$$\nabla\cdot\vec B=\frac{\partial B_x}{\partial x}+\frac{\partial B_y}{\partial y}+\frac{\partial B_z}{\partial z}=0$$
+
+**Las derivadas.** $B_z$ depende de $x$, $y$ y $t$, pero no de $z$, así que no aporta. En $B_x$, la variable $x$ solo está en la exponencial. En $B_y$, la variable $y$ solo está en el seno:
 
 $$\frac{\partial B_x}{\partial x}=-\alpha B_0\,e^{-\alpha x}\cos(ky-\omega t)$$
 
 $$\frac{\partial B_y}{\partial y}=2kB_0\,e^{-\alpha x}\cos(ky-\omega t)$$
 
-Los dos términos tienen la misma forma, así que basta sumar los coeficientes:
+**La suma.** Los dos términos comparten el factor $B_0e^{-\alpha x}\cos(ky-\omega t)$:
+
+$$(-\alpha+2k)\,B_0\,e^{-\alpha x}\cos(ky-\omega t)=0$$
+
+Tiene que cumplirse en todo punto y en todo instante. La exponencial nunca es cero y el coseno no es cero siempre, así que el paréntesis debe anularse:
 
 $$-\alpha+2k=0\quad\Rightarrow\quad \alpha=2k$$
 

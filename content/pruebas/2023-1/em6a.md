@@ -25,13 +25,19 @@ Una lámpara de resistencia $R$ tiene sus terminales conectados por un cable que
 3. Con $D(t)$, escribe $\Phi=B\,\dfrac{\pi D^2}{4}$ y deriva.
 
 # solución
-**El diámetro.** Los dos extremos sacan cable, así que la circunferencia pierde $2vt$:
+El área del lazo se achica y con ella el flujo magnético. La ley de Faraday da la fem, $\left|\mathcal E\right|=\left|\dd\Phi/\dd t\right|$. Hace falta saber cómo cambia el diámetro $D(t)$.
+
+**El diámetro.** Cada extremo saca del lazo una longitud $vt$ de cable. Son dos, así que la circunferencia pierde $2vt$:
 
 $$\pi D=\pi D_0-2vt\quad\Rightarrow\quad D(t)=D_0-\frac{2vt}{\pi}$$
 
-**La fem.** El flujo por el lazo es $\Phi=B\pi D^2/4$. Su derivada da
+Su derivada es constante:
 
-$$\left|\mathcal E\right|=\left|\frac{\dd\Phi}{\dd t}\right|=\frac{\pi BD}{2}\left|\frac{\dd D}{\dd t}\right|=\frac{\pi BD}{2}\,\frac{2v}{\pi}=BvD$$
+$$\frac{\dd D}{\dd t}=-\frac{2v}{\pi}$$
+
+**La fem.** El campo es perpendicular al lazo, de área $\pi D^2/4$, así que el flujo es $\Phi=B\pi D^2/4$. Al derivar, $D^2$ da $2D\,\dfrac{\dd D}{\dd t}$:
+
+$$\left|\frac{\dd\Phi}{\dd t}\right|=\frac{\pi B}{4}\,2D\left|\frac{\dd D}{\dd t}\right|=\frac{\pi BD}{2}\cdot\frac{2v}{\pi}=BvD$$
 
 El cable no tiene resistencia apreciable, así que toda la fem aparece en la lámpara:
 

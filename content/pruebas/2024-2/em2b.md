@@ -21,13 +21,29 @@ En cierto instante, un capacitor de capacitancia $C$, totalmente cargado con una
 3. La carga decae como $Q=Q_0e^{-t/RC}$. Iguálala a $Q_0/3$.
 
 # solución
-La tensión del capacitor es la misma que la del resistor, $Q/C=RI$, con $I=-\dd Q/\dd t$:
+Primero hallamos cómo decae la carga $Q(t)$ y después el instante en que vale $Q_0/3$.
 
-$$\frac{\dd Q}{\dd t}=-\frac{Q}{RC}\quad\Rightarrow\quad Q(t)=Q_0\,e^{-t/RC}$$
+**La ecuación.** Por la ley de mallas, la tensión del capacitor es la misma que la del resistor:
 
-Buscamos $Q=Q_0/3$:
+$$\frac QC=RI$$
 
-$$e^{-t/RC}=\frac13\quad\Rightarrow\quad t=RC\ln3$$
+La corriente $I$ sale del capacitor, así que es la carga que este pierde por segundo, $I=-\dd Q/\dd t$:
+
+$$\frac{\dd Q}{\dd t}=-\frac{Q}{RC}$$
+
+**La solución.** Separamos las variables e integramos desde $t=0$, cuando la carga es $Q_0$:
+
+$$\int_{Q_0}^{Q}\frac{\dd Q'}{Q'}=-\frac{1}{RC}\int_0^t\dd t'$$
+
+$$\ln\frac{Q}{Q_0}=-\frac{t}{RC}\quad\Rightarrow\quad Q(t)=Q_0\,e^{-t/RC}$$
+
+**El instante.** Pedimos $Q=Q_0/3$:
+
+$$e^{-t/RC}=\frac13$$
+
+Tomamos el logaritmo de los dos lados, con $\ln\frac13=-\ln3$:
+
+$$-\frac{t}{RC}=-\ln3\quad\Rightarrow\quad t=RC\ln3$$
 
 **Comprobación.** $\ln3\approx1{,}10$, y en un tiempo $RC$ queda $1/e\approx0{,}37$ de la carga. Un tercio es un poco menos que $0{,}37$, así que se alcanza un poco después de $RC$.
 

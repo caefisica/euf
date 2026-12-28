@@ -20,13 +20,15 @@ Considera un capacitor de placas paralelas, cargado con una carga $q$ y formado 
 2. Entre las placas $E=\sigma/\epsilon_0$, con $\sigma$ la carga por unidad de área de un disco.
 
 # solución
-La densidad de carga de cada placa es $\sigma=\dfrac{q}{\pi R^2}$. Lejos de los bordes, el campo entre las placas es uniforme:
+Un campo eléctrico $E$ en el vacío guarda una energía por unidad de volumen $u=\frac12\epsilon_0E^2$. Basta con hallar el campo entre las placas.
 
-$$E=\frac{\sigma}{\epsilon_0}=\frac{q}{\epsilon_0\pi R^2}$$
+**El campo.** La densidad de carga de cada placa es $\sigma=\dfrac{q}{\pi R^2}$, con signo opuesto en cada una. Como $d\ll R$, ignoramos los bordes y cada placa crea el campo de un plano infinito, $\sigma/(2\epsilon_0)$. Entre las placas los dos campos apuntan en el mismo sentido, de la positiva a la negativa, y se suman:
 
-La densidad de energía es
+$$E=\frac{\sigma}{2\epsilon_0}+\frac{\sigma}{2\epsilon_0}=\frac{\sigma}{\epsilon_0}=\frac{q}{\epsilon_0\pi R^2}$$
 
-$$u=\frac12\epsilon_0E^2=\frac{q^2}{2\epsilon_0\pi^2R^4}$$
+**La densidad de energía.** Elevamos el campo al cuadrado y se cancela un factor $\epsilon_0$:
+
+$$u=\frac12\epsilon_0\,\frac{q^2}{\epsilon_0^2\pi^2R^4}=\frac{q^2}{2\epsilon_0\pi^2R^4}$$
 
 **Comprobación.** La energía total es $q^2/(2C)$ con $C=\epsilon_0\pi R^2/d$, o sea $\dfrac{q^2d}{2\epsilon_0\pi R^2}$. Al dividirla entre el volumen $\pi R^2d$ sale el mismo $u$, y la distancia $d$ se cancela.
 

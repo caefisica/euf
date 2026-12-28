@@ -21,13 +21,21 @@ Una carga puntual $Q$ está fija en el origen de un sistema de coordenadas. Cons
 3. Con $E=\dfrac Q{4\pi\varepsilon_0R^2}$, el radio se cancela. Falta integrar $\sen\theta$ entre los dos ángulos.
 
 # solución
-El campo es perpendicular a la esfera y tiene módulo constante sobre ella, así que el flujo es
+La región es un casquete alrededor del eje $z$, de abertura $\beta$. El flujo es la integral de $\mathbf E\cdot\hat n$ sobre él.
 
-$$\Phi_E=\frac Q{4\pi\varepsilon_0R^2}\int_0^{2\pi}\dd\varphi\int_0^{\beta}R^2\sen\theta\,\dd\theta$$
+**El campo.** El campo de una carga puntual es radial. Es perpendicular a la esfera, y sobre ella tiene módulo constante:
 
-El radio se cancela. La integral en $\varphi$ da $2\pi$ y la integral en $\theta$ da $1-\cos\beta$:
+$$E=\frac Q{4\pi\varepsilon_0R^2}$$
 
-$$\Phi_E=\frac Q{2\varepsilon_0}(1-\cos\beta)$$
+El flujo es entonces el campo por el área del casquete.
+
+**El área.** El elemento de área de la esfera es $R^2\sen\theta\,\dd\theta\,\dd\varphi$. La primitiva de $\sen\theta$ es $-\cos\theta$:
+
+$$A=R^2\int_0^{2\pi}\dd\varphi\int_0^{\beta}\sen\theta\,\dd\theta=2\pi R^2(1-\cos\beta)$$
+
+**El flujo.** El radio se cancela:
+
+$$\Phi_E=EA=\frac Q{2\varepsilon_0}(1-\cos\beta)$$
 
 Con $\beta=\pi/6$, $\cos\beta=\dfrac{\sqrt3}2$:
 

@@ -21,15 +21,21 @@ Un cable coaxial está formado por un cilindro conductor interno de radio $a$, r
 3. La corriente encerrada es proporcional al área encerrada.
 
 # solución
-Usamos la ley de Ampère con una circunferencia de radio $\rho< a$ centrada en el eje:
+La corriente va a lo largo del eje y tiene simetría cilíndrica. El campo da vueltas alrededor del eje, en la dirección $\hat\varphi$, y su módulo depende solo de $\rho$. Eso permite usar la ley de Ampère.
+
+**La circulación.** Tomamos una circunferencia de radio $\rho< a$ centrada en el eje. El campo es tangente a ella y tiene el mismo módulo en todos sus puntos:
 
 $$B\,(2\pi\rho)=\mu_0I_{\text{enc}}$$
 
-La corriente es uniforme en la sección, así que la parte encerrada va con el área:
+**La corriente encerrada.** La corriente se reparte de manera uniforme en la sección, de área $\pi a^2$, con densidad $J=I/(\pi a^2)$. La circunferencia encierra un área $\pi\rho^2$:
 
-$$I_{\text{enc}}=I\,\frac{\pi\rho^2}{\pi a^2}=I\,\frac{\rho^2}{a^2}$$
+$$I_{\text{enc}}=J\,\pi\rho^2=I\,\frac{\rho^2}{a^2}$$
 
-Entonces
+**El campo.** Dividimos entre $2\pi\rho$:
+
+$$B=\frac{\mu_0}{2\pi\rho}\,\frac{I\rho^2}{a^2}=\frac{\mu_0I\rho}{2\pi a^2}$$
+
+Con la corriente en $+\hat z$, la regla de la mano derecha da el sentido $+\hat\varphi$:
 
 $$\mathbf B=\frac{\mu_0I\rho}{2\pi a^2}\,\hat\varphi$$
 

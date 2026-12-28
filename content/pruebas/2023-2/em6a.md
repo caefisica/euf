@@ -31,7 +31,11 @@ La figura muestra un conductor elipsoidal, aislado y neutro, que tiene una cavid
 3. En la superficie de afuera, la carga se acumula donde el conductor es más puntiagudo.
 
 # solución
-**Pared de la cavidad.** El campo es cero dentro del metal. Por la ley de Gauss, la pared tiene carga total $-q$. La carga puntual está en el centro de una cavidad esférica, así que por simetría esa carga negativa se reparte de manera **uniforme**.
+En un conductor en equilibrio el campo es cero dentro del metal, y la carga queda solo en sus superficies. Vemos cada una por separado.
+
+**Pared de la cavidad.** Tomamos una superficie cerrada dentro del metal que rodea la cavidad. Ahí $\vec E=0$, así que el flujo es cero, y por la ley de Gauss la carga encerrada también:
+
+$$q+Q_{\mathrm{pared}}=0\quad\Rightarrow\quad Q_{\mathrm{pared}}=-q$$ La carga puntual está en el centro de una cavidad esférica, así que por simetría esa carga negativa se reparte de manera **uniforme**.
 
 **Superficie externa.** El conductor es neutro, así que afuera queda $+q$. El metal apantalla lo que pasa en la cavidad, y esta carga se reparte como en un elipsoide sólido y cargado. La densidad es mayor donde la curvatura es mayor: en los **extremos del eje largo**.
 

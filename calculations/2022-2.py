@@ -11,6 +11,44 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    q, tau, t, eps, mu, I, line, a, thick, r, x, ohms = positive("q tau t eps mu I line a thick r x ohms")
+
+    same("em1a", q / eps / 2, q / (2 * eps))
+    same("em1b", q / eps / 8, q / (8 * eps))
+
+    for version, rate in (("a", 2), ("b", 1)):
+        charge = q * (1 - sp.exp(-rate * t / tau))
+        same(f"em2{version}", sp.diff(charge, t), rate * q / tau * sp.exp(-rate * t / tau))
+
+    speed = positive("speed")
+    push = line / (2 * sp.pi * eps * r) - speed * mu * I / (2 * sp.pi * r)
+    same("em3a", sp.solve(push, speed)[0], line / (eps * mu * I))
+    same("em3b", sp.solve(push, I)[0], line / (eps * mu * speed))
+
+    b = a + thick
+    density = I / (sp.pi * (b**2 - a**2))
+    inside = mu * sp.integrate(density * 2 * sp.pi * x, (x, a, r)) / (2 * sp.pi * r)
+    same("em4a", inside, mu * I / (2 * sp.pi * r) * (r**2 - a**2) / (b**2 - a**2))
+    middle = mu * I / (4 * sp.pi) * ((a + b) ** 2 - 4 * a**2) / ((a + b) ** 2 * (b - a))
+    same("em4b", inside.subs(r, (a + b) / 2), middle)
+
+    decay = 4 * sp.pi * eps * ohms * a
+    charge = q * sp.exp(-t / decay)
+    same("em5 equation", ohms * sp.diff(charge, t), -charge / (4 * sp.pi * eps * a))
+    same("em5a", -sp.diff(charge, t), q / decay * sp.exp(-t / decay))
+
+    # Voltages of the second component read on the graph, in mV.
+    resistor = R(500, 6) * 3
+    for read, total in ((50, 300), (250, 500), (425, 675)):
+        same("em6a", resistor + read, total)
+
+    alpha, theta = sp.symbols("alpha theta", real=True)
+    passed = sp.cos(alpha) ** 2 * sp.cos(theta - alpha) ** 2 / 2
+    same("em7", passed, (sp.cos(theta) + sp.cos(2 * alpha - theta)) ** 2 / 8)
+    same("em7 at half", sp.diff(passed, alpha).subs(alpha, theta / 2), 0)
+
+
 def thermal():
     n, gas, V, T, beta, J, k, h, moment = positive("n gas V T beta J k h moment")
     energy = positive("energy")
@@ -87,5 +125,5 @@ def mechanics():
         near(f"mc8{version}", 0.2 * 10**2 / 2 - lost, 10 - work)
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()

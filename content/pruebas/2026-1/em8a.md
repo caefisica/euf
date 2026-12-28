@@ -25,13 +25,17 @@ Un haz de luz no polarizada, que corresponde a una onda plana de intensidad $I_0
 3. En el segundo vale la ley de Malus, $I=I_1\cos^2\theta$, donde $I_1$ es la intensidad que llega a él.
 
 # solución
-**Primer polarizador.** La luz no polarizada tiene todas las direcciones por igual, y el promedio de $\cos^2$ es $\dfrac12$. Sale luz polarizada en $x$ con intensidad
+Un polarizador deja pasar solo la componente del campo a lo largo de su eje, $E\cos\alpha$, donde $\alpha$ es el ángulo entre el campo y el eje. La intensidad va con el cuadrado del campo, y eso da la ley de Malus: $I'=I\cos^2\alpha$.
+
+**Primer polarizador.** La luz no polarizada tiene todas las direcciones por igual, y el promedio de $\cos^2\alpha$ es $\dfrac12$. Sale luz polarizada en $x$ con intensidad
 
 $$I_1=\frac{I_0}2$$
 
-**Segundo polarizador.** Por la ley de Malus,
+**Segundo polarizador.** La luz llega polarizada en $x$ y el eje forma un ángulo $\theta$ con esa dirección. Por la ley de Malus,
 
 $$I=\frac{I_0}2\cos^2\theta=\frac{3I_0}8$$
+
+Multiplicamos por $2/I_0$ y tomamos la raíz positiva, porque el ángulo entre dos ejes no pasa de $90^\circ$:
 
 $$\cos^2\theta=\frac34\quad\Rightarrow\quad\cos\theta=\frac{\sqrt3}2$$
 

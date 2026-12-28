@@ -21,15 +21,17 @@ Un aislante cilíndrico de radio $R$, infinitamente largo, tiene una distribuci�
 3. El punto está fuera del aislante. ¿Hasta qué radio hay carga dentro de la superficie?
 
 # solución
-Usamos la ley de Gauss con un cilindro de radio $\rho>R$ y longitud $\ell$. El campo es radial y no atraviesa las tapas:
+El cilindro es infinito y la carga es uniforme, así que nada distingue un ángulo de otro ni una altura de otra. El campo es entonces radial, y su módulo depende solo de $\rho$. Esa simetría permite usar la ley de Gauss.
+
+**El flujo.** Tomamos un cilindro cerrado de radio $\rho>R$ y longitud $\ell$, con el mismo eje. En las tapas el campo es paralelo a la superficie y no la atraviesa. En la pared lateral, de área $2\pi\rho\ell$, es perpendicular y constante:
 
 $$E\,(2\pi\rho\ell)=\frac{Q_{\text{enc}}}{\epsilon_0}$$
 
-Solo hay carga hasta el radio $R$:
+**La carga encerrada.** Solo hay carga hasta el radio $R$, así que el volumen que cuenta es $\pi R^2\ell$:
 
 $$Q_{\text{enc}}=\nu\,\pi R^2\ell$$
 
-Entonces
+**El campo.** Despejamos $E$. Se cancelan $\pi$ y $\ell$:
 
 $$E=\frac{\nu\,\pi R^2\ell}{2\pi\rho\ell\,\epsilon_0}=\frac{\nu R^2}{2\epsilon_0\rho}$$
 

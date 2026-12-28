@@ -21,15 +21,19 @@ Dos cáscaras esféricas concéntricas, la primera con densidad superficial de c
 3. La carga de una cáscara es su densidad superficial por su área, $4\pi r_i^2$. Las dos áreas son distintas.
 
 # solución
-El punto está fuera de las dos cáscaras, porque $3r_1>2r_1$. Una esfera de radio $r=3r_1$ encierra las dos cargas:
+La carga tiene simetría esférica, así que el campo es radial y su módulo depende solo de $r$. Conviene la ley de Gauss con una esfera de radio $r$ concéntrica.
+
+**La carga encerrada.** El punto está fuera de las dos cáscaras, porque $3r_1>2r_1$. La esfera de radio $r=3r_1$ encierra las dos cargas. Cada una es la densidad por el área de su cáscara:
 
 $$Q=4\pi r_1^2\sigma_1+4\pi(2r_1)^2\sigma_2$$
 
 $$Q=4\pi r_1^2(\sigma_1+4\sigma_2)$$
 
-Por la ley de Gauss:
+**La ley de Gauss.** El flujo es el campo por el área de la esfera de radio $3r_1$:
 
-$$E\cdot4\pi(3r_1)^2=\frac{Q}{\epsilon_0}$$
+$$E\cdot4\pi(3r_1)^2=\frac{Q}{\epsilon_0}=\frac{4\pi r_1^2(\sigma_1+4\sigma_2)}{\epsilon_0}$$
+
+Con $(3r_1)^2=9r_1^2$, se cancelan $4\pi$ y $r_1^2$ y queda $9E=(\sigma_1+4\sigma_2)/\epsilon_0$:
 
 $$E=\frac{\sigma_1+4\sigma_2}{9\epsilon_0}$$
 

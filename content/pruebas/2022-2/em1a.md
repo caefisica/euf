@@ -21,9 +21,17 @@ Se coloca una carga puntual $q$ en el centro de una de las caras de un cubo de a
 3. El plano de esa cara divide el espacio en dos mitades iguales.
 
 # solución
-Pegamos un segundo cubo igual sobre la cara que tiene la carga. Ahora $q$ está en el centro de una caja cerrada, y el flujo total hacia afuera es $q/\epsilon_0$.
+La ley de Gauss dice que el flujo del campo eléctrico por una superficie cerrada es la carga encerrada entre $\epsilon_0$. Aquí la carga está sobre la superficie del cubo, no adentro, así que primero buscamos una superficie que sí la encierre.
 
-Por simetría, la mitad sale por cada cubo. En la cara compartida el campo de $q$ está contenido en el plano de la cara, así que no la atraviesa. Todo el flujo de cada mitad sale por las otras 5 caras:
+**La superficie cerrada.** Pegamos un segundo cubo igual sobre la cara que tiene la carga. Ahora $q$ está en el centro de una caja de $a\times a\times2a$, y el flujo total hacia afuera es
+
+$$\Phi_{\mathrm{total}}=\frac{q}{\epsilon_0}$$
+
+**La cara compartida.** El campo de una carga puntual es radial. Como $q$ está en esa cara, en todos los demás puntos de la cara el campo queda contenido en su plano. Es perpendicular a la normal, $\mathbf E\cdot\hat n=0$, y el flujo por ella es cero.
+
+**El reparto.** Los dos cubos son imagen uno del otro respecto de la cara compartida, y el campo de $q$ tiene esa misma simetría. Por las 5 caras libres de cada cubo sale entonces el mismo flujo $\Phi_E$, y entre los dos suman el total:
+
+$$2\Phi_E=\frac{q}{\epsilon_0}$$
 
 $$\Phi_E=\frac12\cdot\frac{q}{\epsilon_0}=\frac{q}{2\epsilon_0}$$
 

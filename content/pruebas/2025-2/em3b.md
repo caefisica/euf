@@ -21,9 +21,19 @@ Considera un campo eléctrico dado por $\mathbf E=(k/r)\hat r$, donde $k$ es con
 3. ¿Qué función tiene como derivada $1/r'$?
 
 # solución
-El campo es radial, así que solo cuenta el desplazamiento en $r$:
+El trabajo es la integral de la fuerza $q\mathbf E$ a lo largo del camino:
 
-$$W=q\int_r^{3r}\frac{k}{r'}\,\dd r'=kq\ln\frac{3r}{r}=kq\ln3$$
+$$W=q\int\mathbf E\cdot\dd\boldsymbol\ell$$
+
+**El desplazamiento.** El campo es radial, así que $\mathbf E\cdot\dd\boldsymbol\ell=E\,\dd r'$. Solo cuenta lo que la carga se aleja del origen. El trabajo es el mismo por cualquier camino entre los dos puntos.
+
+**La integral.** El campo cambia con la distancia y no puede salir de la integral. Usamos $r'$ para la distancia que varía. La primitiva de $1/r'$ es $\ln r'$:
+
+$$W=q\int_r^{3r}\frac{k}{r'}\,\dd r'=kq\left(\ln3r-\ln r\right)$$
+
+La resta de logaritmos es el logaritmo del cociente:
+
+$$W=kq\ln\frac{3r}{r}=kq\ln3$$
 
 El resultado no depende de $r$: solo importa el cociente de las distancias.
 

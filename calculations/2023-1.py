@@ -13,6 +13,48 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    q, radius, gap, eps, mu, w, t, area, turns, i0 = positive("q radius gap eps mu w t area turns i0")
+    B, v, D0, E0, tau, rho, L, C = positive("B v D0 E0 tau rho L C")
+    x, y, alpha, k = sp.symbols("x y alpha k", real=True)
+
+    field = q / (eps * sp.pi * radius**2)
+    density = eps * field**2 / 2
+    same("em1a", density * sp.pi * radius**2 * gap, q**2 * gap / (2 * sp.pi * eps * radius**2))
+    same("em1b", density, q**2 / (2 * eps * sp.pi**2 * radius**4))
+
+    ring = mu * (q * w / (2 * sp.pi)) / (2 * radius)
+    same("em2a", ring, mu * w * q / (4 * sp.pi * radius))
+    same("em2b", ring.subs(radius, gap / 2), mu * w * q / (2 * sp.pi * gap))
+
+    for version, wave, stated in (("a", sp.cos(w * t), sp.sin(w * t)), ("b", sp.sin(w * t), -sp.cos(w * t))):
+        same(f"em3{version}", -sp.diff(mu * turns * i0 * wave * area, t), area * w * mu * i0 * turns * stated)
+
+    for version, size in (("a", 1), ("b", 2)):
+        phase = k * y - w * t
+        divergence = sp.diff(sp.exp(-alpha * x) * sp.cos(phase), x) + sp.diff(size * sp.exp(-alpha * x) * sp.sin(phase), y)
+        same(f"em4{version}", divergence.subs(alpha, size * k), 0)
+
+    charge = q * sp.cos(t / sp.sqrt(L * C))
+    same("em5", L * sp.diff(charge, t, 2) + charge / C, 0)
+
+    # The wire is pi D long and gets shorter at 2v.
+    diameter = D0 - 2 * v * t / sp.pi
+    same("em6", -sp.diff(B * sp.pi * diameter**2 / 4, t), B * v * diameter)
+
+    for version, field, stated in (
+        ("a", E0 * sp.exp(-t / tau), eps * rho * E0**2 * sp.exp(-2 * t / tau) / (2 * tau)),
+        ("b", E0 * sp.cos(w * t), eps * w * rho * E0**2 * sp.sin(w * t) * sp.cos(w * t) / 2),
+    ):
+        magnetic = mu * eps * rho / 2 * sp.diff(field, t)
+        same(f"em7{version}", -field * magnetic / mu, stated)
+
+    # The mean velocity E x B / B^2 points along -y in the first version and along +x in the second.
+    for version, electric, drift in (("a", (1, 0, 0), (0, -1, 0)), ("b", (0, 1, 0), (1, 0, 0))):
+        for found, stated in zip(sp.Matrix(electric).cross(sp.Matrix([0, 0, 1])), drift):
+            same(f"em8{version}", found, stated)
+
+
 def thermal():
     beta, gap, moment, field, mass, w, x = positive("beta gap moment field mass w x")
     P, V, T, gamma, rho, c = positive("P V T gamma rho c")
@@ -105,5 +147,5 @@ def mechanics():
     same("mc8b", sp.diff(potential, x3), springs[2] * (x3 - x2) + springs[3] * (x3 - x4))
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()

@@ -31,13 +31,13 @@ En la figura representamos un hilo largo cargado, cuya densidad lineal de carga 
 3. Aplica la ley de Gauss al cilindro entero. La carga encerrada es $\lambda h$.
 
 # solución
-Por simetría, el campo de un hilo largo es **radial**: perpendicular al hilo.
+El hilo largo se ve igual desde cualquier ángulo y a cualquier altura. Ninguno de los dos sentidos a lo largo del hilo es distinto del otro, así que el campo no puede apuntar en esa dirección. Es **radial**, perpendicular al hilo, y su módulo depende solo de $r$.
 
 **Bases.** Su normal es paralela al hilo, perpendicular a $\mathbf E$. Entonces $\mathbf E\cdot\dd\mathbf A=0$ y
 
 $$\Phi_E=0$$
 
-**Campo.** Todo el flujo sale por la pared curva, de área $2\pi rh$. La ley de Gauss da
+**Campo.** Todo el flujo sale por la pared curva, de área $2\pi rh$. Ahí $\mathbf E$ es perpendicular a la pared y tiene el mismo módulo en todos los puntos. El cilindro encierra una longitud $h$ de hilo, con carga $\lambda h$. La ley de Gauss da
 
 $$E\cdot2\pi rh=\frac{\lambda h}{\epsilon_0}\quad\Rightarrow\quad E=\frac{\lambda}{2\pi\epsilon_0r}$$
 

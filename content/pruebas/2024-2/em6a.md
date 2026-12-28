@@ -27,11 +27,19 @@ El potencial vectorial de cierta distribución de corriente eléctrica en una re
 3. Mira si el campo cambia de un punto a otro. ¿Qué distribución de corriente da un campo así?
 
 # solución
-El campo es $\mathbf B=\nabla\times\mathbf A$. Con $\mathbf A=A_\varphi(\rho)\,\hat\varphi$ solo queda la componente $z$:
+El campo magnético es el rotacional del potencial vectorial, $\mathbf B=\nabla\times\mathbf A$. Lo calculamos en coordenadas cilíndricas y después buscamos qué corriente produce ese campo.
 
-$$\mathbf B=\frac1\rho\,\frac{\dd}{\dd\rho}\left(\rho A_\varphi\right)\hat z=\frac1\rho\,\frac{\dd}{\dd\rho}\left(\frac12C_0\rho^2\right)\hat z=C_0\,\hat z$$
+**El rotacional.** Aquí $\mathbf A$ solo tiene la componente $A_\varphi=\frac12C_0\rho$. Las componentes del rotacional que la contienen son
 
-El campo es uniforme y paralelo al eje. Es el campo en el **interior de un solenoide largo**, con $C_0=\mu_0nI$, donde $n$ es el número de vueltas por unidad de longitud.
+$$B_\rho=-\frac{\partial A_\varphi}{\partial z},\qquad B_z=\frac1\rho\,\frac{\partial}{\partial\rho}\left(\rho A_\varphi\right)$$
+
+$A_\varphi$ no depende de $z$, así que $B_\rho=0$. Para la otra, $\rho A_\varphi=\frac12C_0\rho^2$, cuya derivada es $C_0\rho$:
+
+$$B_z=\frac1\rho\,(C_0\rho)=C_0\quad\Rightarrow\quad\mathbf B=C_0\,\hat z$$
+
+**La corriente.** El campo es uniforme y paralelo al eje. Es el campo en el **interior de un solenoide largo**: ahí la ley de Ampère da $B=\mu_0nI$, donde $n$ es el número de vueltas por unidad de longitud. Entonces $C_0=\mu_0nI$.
+
+Un hilo recto da un campo que rodea al hilo y cae como $1/\rho$. En el eje de una espira el campo es paralelo al eje, pero cambia con $z$. Ninguno de los dos es uniforme.
 
 **Comprobación.** El flujo por un círculo de radio $\rho$ es $C_0\pi\rho^2$. La circulación de $\mathbf A$ por su borde es $\frac12C_0\rho\cdot2\pi\rho=C_0\pi\rho^2$, el mismo valor.
 

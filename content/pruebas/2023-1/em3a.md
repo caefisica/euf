@@ -21,13 +21,21 @@ Un solenoide largo de $n$ vueltas por unidad de longitud conduce una corriente $
 3. La ley de Faraday es $\mathcal E=-\dfrac{\dd\Phi}{\dd t}$. Cuida el signo al derivar el coseno.
 
 # solución
-El campo dentro del solenoide es uniforme y paralelo al eje de la espira:
+La corriente del solenoide cambia, así que cambia el flujo magnético $\Phi$ por la espira. La ley de Faraday da la fem: $\mathcal E=-\dd\Phi/\dd t$.
+
+**El campo.** Dentro de un solenoide largo, la ley de Ampère da un campo uniforme y paralelo al eje:
 
 $$B=\mu_0ni=\mu_0ni_0\cos(\omega t)$$
 
-El flujo es $\Phi=BA$. Por la ley de Faraday,
+**El flujo.** El eje de la espira tiene la misma dirección que el campo, así que $\vec B$ atraviesa su área de frente:
 
-$$\mathcal E=-\frac{\dd\Phi}{\dd t}=-\mu_0ni_0A\,\frac{\dd}{\dd t}\cos(\omega t)$$
+$$\Phi=BA=\mu_0ni_0A\cos(\omega t)$$
+
+**La fem.** Solo el coseno depende del tiempo, y su derivada es $-\omega\sen(\omega t)$:
+
+$$\mathcal E=-\mu_0ni_0A\,\frac{\dd}{\dd t}\cos(\omega t)=-\mu_0ni_0A\,[-\omega\sen(\omega t)]$$
+
+Los dos signos negativos se cancelan:
 
 $$\mathcal E=A\omega\mu_0i_0n\sen(\omega t)$$
 

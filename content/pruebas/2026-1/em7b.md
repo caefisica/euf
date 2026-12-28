@@ -25,9 +25,13 @@ La figura representa un corte transversal, perpendicular al eje común de dos ci
 3. Lo que se compensa son las cargas, no las densidades. En un largo $\ell$, el área de una superficie de radio $\rho$ es $2\pi\rho\ell$.
 
 # solución
-Las superficies $\rho=c$ y $\rho=d$ son las dos caras del cilindro externo. En equilibrio, la carga de un conductor está solo en sus superficies. Si el cilindro externo es neutro, las cargas de sus dos caras suman cero:
+Las superficies $\rho=c$ y $\rho=d$ son las dos caras del cilindro externo. En equilibrio el campo es cero dentro del metal, así que por la ley de Gauss tampoco hay carga ahí. Toda la carga del conductor está en esas dos caras.
+
+**La carga total.** Tomamos un largo $\ell$ del cilindro. La carga de cada cara es su densidad por su área, $2\pi c\ell$ o $2\pi d\ell$. Si el cilindro externo es neutro, las dos suman cero:
 
 $$\sigma_0(2\pi c\ell)+\sigma_d(2\pi d\ell)=0$$
+
+**La densidad.** Se cancela $2\pi\ell$, y despejamos $\sigma_d$:
 
 $$\sigma_d=-\sigma_0\frac cd$$
 

@@ -13,6 +13,45 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    eps, mu, area, D, k1, k2, q, k, r, a, b, V0 = positive("eps mu area D k1 k2 q k r a b V0")
+    line, h, I0, H, sigma, rho, t = positive("line h I0 H sigma rho t")
+    x, y, alpha, beta, gamma, delta, epsilon = sp.symbols("x y alpha beta gamma delta epsilon", real=True)
+
+    halves = [kappa * eps * area / (D / 2) for kappa in (k1, k2)]
+    series = 1 / (1 / halves[0] + 1 / halves[1])
+    same("em1a", series, 2 * eps * area / D * k1 * k2 / (k1 + k2))
+    same("em1b", series.subs(k2, 1), 2 * eps * area / D * k1 / (k1 + 1))
+
+    plane = alpha * x + beta * sp.exp(gamma * y)
+    wave = delta * sp.cos(epsilon * x)
+    origin = {x: 0, y: 0}
+    same("em2a", (sp.diff(wave, x) - sp.diff(plane, y)).subs(origin), -beta * gamma)
+    for found, stated in zip((sp.diff(wave, y), -sp.diff(wave, x), sp.diff(plane, x)), (0, 0, alpha)):
+        same("em2b", found.subs(origin), stated)
+
+    for version, growth in (("a", 2), ("b", 3)):
+        work = sp.integrate(q * k / x, (x, r, growth * r))
+        same(f"em3{version}", sp.expand_log(work, force=True), k * q * sp.log(growth))
+
+    for version, edge, potential in (("a", 2, (2 * a / r - 1) * V0), ("b", 3, (3 * a / r - 1) * V0 / 2)):
+        same(f"em4{version} equation", sp.diff(r**2 * sp.diff(potential, r), r), 0)
+        same(f"em4{version} inner", potential.subs(r, a), V0)
+        same(f"em4{version} outer", potential.subs(r, edge * a), 0)
+
+    same("em5b", line / (2 * sp.pi * eps * r) * 2 * sp.pi * r * h, line * h / eps)
+
+    field = I0 / (2 * sp.pi * rho * H) / sigma
+    same("em6a", field.subs(rho, (a + b) / 2), I0 / (sp.pi * (a + b) * H * sigma))
+    same("em6b", field.subs(rho, (a + b) / 3), 3 * I0 / (2 * sp.pi * (a + b) * H * sigma))
+
+    charge = sp.Function("charge")(t)
+    for version, size in (("a", 1), ("b", area)):
+        flux = -charge / (size * eps) * sp.pi * rho**2
+        around = mu * eps * sp.diff(flux, t) / (2 * sp.pi * rho)
+        same(f"em7{version}", around, -mu * rho / (2 * size) * sp.diff(charge, t))
+
+
 def thermal():
     V, T, v, t, T0, final, beta, A, J, D = positive("V T v t T0 final beta A J D")
 
@@ -103,5 +142,5 @@ def mechanics():
     same("mc8b second", sp.diff(py, t), m * sp.diff(vy, t) + vx * field + x * sp.diff(field, t))
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()

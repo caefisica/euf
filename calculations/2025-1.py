@@ -13,6 +13,46 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    i1, i2, radius, a, b, eps, r, x, load = positive("i1 i2 radius a b eps r x load")
+    R1, R2, V0, B, v, ohms, E0, mu, c, m, q, phi = positive("R1 R2 V0 B v ohms E0 mu c m q phi")
+    X, Y, k = sp.symbols("X Y k", real=True)
+
+    for version, part in (("a", 2), ("b", 3)):
+        same(f"em1{version}", sp.solve(i1 / radius - i2 / (radius / part), i1)[0], part * i2)
+
+    for version, along, across, stated in (("a", sp.cos, sp.sin, a * b), ("b", sp.sin, sp.cos, -a * b)):
+        divergence = sp.diff(a * along(b * X), X) + sp.diff(k * Y * across(b * X), Y)
+        same(f"em2{version}", sp.solve(divergence, k)[0], stated)
+
+    inside = a / 3 * (R2**3 - R1**3) + b / 4 * (R2**4 - R1**4)
+    charge = sp.integrate((a + b * x) * 4 * sp.pi * x**2, (x, R1, R2))
+    same("em3a", charge / (4 * sp.pi * eps * r**2), inside / (eps * r**2))
+    same("em3b", -sp.diff(inside / (eps * r), r), inside / (eps * r**2))
+
+    power = E0**2 * load / (load + r) ** 2
+    same("em4a", sp.solve(sp.diff(power, load), load)[0], r)
+    same("em4b", power.subs(load, r), E0**2 / (4 * r))
+
+    for version, center, total, wall, face in (("a", -6, 18, 6, 2), ("b", -12, 36, 12, 4)):
+        same(f"em5{version} wall", -center, wall)
+        same(f"em5{version} face", R(total - wall, 6), face)
+
+    speed = sp.sqrt(2 * q * phi / m)
+    slope = (m * speed / (q * B)) ** 2 / phi
+    same("em6 slope", slope, 2 * m / (q * B**2))
+    for version, square, stated in (("a", R(8, 10), 10**6), ("b", R(4, 10), 2 * 10**6)):
+        same(f"em6{version}", 2 / (R(1, 2) ** 2 * square / 10**5), stated)
+
+    current = (V0 - a * B * v) / ohms
+    for version, part, stated in (("a", 4, R(3, 4)), ("b", 5, R(4, 5))):
+        same(f"em7{version}", sp.solve(current - V0 / ohms / part, v)[0], stated * V0 / (a * B))
+
+    pressure = E0**2 / (2 * mu * c) / c
+    for version, reflected, stated in (("a", R(8, 10), R(9, 10)), ("b", R(6, 10), R(8, 10))):
+        same(f"em8{version}", (1 + reflected) * pressure, stated * E0**2 / (mu * c**2))
+
+
 def thermal():
     T0, t, final, V, V0, r, beta, J = positive("T0 t final V V0 r beta J")
 
@@ -91,5 +131,5 @@ def mechanics():
         same(f"mc8{version}", 2 * R(1, 2) / (2 * (inertia + 1)), stated)
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()

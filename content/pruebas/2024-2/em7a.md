@@ -21,15 +21,19 @@ Una onda electromagnética plana se propaga en la dirección $\hat z$ en un medi
 3. Usa $\hat z\times\hat x=\hat y$ y $\hat z\times\hat y=-\hat x$.
 
 # solución
-**Velocidad de fase.**
+**Velocidad de fase.** La fase de la onda es $kz-\omega t$. Un punto de fase constante cumple $kz-\omega t=\text{cte}$, y al derivar respecto del tiempo queda $\dd z/\dd t=\omega/k$:
 
 $$v_f=\frac\omega k=\frac{3{,}6\times10^{15}}{1{,}8\times10^7}=2{,}0\times10^8\ \mathrm{m/s}$$
 
-**Índice de refracción.**
+**Índice de refracción.** Es cuántas veces más lenta es la luz en el medio que en el vacío:
 
 $$n=\frac c{v_f}=\frac{3{,}0}{2{,}0}=1{,}5$$
 
-**Campo magnético.** Para una onda plana, la ley de Faraday da $\mathbf B=\frac1\omega\,\mathbf k\times\mathbf E$, con $\mathbf k=k\hat z$. El producto con la polarización es
+**Campo magnético.** La ley de Faraday es $\nabla\times\mathbf E=-\partial\mathbf B/\partial t$. Los dos campos llevan el factor $\exp[i(kz-\omega t)]$. Derivarlo respecto de $z$ lo multiplica por $ik$, y respecto de $t$, por $-i\omega$. Con $\mathbf k=k\hat z$,
+
+$$i\mathbf k\times\mathbf E=i\omega\mathbf B\quad\Rightarrow\quad\mathbf B=\frac1\omega\,\mathbf k\times\mathbf E=\frac k\omega\,\hat z\times\mathbf E$$
+
+Usamos $\hat z\times\hat x=\hat y$ y $\hat z\times\hat y=-\hat x$ para el producto con la polarización:
 
 $$\hat z\times(\hat x+3\hat y)=\hat y-3\hat x=-(3\hat x-\hat y)$$
 

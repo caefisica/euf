@@ -33,15 +33,25 @@ Un haz de luz circularmente polarizada incide de manera normal y consecutiva sob
 # solución
 La luz con polarización circular tiene la misma intensidad en cualquier par de ejes perpendiculares, así que pierde la mitad en el primer polarizador: $I_1=I_0/2$. Sale con polarización lineal a lo largo del primer eje.
 
-El segundo eje está a un ángulo $\alpha$ del primero, y el tercero, a un ángulo $\theta-\alpha$ del segundo. Aplicamos la ley de Malus dos veces:
+Desde ahí vale la ley de Malus: si la luz polarizada llega a un polarizador cuyo eje forma un ángulo $\beta$ con su polarización, pasa la fracción $\cos^2\beta$ y sale polarizada a lo largo del nuevo eje.
 
-$$I=\frac{I_0}2\cos^2\alpha\,\cos^2(\theta-\alpha)$$
+**Segundo polarizador.** Su eje está a un ángulo $\alpha$ del primero:
 
-El producto de cosenos se convierte en una suma:
+$$I_2=I_1\cos^2\alpha=\frac{I_0}2\cos^2\alpha$$
+
+**Tercer polarizador.** Su eje está a un ángulo $\theta-\alpha$ del segundo:
+
+$$I=I_2\cos^2(\theta-\alpha)=\frac{I_0}2\cos^2\alpha\,\cos^2(\theta-\alpha)$$
+
+**El máximo.** Para ver cómo depende de $\alpha$, usamos la identidad $\cos A\cos B=\frac12[\cos(A+B)+\cos(A-B)]$ con $A=\alpha$ y $B=\theta-\alpha$. Entonces $A+B=\theta$ y $A-B=2\alpha-\theta$:
+
+$$\cos\alpha\,\cos(\theta-\alpha)=\frac12\left[\cos\theta+\cos(2\alpha-\theta)\right]$$
+
+Al elevar al cuadrado aparece un factor $\frac14$:
 
 $$I=\frac{I_0}8\left[\cos\theta+\cos(2\alpha-\theta)\right]^2$$
 
-Con $\theta$ fijo, $\cos\theta\ge0$ y el corchete es máximo cuando $\cos(2\alpha-\theta)=1$, es decir
+Con $\theta$ fijo entre $0$ y $\pi/2$, $\cos\theta\ge0$ no cambia. El corchete tiene su mayor módulo cuando $\cos(2\alpha-\theta)=1$, es decir $2\alpha-\theta=0$:
 
 $$\alpha=\frac\theta2$$
 

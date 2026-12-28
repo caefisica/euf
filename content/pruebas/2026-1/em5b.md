@@ -27,7 +27,11 @@ Considera un cilindro con una magnetización permanente en la dirección radial,
 3. En la tapa superior $\hat n=\hat z$ y en la inferior $\hat n=-\hat z$. Recuerda el orden cíclico: $\hat\rho\times\hat\varphi=\hat z$.
 
 # solución
-Usamos $\mathbf K_M=\mathbf M\times\hat n$, con $\hat n$ hacia afuera.
+Un material magnetizado tiene en su superficie una corriente ligada de densidad
+
+$$\mathbf K_M=\mathbf M\times\hat n$$
+
+donde $\hat n$ es el vector unitario perpendicular a la superficie, hacia afuera. Hay que mirar por separado la pared lateral y las tapas.
 
 **Superficie lateral.** Aquí $\hat n=\hat\rho$ es paralela a $\mathbf M$:
 

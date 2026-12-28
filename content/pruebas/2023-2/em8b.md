@@ -25,15 +25,27 @@ La figura muestra la sección recta de dos conductores cilíndricos paralelos, i
 3. Escríbelo como vector: $\vec B=\frac12\mu_0\,\vec J\times\vec\rho$. Al sumar, fíjate en la diferencia entre los dos vectores $\vec\rho$.
 
 # solución
-Para un cilindro con densidad uniforme, la ley de Ampère con un círculo de radio $\rho<R$ da $B\,(2\pi\rho)=\mu_0J\pi\rho^2$. En forma vectorial,
+Usamos superposición: el campo en P es la suma de los campos de dos cilindros completos, uno con corriente que sale y otro con corriente que entra. En la región blanca las dos corrientes suman cero, como pide el enunciado.
+
+**Un cilindro.** Dentro de un cilindro con densidad uniforme $J$, tomamos un círculo de radio $\rho<R$ alrededor de su eje. Encierra una corriente $J\pi\rho^2$, y la ley de Ampère da
+
+$$B\,(2\pi\rho)=\mu_0J\pi\rho^2\quad\Rightarrow\quad B=\frac{\mu_0J\rho}{2}$$
+
+Este campo es tangente al círculo. Si $\vec\rho$ va del eje del cilindro al punto, el módulo y la dirección se escriben juntos así:
 
 $$\vec B=\frac{\mu_0}{2}\,\vec J\times\vec\rho$$
 
-donde $\vec\rho$ va del eje del cilindro al punto. La corriente del cilindro izquierdo sale de la página, $\vec J=J\hat z$, y la del derecho entra, $-J\hat z$. P está dentro de los dos cilindros:
+**La suma.** Sean $\vec\rho_1$ y $\vec\rho_2$ los vectores que van a P desde el eje izquierdo y desde el derecho. La corriente del cilindro izquierdo sale de la página, $\vec J=J\hat z$, y la del derecho entra, $-J\hat z$. P está dentro de los dos cilindros:
+
+$$\vec B=\frac{\mu_0J}{2}\,\hat z\times\vec\rho_1-\frac{\mu_0J}{2}\,\hat z\times\vec\rho_2$$
 
 $$\vec B=\frac{\mu_0J}{2}\,\hat z\times\left(\vec\rho_1-\vec\rho_2\right)$$
 
-La resta $\vec\rho_1-\vec\rho_2$ es el vector que va del eje izquierdo al derecho, $d\,\hat x$, sin importar dónde esté P. Como $\hat z\times\hat x=\hat y$,
+**La resta de posiciones.** P está a una distancia $a$ a la derecha del eje izquierdo, y a $d-a$ a la izquierda del eje derecho:
+
+$$\vec\rho_1=a\,\hat x,\qquad\vec\rho_2=-(d-a)\,\hat x$$
+
+La resta es $\vec\rho_1-\vec\rho_2=d\,\hat x$, el vector que va del eje izquierdo al derecho, sin importar dónde esté P. Como $\hat z\times\hat x=\hat y$,
 
 $$\vec B=\frac12\mu_0Jd\,\hat y$$
 

@@ -21,11 +21,21 @@ Dos esferas conductoras de radios $R_A$ y $R_B$, con $R_A=2R_B$, están unidas p
 3. Con el mismo potencial, la carga es proporcional al radio. Reparte $Q$ en esa proporción.
 
 # solución
-El cable iguala los potenciales. Las esferas están muy lejos una de la otra, así que el potencial de cada una se debe solo a su propia carga:
+Las esferas y el cable son un solo conductor en equilibrio, así que todos sus puntos tienen el mismo potencial $V$. Sean $Q_A$ y $Q_B$ las cargas de las esferas.
 
-$$\frac{Q_A}{R_A}=\frac{Q_B}{R_B}\quad\Rightarrow\quad Q_A=2Q_B$$
+**El potencial de cada esfera.** Una esfera conductora con carga $Q_A$ crea afuera el campo de una carga puntual, y en su superficie el potencial es $Q_A/(4\pi\epsilon_0R_A)$. La otra esfera aporta cerca de $Q_B/(4\pi\epsilon_0d)$, que podemos ignorar porque $d\gg R_A$. Entonces
 
-Como $Q_A+Q_B=Q$, la esfera pequeña tiene $Q_B=Q/3$. Su potencial es el de todo el conjunto:
+$$V=\frac{1}{4\pi\epsilon_0}\frac{Q_A}{R_A}=\frac{1}{4\pi\epsilon_0}\frac{Q_B}{R_B}$$
+
+**El reparto de la carga.** Con $R_A=2R_B$,
+
+$$Q_A=\frac{R_A}{R_B}\,Q_B=2Q_B$$
+
+El cable no guarda carga, porque su capacitancia es despreciable. La suma es entonces toda la carga:
+
+$$Q=Q_A+Q_B=3Q_B\quad\Rightarrow\quad Q_B=\frac Q3$$
+
+**El resultado.** El potencial de la esfera pequeña es el de todo el conjunto:
 
 $$V=\frac{1}{4\pi\epsilon_0}\frac{Q_B}{R_B}=\frac{1}{4\pi\epsilon_0}\frac{Q}{3R_B}$$
 

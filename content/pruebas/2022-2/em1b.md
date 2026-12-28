@@ -20,9 +20,15 @@ Se coloca una carga puntual $q$ en uno de los vértices de un cubo de arista $a$
 2. ¿Qué dirección tiene el campo en los puntos de las tres caras que tocan la carga? ¿Cuánto flujo las atraviesa?
 
 # solución
-Juntamos cubos iguales alrededor del vértice hasta rodear la carga. Hacen falta 8, y forman un cubo de arista $2a$ con $q$ en su centro. El flujo total que sale es $q/\epsilon_0$.
+La ley de Gauss dice que el flujo del campo eléctrico por una superficie cerrada es la carga encerrada entre $\epsilon_0$. La carga está en un vértice, no dentro del cubo, así que primero buscamos una superficie que sí la encierre.
 
-Por simetría, a cada cubo pequeño le toca la octava parte. En las tres caras que contienen la carga, el campo está en el plano de la cara y no la atraviesa. Todo ese flujo sale por las otras tres:
+**La superficie cerrada.** Juntamos cubos iguales alrededor del vértice hasta rodear la carga. Caben 2 a lo largo de cada una de las tres direcciones, es decir $2\times2\times2=8$. Forman un cubo de arista $2a$ con $q$ en su centro, y el flujo total que sale es
+
+$$\Phi_{\mathrm{total}}=\frac{q}{\epsilon_0}$$
+
+**Las caras que tocan la carga.** El campo de una carga puntual es radial. En las tres caras del cubo original que contienen el vértice con $q$, el campo queda en el plano de la cara. Es perpendicular a la normal, $\mathbf E\cdot\hat n=0$, y el flujo por ellas es cero.
+
+**El reparto.** Los 8 cubos ocupan posiciones equivalentes alrededor de $q$, así que a cada uno le toca la octava parte del flujo. Toda esa parte sale por las tres caras que no contienen el vértice:
 
 $$\Phi_E=\frac18\cdot\frac{q}{\epsilon_0}=\frac{q}{8\epsilon_0}$$
 

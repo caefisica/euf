@@ -21,11 +21,17 @@ Un anillo circular de plástico de radio $R$ tiene una carga $q$ distribuida de 
 3. En el centro de una espira, todos los tramos están a la misma distancia $R$ y sus campos apuntan igual. Usa la ley de Biot-Savart.
 
 # solución
-**La corriente.** Por un punto fijo pasa la carga $q$ en cada período $T=2\pi/\omega$:
+El anillo cargado que gira equivale a una espira con corriente. Hallamos esa corriente y después el campo con la ley de Biot-Savart.
+
+**La corriente.** Por un punto fijo pasa toda la carga $q$ en cada período $T=2\pi/\omega$:
 
 $$I=\frac qT=\frac{q\omega}{2\pi}$$
 
-**El campo.** En el centro, cada tramo $\dd l$ de la espira aporta $\dfrac{\mu_0I\,\dd l}{4\pi R^2}$ en la misma dirección. La longitud total es $2\pi R$:
+**El campo.** Un tramo $\dd l$ de la espira está a la distancia $R$ del centro y es perpendicular a la línea que lo une con él. La ley de Biot-Savart le da un aporte
+
+$$\dd B=\frac{\mu_0}{4\pi}\,\frac{I\,\dd l}{R^2}$$
+
+Todos los aportes apuntan a lo largo del eje, en el mismo sentido, así que se suman los módulos. La longitud total es $2\pi R$:
 
 $$B=\frac{\mu_0I}{4\pi R^2}\,(2\pi R)=\frac{\mu_0I}{2R}$$
 

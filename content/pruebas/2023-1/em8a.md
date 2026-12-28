@@ -37,9 +37,15 @@ $$\vec v\times\vec B=vB_0\,\hat y\times\hat z=vB_0\,\hat x$$
 
 Tiene que valer $-E_0\,\hat x$, así que $v=-E_0/B_0$. La partícula va **hacia abajo**: la trayectoria 2 es posible y la 4 no.
 
-**Las curvas.** Cualquier otro movimiento en el plano es un giro sumado a esa misma velocidad de arrastre,
+**Las curvas.** Llamamos $\vec v_d=-\dfrac{E_0}{B_0}\,\hat y$ a esa velocidad y escribimos cualquier otra como $\vec v=\vec v_d+\vec u$. La fuerza es
 
-$$\vec v_d=\frac{\vec E\times\vec B}{B_0^2}=-\frac{E_0}{B_0}\,\hat y$$
+$$\vec F=q(\vec E+\vec v_d\times\vec B)+q\,\vec u\times\vec B$$
+
+El paréntesis es cero, porque así elegimos $\vec v_d$. Como $\vec v_d$ es constante, la segunda ley de Newton queda
+
+$$m\,\frac{\dd\vec u}{\dd t}=q\,\vec u\times\vec B$$
+
+Es la ecuación de una carga en un campo magnético solo: $\vec u$ gira en círculos con módulo constante. El movimiento completo es ese giro más un arrastre con velocidad $\vec v_d$.
 
 La partícula avanza en promedio hacia abajo. Las trayectorias 5 y 6 avanzan hacia la derecha y la 3 hacia arriba, así que ninguna es posible. Queda la 1.
 

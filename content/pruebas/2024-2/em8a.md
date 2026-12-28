@@ -21,15 +21,17 @@ Una espira conductora cuadrada de lado $D$ está dentro de un solenoide largo de
 3. La ley de Faraday es $\varepsilon=-\dd\Phi/\dd t$.
 
 # solución
-El campo dentro del solenoide es uniforme y paralelo al eje:
+La corriente del solenoide cambia, y con ella el flujo magnético $\Phi$ por la espira. La ley de Faraday da la fem: $\varepsilon=-\dd\Phi/\dd t$.
+
+**El campo.** Como $a\ll L$, el campo dentro del solenoide es uniforme y paralelo al eje. La ley de Ampère da $\mu_0$ por la corriente y por las vueltas por unidad de longitud, $N/L$:
 
 $$B(t)=\mu_0\frac NL\,I(t)$$
 
-La espira es perpendicular al campo, y su área es $D^2$:
+**El flujo.** El plano de la espira es perpendicular al eje, así que el campo la atraviesa de frente. Su área es $D^2$:
 
 $$\Phi(t)=B\,D^2=\frac{\mu_0ND^2}{L}\,I_0\cos\omega t$$
 
-La ley de Faraday da
+**La fem.** Solo el coseno depende del tiempo, y su derivada es $-\omega\sen\omega t$. Ese signo se cancela con el de la ley de Faraday:
 
 $$\varepsilon=-\frac{\dd\Phi}{\dd t}=\frac{\omega\mu_0I_0ND^2}{L}\sen\omega t$$
 

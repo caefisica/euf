@@ -21,11 +21,17 @@ En una región dentro de un cilindro de radio $R$ y altura $h$ hay un campo magn
 3. Entre $\hat\rho$, $\hat\varphi$ y $\hat z$, ¿qué producto vectorial apunta a lo largo de $z$?
 
 # solución
-De los productos entre las componentes de $\mathbf E$ y $\mathbf B$, solo $\hat\varphi\times\hat\rho=-\hat z$ apunta a lo largo del eje. Los demás son radiales o azimutales, o se anulan:
+El vector de Poynting $\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B$ da la energía que cruza una superficie por unidad de área y de tiempo. La normal de la tapa es $\hat z$, así que solo cuenta la componente $S_z$.
 
-$$S_z=\frac{1}{\mu_0}(\mathbf E\times\mathbf B)_z=-\frac{\alpha\delta}{\mu_0}$$
+**El producto vectorial.** Multiplicamos componente por componente, con $\hat\varphi\times\hat\rho=-\hat z$, $\hat\rho\times\hat z=-\hat\varphi$, $\hat\varphi\times\hat z=\hat\rho$ y $\hat\rho\times\hat\rho=0$:
 
-Este valor es uniforme en la tapa, de área $\pi R^2$:
+$$\begin{aligned}&(\gamma\hat\rho+\delta\hat\varphi)\times(\alpha\hat\rho+\beta\hat z)\\&\quad=-\alpha\delta\,\hat z-\beta\gamma\,\hat\varphi+\beta\delta\,\hat\rho\end{aligned}$$
+
+Solo el primer término apunta a lo largo del eje:
+
+$$S_z=-\frac{\alpha\delta}{\mu_0}$$
+
+**La potencia.** Este valor es el mismo en toda la tapa. La integral de $\mathbf S\cdot\hat z$ es entonces $S_z$ por el área $\pi R^2$:
 
 $$\left|\frac{\dd U}{\dd t}\right|=|S_z|\,\pi R^2=\frac{\pi R^2\alpha\delta}{\mu_0}$$
 
