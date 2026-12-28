@@ -139,12 +139,15 @@
 @media (min-width: 60rem) {
   .home-areas {
     display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     min-height: 16rem;
   }
 
+  /* The areas share their rows, so a name on two lines keeps the light level. */
   .home-area {
-    grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
     grid-template-columns: minmax(0, 1fr);
   }
 
