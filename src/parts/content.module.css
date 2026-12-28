@@ -75,6 +75,22 @@
   font-family: var(--font-math);
 }
 
+/* The space TeX leaves at the sides of a fraction. MathML leaves none. */
+.content mfrac {
+  padding-inline: 0.12em;
+}
+
+.content msqrt > mrow {
+  padding-block-start: 0.12em;
+}
+
+/* Firefox makes room for a leaning letter by itself. */
+@supports not (-moz-appearance: none) {
+  .content mi {
+    padding-inline-end: var(--lean, 0);
+  }
+}
+
 .content :global(.tied) {
   white-space: nowrap;
 }

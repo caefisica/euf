@@ -1,6 +1,7 @@
 import temml from "temml";
 
 import { chainLinks } from "./chain.ts";
+import { withLeans } from "./italic.ts";
 
 /** One notation for the whole site, whatever each paper prints. */
 const MACROS = {
@@ -15,14 +16,21 @@ const MACROS = {
   "\\un": "\\,\\mathrm{#1}",
 };
 
+/** The end of a factor, such as a letter, a number, a Greek letter or a bracket. */
+const FACTOR_END = String.raw`(?<=(?<!\\[a-zA-Z]*)[a-zA-Z0-9]|\\(?:theta|mu|sigma|rho)|(?<!\{)\}|[)\]])`;
+
+/** A differential right after a factor, as in "P \dd V". */
+const TOUCHING_DIFFERENTIAL = new RegExp(String.raw`${FACTOR_END}\s*(?=\\dd(?![a-zA-Z]))`, "g");
+
 /** TeX to MathML, which every current browser draws with no script. */
 export function toMathML(tex: string): string {
-  const math = temml.renderToString(tex.trim(), {
+  const spaced = tex.trim().replaceAll(TOUCHING_DIFFERENTIAL, "\\,");
+  const math = temml.renderToString(spaced, {
     throwOnError: true,
     strict: true,
     macros: { ...MACROS },
   });
-  return withRootStruts(math);
+  return withLeans(withRootStruts(math));
 }
 
 /**
@@ -37,7 +45,10 @@ export function displayFormula(tex: string): string {
 
 /**
  * Gives every square root the height of a full line. Chrome hangs the root sign
- * from its bar, so over a short letter the sign drops below the text.
+ * from its bar, so over a short letter the sign drops below the text. The row
+ * lets the stylesheet of the content keep the bar clear of what is under it.
  */
 const withRootStruts = (math: string) =>
-  math.replaceAll("<msqrt>", '<msqrt><mspace height="0.8em" depth="0.2em"></mspace>');
+  math
+    .replaceAll("<msqrt>", '<msqrt><mrow><mspace height="0.8em" depth="0.2em"></mspace>')
+    .replaceAll("</msqrt>", "</mrow></msqrt>");
