@@ -69,9 +69,14 @@ export default function AccountPage() {
         <Show
           when={accountEmail()}
           fallback={
-            <Button disabled={busy()} onClick={() => enter("github")}>
-              Entrar con GitHub
-            </Button>
+            <>
+              <Button disabled={busy()} onClick={() => enter("google")}>
+                Entrar con Google
+              </Button>
+              <Button disabled={busy()} onClick={() => enter("github")}>
+                Entrar con GitHub
+              </Button>
+            </>
           }
         >
           <ConfirmDialog
