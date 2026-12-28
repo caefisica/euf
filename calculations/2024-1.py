@@ -142,5 +142,46 @@ def mechanics():
     same("mc8b", found * radius, sp.sqrt(4 * g * H / 3))
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    A, c, d, h, hbar, m, t, V0, wavelength = positive("A c d h hbar m t V0 wavelength")
+
+    for version, force, stated in (
+        ("a", A * t, A * t**2 * c / sp.sqrt(4 * m**2 * c**2 + A**2 * t**4)),
+        ("b", A * t**2, A * t**3 * c / sp.sqrt(9 * m**2 * c**2 + A**2 * t**6)),
+    ):
+        momentum = sp.integrate(force, t)
+        same(f"fm1{version}", momentum * c / sp.sqrt(m**2 * c**2 + momentum**2), stated)
+
+    inertia = 2 * m * (d / 2) ** 2
+    same("fm2a", 1 * 2 * hbar**2 / (2 * inertia), 2 * hbar**2 / (m * d**2))
+
+    x = sp.symbols("x", real=True)
+    for version, potential, stated in (
+        ("a", V0 * sp.tanh(x / d) ** 2, sp.sqrt(2 * V0 / m) / d),
+        ("b", -V0 * sp.exp(-(x**2) / (2 * d**2)), sp.sqrt(V0 / m) / d),
+    ):
+        stiffness = sp.diff(potential, x, 2).subs(x, 0)
+        same(f"fm3{version}", sp.sqrt(stiffness / m), stated)
+
+    P, distance, radius, sigma, T = positive("P distance radius sigma T")
+    absorbed = P / (4 * sp.pi * distance**2) * sp.pi * radius**2
+    emitted = sigma * 4 * sp.pi * radius**2 * T**4
+    same("fm4b", sp.solve(absorbed - emitted, P)[0], 16 * sp.pi * sigma * distance**2 * T**4)
+
+    work = R(1240, 500) - R(48, 100)
+    for version, light, stated in (("a", 400, 1.1), ("b", 600, 0.07)):
+        near(f"fm5{version}", R(1240, light) - work, stated, tolerance=0.06)
+
+    photon, electron = h * c / wavelength, (h / wavelength) ** 2 / (2 * m)
+    same("fm6a", electron / photon, h / (2 * m * c * wavelength))
+
+    for version, speed, stated in (("a", 0.5, 0.80), ("b", 0.3, 0.55)):
+        near(f"fm7{version}", 2 * speed / (1 + speed**2), stated)
+
+    planck_light = 6.63e-34 * 3.0e8
+    near("fm8a", 4e-17 * 500e-9 / planck_light, 100)
+    near("fm8b", 50 * planck_light / 450e-9, 2.2e-17)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()

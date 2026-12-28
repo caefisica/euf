@@ -125,5 +125,33 @@ def mechanics():
         near(f"mc8{version}", 0.2 * 10**2 / 2 - lost, 10 - work)
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    n = positive("n")
+
+    for version, volts, stated in (("a", 16, 0.31), ("b", 4, 0.61)):
+        near(f"fm1{version} in nm", 1240 / sp.sqrt(2 * 511_000 * volts), stated, tolerance=0.02)
+
+    for version, charge, neighbour, stated in (("a", 2, n - 1, 109), ("b", 3, n + 1, 245)):
+        gap = R(136, 10) * charge**2 * sp.Abs(1 / n**2 - 1 / neighbour**2)
+        near(f"fm2{version}", sp.limit(gap * n**3, n, sp.oo), stated)
+
+    for version, beta, stated in (("a", R(3, 5), R(3, 4)), ("b", R(4, 5), R(4, 3))):
+        front, back = R(1, 2) * (1 + beta), R(1, 2) * (1 - beta)
+        same(f"fm3{version}", (front - back) / sp.sqrt(1 - beta**2), stated)
+
+    for version, wavelength, stated in (("a", 100, 9.4), ("b", 200, 3.2)):
+        near(f"fm4{version}", R(1240, wavelength) - 3, stated)
+
+    beta = positive("beta")
+    for version, stretch, stated in (("a", 3, R(4, 5)), ("b", 2, R(3, 5))):
+        same(f"fm5{version}", sp.solve((1 + beta) - stretch**2 * (1 - beta), beta)[0], stated)
+
+    for version, ship, stated in (("a", R(3, 5), 12), ("b", R(4, 5), 9)):
+        same(f"fm6{version}", 15 * sp.sqrt(1 - ship**2), stated)
+
+    for version, energy, stated in (("a", 62_000, 0.025), ("b", 31_000, 0.05)):
+        near(f"fm8{version}", 1240 * (1 + R(1, 4)) / energy, stated)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()

@@ -147,5 +147,30 @@ def mechanics():
     same("mc8b", sp.diff(potential, x3), springs[2] * (x3 - x2) + springs[3] * (x3 - x4))
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    for version, speed, u in (("a", R(3, 5), R(1, 3)), ("b", R(4, 5), R(1, 2))):
+        same(f"fm1{version}", (speed - u) / (1 - speed * u), u)
+
+    for version, energy, stated in (("a", 50, 29.6), ("b", 60, 25.5)):
+        near(f"fm2{version}", R(1240, energy) + 2 * 2.4, stated)
+
+    ratio = positive("ratio")
+    same("fm3a", sp.solve(2**2 * ratio**4 - 1, ratio)[0], 1 / sp.sqrt(2))
+    same("fm3b", sp.solve(ratio**2 * 2**4 - 1, ratio)[0], R(1, 4))
+
+    for version, lifetime, stated in (("a", 3.29e-3, 1.00e-13), ("b", 13.2e-3, 0.25e-13)):
+        near(f"fm4{version}", 6.582e-16 / (2 * lifetime), stated)
+
+    for version, beta, stated in (("a", R(3, 5), 80), ("b", R(4, 5), 45)):
+        same(f"fm5{version}", R(18_000, 300_000) / beta * sp.sqrt(1 - beta**2) * 1000, stated)
+
+    for version, fragment, beta, stated in (("a", 3, R(4, 5), 10), ("b", 8, R(3, 5), 20)):
+        same(f"fm6{version}", 2 * fragment / sp.sqrt(1 - beta**2), stated)
+
+    j = positive("j")
+    beams = 2 * sp.solve(j * (j + 1) - R(15, 4), j)[0] + 1
+    same("fm8", beams, 4)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()

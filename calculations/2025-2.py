@@ -142,5 +142,32 @@ def mechanics():
     same("mc8b second", sp.diff(py, t), m * sp.diff(vy, t) + vx * field + x * sp.diff(field, t))
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    beta = positive("beta")
+    for version, start, farther, stated in (("a", R(1, 3), 2, 1 / sp.sqrt(3)), ("b", R(2, 7), 3, R(2, 3))):
+        needed = farther**2 * start**2 / (1 - start**2)
+        same(f"fm1{version}", sp.solve(beta**2 - needed * (1 - beta**2), beta)[0], stated)
+
+    A, E, fermi, N = positive("A E fermi N")
+    occupied = sp.integrate(A * sp.sqrt(E), (E, 0, fermi))
+    same("fm4a", occupied, R(2, 3) * A * fermi ** R(3, 2))
+    same("fm4b", occupied.subs(fermi, (3 * N / (2 * A)) ** R(2, 3)), N)
+
+    events = {"a": {"A": (0, 0), "B": (400, 2), "C": (600, 1), "D": (700, 4)}}
+    events["b"] = {"A": (0, 0), "B": (600, 1), "C": (400, 2), "D": (700, 4)}
+    for version, unreachable in (("a", ("A", "C")), ("b", ("A", "B"))):
+        found = [
+            (first, second)
+            for first, second in product("ABCD", repeat=2)
+            if first < second
+            and abs(events[version][first][0] - events[version][second][0])
+            > 300 * abs(events[version][first][1] - events[version][second][1])
+        ]
+        same(f"fm6{version}", sp.Integer(found == [unreachable]), 1)
+
+    for version, frequency, work, stated in (("a", 1.0e15, 3, 1.1), ("b", 5.0e14, 1, 1.1)):
+        near(f"fm8{version}", 4.14e-15 * frequency - work, stated, tolerance=0.05)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()

@@ -4,7 +4,7 @@ from itertools import combinations, combinations_with_replacement
 
 import sympy as sp
 from canonical import partition
-from check import same
+from check import near, same
 
 R = sp.Rational
 
@@ -139,5 +139,29 @@ def mechanics():
     same("mc8b", sp.diff(kinetic, turn), m * L**2 * turn + m * L * slide * sp.cos(angle))
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    def boost(speed):
+        return 1 / sp.sqrt(1 - speed**2)
+
+    fast, slow = R(4, 5), R(3, 5)
+    for version, first, second, stated in (
+        ("a", (R(1, 4), fast), (R(4, 9), slow), R(1, 3)),
+        ("b", (R(5, 9), slow), (R(5, 16), fast), R(5, 12)),
+    ):
+        for mass, speed in (first, second):
+            same(f"fm2{version}", boost(speed) * mass * speed, stated)
+
+    for version, celsius, stated in (("a", 45, 580), ("b", 47, 595)):
+        near(f"fm4{version} flux", 5.67e-8 * (celsius + 273) ** 4, stated)
+
+    for version, wavelength, stated in (("a", 3, 103), ("b", 2, 207)):
+        scattered = wavelength + 2 * (1 - sp.cos(sp.pi / 3))
+        near(f"fm6{version} in keV", 1240 * (R(1, wavelength) - 1 / scattered), stated)
+
+    for version, wavelength, stated in (("a", 121.6, 2), ("b", 102.6, 3)):
+        level = 1 / sp.sqrt(1 - 1240 / wavelength / 13.6)
+        near(f"fm8{version}", level, stated, tolerance=0.02)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()

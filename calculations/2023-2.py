@@ -139,5 +139,36 @@ def mechanics():
     same("mc8a stable", sp.diff(effective, r, 2).subs({r: a, L: circular}), 5 * k * a)
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    for version, wavenumber, stated in (("a", 300, 37), ("b", 200, 25)):
+        near(f"fm1{version} in meV", 1240 * wavenumber * 1e-7 * 1000, stated)
+
+    M, d, h, neutron, deuteron, heat = positive("M d h neutron deuteron heat")
+    same(
+        "fm2a",
+        (h / sp.sqrt(3 * neutron * heat)) / (h / sp.sqrt(3 * deuteron * heat)),
+        sp.sqrt(deuteron / neutron),
+    )
+
+    for version, first, second, stated in (("a", 3, 4, R(7, 24)), ("b", 2, 3, R(5, 12))):
+        arm = d * R(second, first + second)
+        inertia = first * M * arm**2 + second * M * (d - arm) ** 2
+        same(f"fm3{version}", h / (2 * sp.pi * inertia), stated * h / (sp.pi * M * d**2))
+
+    for version, beta, minutes, stated in (("a", R(4, 5), 60, 1.44e9), ("b", R(3, 5), 80, 1.08e9)):
+        near(f"fm5{version} in km", beta * 300_000 * minutes * 60 / sp.sqrt(1 - beta**2), stated)
+
+    for version, moving, kinetic, target, stated in (("a", 1, 2, 2, 17), ("b", 2, 1, 1, 11)):
+        momentum_squared = (moving + kinetic) ** 2 - moving**2
+        same(f"fm6{version}", (moving + kinetic + target) ** 2 - momentum_squared, stated)
+
+    planck_light, year = 6.63e-34 * 3.0e8, 3.15e7
+    near("fm7a in W", 1e20 / year * sp.exp(-1) * 10 * planck_light / 1e-12, 2.3, tolerance=0.02)
+    near("fm7b in pm", 6 * 2e20 / (2 * year) * sp.exp(-1) * planck_light / 2.0 * 1e12, 0.70)
+
+    for version, observed, stretch, stated in (("a", 700e-9, 2, 8.3e3), ("b", 600e-9, 1.5, 7.2e3)):
+        near(f"fm8{version}", 2.9e-3 * stretch / observed, stated)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()

@@ -131,5 +131,28 @@ def mechanics():
         same(f"mc8{version}", 2 * R(1, 2) / (2 * (inertia + 1)), stated)
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    c, d, E0, hbar, m, p = positive("c d E0 hbar m p")
+
+    for version, pieces in (("a", 3), ("b", 4)):
+        rest = sp.sqrt((E0 / pieces) ** 2 - (p * c) ** 2)
+        same(f"fm1{version}", (pieces * rest) ** 2, E0**2 - (pieces * p * c) ** 2)
+
+    inertia = 2 * m * (d / 2) ** 2
+    for version, level, stated in (("a", 1, 2), ("b", 2, 6)):
+        same(f"fm3{version}", level * (level + 1) * hbar**2 / (2 * inertia), stated * hbar**2 / (m * d**2))
+
+    beta = positive("beta")
+    for version, light_years, stated in (("a", 20, 1 / sp.sqrt(2)), ("b", 10, 1 / sp.sqrt(5))):
+        found = sp.solve(beta**2 - R(light_years, 20) ** 2 * (1 - beta**2), beta)[0]
+        same(f"fm5{version}", found, stated)
+
+    for version, speed, stated in (("a", R(3, 5), 4), ("b", R(4, 5), 6)):
+        same(f"fm6{version}", 2 * (1 + speed) / sp.sqrt(1 - speed**2), stated)
+
+    for version, threshold, stated in (("a", 300, 0.9), ("b", 400, 1.9)):
+        near(f"fm8{version}", 5 - R(1240, threshold), stated, tolerance=0.05)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()
