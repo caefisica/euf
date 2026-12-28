@@ -95,4 +95,6 @@ export const TOPICS: Topic[] = AREAS.flatMap((area) =>
   Object.entries(area.topics).map(([id, name]) => ({ id, name, area })),
 );
 
+export const AREA_IDS = AREAS.map(({ id }) => id);
+
 export const topicById = (id: string) => TOPICS.find((topic) => topic.id === id);

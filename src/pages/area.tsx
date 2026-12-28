@@ -4,8 +4,8 @@ import { Show } from "solid-js";
 import { areaById, TOPICS } from "../content/areas.ts";
 import { QUESTIONS } from "../content/papers.ts";
 import { Lead } from "../parts/lead.tsx";
+import { LiveSpectrum } from "../parts/live-spectrum.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
-import { Spectrum } from "../parts/spectrum.tsx";
 import { TopicList } from "../parts/topic-list.tsx";
 import { paths } from "../router.ts";
 import NotFound from "./not-found.tsx";
@@ -18,8 +18,8 @@ export default function AreaPage() {
         <PageLayout
           title={area().name}
           light={
-            <Spectrum
-              area={area().id}
+            <LiveSpectrum
+              areas={[area().id]}
               questions={QUESTIONS.filter((question) => question.area === area().id)}
             />
           }

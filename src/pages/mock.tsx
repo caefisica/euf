@@ -2,6 +2,7 @@ import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useNavigate, useParams, useSearchParams } from "@solidjs/router";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
 
+import { AREA_IDS } from "../content/areas.ts";
 import { paperById } from "../content/papers.ts";
 import type { Paper, QuestionSummary } from "../content/types.ts";
 import { Actions } from "../parts/actions.tsx";
@@ -10,6 +11,7 @@ import { Lead } from "../parts/lead.tsx";
 import { MockIndex } from "../parts/mock-index.tsx";
 import { MockQuestion } from "../parts/mock-question.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
+import { SpectrumRow } from "../parts/spectrum.tsx";
 import { mockHref } from "../practice/links.ts";
 import {
   deadline,
@@ -61,7 +63,10 @@ function Mock(props: { paper: Paper }) {
           when={opened()}
           keyed
           fallback={
-            <PageLayout title={`Simulacro ${props.paper.id}`}>
+            <PageLayout
+              title={`Simulacro ${props.paper.id}`}
+              light={<SpectrumRow areas={AREA_IDS} questions={props.paper.questions} />}
+            >
               <Show
                 when={current().finishedAt}
                 fallback={
@@ -108,7 +113,10 @@ function createClock(): () => number {
 function Start(props: { paper: Paper }) {
   const navigate = useNavigate();
   return (
-    <PageLayout title={`Simulacro ${props.paper.id}`}>
+    <PageLayout
+      title={`Simulacro ${props.paper.id}`}
+      light={<SpectrumRow areas={AREA_IDS} questions={props.paper.questions} />}
+    >
       <Lead title={`Simulacro ${props.paper.id}`}>
         <p>
           40 preguntas en 4 horas, sin pistas ni teoría. En la prueba no se permite calculadora.

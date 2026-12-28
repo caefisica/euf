@@ -2,13 +2,14 @@ import { Button } from "@risinghq/ui/solid/button";
 import { useLocation, useNavigate } from "@solidjs/router";
 import { createSignal, onSettled, Show } from "solid-js";
 
+import { AREA_IDS } from "../content/areas.ts";
 import { QUESTIONS } from "../content/papers.ts";
 import { Actions } from "../parts/actions.tsx";
 import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
 import { Failure } from "../parts/failure.tsx";
 import { Lead } from "../parts/lead.tsx";
+import { LiveSpectrum } from "../parts/live-spectrum.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
-import { PaperSpectrum } from "../parts/spectrum.tsx";
 import { paths } from "../router.ts";
 import {
   accountEmail,
@@ -54,7 +55,7 @@ export default function AccountPage() {
   });
 
   return (
-    <PageLayout title="Tu cuenta" light={<PaperSpectrum questions={QUESTIONS} />}>
+    <PageLayout title="Tu cuenta" light={<LiveSpectrum areas={AREA_IDS} questions={QUESTIONS} />}>
       <Lead
         title={accountEmail() ? "Tu cuenta" : "Sigue en otro dispositivo"}
         titleRef={setHeading}

@@ -1,0 +1,32 @@
+/* The typeface of the printed exams. Book is its heavier cut, made for screens. */
+@font-face {
+  font-family: "New Computer Modern";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./newcm-latin-book.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "New Computer Modern";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./newcm-latin-book-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "New Computer Modern";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./newcm-latin-bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "New Computer Modern Math";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./newcm-math-book.woff2") format("woff2");
+}

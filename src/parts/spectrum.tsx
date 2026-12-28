@@ -1,6 +1,5 @@
 import { createMemo, For, Show } from "solid-js";
 
-import { AREAS } from "../content/areas.ts";
 import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { outcomeOf, type Outcome } from "../practice/progress.ts";
 import { SPAN, spectrumLines, type Line } from "../practice/spectrum.ts";
@@ -66,16 +65,22 @@ function darkness({ questions }: Line): number {
 const strokeOf = ({ x, width }: Line, part: number) =>
   part ? `M${x} 100v${-100 * part}h${width}v${100 * part}z` : "";
 
-/** A paper's own spectrum, with the stretch of each area it asks about. */
-export function PaperSpectrum(props: { questions: QuestionSummary[]; class?: string }) {
+type SpectrumRowProps = {
+  areas: AreaId[];
+  questions: QuestionSummary[];
+  class?: string;
+};
+
+/** The spectra of several areas, joined. */
+export function SpectrumRow(props: SpectrumRowProps) {
   return (
     <div class={[styles.row, props.class]}>
-      <For each={AREAS}>
+      <For each={props.areas}>
         {(area) => (
           <Spectrum
             class={styles.part}
-            area={area.id}
-            questions={props.questions.filter((question) => question.area === area.id)}
+            area={area}
+            questions={props.questions.filter((question) => question.area === area)}
           />
         )}
       </For>

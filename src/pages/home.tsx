@@ -5,7 +5,8 @@ import { PAPERS, QUESTIONS } from "../content/papers.ts";
 import { Actions } from "../parts/actions.tsx";
 import { AreaBands } from "../parts/area-bands.tsx";
 import { Lead } from "../parts/lead.tsx";
-import { MockList, PaperList } from "../parts/paper-list.tsx";
+import { MockList } from "../parts/mock-list.tsx";
+import { PaperList } from "../parts/paper-list.tsx";
 import { Section } from "../parts/section.tsx";
 import { practiceHref } from "../practice/links.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
@@ -48,7 +49,7 @@ function Progress() {
       rest={started() ? "bien respondidas" : undefined}
     >
       <Show when={!started()}>
-        <p>Las líneas oscuras son lo que te falta. Responde bien y se llenan de luz.</p>
+        <p>Cada línea oscura es algo que te falta. Toca una, responde bien y se llena de luz.</p>
       </Show>
       <Actions size="display">
         <LinkButton variant="primary" href={practiceHref("practica")}>

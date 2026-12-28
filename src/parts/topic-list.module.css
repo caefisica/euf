@@ -19,7 +19,7 @@
 }
 
 .name {
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
   font-weight: var(--weight-medium);
 }
 

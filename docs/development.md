@@ -16,6 +16,14 @@ takes a `class` that places it or a property that it reads, such as
 own layout. `src/theme.css` and `src/areas.css` hold the colours and sizes that
 everything shares.
 
+## Fonts
+
+Questions, solutions and theory use New Computer Modern, the typeface most of
+the original exams are printed in. The site uses its Book weight, which is
+heavier and reads better on a screen. `scripts/subset-fonts.sh` cuts the
+original fonts down to the characters in `src/fonts/`. If a character shows in
+another typeface, add it there and run the script again.
+
 ## Accounts
 
 An account is an email address that Google or GitHub has already verified. The
