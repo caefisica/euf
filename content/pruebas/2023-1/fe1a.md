@@ -21,15 +21,29 @@ Considera un sistema formado por $N$ iones magnéticos localizados, en contacto 
 3. El momento magnético vale $0$, $+\mu$ o $-\mu$. Promedia con los pesos de Boltzmann, o deriva $\ln z$ respecto de $H$.
 
 # solución
-**Función de partición de un ion.**
+Los iones están localizados y no interactúan. Cada uno sigue por separado la distribución de Boltzmann: la probabilidad de un estado de energía $E$ es $e^{-\beta E}/z$.
+
+**Función de partición de un ion.** Es la suma de $e^{-\beta E}$ sobre los tres estados, con energías $0$, $\epsilon-\mu H$ y $\epsilon+\mu H$:
 
 $$z=1+e^{-\beta(\epsilon-\mu H)}+e^{-\beta(\epsilon+\mu H)}$$
 
+Se saca el factor común $e^{-\beta\epsilon}$:
+
+$$z=1+e^{-\beta\epsilon}\left(e^{\beta\mu H}+e^{-\beta\mu H}\right)$$
+
+Como $e^y+e^{-y}=2\cosh y$,
+
 $$z=1+2e^{-\beta\epsilon}\cosh(\beta\mu H)$$
 
-**Magnetización.** El estado con $S_z=+1$ aporta $+\mu$, el de $S_z=-1$ aporta $-\mu$ y el de $S_z=0$ no aporta:
+**Momento de cada estado.** Un momento magnético $\mu_z$ en el campo $H$ tiene energía $-\mu_zH$. Al comparar con las energías dadas, el estado $S_z=+1$ tiene momento $+\mu$, el de $S_z=-1$ tiene $-\mu$ y el de $S_z=0$ no tiene.
+
+**Magnetización.** Es el momento medio: cada momento por su probabilidad.
+
+$$m=\frac{(0)\,1+(\mu)\,e^{-\beta(\epsilon-\mu H)}+(-\mu)\,e^{-\beta(\epsilon+\mu H)}}{z}$$
 
 $$m=\frac{\mu e^{-\beta\epsilon}\left(e^{\beta\mu H}-e^{-\beta\mu H}\right)}{z}$$
+
+Como $e^y-e^{-y}=2\sinh y$,
 
 $$m=\frac{2\mu e^{-\beta\epsilon}\sinh(\beta\mu H)}{1+2e^{-\beta\epsilon}\cosh(\beta\mu H)}$$
 

@@ -21,15 +21,27 @@ El motor de un refrigerador entrega una potencia de 50 watts. Recuerda que el co
 3. El trabajo del motor es potencia por tiempo, con el tiempo en segundos.
 
 # solución
-En el refrigerador reversible $Q_h/Q_c=T_h/T_c$, y entonces
+El coeficiente de desempeño es máximo cuando el ciclo es reversible. Ese es el caso ideal, y da el mayor calor posible para el trabajo disponible. Sean $Q_c$ el calor extraído del congelador a $T_c=270\un{K}$ y $Q_h$ el entregado al ambiente a $T_h=300\un{K}$.
 
-$$K=\frac{Q_c}{W}=\frac{T_c}{T_h-T_c}=\frac{270}{300-270}=9$$
+**Primera ley.** En un ciclo la energía interna no cambia, así que sale lo que entra:
 
-El motor trabaja durante $600\un{s}$:
+$$Q_h=Q_c+W\quad\Rightarrow\quad W=Q_h-Q_c$$
+
+**Segunda ley.** En un ciclo reversible la entropía total no cambia. El ambiente gana $Q_h/T_h$ y el congelador pierde $Q_c/T_c$:
+
+$$\frac{Q_h}{T_h}=\frac{Q_c}{T_c}\quad\Rightarrow\quad\frac{Q_h}{Q_c}=\frac{T_h}{T_c}$$
+
+**Coeficiente de desempeño.** Se divide arriba y abajo entre $Q_c$ y se usa la relación anterior:
+
+$$K=\frac{Q_c}{W}=\frac{Q_c}{Q_h-Q_c}=\frac{1}{T_h/T_c-1}$$
+
+$$K=\frac{T_c}{T_h-T_c}=\frac{270}{300-270}=9$$
+
+**Trabajo del motor.** El intervalo es $\Delta t=10\cdot60=600\un{s}$:
 
 $$W=P\,\Delta t=(50\un{W})(600\un{s})=3{,}0\times10^4\un{J}$$
 
-El calor extraído es
+**Calor extraído.** De la definición $K=Q_c/W$,
 
 $$Q_c=KW=9\,(3{,}0\times10^4\un{J})=2{,}7\times10^5\un{J}$$
 

@@ -20,13 +20,23 @@ Considera un sistema aislado formado por dos cuerpos idénticos, con la misma ca
 2. $C_v$ cambia con la temperatura. El calor es $\int C_v\dd T$, no $C_v\,\Delta T$.
 
 # solución
-La energía total no cambia. La suma de los calores que reciben los dos cuerpos es cero:
+El sistema está aislado, así que su energía no cambia. El volumen tampoco cambia, no hay trabajo, y cada cuerpo solo intercambia calor con el otro. La suma de los calores que reciben es cero:
 
-$$\int_{T_0}^{T_{\mathrm{eq}}}BT\dd T+\int_{2T_0}^{T_{\mathrm{eq}}}BT\dd T=0$$
+$$Q_1+Q_2=0$$
+
+**Calor de cada cuerpo.** Para subir $\dd T$, un cuerpo recibe $\delta Q=C_v\dd T=BT\dd T$. La capacidad cambia con $T$, así que hay que integrar. Desde una temperatura inicial $T_i$ hasta $T_{\mathrm{eq}}$,
+
+$$Q=\int_{T_i}^{T_{\mathrm{eq}}}BT\dd T=\frac B2\left(T_{\mathrm{eq}}^2-T_i^2\right)$$
+
+**Balance.** Uno parte de $T_i=T_0$ y el otro de $T_i=2T_0$:
 
 $$\frac B2\left(T_{\mathrm{eq}}^2-T_0^2\right)+\frac B2\left(T_{\mathrm{eq}}^2-4T_0^2\right)=0$$
 
-Entonces $2T_{\mathrm{eq}}^2=5T_0^2$, y
+**Despeje.** El factor $B/2$ se cancela:
+
+$$2T_{\mathrm{eq}}^2-5T_0^2=0\quad\Rightarrow\quad T_{\mathrm{eq}}^2=\frac52\,T_0^2$$
+
+La temperatura absoluta es positiva, así que se toma la raíz positiva:
 
 $$T_{\mathrm{eq}}=\sqrt{\frac52}\,T_0\approx1{,}58\,T_0$$
 

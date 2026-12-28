@@ -35,7 +35,14 @@ donde $s_i=0,\pm1$, $J>0$ es el acoplamiento ferromagnético y $D>0$ es el pará
 3. Compara la energía de los dos espines alineados con la de los dos espines nulos.
 
 # solución
-Hay pocos casos. La energía de cada uno es:
+El estado fundamental es la configuración de menor energía. Cada espín tiene 3 valores, así que hay $3\cdot3=9$ configuraciones, y basta comparar sus energías.
+
+**Energías.** El término de $J$ depende del producto $s_1s_2$, y el de $D$ cuenta cuántos espines son distintos de cero:
+
+- Iguales y no nulos: $s_1s_2=1$ y $s_1^2+s_2^2=2$, así que $\mathcal H=-J+2D$.
+- Opuestos y no nulos: $s_1s_2=-1$ y $s_1^2+s_2^2=2$, así que $\mathcal H=J+2D$.
+- Los dos nulos: todo se anula y $\mathcal H=0$.
+- Uno nulo y otro no: $s_1s_2=0$ y $s_1^2+s_2^2=1$, así que $\mathcal H=D$.
 
 | Configuración | Energía |
 |:-:|:-:|
@@ -44,9 +51,9 @@ Hay pocos casos. La energía de cada uno es:
 | $s_1=s_2=0$ | $0$ |
 | uno $0$, otro $\pm1$ | $D$ |
 
-Como $J$ y $D$ son positivos, $2D+J$ y $D$ son mayores que $0$. Solo compiten $2D-J$ y $0$.
+**Descarte.** Como $J$ y $D$ son positivos, $2D+J$ y $D$ son mayores que $0$, que es la energía de $s_1=s_2=0$. Esas configuraciones no pueden ser la fundamental. Solo compiten $2D-J$ y $0$.
 
-Con $D<J/2$ se cumple $2D-J<0$. La energía más baja es la de $s_1=s_2=\pm1$, y hay dos estados con esa energía.
+**Comparación.** Se multiplica $D<J/2$ por 2: $2D<J$, y entonces $2D-J<0$. La energía más baja es la de $s_1=s_2=\pm1$, y hay dos estados con esa energía.
 
 **Comprobación.** Con $D\to0$ queda el modelo de Ising ferromagnético, donde los espines se alinean.
 

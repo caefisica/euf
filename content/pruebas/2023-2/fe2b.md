@@ -21,17 +21,27 @@ Considera un sistema de $N$ partículas independientes en contacto con un reserv
 3. La energía media es $u=-\dfrac{\partial\ln z}{\partial\beta}$.
 
 # solución
-Cada nivel se escribe $n=2k$, con $k=0,1,2,\ldots$ La función de partición de una partícula es una serie geométrica:
+Las partículas son independientes: basta la función de partición $z$ de una, su energía media $u$, y multiplicar por $N$.
 
-$$z=\sum_{k=0}^\infty e^{-2k\beta\epsilon}=\frac1{1-e^{-2\beta\epsilon}}$$
+**Función de partición.** Los pares se escriben $n=2k$, con $k=0,1,2,\ldots$:
+
+$$z=\sum_{k=0}^\infty e^{-2k\beta\epsilon}=\sum_{k=0}^\infty\left(e^{-2\beta\epsilon}\right)^k$$
+
+Es una serie geométrica de razón $r=e^{-2\beta\epsilon}<1$, y $\sum r^k=1/(1-r)$:
+
+$$z=\frac1{1-e^{-2\beta\epsilon}}$$
 
 $$\ln z=-\ln\left(1-e^{-2\beta\epsilon}\right)$$
 
-La energía media de una partícula es $-\partial\ln z/\partial\beta$:
+**Energía media de una partícula.** Se usa $u=-\partial\ln z/\partial\beta$. La derivada de $1-e^{-2\beta\epsilon}$ es $2\epsilon e^{-2\beta\epsilon}$:
 
-$$u=\frac{2\epsilon\,e^{-2\beta\epsilon}}{1-e^{-2\beta\epsilon}}=\frac{2\epsilon}{e^{2\beta\epsilon}-1}$$
+$$u=\frac{2\epsilon\,e^{-2\beta\epsilon}}{1-e^{-2\beta\epsilon}}$$
 
-Las $N$ partículas son independientes, así que
+Se multiplica arriba y abajo por $e^{2\beta\epsilon}$:
+
+$$u=\frac{2\epsilon}{e^{2\beta\epsilon}-1}$$
+
+**Todo el sistema.** Las energías de las $N$ partículas se suman:
 
 $$U=\frac{2N\epsilon}{e^{2\beta\epsilon}-1}$$
 

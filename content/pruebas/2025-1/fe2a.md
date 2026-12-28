@@ -28,11 +28,21 @@ Supón que todas las trayectorias compatibles con las reglas anteriores son igua
 2. ¿Cuántos trayectos van de $A$ a $C$, y cuántos de $C$ a $B$?
 
 # solución
-**Total.** Hay que elegir cuáles 2 de los 4 saltos van a la derecha:
+Todos los trayectos tienen la misma probabilidad, así que la que se pide es el número de trayectos que pasan por $C$ entre el número total.
 
-$$\binom42=6$$
+**Total.** Un trayecto es una lista ordenada de 4 saltos, 2 a la derecha (D) y 2 hacia arriba (A). Queda definido al elegir cuáles 2 de los 4 son D:
 
-**Por $C$.** De $A$ a $C$ hay 2 trayectos: derecha y arriba, o arriba y derecha. De $C$ a $B$ hay otros 2. En total son $2\cdot2=4$.
+$$\binom42=\frac{4!}{2!\,2!}=6$$
+
+Son DDAA, DADA, DAAD, ADDA, ADAD y AADD.
+
+**Por $C$.** El punto $C$ está un paso a la derecha y uno arriba de $A$. Se llega a él en dos saltos, uno de cada tipo: DA o AD, 2 maneras. De $C$ a $B$ falta otra vez un salto de cada tipo, otras 2 maneras. Cada primera mitad se combina con cada segunda mitad:
+
+$$2\cdot2=4$$
+
+Son DADA, DAAD, ADDA y ADAD.
+
+**Probabilidad.**
 
 $$P=\frac46=\frac23$$
 

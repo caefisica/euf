@@ -21,19 +21,23 @@ Considera un sistema formado por **2 fermiones** idénticos sin espín que no in
 3. $U=\dfrac1Z\displaystyle\sum_sE_s\,\ee^{-\beta E_s}$, con la suma sobre los estados del par.
 
 # solución
-Un estado del par queda definido por cuántas partículas hay en cada nivel. Son tres:
+Las partículas son idénticas, así que no se puede decir cuál está en cada nivel. Un estado del par queda definido solo por qué niveles están ocupados.
+
+**Estados.** Los fermiones cumplen la exclusión de Pauli. Como no tienen espín, en cada nivel cabe uno solo, y los dos deben estar en niveles distintos. De tres niveles se eligen dos, $\binom32=3$ estados:
 
 - niveles $0$ y $\epsilon$: $E=\epsilon$;
 - niveles $0$ y $2\epsilon$: $E=2\epsilon$;
 - niveles $\epsilon$ y $2\epsilon$: $E=3\epsilon$.
 
-Entonces
+**Función de partición.** El reservorio fija la temperatura, y cada estado pesa $\ee^{-\beta E}$:
 
 $$Z=\ee^{-\beta\epsilon}+\ee^{-2\beta\epsilon}+\ee^{-3\beta\epsilon}$$
 
+**Energía media.** La probabilidad de cada estado $s$ es $\ee^{-\beta E_s}/Z$, y la energía media es la suma de cada energía por su probabilidad:
+
 $$U=\frac{\epsilon\ee^{-\beta\epsilon}+2\epsilon\ee^{-2\beta\epsilon}+3\epsilon\ee^{-3\beta\epsilon}}{Z}$$
 
-El factor $\ee^{-\beta\epsilon}$ se cancela arriba y abajo:
+**Simplificación.** El numerador es $\epsilon\ee^{-\beta\epsilon}(1+2\ee^{-\beta\epsilon}+3\ee^{-2\beta\epsilon})$, y $Z=\ee^{-\beta\epsilon}(1+\ee^{-\beta\epsilon}+\ee^{-2\beta\epsilon})$. El factor $\ee^{-\beta\epsilon}$ se cancela arriba y abajo:
 
 $$U=\frac{\epsilon(1+2\ee^{-\beta\epsilon}+3\ee^{-2\beta\epsilon})}{1+\ee^{-\beta\epsilon}+\ee^{-2\beta\epsilon}}$$
 

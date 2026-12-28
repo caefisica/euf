@@ -20,13 +20,31 @@ Considera una colección de $n$ sistemas distinguibles de dos niveles, cada uno 
 2. $\Delta S=\kB\ln(\Omega_f/\Omega_i)$. Casi todos los factoriales se cancelan.
 
 # solución
-El número de microestados es el número de formas de repartir las $n$ partículas en los dos niveles:
+La entropía microcanónica es $S=\kB\ln\Omega$, donde $\Omega$ es el número de microestados compatibles con las poblaciones dadas. Se cuenta $\Omega$ antes y después.
 
-$$\Omega_i=\frac{n!}{n_1!\,n_2!},\qquad \Omega_f=\frac{n!}{(n_1+1)!\,(n_2-1)!}$$
+**Conteo.** Los $n$ sistemas son distinguibles. Un microestado dice cuáles de ellos están en $\varepsilon_1$. Hay que elegir $n_1$ entre $n=n_1+n_2$:
 
-La variación de entropía es
+$$\Omega_i=\binom n{n_1}=\frac{n!}{n_1!\,n_2!}$$
 
-$$\Delta S=\kB\ln\frac{\Omega_f}{\Omega_i}=\kB\ln\frac{n_1!\,n_2!}{(n_1+1)!\,(n_2-1)!}=\kB\ln\frac{n_2}{n_1+1}$$
+Después de la emisión las poblaciones son $n_1+1$ y $n_2-1$. El total $n$ no cambia:
+
+$$\Omega_f=\frac{n!}{(n_1+1)!\,(n_2-1)!}$$
+
+**Variación de entropía.** La diferencia de logaritmos es el logaritmo del cociente:
+
+$$\Delta S=\kB\ln\Omega_f-\kB\ln\Omega_i=\kB\ln\frac{\Omega_f}{\Omega_i}$$
+
+**Cociente.** El factor $n!$ se cancela:
+
+$$\frac{\Omega_f}{\Omega_i}=\frac{n_1!}{(n_1+1)!}\cdot\frac{n_2!}{(n_2-1)!}$$
+
+Como $(n_1+1)!=(n_1+1)\,n_1!$, el primer factor es $1/(n_1+1)$. Como $n_2!=n_2\,(n_2-1)!$, el segundo es $n_2$:
+
+$$\frac{\Omega_f}{\Omega_i}=\frac{n_2}{n_1+1}$$
+
+**Resultado.**
+
+$$\Delta S=\kB\ln\frac{n_2}{n_1+1}$$
 
 **Comprobación.** Si $n_2=n$ y $n_1=0$, al inicio hay un solo microestado y al final hay $n$. La fórmula da $\kB\ln n$, como debe ser.
 

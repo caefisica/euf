@@ -27,19 +27,31 @@ Una máquina térmica puede operar como motor o como refrigerador, y está conec
 3. Cuando una alternativa da calores, usa $Q_q=Q_f+W$ para hallar lo que falta y compáralo con el límite.
 
 # solución
-En kelvin, $T_f=300\un{K}$ y $T_q=500\un{K}$. Los límites de Carnot son
+La segunda ley fija el mejor desempeño posible entre dos temperaturas. Lo alcanza la máquina reversible, la de Carnot. Una afirmación es posible si no pasa de ese límite.
 
-$$\eta_{\text{máx}}=1-\frac{300}{500}=0{,}40$$
+**Notación.** $Q_q$ es el calor que se intercambia con el depósito caliente, $Q_f$ el que se intercambia con el frío y $W$ el trabajo, los tres positivos y por ciclo. La energía interna vuelve a su valor al cerrar el ciclo, así que en los dos modos
+
+$$Q_q=Q_f+W$$
+
+Las temperaturas van en kelvin: $T_f=27+273=300\un{K}$ y $T_q=227+273=500\un{K}$.
+
+**Límite del motor.** La eficiencia es el trabajo obtenido entre el calor recibido, $\eta=W/Q_q=1-Q_f/Q_q$. En el ciclo reversible la entropía total no cambia, $Q_f/T_f=Q_q/T_q$, y por eso $Q_f/Q_q=T_f/T_q$:
+
+$$\eta_{\text{máx}}=1-\frac{T_f}{T_q}=1-\frac{300}{500}=0{,}40$$
+
+**Límite del refrigerador.** El coeficiente de desempeño es el calor extraído del frío entre el trabajo gastado, $K=Q_f/W=Q_f/(Q_q-Q_f)$. Con la misma igualdad $Q_q/Q_f=T_q/T_f$,
+
+$$K_{\text{máx}}=\frac{1}{T_q/T_f-1}=\frac{T_f}{T_q-T_f}$$
 
 $$K_{\text{máx}}=\frac{300}{500-300}=1{,}5$$
 
-Con eso se revisa cada afirmación:
+**Cada afirmación.**
 
 - **Coeficiente de desempeño máximo de 150%:** es $K_{\text{máx}}=1{,}5$. **Correcta.**
 - **Eficiencia nunca mayor que 35,0%:** falsa, porque el límite es 40%.
-- **Motor con $Q_q=1000\un{J}$ y $W=450\un{J}$:** $\eta=0{,}45>0{,}40$. Imposible.
-- **Motor con $Q_f=500\un{J}$ y $W=700\un{J}$:** $Q_q=1200\un{J}$ y $\eta\approx0{,}58>0{,}40$. Imposible.
-- **Refrigerador con $Q_f=800\un{J}$ y $Q_q=1000\un{J}$:** $W=200\un{J}$ y $K=4{,}0>1{,}5$. Imposible.
+- **Motor con $Q_q=1000\un{J}$ y $W=450\un{J}$:** $\eta=450/1000=0{,}45>0{,}40$. Imposible.
+- **Motor con $Q_f=500\un{J}$ y $W=700\un{J}$:** $Q_q=500+700=1200\un{J}$ y $\eta=700/1200\approx0{,}58>0{,}40$. Imposible.
+- **Refrigerador con $Q_f=800\un{J}$ y $Q_q=1000\un{J}$:** $W=1000-800=200\un{J}$ y $K=800/200=4{,}0>1{,}5$. Imposible.
 
 **Comprobación.** En un refrigerador reversible la entropía total no cambia: $Q_f/300=Q_q/500$. Si $Q_f=300\un{J}$, entonces $Q_q=500\un{J}$, $W=200\un{J}$ y $K=1{,}5$.
 

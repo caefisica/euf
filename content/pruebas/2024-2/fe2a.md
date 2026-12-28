@@ -29,19 +29,25 @@ La degeneración del nivel $n$ es $g_n=2n^2$. La razón entre el número de áto
 3. Cuida el signo de la diferencia de energías: el nivel excitado está más arriba.
 
 # solución
-La población del nivel $n$ es proporcional a $g_n\ee^{-E_n/\kB T}$. La razón es
+En equilibrio a temperatura $T$, los átomos se reparten entre sus estados según la distribución de Boltzmann: un estado de energía $E$ tiene probabilidad $\ee^{-E/\kB T}/Z$.
+
+**Población de un nivel.** El nivel $n$ reúne $g_n$ estados con la misma energía, y sus probabilidades se suman. Con $N$ átomos en total,
+
+$$N_n=N\,\frac{g_n\,\ee^{-E_n/\kB T}}{Z}$$
+
+**Razón.** El total $N$ y la función de partición $Z$ se cancelan. Las exponenciales se juntan en una:
 
 $$\frac{N_3}{N_1}=\frac{g_3}{g_1}\,\ee^{-(E_3-E_1)/\kB T}$$
 
-Las degeneraciones dan
+**Degeneraciones.** Con $g_n=2n^2$,
 
-$$\frac{g_3}{g_1}=\frac{18}{2}=9$$
+$$\frac{g_3}{g_1}=\frac{2\cdot3^2}{2\cdot1^2}=\frac{18}{2}=9$$
 
-y las energías
+**Diferencia de energías.** Con $E_n=-\alpha/n^2$,
 
-$$E_3-E_1=\alpha\left(1-\frac1{9}\right)=\frac{8\alpha}{9}$$
+$$E_3-E_1=-\frac\alpha9-(-\alpha)=\alpha\left(1-\frac1{9}\right)=\frac{8\alpha}{9}$$
 
-Entonces
+**Resultado.**
 
 $$\frac{N_3}{N_1}=9\,\ee^{-8\alpha/(9\kB T)}$$
 

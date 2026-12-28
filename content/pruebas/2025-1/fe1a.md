@@ -26,9 +26,27 @@ Considera un sistema de $N$ partículas que interactúan débilmente y obedecen 
 2. $S=\kB\ln\Omega$: cuenta cuántos estados son accesibles.
 
 # solución
-**$T\to0$.** Todas las partículas caen al nivel más bajo, $-2E$. Esa es la energía media por partícula. Hay un solo estado posible, $\Omega=1$, y $S=\kB\ln1=0$.
+La interacción es débil, así que cada partícula sigue la distribución de Boltzmann por separado. La probabilidad de que esté en el nivel $E_i$ es
 
-**$T\to\infty$.** Los factores $\ee^{-E_i/\kB T}$ tienden todos a 1: los cinco niveles son igual de probables. Cada partícula tiene 5 opciones, así que $\Omega=5^N$ y
+$$p_i=\frac{\ee^{-E_i/\kB T}}{\sum_j\ee^{-E_j/\kB T}}$$
+
+La entropía es $S=\kB\ln\Omega$, donde $\Omega$ es el número de microestados accesibles.
+
+**$T\to0$: probabilidades.** Se compara un nivel $E_i$ con el más bajo, $-2E$:
+
+$$\frac{p_i}{p_{-2E}}=\ee^{-(E_i+2E)/\kB T}$$
+
+En los demás niveles $E_i+2E>0$, y al dividir entre $\kB T\to0$ el exponente tiende a $-\infty$. El cociente tiende a 0: todas las partículas están en $-2E$.
+
+**$T\to0$: energía y entropía.** La energía media por partícula es $-2E$. Hay un solo microestado, el que tiene todas las partículas en ese nivel. Con $\Omega=1$,
+
+$$S=\kB\ln1=0$$
+
+**$T\to\infty$: probabilidades.** Los exponentes $E_i/\kB T$ tienden a 0, y todos los factores $\ee^{-E_i/\kB T}$ tienden a 1. Los cinco niveles son igual de probables, $p_i=\frac15$.
+
+**$T\to\infty$: entropía.** Cada partícula tiene 5 opciones, sin importar lo que hagan las otras. Las opciones se multiplican:
+
+$$\Omega=5\cdot5\cdots5=5^N$$
 
 $$S=\kB\ln5^N=N\kB\ln5$$
 

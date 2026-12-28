@@ -20,13 +20,27 @@ Una casa está a una temperatura absoluta de equilibrio $T$. La calienta una bom
 2. ¿Cuánto calor por segundo entrega la bomba si consume una potencia $\lambda$ y su coeficiente es $\eta$?
 
 # solución
-Por la definición de $\eta$, la bomba entrega a la casa un calor por unidad de tiempo
+La casa está en equilibrio cuando su temperatura no cambia. Para eso, el calor que entra por segundo debe ser igual al que sale por segundo.
+
+**Calor que entra.** El coeficiente de desempeño es el calor $Q$ que la bomba entrega entre el trabajo $W$ que consume, en cada ciclo:
+
+$$\eta=\frac QW\quad\Rightarrow\quad Q=\eta W$$
+
+La bomba repite el ciclo sin parar, y la relación vale también por unidad de tiempo:
 
 $$\frac{\dd Q}{\dd t}=\eta\,\frac{\dd W}{\dd t}=\eta\lambda$$
 
-En equilibrio, eso compensa justo lo que la casa pierde:
+**Calor que sale.** El enunciado da la tasa de pérdida, $\alpha(T-T_0)$.
 
-$$\eta\lambda=\alpha(T-T_0)\quad\Rightarrow\quad T=T_0+\frac{\eta\lambda}{\alpha}$$
+**Equilibrio.** Se igualan las dos tasas:
+
+$$\eta\lambda=\alpha(T-T_0)$$
+
+Se divide entre $\alpha$ y se suma $T_0$:
+
+$$T-T_0=\frac{\eta\lambda}{\alpha}$$
+
+$$T=T_0+\frac{\eta\lambda}{\alpha}$$
 
 **Comprobación.** Con la bomba apagada, $\lambda=0$ y la casa queda a la temperatura externa $T_0$. Si la casa está mejor aislada ($\alpha$ menor), $T$ sube.
 

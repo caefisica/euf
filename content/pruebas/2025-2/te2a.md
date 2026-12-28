@@ -43,18 +43,30 @@ con $s$ la entropía por partícula y $p$ la presión, es correcto afirmar que
 3. La compresibilidad usa la derivada inversa: $(\partial v/\partial p)_T=1/(\partial p/\partial v)_T$.
 
 # solución
-De $\dd f=-s\,\dd T-p\,\dd v$ salen
+La idea es escribir $c_v$ y $\kappa_T$ con las segundas derivadas de $f$, cuyos signos da el enunciado.
+
+**Diferencial de $f$.** La energía libre es $f=u-Ts$, y la primera ley por partícula es $\dd u=T\dd s-p\dd v$. Entonces
+
+$$\dd f=\dd u-T\dd s-s\dd T=-s\dd T-p\dd v$$
+
+**Primeras derivadas.** Con $v$ fijo queda el primer término, y con $T$ fijo el segundo:
 
 $$s=-\left(\frac{\partial f}{\partial T}\right)_v,\qquad p=-\left(\frac{\partial f}{\partial v}\right)_T$$
 
-**Calor específico.** Con $T>0$,
+**Calor específico.** Se deriva $s$ respecto de $T$, con $v$ fijo, y se multiplica por $T$:
 
-$$c_v=T\left(\frac{\partial s}{\partial T}\right)_v=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v\ge0$$
+$$c_v=T\left(\frac{\partial s}{\partial T}\right)_v=-T\left(\frac{\partial^2f}{\partial T^2}\right)_v$$
 
-**Compresibilidad.** Con $v>0$,
+La temperatura absoluta es positiva y la segunda derivada es $\le0$. Con el signo menos, $c_v\ge0$.
 
-$$\frac{1}{\kappa_T}=-v\left(\frac{\partial p}{\partial v}\right)_T=v\left(\frac{\partial^2f}{\partial v^2}\right)_T\ge0$$
+**Compresibilidad.** Con $T$ fijo, $(\partial v/\partial p)_T$ es el inverso de $(\partial p/\partial v)_T$. Conviene mirar $1/\kappa_T$:
 
-Entonces $\kappa_T\ge0$.
+$$\frac{1}{\kappa_T}=-v\left(\frac{\partial p}{\partial v}\right)_T$$
+
+Se deriva $p$ respecto de $v$. Los dos signos menos se cancelan:
+
+$$\frac{1}{\kappa_T}=v\left(\frac{\partial^2f}{\partial v^2}\right)_T\ge0$$
+
+porque el volumen es positivo y la segunda derivada es $\ge0$. Un número y su inverso tienen el mismo signo, así que $\kappa_T\ge0$.
 
 **Comprobación.** En un gas ideal monoatómico $c_v=\frac32R$ y $\kappa_T=1/p$, los dos positivos. Tiene sentido: un cuerpo estable se calienta cuando recibe calor y se encoge cuando se le aprieta.

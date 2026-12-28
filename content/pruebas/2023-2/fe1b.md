@@ -21,17 +21,20 @@ Considera un sistema de dos partículas 1 y 2 que interactúan, ambas en contact
 3. ¿Hay dos estados distintos con la misma energía? Cada uno cuenta en $Z$.
 
 # solución
-Hay cuatro estados:
+El sistema está en contacto con un reservorio a temperatura $T$, así que vale la distribución canónica: un estado de energía $E$ tiene probabilidad $e^{-\beta E}/Z$. Las partículas interactúan, y por eso los estados son los del par, no los de cada partícula.
 
-- $(0,0)$: energía $\Delta$
-- $(1,0)$ y $(0,1)$: energía $\epsilon$ cada uno
-- $(1,1)$: energía $2\epsilon+\Delta$
+**Estados y energías.** Cada $n_i$ vale 0 o 1, lo que da $2\cdot2=4$ estados $(n_1,n_2)$:
 
-La función de partición suma los cuatro:
+- $(0,0)$: son iguales, $E=\epsilon(0+0)+\Delta=\Delta$.
+- $(1,0)$: son distintos, $E=\epsilon(1+0)=\epsilon$.
+- $(0,1)$: son distintos, $E=\epsilon(0+1)=\epsilon$.
+- $(1,1)$: son iguales, $E=\epsilon(1+1)+\Delta=2\epsilon+\Delta$.
+
+**Función de partición.** Es la suma de $e^{-\beta E}$ sobre los cuatro. La energía $\epsilon$ aparece dos veces:
 
 $$Z=e^{-\beta\Delta}+2e^{-\beta\epsilon}+e^{-\beta(2\epsilon+\Delta)}$$
 
-El estado de energía $\Delta$ es $(0,0)$. Su probabilidad es
+**Estado de energía $\Delta$.** Es $(0,0)$, y es uno solo. Su probabilidad es
 
 $$P=\frac{e^{-\beta\Delta}}{e^{-\beta\Delta}+2e^{-\beta\epsilon}+e^{-\beta(2\epsilon+\Delta)}}$$
 

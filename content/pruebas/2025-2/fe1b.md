@@ -21,13 +21,22 @@ Un sistema de $N$ partículas que no interactúan está en contacto con un reser
 3. La energía media es $\sum_i\varepsilon_i\,e^{-\beta\varepsilon_i}/z$, con la suma sobre todos los estados.
 
 # solución
-Las partículas son independientes, así que basta la función de partición de una. El nivel excitado aporta 2 estados:
+Las partículas no interactúan, así que cada una sigue la distribución de Boltzmann por separado. La energía media por partícula es la de una sola.
+
+**Estados.** El peso de un estado de energía $E$ es $e^{-\beta E}$. Una partícula tiene 3 estados:
+
+- uno de energía 0, que pesa $e^0=1$;
+- dos de energía $\varepsilon$, que pesan $e^{-\beta\varepsilon}$ cada uno.
+
+**Función de partición.** Es la suma de los pesos de todos los estados, no de los niveles:
 
 $$z=1+2e^{-\beta\varepsilon}$$
 
-La energía media es la suma de energía por probabilidad:
+**Probabilidades.** La de estar en el nivel fundamental es $p_0=1/z$. La de estar en alguno de los dos estados excitados es $p_1=2e^{-\beta\varepsilon}/z$.
 
-$$\mean{\varepsilon}=\frac{0\cdot1+\varepsilon\cdot2e^{-\beta\varepsilon}}{z}=\frac{2\varepsilon e^{-\beta\varepsilon}}{1+2e^{-\beta\varepsilon}}$$
+**Energía media.** Es la suma de cada energía por su probabilidad:
+
+$$\mean{\varepsilon}=0\cdot p_0+\varepsilon\cdot p_1=\frac{2\varepsilon e^{-\beta\varepsilon}}{1+2e^{-\beta\varepsilon}}$$
 
 **Comprobación.** Si $T\to0$, la energía media tiende a $0$: todas las partículas están abajo. Si $T\to\infty$, tiende a $2\varepsilon/3$: los 3 estados son igual de probables y 2 tienen energía $\varepsilon$.
 

@@ -21,15 +21,27 @@ Considera un sistema formado por $N$ iones magnéticos localizados, en contacto 
 3. Al derivar respecto de $\beta$ hay dos factores que dependen de $\beta$: la exponencial y la función hiperbólica.
 
 # solución
-**Función de partición de un ion.**
+Los iones están localizados y no interactúan. Cada uno sigue por separado la distribución de Boltzmann: la probabilidad de un estado de energía $E$ es $e^{-\beta E}/z$.
+
+**Función de partición de un ion.** Es la suma de $e^{-\beta E}$ sobre los tres estados, con energías $0$, $\epsilon-\mu H$ y $\epsilon+\mu H$:
 
 $$z=1+e^{-\beta(\epsilon-\mu H)}+e^{-\beta(\epsilon+\mu H)}$$
 
+Se saca el factor común $e^{-\beta\epsilon}$ y se usa $e^y+e^{-y}=2\cosh y$:
+
 $$z=1+2e^{-\beta\epsilon}\cosh(\beta\mu H)$$
 
-**Energía media.** Con $u=-\dfrac{1}{z}\dfrac{\partial z}{\partial\beta}$ y la derivada del producto,
+**Energía media.** Es la suma de cada energía por su probabilidad. Como $E\,e^{-\beta E}=-\partial e^{-\beta E}/\partial\beta$, esa suma sale de derivar $z$:
 
-$$-\frac{\partial z}{\partial\beta}=2e^{-\beta\epsilon}\left[\epsilon\cosh(\beta\mu H)-\mu H\sinh(\beta\mu H)\right]$$
+$$u=\frac1z\sum E\,e^{-\beta E}=-\frac1z\frac{\partial z}{\partial\beta}$$
+
+**Derivada.** $\beta$ aparece en los dos factores del producto. La derivada de $e^{-\beta\epsilon}$ es $-\epsilon e^{-\beta\epsilon}$, y la de $\cosh(\beta\mu H)$ es $\mu H\sinh(\beta\mu H)$:
+
+$$\begin{aligned}\frac{\partial z}{\partial\beta}={}&-2\epsilon e^{-\beta\epsilon}\cosh(\beta\mu H)\\&+2\mu H e^{-\beta\epsilon}\sinh(\beta\mu H)\end{aligned}$$
+
+Se cambia el signo y se saca el factor $2e^{-\beta\epsilon}$:
+
+$$\begin{aligned}-\frac{\partial z}{\partial\beta}=2e^{-\beta\epsilon}\big[&\epsilon\cosh(\beta\mu H)\\&-\mu H\sinh(\beta\mu H)\big]\end{aligned}$$
 
 Al dividir entre $z$,
 

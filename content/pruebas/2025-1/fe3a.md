@@ -28,16 +28,20 @@ en equilibrio térmico con un reservorio a la temperatura $T$. En esta situació
 2. La probabilidad de un estado es $\ee^{-\beta\mathcal H}/Z$, donde $Z$ suma los cuatro factores.
 
 # solución
-Los cuatro estados se reparten en dos energías:
+El par está en equilibrio con un reservorio, así que vale la distribución canónica: un estado de energía $\mathcal H$ tiene probabilidad $\ee^{-\beta\mathcal H}/Z$.
 
-- espines iguales, $(+1,+1)$ y $(-1,-1)$: $\mathcal H=-J$;
-- espines opuestos, $(+1,-1)$ y $(-1,+1)$: $\mathcal H=+J$.
+**Estados y energías.** Cada espín vale $+1$ o $-1$, lo que da $2\cdot2=4$ estados. La energía depende del producto $s_1s_2$:
 
-La función de partición suma los cuatro factores de Boltzmann:
+- espines iguales, $(+1,+1)$ y $(-1,-1)$: $s_1s_2=+1$ y $\mathcal H=-J$;
+- espines opuestos, $(+1,-1)$ y $(-1,+1)$: $s_1s_2=-1$ y $\mathcal H=+J$.
 
-$$Z=2\ee^{\beta J}+2\ee^{-\beta J}$$
+**Pesos.** Los estados de energía $-J$ pesan $\ee^{\beta J}$, y los de energía $+J$ pesan $\ee^{-\beta J}$.
 
-El estado $(+1,+1)$ tiene energía $-J$, así que
+**Función de partición.** Se suman los cuatro pesos, dos de cada tipo:
+
+$$Z=2\ee^{\beta J}+2\ee^{-\beta J}=2\left(\ee^{\beta J}+\ee^{-\beta J}\right)$$
+
+**Probabilidad.** El estado $(+1,+1)$ es uno solo, de energía $-J$. Su peso se divide entre $Z$:
 
 $$P=\frac{\ee^{\beta J}}{2(\ee^{\beta J}+\ee^{-\beta J})}$$
 

@@ -43,16 +43,30 @@ con $s$ la entropía por partícula y $v$ el volumen molar, es correcto afirmar 
 3. En $\kappa_T$, el signo menos ya está en la definición.
 
 # solución
-De $\dd g=-s\,\dd T+v\,\dd p$ salen
+La idea es escribir $c_p$ y $\kappa_T$ con las segundas derivadas de $g$, cuyos signos da el enunciado.
+
+**Diferencial de $g$.** La energía libre es $g=u-Ts+pv$, y la primera ley por partícula es $\dd u=T\dd s-p\dd v$. Entonces
+
+$$\dd g=\dd u-T\dd s-s\dd T+p\dd v+v\dd p$$
+
+Al reemplazar $\dd u$ se cancelan $T\dd s$ y $p\dd v$:
+
+$$\dd g=-s\dd T+v\dd p$$
+
+**Primeras derivadas.** Con $p$ fijo queda el primer término, y con $T$ fijo el segundo:
 
 $$s=-\left(\frac{\partial g}{\partial T}\right)_p,\qquad v=\left(\frac{\partial g}{\partial p}\right)_T$$
 
-**Calor específico.** Con $T>0$,
+**Calor específico.** Se deriva $s$ respecto de $T$, con $p$ fijo, y se multiplica por $T$:
 
-$$c_p=T\left(\frac{\partial s}{\partial T}\right)_p=-T\left(\frac{\partial^2g}{\partial T^2}\right)_p\ge0$$
+$$c_p=T\left(\frac{\partial s}{\partial T}\right)_p=-T\left(\frac{\partial^2g}{\partial T^2}\right)_p$$
 
-**Compresibilidad.** Con $v>0$,
+La temperatura absoluta es positiva y la segunda derivada es $\le0$. Con el signo menos, $c_p\ge0$.
 
-$$\kappa_T=-\frac1v\left(\frac{\partial v}{\partial p}\right)_T=-\frac1v\left(\frac{\partial^2g}{\partial p^2}\right)_T\ge0$$
+**Compresibilidad.** Se deriva $v$ respecto de $p$, con $T$ fijo:
+
+$$\kappa_T=-\frac1v\left(\frac{\partial v}{\partial p}\right)_T=-\frac1v\left(\frac{\partial^2g}{\partial p^2}\right)_T$$
+
+El volumen es positivo y la segunda derivada es $\le0$. Con el signo menos, $\kappa_T\ge0$.
 
 **Comprobación.** En un gas ideal monoatómico $c_p=\frac52R$ y $\kappa_T=1/p$, los dos positivos. Tiene sentido: un cuerpo estable se calienta cuando recibe calor y se encoge cuando se le aprieta.

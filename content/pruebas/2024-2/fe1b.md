@@ -37,19 +37,29 @@ donde la probabilidad de que $I$ tome el valor 1 es $P(1)=q$ y la probabilidad d
 3. Iguala la dispersión a lo que pide el enunciado y eleva al cuadrado.
 
 # solución
-Como $0^k=0$ y $1^k=1$, todas las potencias tienen el mismo valor esperado:
+Se calculan $\mean I$ y $\mean{I^2}$ con la definición, se arma la dispersión y se impone la condición.
 
-$$\mean I=\mean{I^2}=q$$
+**Valores esperados.** La variable solo toma los valores 0 y 1, así que la suma tiene dos términos:
 
-La dispersión es
+$$\mean I=0\cdot(1-q)+1\cdot q=q$$
+
+$$\mean{I^2}=0^2\cdot(1-q)+1^2\cdot q=q$$
+
+**Dispersión.**
 
 $$\sqrt{\mean{I^2}-\mean I^2}=\sqrt{q-q^2}=\sqrt{q(1-q)}$$
 
-La condición, con $q\neq0$, es
+**Condición.** La dispersión debe ser la mitad de $\mean I=q$:
 
-$$\sqrt{q(1-q)}=\frac q2\quad\Rightarrow\quad1-q=\frac q4$$
+$$\sqrt{q(1-q)}=\frac q2$$
 
-$$q=\frac45$$
+Los dos lados son positivos, así que se pueden elevar al cuadrado sin agregar soluciones:
+
+$$q(1-q)=\frac{q^2}4$$
+
+Como $q>0$, se divide entre $q$:
+
+$$1-q=\frac q4\quad\Rightarrow\quad\frac{5q}4=1\quad\Rightarrow\quad q=\frac45$$
 
 **Comprobación.** Con $q=\frac45$, la varianza es $\frac45\cdot\frac15=\frac4{25}$ y la dispersión $\frac25$, la mitad de $\mean I=\frac45$.
 

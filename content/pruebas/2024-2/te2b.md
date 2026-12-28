@@ -35,13 +35,29 @@ donde $R$, $a$ y $c$ son constantes. El gas realiza una **expansión libre** ent
 3. Iguala $u(T_0,v_0)$ con $u(T_f,3v_0)$ y despeja $T_f$. Aquí $u$ depende también del volumen, a diferencia del gas ideal.
 
 # solución
-El gas se expande en el vacío, sin presión externa, así que $W=0$. Las paredes son adiabáticas, así que $Q=0$. Por la primera ley, la energía interna no cambia:
+La primera ley dice qué pasa con la energía interna. Con la expresión de $u$, eso fija la temperatura final.
+
+**Trabajo.** En una expansión libre el gas pasa a un espacio vacío. No hay presión externa que lo frene, y no empuja nada:
+
+$$W=0$$
+
+**Calor.** Las paredes son adiabáticas, así que $Q=0$.
+
+**Primera ley.** El cambio de energía interna es
+
+$$\Delta u=Q-W=0\quad\Rightarrow\quad u_f=u_0$$
+
+**Igualdad de energías.** Se evalúa $u=RcT-a/v$ en los dos estados, con $v_f=3v_0$:
 
 $$RcT_f-\frac{a}{3v_0}=RcT_0-\frac{a}{v_0}$$
 
-Despejamos la temperatura final:
+Se pasa $a/3v_0$ a la derecha:
 
-$$T_f=T_0-\frac{a}{Rc}\left(\frac{1}{v_0}-\frac{1}{3v_0}\right)=T_0-\frac{2a}{3v_0Rc}$$
+$$RcT_f=RcT_0-\frac a{v_0}+\frac a{3v_0}=RcT_0-\frac{2a}{3v_0}$$
+
+Se divide entre $Rc$:
+
+$$T_f=T_0-\frac{2a}{3v_0Rc}$$
 
 **Comprobación.** El gas se enfría. Al separarse, las moléculas que se atraen ganan energía potencial, y esa energía sale de la cinética. Con $a=0$ no hay atracción y queda $T_f=T_0$, como en el gas ideal.
 

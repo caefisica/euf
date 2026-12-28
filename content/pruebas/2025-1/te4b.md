@@ -20,13 +20,27 @@ Considera un sistema aislado compuesto por dos subsistemas del mismo volumen, se
 2. A volumen constante, $\dd S=C_v\dd T/T$. Suma los cambios de los dos gases.
 
 # solución
-Los dos gases tienen la misma capacidad térmica y el sistema está aislado, así que la temperatura final es el promedio:
+Primero se halla la temperatura final con la conservación de la energía. Después se suma el cambio de entropía de cada gas.
 
-$$T_f=\frac{T_0+2T_0}{2}=\frac32\,T_0$$
+**Temperatura final.** El sistema está aislado y la pared es rígida, así que no hay trabajo. El calor que gana el gas frío es el que pierde el caliente:
 
-El volumen de cada gas no cambia. La entropía de cada uno varía en $C_v\ln(T_f/T_i)$, y el total es
+$$C_v(T_f-T_0)=C_v(2T_0-T_f)$$
 
-$$\Delta S=C_v\ln\frac{T_f}{T_0}+C_v\ln\frac{T_f}{2T_0}=C_v\ln\left(\frac32\cdot\frac34\right)=C_v\ln\left(\frac{9}{8}\right)$$
+El factor $C_v$ se cancela y queda $2T_f=3T_0$:
+
+$$T_f=\frac32\,T_0$$
+
+**Entropía de un gas.** El proceso es irreversible, pero la entropía es función de estado. Se calcula con un calentamiento reversible a volumen constante, en el que $\delta Q=C_v\dd T$:
+
+$$\Delta S_i=\int_{T_i}^{T_f}\frac{C_v\dd T}T=C_v\ln\frac{T_f}{T_i}$$
+
+**Total.** Un gas parte de $T_0$ y el otro de $2T_0$:
+
+$$\Delta S=C_v\ln\frac{T_f}{T_0}+C_v\ln\frac{T_f}{2T_0}$$
+
+Los cocientes son $\frac32$ y $\frac{3/2}2=\frac34$. La suma de logaritmos es el logaritmo del producto:
+
+$$\Delta S=C_v\ln\left(\frac32\cdot\frac34\right)=C_v\ln\left(\frac{9}{8}\right)$$
 
 **Comprobación.** El sistema está aislado y el proceso es irreversible, así que $\Delta S$ debe ser positivo. Lo es, porque $9/8>1$.
 

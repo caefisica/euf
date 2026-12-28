@@ -21,13 +21,25 @@ Un mol de gas monoatómico ideal ocupa inicialmente un volumen $V_0$ a la presi�
 3. La ley del gas ideal te da $T_f/T_0$ a partir de las presiones.
 
 # solución
-A volumen constante el gas no hace trabajo, y $\dd Q=C_V\,\dd T$ con $C_V=\frac32R$:
+La entropía es función de estado, así que $\Delta S$ se calcula por un calentamiento reversible a volumen constante, con $\dd S=\delta Q/T$.
 
-$$\Delta S=\int_{T_0}^{T_f}\frac{C_V\,\dd T}{T}=\frac32R\ln\frac{T_f}{T_0}$$
+**Calor recibido.** A volumen constante el gas no hace trabajo. La primera ley deja $\delta Q=\dd U$. Un mol de gas ideal monoatómico tiene $U=\frac32RT$, y entonces
 
-Con el volumen fijo, la temperatura es proporcional a la presión: $T_f/T_0=2$. Entonces
+$$\delta Q=C_V\dd T,\qquad C_V=\frac32R$$
 
-$$\Delta S=1{,}5R\ln(2)$$
+**Cambio de entropía.** Se integra desde la temperatura inicial $T_0$ hasta la final $T_f$. $C_V$ es constante y sale de la integral:
+
+$$\Delta S=\int_{T_0}^{T_f}\frac{\delta Q}{T}=\frac32R\int_{T_0}^{T_f}\frac{\dd T}{T}$$
+
+$$\Delta S=\frac32R\ln\frac{T_f}{T_0}$$
+
+**Razón de temperaturas.** La ecuación de estado de un mol es $PV=RT$. En los dos estados el volumen es $V_0$:
+
+$$\frac{T_f}{T_0}=\frac{(2P_0)V_0/R}{P_0V_0/R}=2$$
+
+**Resultado.**
+
+$$\Delta S=\frac32R\ln(2)=1{,}5R\ln(2)$$
 
 **Comprobación.** El calor recibido es $Q=\frac32R(2T_0-T_0)=1{,}5RT_0$. La entropía debe quedar entre $Q/(2T_0)=0{,}75R$ y $Q/T_0=1{,}5R$, y $1{,}5\ln2\,R\approx1{,}04R$ está en ese rango.
 

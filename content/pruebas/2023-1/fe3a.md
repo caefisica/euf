@@ -29,11 +29,19 @@ Según el principio de equipartición de la energía, la energía media del sist
 3. Sin interacciones, la energía total es la suma de las energías de todas las partículas.
 
 # solución
-Cada término cuadrático del hamiltoniano aporta $\frac12\kB T$. Una partícula tiene tres, $p_x^2$, $p_y^2$ y $p_z^2$:
+**Principio de equipartición.** En un sistema clásico en equilibrio a temperatura $T$, cada término cuadrático del hamiltoniano aporta $\frac12\kB T$ a la energía media, sin importar su coeficiente.
+
+**Una partícula.** Su hamiltoniano tiene tres términos cuadráticos, uno por cada componente del momento:
+
+$$\mean{\frac{p_x^2}{2m}}=\mean{\frac{p_y^2}{2m}}=\mean{\frac{p_z^2}{2m}}=\frac12\kB T$$
 
 $$\mean{\mathcal H}=3\cdot\frac12\kB T=\frac32\kB T$$
 
-Este valor no depende de la masa, así que es el mismo para los dos tipos. Las partículas no interactúan y sus energías se suman:
+No hay términos en la posición: dentro del recipiente las partículas se mueven libres.
+
+**Los dos tipos.** El valor $\frac32\kB T$ no depende de la masa ni de ninguna otra propiedad de la partícula, así que es el mismo para $A$ y para $B$. Están a la misma $T$ porque comparten el reservorio.
+
+**Todo el sistema.** Las partículas no interactúan, así que no hay energía entre pares y las energías se suman:
 
 $$U=\frac32N_A\kB T+\frac32N_B\kB T$$
 

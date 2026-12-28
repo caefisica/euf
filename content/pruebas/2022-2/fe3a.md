@@ -21,15 +21,25 @@ Un sistema formado por $N$ iones magnéticos localizados está en contacto con u
 3. El promedio es la suma de cada valor de $S$ por su probabilidad. Junta las exponenciales en funciones hiperbólicas.
 
 # solución
-Con $x=\beta\mu_0h$, los tres valores $S=1,0,-1$ pesan $\ee^{x}$, $1$ y $\ee^{-x}$:
+Los iones están localizados y no interactúan: la energía total es la suma de las de cada uno. Por eso cada ion se trata por separado con la distribución de Boltzmann, y todos tienen el mismo $\mean S$.
+
+**Peso de cada estado.** El peso de un estado es $\ee^{-\beta\epsilon}=\ee^{\beta\mu_0hS}$. Con la abreviatura $x=\beta\mu_0h$, los tres valores del espín pesan
+
+$$S=1:\ \ee^{x},\qquad S=0:\ 1,\qquad S=-1:\ \ee^{-x}$$
+
+**Función de partición de un ion.** Es la suma de los pesos. Como $\ee^x+\ee^{-x}=2\cosh x$,
 
 $$Z_1=\ee^x+1+\ee^{-x}=1+2\cosh x$$
 
-El valor medio del espín es
+**Espín medio.** Cada valor de $S$ se multiplica por su probabilidad, que es su peso entre $Z_1$:
 
-$$\mean{S}=\frac{\ee^x-\ee^{-x}}{Z_1}=\frac{2\sinh x}{1+2\cosh x}$$
+$$\mean{S}=\frac{(1)\,\ee^x+(0)\,1+(-1)\,\ee^{-x}}{Z_1}=\frac{\ee^x-\ee^{-x}}{Z_1}$$
 
-Cada ion aporta un momento magnético $\mu_0S$, y la magnetización por ion es
+Como $\ee^x-\ee^{-x}=2\sinh x$,
+
+$$\mean{S}=\frac{2\sinh x}{1+2\cosh x}$$
+
+**Magnetización.** La energía de un momento $\mu$ en el campo es $-\mu h$. Al comparar con $\epsilon=-\mu_0hS$, cada ion aporta un momento magnético $\mu_0S$, y la magnetización por ion es
 
 $$m=\mu_0\mean{S}=\frac{2\mu_0\sinh(\beta\mu_0h)}{1+2\cosh(\beta\mu_0h)}$$
 

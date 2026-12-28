@@ -34,12 +34,26 @@ El volumen $V_c$ y el trabajo realizado por el gas a lo largo de la etapa C-A va
 2. A presión constante, el trabajo es $P\,\Delta V$. Cuida el signo: el gas se comprime.
 
 # solución
-**Volumen.** En la adiabática B-C se conserva $PV^{\gamma}$ con $\gamma=5/3$:
+El volumen $V_c$ sale de la etapa adiabática, que une B con C. El trabajo sale de la etapa isobárica, que une C con A.
 
-$$rP_0V_0^{5/3}=P_0V_c^{5/3}\quad\Rightarrow\quad V_c=V_0r^{3/5}$$
+**Exponente adiabático.** Es el cociente de las capacidades térmicas:
 
-**Trabajo.** La etapa C-A ocurre a presión $P_0$, desde $V_c$ hasta $V_0$:
+$$\gamma=\frac{C_p}{C_v}=\frac{5R/2}{3R/2}=\frac53$$
 
-$$W_{CA}=P_0(V_0-V_c)=P_0V_0\left(1-r^{3/5}\right)$$
+**Volumen.** En una adiabática cuasiestática de un gas ideal, $PV^\gamma$ es constante. En B la presión es $rP_0$ y el volumen $V_0$; en C son $P_0$ y $V_c$:
+
+$$rP_0V_0^{5/3}=P_0V_c^{5/3}$$
+
+Se cancela $P_0$ y se eleva todo a $3/5$, para dejar $V_c$ solo:
+
+$$V_c^{5/3}=r\,V_0^{5/3}\quad\Rightarrow\quad V_c=V_0r^{3/5}$$
+
+**Trabajo.** En la etapa C-A la presión es siempre $P_0$ y sale de la integral. El volumen va de $V_c$ a $V_0$:
+
+$$W_{CA}=\int_{V_c}^{V_0}P_0\dd V=P_0(V_0-V_c)$$
+
+Se reemplaza $V_c$ y se saca $V_0$ como factor:
+
+$$W_{CA}=P_0\left(V_0-V_0r^{3/5}\right)=P_0V_0\left(1-r^{3/5}\right)$$
 
 **Comprobación.** Como $r>1$, el trabajo es negativo: el gas se comprime y es el entorno el que hace trabajo sobre él.

@@ -37,15 +37,17 @@ Marca la alternativa correcta.
 3. Para los límites, mira cuánto vale $e^{-\beta\varepsilon}$ cuando $T\to0$ y cuando $T\to\infty$.
 
 # solución
-Cada nivel aporta su degeneración por el factor de Boltzmann:
+En el ensamble canónico, la probabilidad de un estado de energía $E$ es $e^{-\beta E}/Z$, con $\beta=1/\kB T$. La degeneración dice cuántos estados tienen esa energía.
+
+**Función de partición.** $Z$ suma el peso de todos los estados. Los $g_i$ estados de un nivel pesan lo mismo, así que cada nivel aporta su degeneración por el factor de Boltzmann. Con $E_0=0$, $e^{-\beta E_0}=1$:
 
 $$Z=g_0e^{-\beta E_0}+g_1e^{-\beta E_1}=1+3e^{-\beta\varepsilon}$$
 
-La probabilidad del nivel excitado es su parte de $Z$:
+**Probabilidad del nivel excitado.** Cada uno de sus 3 estados tiene probabilidad $e^{-\beta\varepsilon}/Z$. Estar en el nivel es estar en cualquiera de ellos, y las probabilidades se suman:
 
-$$P_1=\frac{3e^{-\beta\varepsilon}}{1+3e^{-\beta\varepsilon}}$$
+$$P_1=3\cdot\frac{e^{-\beta\varepsilon}}Z=\frac{3e^{-\beta\varepsilon}}{1+3e^{-\beta\varepsilon}}$$
 
-Las otras afirmaciones son falsas:
+**Las otras afirmaciones son falsas:**
 
 - **Función de partición.** $3+e^{-\beta\varepsilon}$ le pone la degeneración al nivel equivocado.
 - **Límite $T\to0$.** $e^{-\beta\varepsilon}\to0$ y $P_1\to0$: todo queda en el nivel fundamental.

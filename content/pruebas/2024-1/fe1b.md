@@ -21,11 +21,19 @@ Considera un gas ideal de $N$ partículas clásicas e indistinguibles en contact
 3. Es una distribución binomial.
 
 # solución
-Las moléculas no interactúan, así que cada una está en $V/4$ con probabilidad $p=1/4$ y en el resto con probabilidad $1-p=3/4$. La temperatura no influye.
+**Una molécula.** En un gas ideal la energía no depende de la posición, así que cada molécula está en cualquier punto del recipiente con la misma probabilidad. La de estar en una región es el volumen de la región entre el total:
 
-Son $N$ ensayos independientes, y queremos $n=N/4$ éxitos:
+$$p=\frac{V/4}{V}=\frac14\qquad 1-p=\frac34$$
+
+La temperatura solo afecta las velocidades, y no influye.
+
+**Las $N$ moléculas.** No interactúan, así que sus posiciones son independientes. La probabilidad de que $n$ moléculas elegidas estén en $V/4$ y las otras $N-n$ en el resto es el producto $p^n(1-p)^{N-n}$.
+
+**Cuántas elecciones hay.** No importa cuáles son las $n$ moléculas. Hay $\binom Nn=\frac{N!}{n!\,(N-n)!}$ maneras de elegirlas, y todas tienen la misma probabilidad:
 
 $$P=\binom{N}{n}p^n(1-p)^{N-n}$$
+
+**Reemplazo.** Con $n=\frac N4$ quedan $N-n=\frac{3N}4$ en el resto:
 
 $$P=\frac{N!}{\left(\frac N4\right)!\left(\frac{3N}4\right)!}\left(\frac14\right)^{N/4}\left(\frac{3}{4}\right)^{3N/4}$$
 

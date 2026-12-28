@@ -21,17 +21,35 @@ La diferencia entre el comportamiento de un gas de moléculas diatómicas y el d
 3. Usa $s=k_B(\ln Z+\beta u)$ y quédate con el término mayor cuando $\beta J\gg1$.
 
 # solución
-A baja temperatura bastan los dos primeros niveles. El de $\ell=0$ tiene energía 0 y un estado. El de $\ell=1$ tiene energía $2J$ y tres estados:
+El camino es: función de partición $Z$, energía media $u$ y entropía $s_{\text{rot}}$.
+
+**Función de partición.** Se suma el factor de Boltzmann de todos los estados. El nivel $\ell$ tiene $2\ell+1$ estados de energía $J\ell(\ell+1)$:
+
+$$Z=\sum_{\ell=0}^\infty(2\ell+1)\,\ee^{-\beta J\ell(\ell+1)}$$
+
+$$Z=1+3\,\ee^{-2\beta J}+5\,\ee^{-6\beta J}+\cdots$$
+
+**Baja temperatura.** Si $\beta J\gg1$, cada exponencial es mucho menor que la anterior: $\ee^{-6\beta J}=(\ee^{-2\beta J})^3$. Bastan los dos primeros niveles:
 
 $$Z\approx1+3\,\ee^{-2\beta J}$$
 
-El siguiente nivel tiene energía $6J$, y su término es mucho menor. La energía media por molécula es
+Como $\ln(1+x)\approx x$ para $x$ pequeño,
 
-$$u=-\frac{\partial\ln Z}{\partial\beta}\approx6J\,\ee^{-2\beta J}$$
+$$\ln Z\approx3\,\ee^{-2\beta J}$$
 
-La entropía por molécula es $s=k_B(\ln Z+\beta u)$. Con $\ln Z\approx3\,\ee^{-2\beta J}$:
+**Energía media por molécula.**
 
-$$s_{\text{rot}}\approx k_B\left(3+6\beta J\right)\ee^{-2\beta J}$$
+$$u=-\frac{\partial\ln Z}{\partial\beta}\approx-3\,(-2J)\,\ee^{-2\beta J}=6J\,\ee^{-2\beta J}$$
+
+**Entropía.** La energía libre por molécula se escribe de dos maneras, $f=-k_BT\ln Z$ y $f=u-Ts$. Al igualarlas y despejar $s$,
+
+$$s=\frac{u}{T}+k_B\ln Z=k_B\left(\beta u+\ln Z\right)$$
+
+Se reemplazan $u$ y $\ln Z$:
+
+$$s_{\text{rot}}\approx k_B\left(6\beta J\,\ee^{-2\beta J}+3\,\ee^{-2\beta J}\right)$$
+
+$$s_{\text{rot}}\approx k_B\left(6\beta J+3\right)\ee^{-2\beta J}$$
 
 Como $\beta J\gg1$, el 3 se desprecia frente a $6\beta J$:
 

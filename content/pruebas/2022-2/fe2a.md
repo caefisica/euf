@@ -21,17 +21,35 @@ La diferencia entre el comportamiento de un gas de moléculas diatómicas y el d
 3. Calcula $u=-\partial\ln Z/\partial\beta$ y después $c=\partial u/\partial T$.
 
 # solución
-A baja temperatura bastan los dos primeros niveles. El de $\ell=0$ tiene energía 0 y un estado. El de $\ell=1$ tiene energía $2J$ y tres estados:
+El camino es: función de partición $Z$, energía media $u$ y calor específico $c_{\text{rot}}=\partial u/\partial T$.
+
+**Función de partición.** Se suma el factor de Boltzmann de todos los estados. El nivel $\ell$ tiene $2\ell+1$ estados de energía $J\ell(\ell+1)$:
+
+$$Z=\sum_{\ell=0}^\infty(2\ell+1)\,\ee^{-\beta J\ell(\ell+1)}$$
+
+$$Z=1+3\,\ee^{-2\beta J}+5\,\ee^{-6\beta J}+\cdots$$
+
+**Baja temperatura.** Si $\beta J\gg1$, cada exponencial es mucho menor que la anterior: $\ee^{-6\beta J}=(\ee^{-2\beta J})^3$. Bastan los dos primeros niveles:
 
 $$Z\approx1+3\,\ee^{-2\beta J}$$
 
-El siguiente nivel tiene energía $6J$, y su término es mucho menor. La energía media por molécula es
+**Energía media.** Se usa $u=-\partial\ln Z/\partial\beta$. Como $\ln(1+x)\approx x$ para $x$ pequeño,
 
-$$u=-\frac{\partial\ln Z}{\partial\beta}\approx6J\,\ee^{-2\beta J}$$
+$$\ln Z\approx3\,\ee^{-2\beta J}$$
 
-Se deriva respecto de $T$, con $\beta=1/k_BT$:
+$$u\approx-3\,(-2J)\,\ee^{-2\beta J}=6J\,\ee^{-2\beta J}$$
 
-$$c_{\text{rot}}=\frac{\partial u}{\partial T}\approx6J\cdot\frac{2J}{k_BT^2}\,\ee^{-2\beta J}$$
+**Calor específico.** La temperatura está en $\beta=1/k_BT$, cuya derivada es
+
+$$\frac{\dd\beta}{\dd T}=-\frac1{k_BT^2}$$
+
+Por la regla de la cadena,
+
+$$c_{\text{rot}}=\frac{\dd u}{\dd\beta}\frac{\dd\beta}{\dd T}\approx\left(-12J^2\,\ee^{-2\beta J}\right)\left(-\frac1{k_BT^2}\right)$$
+
+$$c_{\text{rot}}\approx\frac{12J^2}{k_BT^2}\,\ee^{-2\beta J}$$
+
+Se multiplica y se divide entre $k_B$ para formar $J/k_BT$:
 
 $$c_{\text{rot}}\approx12k_B\left(\frac{J}{k_BT}\right)^2\ee^{-2\beta J}$$
 

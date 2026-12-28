@@ -21,17 +21,27 @@ Considera un bloque de densidad $\rho$ y volumen $V_0$ que, al sufrir una variac
 3. Mira qué piden arriba y qué piden abajo en la razón.
 
 # solución
-**Calor.** La masa del bloque es $\rho V_0$:
+Se escriben el calor $Q$ y el trabajo $W$ en función de $V_0$ y $\Delta T$, que se cancelan al dividir.
 
-$$Q=\rho V_0\,c_B\,\Delta T$$
+**Calor.** La masa del bloque es su densidad por su volumen, $m=\rho V_0$, y no cambia al dilatarse:
 
-**Trabajo.** El volumen crece $\Delta V=\gamma V_0\Delta T$ a presión constante:
+$$Q=m\,c_B\,\Delta T=\rho V_0\,c_B\,\Delta T$$
 
-$$W=P\,\Delta V=P\gamma V_0\,\Delta T$$
+El calor específico se toma a presión constante, porque así se calienta el bloque.
+
+**Dilatación.** El coeficiente $\gamma$ dice qué fracción de su volumen crece el bloque por cada grado, $\gamma=\Delta V/(V_0\,\Delta T)$. Entonces
+
+$$\Delta V=\gamma V_0\,\Delta T$$
+
+**Trabajo.** Al crecer, el bloque empuja el aire que lo rodea, que está a presión $P$ constante. La presión sale de la integral:
+
+$$W=\int P\dd V=P\,\Delta V$$
+
+$$W=P\gamma V_0\,\Delta T$$
 
 **Razón.** Se cancelan $V_0$ y $\Delta T$:
 
-$$\frac QW=\frac{\rho c_B}{\gamma P}$$
+$$\frac QW=\frac{\rho V_0\,c_B\,\Delta T}{P\gamma V_0\,\Delta T}=\frac{\rho c_B}{\gamma P}$$
 
 **Comprobación.** $\rho c_B$ está en $\mathrm{J/(m^3\,K)}$ y $\gamma P$ en $\mathrm{Pa/K}$, que es la misma unidad. La razón no tiene dimensiones. Además crece si $P$ baja: en el vacío el bloque se dilata sin hacer trabajo.
 

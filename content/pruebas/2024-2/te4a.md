@@ -21,11 +21,21 @@ Considera cierto gas que realiza un proceso de compresión adiabática cuasiest�
 3. Si $\delta Q=0$ en cada paso, ¿qué cantidad no cambia?
 
 # solución
-En un proceso cuasiestático y reversible el calor es $\delta Q=T\dd S$. Si no hay intercambio de calor,
+La variación de temperatura en un proceso se describe con una derivada parcial de $T$. Hay que ver qué variable cambia, que va en el denominador, y cuáles quedan fijas, que van como subíndices.
 
-$$T\dd S=0\quad\Rightarrow\quad S=\text{constante}$$
+**Qué queda fijo: la entropía.** En un proceso cuasiestático, sin rozamiento, el gas pasa por estados de equilibrio y el calor es $\delta Q=T\dd S$. Es adiabático, $\delta Q=0$, y $T$ no es cero:
 
-El gas tampoco intercambia materia, así que $N$ es constante. La variable que cambia de forma controlada es $P$. La cantidad que dice cuánto varía $T$ en este camino es
+$$T\dd S=0\quad\Rightarrow\quad\dd S=0\quad\Rightarrow\quad S=\text{constante}$$
+
+**Qué queda fijo: la materia.** El gas está encerrado, así que $N$ es constante.
+
+**Qué cambia.** El enunciado describe la compresión por su presión, que va de $P_0$ a $P_f$.
+
+**Derivada.** El estado de un gas simple queda definido por tres variables. Con $S$, $P$ y $N$, la temperatura es $T(S,P,N)$, y su diferencial es
+
+$$\begin{aligned}\dd T={}&\left(\frac{\partial T}{\partial S}\right)_{P,N}\dd S+\left(\frac{\partial T}{\partial P}\right)_{S,N}\dd P\\&+\left(\frac{\partial T}{\partial N}\right)_{S,P}\dd N\end{aligned}$$
+
+Con $\dd S=0$ y $\dd N=0$ solo queda el término de $\dd P$. La cantidad que dice cuánto varía $T$ en este camino es
 
 $$\left(\frac{\partial T}{\partial P}\right)_{S,N}$$
 

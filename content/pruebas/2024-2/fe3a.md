@@ -21,13 +21,17 @@ Considera un sistema de 2 átomos. Cada átomo puede estar en uno de tres estado
 3. Haz la lista de los estados posibles del par y anota la energía total de cada uno.
 
 # solución
-Dos fermiones no pueden compartir estado, y al ser idénticos solo importa qué estados están ocupados. Hay tres opciones:
+La función de partición canónica es la suma de $\ee^{-E/\kB T}$ sobre los estados del sistema completo, no sobre los de un átomo. Primero hay que contar esos estados.
 
-- ocupados $0$ y $\varepsilon$: energía $\varepsilon$
-- ocupados $0$ y $2\varepsilon$: energía $2\varepsilon$
-- ocupados $\varepsilon$ y $2\varepsilon$: energía $3\varepsilon$
+**Reglas de conteo.** Los átomos son idénticos: no se puede decir cuál está en cada estado, y solo importa qué estados están ocupados. Además son fermiones, y la exclusión de Pauli permite uno como máximo en cada estado.
 
-La función de partición suma un factor de Boltzmann por cada una:
+**Estados del sistema.** Hay que elegir 2 estados ocupados entre 3, lo que da $\binom32=3$ opciones. La energía es la suma de las dos ocupadas:
+
+- ocupados $0$ y $\varepsilon$: $E=0+\varepsilon=\varepsilon$
+- ocupados $0$ y $2\varepsilon$: $E=0+2\varepsilon=2\varepsilon$
+- ocupados $\varepsilon$ y $2\varepsilon$: $E=\varepsilon+2\varepsilon=3\varepsilon$
+
+**Suma.** Un factor de Boltzmann por cada opción:
 
 $$Z=\ee^{-\varepsilon/\kB T}+\ee^{-2\varepsilon/\kB T}+\ee^{-3\varepsilon/\kB T}$$
 

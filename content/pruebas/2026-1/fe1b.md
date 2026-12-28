@@ -27,15 +27,29 @@ Considera dos compartimentos, $A$ y $B$, que contienen en total $N$ bolas idént
 3. Cuenta de cuántas maneras puede haber $n$ bolas en $A$.
 
 # solución
-Después de muchos cambios, cada bola olvidó dónde empezó: está en $A$ o en $B$ con probabilidad $\frac12$. Hay $\binom Nn$ maneras de elegir cuáles $n$ bolas están en $A$, así que
+Se sigue primero a una sola bola y después se cuentan todas.
+
+**Una bola.** Sea $q$ la probabilidad de que cierta bola esté en $A$. En cada paso la eligen con probabilidad $1/N$, y entonces cambia de lado. Después del paso,
+
+$$q'=q\left(1-\frac1N\right)+(1-q)\frac1N$$
+
+Se resta $\frac12$ de los dos lados:
+
+$$q'-\frac12=\left(1-\frac2N\right)\left(q-\frac12\right)$$
+
+La diferencia con $\frac12$ se multiplica en cada paso por $1-2/N$, que es menor que 1 en valor absoluto si $N>1$. Después de muchos pasos la bola está en $A$ o en $B$ con probabilidad $\frac12$, sin importar dónde empezó.
+
+**Todas las bolas.** En el régimen estacionario, las $2^N$ maneras de repartir las bolas son igual de probables. En $\binom Nn$ de ellas hay $n$ bolas en $A$, porque ese es el número de maneras de elegir cuáles son. Entonces
 
 $$P(n)=\binom Nn\frac1{2^N}$$
 
-Es una distribución binomial, con
+Es la distribución binomial de $N$ intentos con probabilidad $p=\frac12$. Su promedio es $Np$ y su varianza es $Np(1-p)$:
 
 $$\langle n\rangle=\frac N2,\qquad\sigma^2=\frac N4$$
 
-Como $\binom Nn=\binom N{N-n}$, se cumple $P(n)=P(N-n)$: la distribución es simétrica alrededor de $N/2$. Las otras alternativas fallan. El promedio ya no cambia con el tiempo, la varianza es proporcional a $N$, y $n=N/2$ es el valor más probable si $N$ es par.
+**Simetría.** Elegir las $n$ bolas que están en $A$ es lo mismo que elegir las $N-n$ que están en $B$, así que $\binom Nn=\binom N{N-n}$. Entonces $P(n)=P(N-n)$: la distribución es simétrica alrededor de $N/2$.
+
+**Las otras alternativas fallan.** El promedio ya no cambia con el tiempo, la varianza es proporcional a $N$, y $n=N/2$ es el valor más probable si $N$ es par.
 
 **Comprobación.** $P(n)$ no cambia con la dinámica. En un paso, el número de bolas en $A$ pasa de $n$ a $n+1$ con probabilidad $(N-n)/N$, y de $n+1$ a $n$ con probabilidad $(n+1)/N$. Los dos flujos son iguales:
 

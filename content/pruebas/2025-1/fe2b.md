@@ -28,11 +28,17 @@ Supón que todas las trayectorias compatibles con las reglas anteriores son igua
 2. ¿Cuántos trayectos van de $A$ a $Q_1$, y cuántos de $Q_1$ a $B$?
 
 # solución
-**Total.** Hay que elegir cuáles 2 de los 4 saltos van a la derecha:
+Todos los trayectos tienen la misma probabilidad, así que la que se pide es el número de trayectos que pasan por $Q_1$ entre el número total.
 
-$$\binom42=6$$
+**Total.** Un trayecto es una lista ordenada de 4 saltos, 2 a la derecha (D) y 2 hacia arriba (A). Queda definido al elegir cuáles 2 de los 4 son D:
 
-**Por $Q_1$.** Hay un solo trayecto: dos saltos hacia arriba y luego dos a la derecha.
+$$\binom42=\frac{4!}{2!\,2!}=6$$
+
+Son DDAA, DADA, DAAD, ADDA, ADAD y AADD.
+
+**Por $Q_1$.** El punto $Q_1$ es la esquina superior izquierda, dos pasos arriba de $A$. Para llegar a él los dos primeros saltos deben ser hacia arriba. De ahí a $B$ solo quedan los dos saltos a la derecha. Hay un solo trayecto, AADD.
+
+**Probabilidad.**
 
 $$P=\frac16$$
 

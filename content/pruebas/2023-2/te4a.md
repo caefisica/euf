@@ -43,24 +43,34 @@ donde $x$ es una constante no nula. El trabajo $W$ que realiza el gas en un proc
 3. Escribe $\Delta U$ con $T_1-T_0$ y compáralo con $W$: aparece el mismo corchete.
 
 # solución
-La presión a lo largo del proceso es
+El trabajo sale de integrar la presión. El calor sale de la primera ley, y se busca el $x$ que lo anula.
 
-$$p=\frac{nRT}{V}=\frac{nRT_0}{V_0^x}\,V^{x-1}$$
+**Presión en función del volumen.** De la ecuación de estado, $p=nRT/V$. Se reemplaza la $T$ del proceso:
 
-El trabajo que hace el gas es
+$$p=\frac{nR}{V}\cdot\frac{V^x}{V_0^x}\,T_0=\frac{nRT_0}{V_0^x}\,V^{x-1}$$
 
-$$W=\frac{nRT_0}{V_0^x}\int_{V_0}^{V_1}V^{x-1}\,\dd V$$
+**Trabajo que hace el gas.** Es la integral de $p\dd V$ entre $V_0$ y $V_1$:
+
+$$W=\frac{nRT_0}{V_0^x}\int_{V_0}^{V_1}V^{x-1}\dd V$$
+
+Como $x\neq0$, la primitiva de $V^{x-1}$ es $V^x/x$:
+
+$$W=\frac{nRT_0}{V_0^x}\cdot\frac{V_1^x-V_0^x}{x}$$
+
+Se reparte $V_0^x$ en los dos términos:
 
 $$W=\frac{nRT_0}{x}\left[\left(\frac{V_1}{V_0}\right)^x-1\right]$$
 
-La energía interna cambia en
+**Energía interna.** Con $U=\frac32nRT$ y la temperatura final $T_1=(V_1/V_0)^x\,T_0$,
 
 $$\Delta U=\frac32nR(T_1-T_0)=\frac32nRT_0\left[\left(\frac{V_1}{V_0}\right)^x-1\right]$$
 
-El calor recibido es $Q=\Delta U+W$:
+**Calor.** Por la primera ley, el calor que recibe el gas es $Q=\Delta U+W$. Los dos términos tienen el factor $nRT_0$ y el mismo corchete:
 
 $$Q=nRT_0\left(\frac32+\frac1x\right)\left[\left(\frac{V_1}{V_0}\right)^x-1\right]$$
 
-Es nulo cuando $\dfrac1x=-\dfrac32$, o sea $x=-\dfrac23$.
+**Calor nulo.** El corchete no se anula, porque $V_1\neq V_0$ y $x\neq0$. Se tiene que anular el paréntesis:
+
+$$\frac32+\frac1x=0\quad\Rightarrow\quad\frac1x=-\frac32\quad\Rightarrow\quad x=-\frac23$$
 
 **Comprobación.** En una adiabática $TV^{\gamma-1}$ es constante, así que $x=1-\gamma$. Con $\gamma=5/3$ queda $x=-2/3$. Además, al comprimir ($V_1<V_0$) el corchete es positivo y $x$ negativo: $W<0$, porque el gas recibe trabajo.

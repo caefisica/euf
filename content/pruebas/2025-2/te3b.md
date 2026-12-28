@@ -35,21 +35,41 @@ donde $U_i$ y $N_i$ son la energía interna y el número de moles del subsistema
 3. Falta una condición: $U_1+U_2$ es la energía total.
 
 # solución
-En el equilibrio las dos partes tienen la misma temperatura $T$. Con las ecuaciones impresas,
+Dos condiciones fijan el estado final: las temperaturas se igualan y la energía total se conserva.
 
-$$U_1=\frac{3R}{2}(2)T=3RT,\qquad U_2=\frac{5R}{2}(3)T=\frac{15}{2}RT$$
+**Temperatura común.** Las dos partes intercambian calor hasta que $T_1=T_2=T$. Las ecuaciones de estado valen también en el estado final. Con las ecuaciones impresas,
 
-La energía total se conserva:
+$$U_1=\frac{3R}{2}(2)T=3RT$$
 
-$$\frac{21}{2}RT=1800\un{J}\quad\Rightarrow\quad RT\approx171\un{J/mol}$$
+$$U_2=\frac{5R}{2}(3)T=\frac{15}{2}RT$$
 
-y entonces $U_1\approx514\un{J}$ y $U_2\approx1286\un{J}$.
+**Energía total.** El sistema está aislado y la pared es fija, así que no entra calor ni se hace trabajo. La suma sigue siendo $1800\un{J}$:
 
-**Un detalle del enunciado.** Ese resultado no está entre las opciones. La respuesta oficial es $400\un{J}$ y $1400\un{J}$, y no corresponde a los datos impresos. Sí corresponde a $U_2=\dfrac{7R}{2}N_2T_2$, así que lo más probable es una errata en esa ecuación:
+$$3RT+\frac{15}{2}RT=\frac{21}{2}RT=1800\un{J}$$
+
+$$RT=\frac{2\cdot1800}{21}\approx171{,}4\un{J/mol}$$
+
+**Energía de cada parte.**
+
+$$U_1=3RT\approx514\un{J}$$
+
+$$U_2=\frac{15}2RT\approx1286\un{J}$$
+
+**Un detalle del enunciado.** Ese resultado no está entre las opciones. La respuesta oficial es $400\un{J}$ y $1400\un{J}$, y no corresponde a los datos impresos. Sí corresponde a $U_2=\dfrac{7R}{2}N_2T_2$, así que lo más probable es una errata en esa ecuación. Con $7R/2$, la segunda parte tiene
+
+$$U_2=\frac{7R}2(3)T=\frac{21}2RT$$
+
+y la energía total da
 
 $$3RT+\frac{21}{2}RT=\frac{27}{2}RT=1800\un{J}$$
 
-$$U_1=3RT=400\un{J},\qquad U_2=\frac{21}{2}RT=1400\un{J}$$
+$$RT=\frac{2\cdot1800}{27}=\frac{400}3\un{J/mol}$$
+
+Entonces
+
+$$U_1=3\cdot\frac{400}3=400\un{J}$$
+
+$$U_2=\frac{21}2\cdot\frac{400}3=1400\un{J}$$
 
 **Comprobación.** Con esa corrección, $RT=400/3\approx133\un{J/mol}$ en la parte 1, y en la parte 2 sale lo mismo: $1400/10{,}5\approx133$. Con el $5R/2$ impreso, las dos partes tendrían temperaturas distintas.
 

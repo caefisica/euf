@@ -21,15 +21,27 @@ Considera un sistema aislado formado por dos cuerpos idénticos, con la misma ca
 3. Suma las dos variaciones. Una es positiva y la otra negativa.
 
 # solución
-**Temperatura final.** El calor que cede uno lo recibe el otro, y las capacidades son iguales:
+Primero se halla la temperatura final con la conservación de la energía. Después se suma el cambio de entropía de cada cuerpo.
 
-$$T_f=\frac{T_0+4T_0}{2}=\frac52T_0$$
+**Temperatura final.** El sistema está aislado y los volúmenes no cambian, así que no hay trabajo. El calor que cede el cuerpo caliente lo recibe el frío:
 
-**Entropía.** Para cada cuerpo $\Delta S=C_v\ln(T_f/T_i)$:
+$$C_v(T_f-T_0)=C_v(4T_0-T_f)$$
 
-$$\Delta S_{\text{frío}}=C_v\ln\frac52,\qquad \Delta S_{\text{caliente}}=C_v\ln\frac58$$
+El factor $C_v$ se cancela y queda $2T_f=5T_0$:
 
-La suma es
+$$T_f=\frac52T_0$$
+
+**Entropía de un cuerpo.** El proceso es irreversible, pero la entropía es función de estado. Se calcula con un calentamiento reversible a volumen constante, en el que $\delta Q=C_v\dd T$:
+
+$$\Delta S_i=\int_{T_i}^{T_f}\frac{C_v\dd T}T=C_v\ln\frac{T_f}{T_i}$$
+
+**Cada cuerpo.** El frío parte de $T_0$ y el caliente de $4T_0$:
+
+$$\Delta S_{\text{frío}}=C_v\ln\frac{5T_0/2}{T_0}=C_v\ln\frac52$$
+
+$$\Delta S_{\text{caliente}}=C_v\ln\frac{5T_0/2}{4T_0}=C_v\ln\frac58$$
+
+**Total.** La suma de logaritmos es el logaritmo del producto:
 
 $$\Delta S=C_v\ln\left(\frac52\cdot\frac58\right)=C_v\ln\left(\frac{25}{16}\right)$$
 

@@ -21,17 +21,23 @@ Considera un mol de un gas ideal, con capacidad térmica a volumen constante $C_
 3. El reservorio pierde el calor $C_v(T_R-T_0)$ sin cambiar de temperatura. Cuida el signo.
 
 # solución
-El gas termina a la temperatura del reservorio, $2T_0$.
+La entropía es función de estado. El proceso real es irreversible, pero $\Delta S$ de cada parte se calcula por un camino reversible con los mismos estados inicial y final, con $\dd S=\delta Q/T$.
 
-**Gas.** A volumen constante, $\dd Q=C_v\dd T$:
+**Estado final.** El reservorio es tan grande que su temperatura no cambia. En el equilibrio el gas llega a esa temperatura, $2T_0$.
 
-$$\Delta S_{\text{gas}}=\int_{T_0}^{2T_0}\frac{C_v\dd T}{T}=C_v\ln2$$
+**Gas.** El volumen no cambia, así que el gas no hace trabajo y $\delta Q=\dd U=C_v\dd T$:
 
-**Reservorio.** Entrega el calor $Q=C_v(2T_0-T_0)=C_vT_0$ a temperatura constante $2T_0$:
+$$\Delta S_{\text{gas}}=\int_{T_0}^{2T_0}\frac{C_v\dd T}{T}=C_v\ln\frac{2T_0}{T_0}=C_v\ln2$$
 
-$$\Delta S_R=-\frac{C_vT_0}{2T_0}=-\frac{C_v}{2}$$
+**Calor intercambiado.** Lo que gana el gas al calentarse lo entrega el reservorio, porque el conjunto está aislado:
 
-La suma es
+$$Q=C_v\left(2T_0-T_0\right)=C_vT_0$$
+
+**Reservorio.** Entrega $Q$ a temperatura constante $2T_0$, que sale de la integral. El signo es negativo porque pierde calor:
+
+$$\Delta S_R=-\frac{Q}{2T_0}=-\frac{C_vT_0}{2T_0}=-\frac{C_v}{2}$$
+
+**Total.** La entropía se suma:
 
 $$\Delta S=C_v\left(\ln2-\frac12\right)$$
 

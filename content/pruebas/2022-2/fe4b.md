@@ -21,15 +21,29 @@ Considera un sistema unidimensional formado por $N$ partículas clásicas en con
 3. Suma los aportes para tener $U$ y deriva respecto de $T$. ¿Dependen de $A_i$ y $B_i$?
 
 # solución
-El teorema de equipartición dice que cada término cuadrático de la energía aporta $\tfrac12k_BT$, sea cual sea su coeficiente. Aquí hay dos por partícula, $A_ip_{xi}^2$ y $B_ix_i^2$, es decir, $2N$ en total:
+Primero se halla la energía media $U$ y después se deriva respecto de $T$.
 
-$$U=2N\cdot\frac12k_BT=Nk_BT$$
+**Teorema de equipartición.** En un sistema clásico a temperatura $T$, cada variable que entra en la energía solo como un término cuadrático aporta $\tfrac12k_BT$ a la energía media, sea cual sea su coeficiente.
 
-Al derivar respecto de $T$:
+El teorema se puede usar porque el sistema es clásico, está en equilibrio con el reservorio y $\mathcal H$ es una suma de cuadrados con coeficientes positivos.
 
-$$C=\left(\frac{\partial U}{\partial T}\right)_V=Nk_B$$
+**Energía media.** Cada partícula tiene dos términos cuadráticos:
 
-**Comprobación.** Con la función de partición: la integral gaussiana de cada variable es proporcional a $\beta^{-1/2}$. Entonces
+$$\mean{A_ip_{xi}^2}=\frac12k_BT,\qquad\mean{B_ix_i^2}=\frac12k_BT$$
+
+Juntos dan $k_BT$ por partícula. Se suma sobre las $N$ partículas:
+
+$$U=\sum_{i=1}^N\left(\frac12k_BT+\frac12k_BT\right)=Nk_BT$$
+
+**Calor específico.** $U$ es proporcional a $T$, y $N$ y $k_B$ son constantes:
+
+$$C=\left(\frac{\partial U}{\partial T}\right)_V=\frac{\dd}{\dd T}\left(Nk_BT\right)=Nk_B$$
+
+**Comprobación.** Se llega a la misma $U$ con la función de partición. Cada variable da una integral gaussiana:
+
+$$\int_{-\infty}^\infty\ee^{-\beta A_ip^2}\dd p=\sqrt{\frac{\pi}{\beta A_i}},\qquad\int_{-\infty}^\infty\ee^{-\beta B_ix^2}\dd x=\sqrt{\frac{\pi}{\beta B_i}}$$
+
+El producto de las dos es $\pi/(\beta\sqrt{A_iB_i})$, y hay uno por partícula:
 
 $$Z\propto\prod_{i=1}^N\frac{1}{\beta\sqrt{A_iB_i}}\propto\beta^{-N}$$
 

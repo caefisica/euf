@@ -21,13 +21,25 @@ Considera dos porciones del mismo líquido con la misma masa $m$, pero con tempe
 3. Una porción gana entropía y la otra pierde. Suma los dos logaritmos.
 
 # solución
-**Temperatura final.** Las masas y los calores específicos son iguales, así que es el promedio:
+Primero se halla la temperatura final con la conservación de la energía. Después se suma el cambio de entropía de cada porción.
 
-$$T_f=\frac{T+2T}{2}=\frac32T$$
+**Temperatura final.** La mezcla está aislada: el calor que gana la porción fría es el que pierde la caliente.
 
-**Entropía.** Cada porción cambia en $mc\ln(T_f/T_i)$. La suma es
+$$mc\,(T_f-T)=mc\,(2T-T_f)$$
+
+El factor $mc$ se cancela y queda $2T_f=3T$:
+
+$$T_f=\frac32T$$
+
+**Entropía de una porción.** La mezcla es irreversible, pero la entropía es función de estado. Se calcula con un calentamiento reversible entre las mismas temperaturas, en el que $\delta Q=mc\dd T'$:
+
+$$\Delta S_i=\int_{T_i}^{T_f}\frac{mc\dd T'}{T'}=mc\ln\frac{T_f}{T_i}$$
+
+**Suma.** La porción fría parte de $T$ y la caliente de $2T$. La suma de logaritmos es el logaritmo del producto:
 
 $$\Delta S=mc\ln\frac{T_f}{T}+mc\ln\frac{T_f}{2T}=mc\ln\frac{T_f^2}{2T^2}$$
+
+**Reemplazo.** Con $T_f^2=\frac94T^2$, la temperatura $T$ se cancela:
 
 $$\Delta S=mc\ln\left(\frac{9/4}{2}\right)=mc\ln\left(\frac98\right)$$
 

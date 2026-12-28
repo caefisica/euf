@@ -21,11 +21,23 @@ Considera un sistema unidimensional formado por $N$ partículas clásicas en con
 3. ¿Depende ese aporte de los coeficientes $A_i$ y $B_i$?
 
 # solución
-El teorema de equipartición dice que cada término cuadrático de la energía aporta $\tfrac12k_BT$, sea cual sea su coeficiente. Aquí hay dos por partícula, $A_ip_{xi}^2$ y $B_ix_i^2$, es decir, $2N$ en total:
+**Teorema de equipartición.** En un sistema clásico a temperatura $T$, cada variable que entra en la energía solo como un término cuadrático aporta $\tfrac12k_BT$ a la energía media, sea cual sea su coeficiente.
 
-$$U=2N\cdot\frac12k_BT=Nk_BT$$
+El teorema se puede usar porque el sistema es clásico, está en equilibrio con el reservorio y $\mathcal H$ es una suma de cuadrados con coeficientes positivos.
 
-**Comprobación.** Con la función de partición: la integral gaussiana de cada variable es proporcional a $\beta^{-1/2}$. Entonces
+**Conteo.** Cada partícula tiene dos términos cuadráticos:
+
+$$\mean{A_ip_{xi}^2}=\frac12k_BT,\qquad\mean{B_ix_i^2}=\frac12k_BT$$
+
+Juntos dan $k_BT$ por partícula. Se suma sobre las $N$ partículas:
+
+$$U=\sum_{i=1}^N\left(\frac12k_BT+\frac12k_BT\right)=Nk_BT$$
+
+**Comprobación.** Se llega a lo mismo con la función de partición. Cada variable da una integral gaussiana:
+
+$$\int_{-\infty}^\infty\ee^{-\beta A_ip^2}\dd p=\sqrt{\frac{\pi}{\beta A_i}},\qquad\int_{-\infty}^\infty\ee^{-\beta B_ix^2}\dd x=\sqrt{\frac{\pi}{\beta B_i}}$$
+
+El producto de las dos es $\pi/(\beta\sqrt{A_iB_i})$, y hay uno por partícula:
 
 $$Z\propto\prod_{i=1}^N\frac{1}{\beta\sqrt{A_iB_i}}\propto\beta^{-N}$$
 

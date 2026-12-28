@@ -21,17 +21,27 @@ Considera un bloque de densidad $\rho$ y volumen $V_0$ que, al sufrir una variac
 3. Escribe la masa como $\rho V_0$ y divide.
 
 # solución
-**Trabajo.** El volumen crece $\Delta V=\gamma V_0\Delta T$ contra una presión constante:
+Se escriben el trabajo $W$ y el calor $Q$ en función de $V_0$ y $\Delta T$, que se cancelan al dividir.
 
-$$W=P\,\Delta V=P\gamma V_0\,\Delta T$$
+**Dilatación.** El coeficiente $\gamma$ dice qué fracción de su volumen crece el bloque por cada grado, $\gamma=\Delta V/(V_0\,\Delta T)$. Entonces
 
-**Calor.** La masa del bloque es $\rho V_0$:
+$$\Delta V=\gamma V_0\,\Delta T$$
 
-$$Q=\rho V_0\,c_B\,\Delta T$$
+**Trabajo.** Al crecer, el bloque empuja el aire que lo rodea, que está a presión $P$ constante. La presión sale de la integral:
+
+$$W=\int P\dd V=P\,\Delta V$$
+
+$$W=P\gamma V_0\,\Delta T$$
+
+**Calor.** La masa del bloque es su densidad por su volumen, $m=\rho V_0$, y no cambia al dilatarse:
+
+$$Q=m\,c_B\,\Delta T=\rho V_0\,c_B\,\Delta T$$
+
+El calor específico se toma a presión constante, porque así se calienta el bloque.
 
 **Razón.** Se cancelan $V_0$ y $\Delta T$:
 
-$$\frac WQ=\frac{\gamma P}{\rho c_B}$$
+$$\frac WQ=\frac{P\gamma V_0\,\Delta T}{\rho V_0\,c_B\,\Delta T}=\frac{\gamma P}{\rho c_B}$$
 
 **Comprobación.** $\gamma P$ está en $\mathrm{Pa/K}$ y $\rho c_B$ en $\mathrm{J/(m^3\,K)}$, que es la misma unidad: la razón no tiene dimensiones. Para el acero a presión atmosférica sale del orden de $10^{-6}$. Por eso en un sólido casi todo el calor se queda como energía interna.
 

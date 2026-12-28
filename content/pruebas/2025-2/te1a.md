@@ -21,15 +21,27 @@ Un cilindro tiene un pistón interno y, a cada lado de él, hay un mol de un gas
 3. Un gas se expande y el otro se comprime. Suma los dos trabajos, cada uno con su signo.
 
 # solución
-Las paredes diatérmicas y el baño mantienen los dos gases a $T=273\un{K}$. El proceso es una isotérmica reversible para cada uno, con $n=1$:
+Se calcula el trabajo que hace cada gas y se suman los dos.
 
-$$W_1=RT\ln\frac{8}{12}=-RT\ln\frac32$$
+**Tipo de proceso.** Las paredes diatérmicas dejan pasar el calor y el baño mantiene los dos gases a $0^\circ\text{C}$, o sea $T=273\un{K}$. El movimiento es reversible, así que cada gas pasa por una isotérmica reversible.
+
+**Trabajo en una isotérmica.** Con $n=1$, la presión del gas es $P=RT/V$. Como $T$ es constante, sale de la integral:
+
+$$W=\int_{V_i}^{V_f}\frac{RT}{V}\dd V=RT\ln\frac{V_f}{V_i}$$
+
+**Primer gas.** Pasa de $12\un{L}$ a $8\un{L}$. Se comprime y su trabajo es negativo:
+
+$$W_1=RT\ln\frac{8}{12}=RT\ln\frac23=-RT\ln\frac32$$
+
+**Segundo gas.** Pasa de $2\un{L}$ a $6\un{L}$:
 
 $$W_2=RT\ln\frac{6}{2}=RT\ln3$$
 
-El primer gas se comprime y su trabajo es negativo. El trabajo total es
+**Trabajo total.** La resta de logaritmos es el logaritmo del cociente:
 
-$$W=RT\left(\ln3-\ln\frac32\right)=273R\ln2$$
+$$W=W_1+W_2=RT\left(\ln3-\ln\frac32\right)$$
+
+$$W=RT\ln\frac{3}{3/2}=273R\ln2$$
 
 **Comprobación.** El volumen total no cambia: $12+2=8+6=14\un{L}$. Al inicio, el gas de $2\un{L}$ tiene mayor presión y empuja el pistón hacia el centro. Por eso el trabajo total de los gases es positivo.
 

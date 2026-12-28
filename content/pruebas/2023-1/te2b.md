@@ -43,15 +43,29 @@ En términos de la primera ley de la termodinámica, es correcto afirmar que, a 
 3. Para cada tramo, halla el signo de $\Delta U$ mirando si $PV$ sube o baja, y el signo de $W$ mirando el volumen.
 
 # solución
-Con $W$ como el trabajo que hace el gas, $Q=\Delta U+W$. La temperatura sigue al producto $PV$.
+Hay que hallar el signo del calor $Q$ en cada proceso. $Q>0$ es calor que el gas absorbe, y $Q<0$ es calor que cede.
 
-- **Isocórico:** el volumen no cambia, $W=0$, y la temperatura baja de $T_0$ a $T_0/3$. Entonces $Q=\Delta U<0$: cede calor.
-- **Isobárico:** la temperatura sube de $T_0/3$ a $T_0$ y el gas se expande. $\Delta U>0$ y $W>0$, así que $Q>0$: absorbe calor.
-- **Isotérmico:** $\Delta U=0$ y el gas se comprime. $Q=W<0$: cede calor.
+**Primera ley.** Si $W$ es el trabajo que hace el gas y $U$ su energía interna,
 
-Solo absorbe calor en el proceso isobárico.
+$$Q=\Delta U+W$$
 
-**Comprobación.** El calor absorbido es
+$W$ es positivo si el volumen crece y negativo si baja. En un gas ideal monoatómico $U=\frac32nRT$, así que $\Delta U$ tiene el signo de $\Delta T$.
+
+**Temperaturas.** De $PV=nRT$, la temperatura es proporcional al producto $PV$:
+
+- Inicio: $P_0V_0$, con temperatura $T_0$.
+- Tras el proceso isocórico: $\frac{P_0}3V_0$, con temperatura $T_0/3$.
+- Tras el isobárico: $\frac{P_0}3\,(3V_0)=P_0V_0$, otra vez $T_0$.
+
+**Signo del calor en cada proceso.**
+
+- **Isocórico:** el volumen no cambia y $W=0$. La temperatura baja de $T_0$ a $T_0/3$. Entonces $Q=\Delta U<0$: cede calor.
+- **Isobárico:** la temperatura sube de $T_0/3$ a $T_0$, $\Delta U>0$, y el gas se expande, $W>0$. Los dos términos son positivos, $Q>0$: absorbe calor.
+- **Isotérmico:** la temperatura no cambia y $\Delta U=0$. El gas se comprime, $W<0$. Entonces $Q=W<0$: cede calor.
+
+**Quién es quién.** El refrigerador toma calor del interior frío y lo entrega al ambiente. El calor que el gas absorbe viene del interior, y eso ocurre solo en el proceso isobárico.
+
+**Comprobación.** A presión constante $Q_P=\frac52nR\,\Delta T$, y $nR\,\Delta T=P\,\Delta V$. El calor absorbido es
 
 $$Q_P=\frac52\cdot\frac{P_0}{3}\,(3V_0-V_0)=\frac53P_0V_0$$
 

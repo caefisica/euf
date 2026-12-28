@@ -33,15 +33,34 @@ La función de partición clásica es
 
 $$Z=\frac1h\int_{-\infty}^\infty e^{-\frac{\beta p^2}{2M}}\dd p\int_{-\infty}^\infty e^{-\beta V(q)}\dd q$$
 
-**Integral en $p$.** Es una gaussiana completa y da $\sqrt{2\pi M/\beta}$.
+Las dos integrales se separan porque $\mathcal H$ es una función de $p$ más una función de $q$. Se usa la gaussiana $\int_{-\infty}^\infty e^{-ax^2}\dd x=\sqrt{\pi/a}$.
 
-**Integral en $q$.** Cada lado es media gaussiana:
+**Integral en $p$.** Aquí $a=\beta/2M$:
+
+$$\int_{-\infty}^\infty e^{-\frac{\beta p^2}{2M}}\dd p=\sqrt{\frac{2\pi M}{\beta}}$$
+
+**Integral en $q$.** El potencial cambia de expresión en el origen, así que se parte en dos. En cada lado, el término constante de $V$ sale de la integral:
+
+- En $q>0$ la constante es $-\epsilon/2$ y sale el factor $e^{+\beta\epsilon/2}$.
+- En $q<0$ la constante es $+\epsilon/2$ y sale el factor $e^{-\beta\epsilon/2}$.
+
+Lo que queda en cada lado es media gaussiana con $a=\beta M\omega^2/2$. Como la función es par, cada mitad vale lo mismo:
 
 $$\int_0^\infty e^{-\frac{\beta M\omega^2q^2}2}\dd q=\frac12\sqrt{\frac{2\pi}{\beta M\omega^2}}$$
 
-El lado $q>0$ aporta un factor $e^{\beta\epsilon/2}$ y el lado $q<0$ aporta $e^{-\beta\epsilon/2}$:
+La integral en $q$ es entonces
 
-$$Z=\frac1h\sqrt{\frac{2\pi M}\beta}\cdot\frac12\sqrt{\frac{2\pi}{\beta M\omega^2}}\left(e^{\frac{\beta\epsilon}2}+e^{-\frac{\beta\epsilon}2}\right)$$
+$$\frac12\sqrt{\frac{2\pi}{\beta M\omega^2}}\left(e^{\frac{\beta\epsilon}2}+e^{-\frac{\beta\epsilon}2}\right)$$
+
+Como $e^y+e^{-y}=2\cosh y$, el 2 cancela el $\frac12$:
+
+$$\sqrt{\frac{2\pi}{\beta M\omega^2}}\cosh\left(\frac{\beta\epsilon}2\right)$$
+
+**Producto.**
+
+$$Z=\frac1h\sqrt{\frac{2\pi M}\beta}\sqrt{\frac{2\pi}{\beta M\omega^2}}\cosh\left(\frac{\beta\epsilon}2\right)$$
+
+Las raíces se juntan, la masa se cancela y queda $2\pi/(\beta\omega)$:
 
 $$Z=\frac{2\pi}{\beta h\omega}\cosh\left(\frac{\beta\epsilon}2\right)$$
 

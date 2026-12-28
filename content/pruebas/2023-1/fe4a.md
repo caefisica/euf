@@ -33,11 +33,19 @@ Ayuda: como los osciladores no interactúan, la probabilidad de observar el sist
 3. Suma los casos con total 0, 1, 2 y 3. «Menor que $4\hbar\omega$» no incluye el total 4.
 
 # solución
-Con $n_1+n_2=k$, cada configuración tiene probabilidad
+La energía total es $\hbar\omega(n_1+n_2)$. Que sea menor que $4\hbar\omega$ significa $n_1+n_2\le3$. Se suman las probabilidades de todas las configuraciones con total 0, 1, 2 o 3.
+
+**Probabilidad de una configuración.** Se reemplaza $E_n=\hbar\omega n$ en la fórmula de la ayuda:
+
+$$e^{-\beta(E_{n_1}+E_{n_2})}=e^{-\beta\hbar\omega(n_1+n_2)}=x^{n_1+n_2}$$
+
+Además $1/\zeta=1-x$. Si $k=n_1+n_2$ es el total,
 
 $$P_{n_1,n_2}=\frac{x^{n_1+n_2}}{\zeta^2}=(1-x)^2x^k$$
 
-**Número de configuraciones.** Los osciladores están localizados y se distinguen. Para un total $k$, $n_1$ puede ir de 0 a $k$: son $k+1$ maneras.
+Solo depende del total, así que falta contar cuántas configuraciones hay con cada $k$.
+
+**Número de configuraciones.** Los osciladores están localizados y se distinguen. Para un total $k$, $n_1$ puede ir de 0 a $k$, y $n_2=k-n_1$ queda fijado: son $k+1$ maneras. Por ejemplo, para $k=2$ son $(0,2)$, $(1,1)$ y $(2,0)$.
 
 | Total $k$ | Maneras | Aporte |
 |---|---|---|
@@ -45,6 +53,8 @@ $$P_{n_1,n_2}=\frac{x^{n_1+n_2}}{\zeta^2}=(1-x)^2x^k$$
 | 1 | 2 | $2x$ |
 | 2 | 3 | $3x^2$ |
 | 3 | 4 | $4x^3$ |
+
+**Suma.** El factor $(1-x)^2$ es común a todas:
 
 $$P=(1-x)^2(1+2x+3x^2+4x^3)$$
 

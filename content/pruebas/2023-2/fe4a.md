@@ -21,15 +21,27 @@ Un sistema está formado por $N$ iones magnéticos localizados e independientes,
 3. Para promediar $S^2$, junta los estados $S$ y $-S$: los dos aportan con el mismo signo.
 
 # solución
-**Un solo ion.** Con $x=\beta\mu_0h$, el peso de cada estado es $e^{xS-\beta DS^2}$. Al juntar $S$ con $-S$,
+Los iones son independientes, así que cada uno sigue la distribución de Boltzmann por separado. Todos son iguales, y el promedio por ion es el de uno solo: $q=\mean{S^2}$.
+
+**Pesos.** El peso de un estado es $e^{-\beta\epsilon}$. Con la abreviatura $x=\beta\mu_0h$,
+
+$$e^{-\beta\epsilon}=e^{\beta\mu_0hS-\beta DS^2}=e^{xS}\,e^{-\beta DS^2}$$
+
+Los estados $S=\pm3$ tienen $S^2=9$, y los estados $S=\pm1$ tienen $S^2=1$.
+
+**Función de partición de un ion.** Se suman los cuatro pesos, juntando $S$ con $-S$:
+
+$$z=e^{-9\beta D}\left(e^{3x}+e^{-3x}\right)+e^{-\beta D}\left(e^{x}+e^{-x}\right)$$
+
+Como $e^y+e^{-y}=2\cosh y$,
 
 $$z=2e^{-9\beta D}\cosh(3x)+2e^{-\beta D}\cosh(x)$$
 
-**Promedio de $S^2$.** Los estados $\pm3$ aportan 9 y los estados $\pm1$ aportan 1:
+**Promedio de $S^2$.** Cada peso se multiplica por su $S^2$, que es 9 para $\pm3$ y 1 para $\pm1$, y la suma se divide entre $z$:
 
-$$z\,\mean{S^2}=18e^{-9\beta D}\cosh(3x)+2e^{-\beta D}\cosh(x)$$
+$$\mean{S^2}=\frac{9\cdot2e^{-9\beta D}\cosh(3x)+1\cdot2e^{-\beta D}\cosh(x)}{z}$$
 
-Todos los iones son iguales, así que $q=\mean{S^2}$:
+El factor 2 está en todos los términos de arriba y de abajo, y se cancela:
 
 $$q=\frac{9e^{-9\beta D}\cosh(3x)+e^{-\beta D}\cosh(x)}{e^{-9\beta D}\cosh(3x)+e^{-\beta D}\cosh(x)}$$
 

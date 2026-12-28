@@ -41,15 +41,25 @@ donde $C_A$, $C_B$, $\alpha$ y $\beta$ son constantes positivas. El sistema evol
 3. Deriva e iguala a cero. Las constantes $C_A$ y $C_B$ no influyen.
 
 # solución
-La entropía total es la suma de las dos:
+Se escribe la entropía total en función de $E_A$ y se busca su máximo.
+
+**Entropía total.** El acoplamiento es débil, así que cada microestado de $A$ se combina con cualquiera de $B$ y los números se multiplican: $\Omega=\Omega_A\Omega_B$. La entropía de Boltzmann es $S=\kB\ln\Omega$. El logaritmo convierte el producto en suma y baja los exponentes:
 
 $$\frac S{\kB}=\ln(C_AC_B)+\alpha\ln E_A+\beta\ln E_B$$
 
-Con $E_B=E-E_A$, el máximo cumple
+**Una sola variable.** La energía total es fija, así que $E_B=E-E_A$ y $\dd E_B/\dd E_A=-1$. Por eso el último término cambia de signo al derivar:
 
-$$\frac{1}{\kB}\frac{\dd S}{\dd E_A}=\frac\alpha{E_A}-\frac\beta{E_B}=0$$
+$$\frac{1}{\kB}\frac{\dd S}{\dd E_A}=\frac\alpha{E_A}-\frac\beta{E_B}$$
 
-Entonces $\dfrac{E_A}\alpha=\dfrac{E_B}\beta$: la energía se reparte en proporción a los exponentes. Como $E_A+E_B=E$,
+**Máximo.** La derivada vale cero en el equilibrio:
+
+$$\frac\alpha{E_A}=\frac\beta{E_B}\quad\Rightarrow\quad E_B=\frac\beta\alpha E_A$$
+
+La energía se reparte en proporción a los exponentes.
+
+**Fracción en $A$.** Se reemplaza en $E=E_A+E_B$:
+
+$$E=E_A\left(1+\frac\beta\alpha\right)=E_A\,\frac{\alpha+\beta}\alpha$$
 
 $$\frac{E_A}E=\frac{\alpha}{\alpha+\beta}$$
 
