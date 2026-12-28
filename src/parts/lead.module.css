@@ -1,0 +1,39 @@
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.title {
+  margin-block-end: var(--space-1);
+  font-size: clamp(2.5rem, 1.25rem + 5vw, 5.5rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.rest {
+  display: block;
+  color: var(--fg-muted);
+}
+
+.lead > p {
+  max-width: 40rem;
+  color: var(--fg-muted);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.lead[data-size="display"] > .title {
+  font-size: var(--text-display);
+  font-variant-numeric: normal;
+}
+
+.lead[data-size="display"] > p {
+  max-width: none;
+  font-size: var(--text-xl);
+  text-wrap: balance;
+}

@@ -1,23 +1,23 @@
-import "./mock.css";
 import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useNavigate, useParams, useSearchParams } from "@solidjs/router";
-import { createEffect, createMemo, createSignal, For, onSettled, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
 
 import { paperById } from "../content/papers.ts";
 import type { Paper, QuestionSummary } from "../content/types.ts";
+import { Actions } from "../parts/actions.tsx";
 import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
-import { mockHref, MockQuestion } from "../parts/mock-question.tsx";
+import { Lead } from "../parts/lead.tsx";
+import { MockIndex } from "../parts/mock-index.tsx";
+import { MockQuestion } from "../parts/mock-question.tsx";
+import { PageLayout } from "../parts/page-layout.tsx";
+import { mockHref } from "../practice/links.ts";
 import {
-  byArea,
   deadline,
-  earnsMark,
   formatMinutes,
   isAnswered,
   isExpired,
   markOf,
   mockQuestions,
-  secondsOn,
-  type AreaPart,
   type MockRun,
 } from "../practice/mock.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
@@ -55,44 +55,41 @@ function Mock(props: { paper: Paper }) {
   );
 
   return (
-    <>
-      <title>{`Simulacro ${props.paper.id}: EUF`}</title>
-      <Show when={run()} fallback={<Start paper={props.paper} />}>
-        {(current) => (
-          <Show
-            when={opened()}
-            keyed
-            fallback={
-              <div class="page mock">
-                <Show
-                  when={current().finishedAt}
-                  fallback={
-                    <Progress
-                      paper={props.paper}
-                      questions={questions()}
-                      run={current()}
-                      now={now()}
-                    />
-                  }
-                >
-                  <Result paper={props.paper} questions={questions()} run={current()} />
-                </Show>
-                <Index questions={questions()} run={current()} />
-              </div>
-            }
-          >
-            {(question) => (
-              <MockQuestion
-                question={question}
-                questions={questions()}
-                run={current()}
-                timeLeft={timeLeft(current(), now())}
-              />
-            )}
-          </Show>
-        )}
-      </Show>
-    </>
+    <Show when={run()} fallback={<Start paper={props.paper} />}>
+      {(current) => (
+        <Show
+          when={opened()}
+          keyed
+          fallback={
+            <PageLayout title={`Simulacro ${props.paper.id}`}>
+              <Show
+                when={current().finishedAt}
+                fallback={
+                  <Progress
+                    paper={props.paper}
+                    questions={questions()}
+                    run={current()}
+                    now={now()}
+                  />
+                }
+              >
+                <Result paper={props.paper} questions={questions()} run={current()} />
+              </Show>
+              <MockIndex class="page" questions={questions()} run={current()} />
+            </PageLayout>
+          }
+        >
+          {(question) => (
+            <MockQuestion
+              question={question}
+              questions={questions()}
+              run={current()}
+              timeLeft={timeLeft(current(), now())}
+            />
+          )}
+        </Show>
+      )}
+    </Show>
   );
 }
 
@@ -111,18 +108,16 @@ function createClock(): () => number {
 function Start(props: { paper: Paper }) {
   const navigate = useNavigate();
   return (
-    <div class="page mock">
-      <header class="mock-lead">
-        <h1>Simulacro {props.paper.id}</h1>
+    <PageLayout title={`Simulacro ${props.paper.id}`}>
+      <Lead title={`Simulacro ${props.paper.id}`}>
         <p>
           40 preguntas en 4 horas, sin pistas ni teoría. En la prueba no se permite calculadora.
         </p>
         <p>El reloj no se detiene si cierras la página. Al volver, sigues donde estabas.</p>
-      </header>
-      <div class="mock-actions">
+      </Lead>
+      <Actions class="page">
         <Button
           variant="primary"
-          size="lg"
           onClick={() => {
             startMock(props.paper.id);
             navigate(mockHref(props.paper.id, 1));
@@ -130,8 +125,8 @@ function Start(props: { paper: Paper }) {
         >
           Empezar
         </Button>
-      </div>
-    </div>
+      </Actions>
+    </PageLayout>
   );
 }
 
@@ -143,18 +138,15 @@ function Progress(props: RunProps & { now: number }) {
   const firstBlank = () => props.questions.indexOf(blank()[0]!) + 1;
   return (
     <>
-      <header class="mock-lead">
-        <h1>
-          {timeLeft(props.run, props.now)} <span>por delante</span>
-        </h1>
+      <Lead title={timeLeft(props.run, props.now)} rest="por delante">
         <p>
           Simulacro {props.paper.id}: {props.questions.length - blank().length} de{" "}
           {props.questions.length} respondidas
         </p>
-      </header>
-      <div class="mock-actions">
+      </Lead>
+      <Actions class="page">
         <Show when={blank().length}>
-          <LinkButton variant="primary" size="lg" href={mockHref(props.paper.id, firstBlank())}>
+          <LinkButton variant="primary" href={mockHref(props.paper.id, firstBlank())}>
             Seguir
           </LinkButton>
         </Show>
@@ -175,7 +167,7 @@ function Progress(props: RunProps & { now: number }) {
           danger
           onConfirm={() => discardMock(props.paper.id)}
         />
-      </div>
+      </Actions>
     </>
   );
 }
@@ -189,11 +181,10 @@ function Result(props: RunProps) {
   const annulled = () => props.questions.filter((question) => question.annulled).length;
   return (
     <>
-      <header class="mock-lead">
-        <h1>
-          {markOf(props.questions, props.run)} de {props.questions.length}{" "}
-          <span>en el simulacro {props.paper.id}</span>
-        </h1>
+      <Lead
+        title={`${markOf(props.questions, props.run)} de ${props.questions.length}`}
+        rest={`en el simulacro ${props.paper.id}`}
+      >
         <p>
           Terminaste en {formatMinutes(props.run.finishedAt! - props.run.startedAt)}. Abre una
           pregunta para ver su solución.
@@ -207,8 +198,8 @@ function Result(props: RunProps) {
             </p>
           )}
         </Show>
-      </header>
-      <div class="mock-actions">
+      </Lead>
+      <Actions class="page">
         <ConfirmDialog
           trigger="Repetir"
           title="¿Repetir el simulacro?"
@@ -216,77 +207,7 @@ function Result(props: RunProps) {
           confirm="Repetir"
           onConfirm={() => discardMock(props.paper.id)}
         />
-      </div>
+      </Actions>
     </>
-  );
-}
-
-/** Every question by its number, under its area. */
-function Index(props: { questions: QuestionSummary[]; run: MockRun }) {
-  return (
-    <div class="mock-areas">
-      <For each={byArea(props.questions)}>
-        {(part) => <AreaIndex part={part} questions={props.questions} run={props.run} />}
-      </For>
-    </div>
-  );
-}
-
-function AreaIndex(props: { part: AreaPart; questions: QuestionSummary[]; run: MockRun }) {
-  const summary = () => {
-    const { questions } = props.part;
-    const time = formatMinutes(secondsOn(questions, props.run) * 1000);
-    const count = props.run.finishedAt
-      ? markOf(questions, props.run)
-      : questions.filter((question) => isAnswered(question, props.run)).length;
-    return `${count} de ${questions.length} · ${time}`;
-  };
-  return (
-    <section class="mock-area" data-area={props.part.area.id}>
-      <h2>{props.part.area.name}</h2>
-      <p>{summary()}</p>
-      <ul>
-        <For each={props.part.questions}>
-          {(question) => (
-            <li>
-              <Cell
-                question={question}
-                number={props.questions.indexOf(question) + 1}
-                run={props.run}
-              />
-            </li>
-          )}
-        </For>
-      </ul>
-    </section>
-  );
-}
-
-type CellState = "blank" | "answered" | "right" | "wrong";
-
-const CELL_LABEL: Record<CellState, string> = {
-  blank: "en blanco",
-  answered: "respondida",
-  right: "correcta",
-  wrong: "incorrecta",
-};
-
-function cellState(question: QuestionSummary, run: MockRun): CellState {
-  if (run.finishedAt && earnsMark(question, run)) return "right";
-  if (!isAnswered(question, run)) return "blank";
-  return run.finishedAt ? "wrong" : "answered";
-}
-
-function Cell(props: { question: QuestionSummary; number: number; run: MockRun }) {
-  const state = () => cellState(props.question, props.run);
-  return (
-    <a
-      class="mock-cell"
-      data-state={state()}
-      href={mockHref(props.question.paper, props.number)}
-      aria-label={`Pregunta ${props.number}, ${CELL_LABEL[state()]}`}
-    >
-      {props.number}
-    </a>
   );
 }

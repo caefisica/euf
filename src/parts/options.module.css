@@ -9,7 +9,7 @@
 }
 
 /* Graphs are compared side by side where they fit. */
-.options:has(.figure) {
+.options:has(svg) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
@@ -27,13 +27,8 @@
   background: var(--surface-raised);
 }
 
-.option:has(.figure) {
+.option:has(svg) {
   align-items: start;
-}
-
-/* Under the graph, which would shrink beside it. */
-.option:has(.figure) .option-verdict {
-  grid-column: 2;
 }
 
 .option:not([data-checked]) {
@@ -44,30 +39,30 @@
   background: var(--surface-hover);
 }
 
-.option input {
+.input {
   position: absolute;
   inset: 0;
   opacity: 0;
   pointer-events: none;
 }
 
-.option:has(input:focus-visible) {
+.option:has(.input:focus-visible) {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-offset);
 }
 
-.option-letter {
+.letter {
   color: var(--fg-muted);
   font-weight: var(--weight-medium);
 }
 
 /* The choice turns the tile to ink. */
-.option:not([data-checked]):has(input:checked) {
+.option:not([data-checked]):has(.input:checked) {
   background: var(--accent-fill);
   color: var(--on-accent);
 }
 
-.option:not([data-checked]):has(input:checked) .option-letter {
+.option:not([data-checked]):has(.input:checked) .letter {
   color: inherit;
 }
 
@@ -79,8 +74,21 @@
   background: var(--danger-soft);
 }
 
-.option-verdict {
+.verdict {
   font-weight: var(--weight-medium);
+}
+
+.option[data-mark="right"] .verdict {
+  color: var(--success);
+}
+
+.option[data-mark="wrong"] .verdict {
+  color: var(--danger);
+}
+
+/* Under the graph, which would shrink beside it. */
+.option:has(svg) .verdict {
+  grid-column: 2;
 }
 
 /* On a phone the answer needs the whole width, so the verdict goes under it. */
@@ -90,15 +98,7 @@
     row-gap: var(--space-1);
   }
 
-  .option-verdict {
+  .verdict {
     grid-column: 2;
   }
-}
-
-.option[data-mark="right"] .option-verdict {
-  color: var(--success);
-}
-
-.option[data-mark="wrong"] .option-verdict {
-  color: var(--danger);
 }

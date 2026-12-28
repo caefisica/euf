@@ -1,4 +1,3 @@
-import "./spectrum.css";
 import { createMemo, For, Show } from "solid-js";
 
 import { AREAS } from "../content/areas.ts";
@@ -6,12 +5,14 @@ import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { outcomeOf, type Outcome } from "../practice/progress.ts";
 import { SPAN, spectrumLines, type Line } from "../practice/spectrum.ts";
 import { latest } from "../store/attempts.ts";
+import styles from "./spectrum.module.css";
 
 type SpectrumProps = {
   area: AreaId;
   questions: QuestionSummary[];
   /** The question on screen, pointed at from below. */
   current?: string;
+  class?: string;
 };
 
 /**
@@ -25,8 +26,8 @@ export function Spectrum(props: SpectrumProps) {
   const others = () => lines().filter((line) => !holdsCurrent(line));
 
   return (
-    <div class="spectrum" data-area={props.area} aria-hidden="true">
-      <svg viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none">
+    <div class={[styles.spectrum, props.class]} data-area={props.area} aria-hidden="true">
+      <svg class={styles.lines} viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none">
         <path
           d={others()
             .map((line) => strokeOf(line, darkness(line)))
@@ -34,14 +35,18 @@ export function Spectrum(props: SpectrumProps) {
         />
         <Show when={current()}>
           {(line) => (
-            <path d={strokeOf(line(), 1)} style={{ transform: `scaleY(${darkness(line())})` }} />
+            <path
+              class={styles.current}
+              d={strokeOf(line(), 1)}
+              style={{ transform: `scaleY(${darkness(line())})` }}
+            />
           )}
         </Show>
       </svg>
       <Show when={current()}>
         {(line) => (
           <span
-            class="spectrum-pointer"
+            class={styles.pointer}
             style={{ left: `${((line().x + line().width / 2) / SPAN) * 100}%` }}
           />
         )}
@@ -62,12 +67,13 @@ const strokeOf = ({ x, width }: Line, part: number) =>
   part ? `M${x} 100v${-100 * part}h${width}v${100 * part}z` : "";
 
 /** A paper's own spectrum, with the stretch of each area it asks about. */
-export function PaperSpectrum(props: { questions: QuestionSummary[] }) {
+export function PaperSpectrum(props: { questions: QuestionSummary[]; class?: string }) {
   return (
-    <div class="spectrum-row">
+    <div class={[styles.row, props.class]}>
       <For each={AREAS}>
         {(area) => (
           <Spectrum
+            class={styles.part}
             area={area.id}
             questions={props.questions.filter((question) => question.area === area.id)}
           />

@@ -1,0 +1,7 @@
+.failure {
+  color: var(--danger);
+}
+
+.message {
+  max-width: 32rem;
+}

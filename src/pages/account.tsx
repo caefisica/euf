@@ -1,11 +1,13 @@
-import "./listing.css";
-import "./account.css";
 import { Button } from "@risinghq/ui/solid/button";
 import { useLocation, useNavigate } from "@solidjs/router";
 import { createSignal, onSettled, Show } from "solid-js";
 
 import { QUESTIONS } from "../content/papers.ts";
+import { Actions } from "../parts/actions.tsx";
 import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
+import { Failure } from "../parts/failure.tsx";
+import { Lead } from "../parts/lead.tsx";
+import { PageLayout } from "../parts/page-layout.tsx";
 import { PaperSpectrum } from "../parts/spectrum.tsx";
 import { paths } from "../router.ts";
 import {
@@ -52,63 +54,46 @@ export default function AccountPage() {
   });
 
   return (
-    <div class="listing">
-      <title>Tu cuenta: EUF</title>
-      <PaperSpectrum questions={QUESTIONS} />
-      <header class="page">
-        <h1 ref={setHeading} tabindex="-1" class="account-title">
-          {accountEmail() ? "Tu cuenta" : "Sigue en otro dispositivo"}
-        </h1>
-        <p class="account-state" role="status">
-          {busy() && !accountEmail() ? "Entrando…" : stateText()}
+    <PageLayout title="Tu cuenta" light={<PaperSpectrum questions={QUESTIONS} />}>
+      <Lead
+        title={accountEmail() ? "Tu cuenta" : "Sigue en otro dispositivo"}
+        titleRef={setHeading}
+      >
+        <p role="status">{busy() && !accountEmail() ? "Entrando…" : stateText()}</p>
+        <p>
+          {accountEmail() ??
+            "Puedes practicar sin cuenta. Si entras, el servidor guarda qué respondiste y cuándo, pero no tu correo."}
         </p>
-      </header>
-      <section class="page account-actions">
+      </Lead>
+      <Actions class="page">
         <Show
           when={accountEmail()}
           fallback={
-            <>
-              <div class="account-buttons">
-                <Button size="lg" disabled={busy()} onClick={() => enter("github")}>
-                  Entrar con GitHub
-                </Button>
-              </div>
-              <p class="account-note">
-                Puedes practicar sin cuenta. Si entras, el servidor guarda qué respondiste y cuándo,
-                pero no tu correo.
-              </p>
-            </>
+            <Button disabled={busy()} onClick={() => enter("github")}>
+              Entrar con GitHub
+            </Button>
           }
         >
-          {(email) => (
-            <>
-              <p class="account-email">{email()}</p>
-              <div class="account-buttons">
-                <ConfirmDialog
-                  trigger="Salir"
-                  title="¿Salir de tu cuenta?"
-                  description="Tus respuestas quedan en tu cuenta y se quitan de este dispositivo. Tus hojas y simulacros se quedan aquí."
-                  confirm="Salir"
-                  onConfirm={() => run(signOut, SIGN_OUT)}
-                />
-                <ConfirmDialog
-                  trigger="Borrar la cuenta"
-                  variant="ghost"
-                  title="¿Borrar tu cuenta?"
-                  description="Se borran las respuestas que guarda el servidor. Las de tus dispositivos se quedan, pero dejan de sincronizarse."
-                  confirm="Borrar la cuenta"
-                  danger
-                  onConfirm={() => run(deleteAccount, {})}
-                />
-              </div>
-            </>
-          )}
+          <ConfirmDialog
+            trigger="Salir"
+            title="¿Salir de tu cuenta?"
+            description="Tus respuestas quedan en tu cuenta y se quitan de este dispositivo. Tus hojas y simulacros se quedan aquí."
+            confirm="Salir"
+            onConfirm={() => run(signOut, SIGN_OUT)}
+          />
+          <ConfirmDialog
+            trigger="Borrar la cuenta"
+            variant="ghost"
+            title="¿Borrar tu cuenta?"
+            description="Se borran las respuestas que guarda el servidor. Las de tus dispositivos se quedan, pero dejan de sincronizarse."
+            confirm="Borrar la cuenta"
+            danger
+            onConfirm={() => run(deleteAccount, {})}
+          />
         </Show>
-        <p class="account-failure" role="alert">
-          {failure()}
-        </p>
-      </section>
-    </div>
+      </Actions>
+      <Failure message={failure()} />
+    </PageLayout>
   );
 }
 

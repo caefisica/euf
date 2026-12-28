@@ -1,24 +1,21 @@
-/* The colours of the areas. */
-@import "./spectrum.css";
-
-.mock-strip {
+.strip {
   display: flex;
   gap: 1px;
-  height: var(--spectrum-height);
+  height: var(--spectrum-height, 1.5rem);
   background: var(--surface);
 }
 
-.mock-strip > span {
+.question {
   position: relative;
   flex: 1;
   background: var(--border-strong);
 }
 
-.mock-strip > [data-lit] {
+.question[data-lit] {
   background: linear-gradient(to right in oklch, var(--area-from), var(--area-to));
 }
 
-.mock-strip > [data-current]::after {
+.question[data-current]::after {
   position: absolute;
   top: 100%;
   left: 50%;

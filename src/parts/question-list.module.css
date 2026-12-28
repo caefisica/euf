@@ -1,4 +1,4 @@
-.question-list {
+.list {
   container: question-list / inline-size;
   margin: 0;
   padding: 0;
@@ -7,7 +7,7 @@
 
 /* The two versions of a question sit side by side. */
 @container question-list (min-width: 44rem) {
-  .question-list > li {
+  .item {
     display: inline-block;
     width: 50%;
     padding-inline-end: var(--space-6);
@@ -15,7 +15,7 @@
   }
 }
 
-.question-row {
+.row {
   display: flex;
   gap: var(--space-4);
   min-height: 2.75rem;
@@ -24,43 +24,43 @@
   text-decoration: none;
 }
 
-.question-row:hover .question-title {
-  text-decoration: underline;
-}
-
 /* The question's own line: dark until it is right, half lit after a miss. */
-.question-mark {
+.mark {
   --_light: linear-gradient(var(--area-from), var(--area-to));
   flex: none;
   width: 0.375rem;
   background: var(--border-strong);
 }
 
-.question-mark[data-outcome="right"] {
+.mark[data-outcome="right"] {
   background: var(--_light);
 }
 
-.question-mark[data-outcome="wrong"] {
+.mark[data-outcome="wrong"] {
   background:
     var(--_light) top / 100% 50% no-repeat,
     var(--border-strong);
 }
 
-.question-text {
+.text {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
-.question-title {
+.title {
   font-size: var(--text-lg);
   font-weight: var(--weight-medium);
 }
 
-.question-topics {
+.row:hover .title {
+  text-decoration: underline;
+}
+
+.topics {
   color: var(--fg-muted);
 }
 
-.question-paperless {
+.paperless {
   white-space: nowrap;
 }

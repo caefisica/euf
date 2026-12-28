@@ -11,9 +11,14 @@ const OTHER_LANGUAGE: Record<Language, { value: Language; label: string }> = {
 const other = () => OTHER_LANGUAGE[language()];
 
 /** The other language to read a question in. */
-export function LanguageToggle() {
+export function LanguageToggle(props: { class?: string }) {
   return (
-    <Button type="button" variant="ghost" onClick={() => setLanguage(other().value)}>
+    <Button
+      type="button"
+      variant="ghost"
+      class={props.class}
+      onClick={() => setLanguage(other().value)}
+    >
       {other().label}
     </Button>
   );

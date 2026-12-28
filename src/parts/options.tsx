@@ -1,7 +1,7 @@
-import "./options.css";
 import { For, Show } from "solid-js";
 
 import { Content } from "./content.tsx";
+import styles from "./options.module.css";
 
 type OptionsProps = {
   options: string[];
@@ -22,27 +22,28 @@ export function Options(props: OptionsProps) {
     return option === props.chosen ? "wrong" : undefined;
   };
   return (
-    <fieldset class="options" disabled={props.checked}>
+    <fieldset class={styles.options} disabled={props.checked}>
       <legend class="visually-hidden">Opciones</legend>
       <For each={props.order}>
         {(option, place) => (
           <label
-            class="option"
+            class={styles.option}
             data-checked={props.checked ? "" : undefined}
             data-mark={mark(option)}
           >
             <input
+              class={styles.input}
               type="radio"
               name="option"
               value={option}
               checked={props.chosen === option}
               onChange={() => props.onChoose(option)}
             />
-            <span class="option-letter">{"ABCDE"[place()]}</span>
+            <span class={styles.letter}>{"ABCDE"[place()]}</span>
             <Content html={props.options[option]!} />
             <Show when={mark(option)}>
               {(shown) => (
-                <span class="option-verdict">
+                <span class={styles.verdict}>
                   {shown() === "right" ? "Correcta" : "Tu respuesta"}
                 </span>
               )}

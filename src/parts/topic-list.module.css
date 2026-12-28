@@ -18,21 +18,21 @@
   text-decoration: none;
 }
 
-.topic:hover .topic-name {
-  text-decoration: underline;
-}
-
-.topic-name {
+.name {
   font-size: var(--text-xl);
   font-weight: var(--weight-medium);
 }
 
-.topic .spectrum {
+.topic:hover .name {
+  text-decoration: underline;
+}
+
+.light {
   grid-row: 2;
   grid-column: 1 / -1;
 }
 
-.topic-count {
+.count {
   grid-column: -2 / -1;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
@@ -43,12 +43,12 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 4.5rem;
   }
 
-  .topic .spectrum {
+  .light {
     grid-row: 1;
     grid-column: 2;
   }
 
-  .topic-count {
+  .count {
     text-align: end;
   }
 }

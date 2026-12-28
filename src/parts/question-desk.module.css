@@ -1,0 +1,133 @@
+/* The page ends with the answer, not with a footer to scroll to. */
+:root:has(.desk) {
+  --footer-display: none;
+}
+
+/* The light stays in view, so a line is seen to go out. */
+.light {
+  --spectrum-height: 0.75rem;
+  position: sticky;
+  top: var(--header-height);
+  z-index: var(--z-sticky);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-4) var(--page-margin) 0;
+}
+
+/* The answer stays under the thumb however long the question is. */
+.bar {
+  --label-size: var(--text-base);
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: auto;
+  margin-inline: calc(-1 * var(--page-margin));
+  padding: var(--space-3) var(--page-margin) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+
+/* The soft colours are see-through, and the solution scrolls underneath. */
+.bar[data-outcome] {
+  background: linear-gradient(var(--_verdict), var(--_verdict)) var(--surface);
+}
+
+.bar[data-outcome="right"] {
+  --_verdict: var(--success-soft);
+  color: var(--success);
+}
+
+.bar[data-outcome="wrong"] {
+  --_verdict: var(--danger-soft);
+  color: var(--danger);
+}
+
+.verdict {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+}
+
+.main {
+  display: grid;
+  min-width: 9rem;
+  margin-inline-start: auto;
+}
+
+.sheet {
+  --ink-height: 70dvh;
+}
+
+.ink {
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+/* A phone docks the sheet at its foot. The question scrolls above it, with the
+   answer still in reach. */
+@media (max-width: 39.99rem) {
+  .sheet {
+    --ink-height: 50dvh;
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-sticky);
+  }
+
+  .desk:not([data-sheet-open]) .sheet {
+    display: none;
+  }
+
+  .desk[data-sheet-open] .bar {
+    bottom: 50dvh;
+    padding-block-end: var(--space-3);
+  }
+}
+
+/* A tablet held upright shows the sheet under the question. */
+@media (min-width: 40rem) {
+  .toggle {
+    display: none;
+  }
+}
+
+/* A desk: the question on the left, and paper to the edge of the screen. The
+   page stays still, and each side scrolls by itself. */
+@media (min-width: 60rem) {
+  :root:has(.desk) {
+    --page-width: 100vw;
+  }
+
+  .desk {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(24rem, 5fr) 6fr;
+    height: calc(100dvh - var(--header-height));
+  }
+
+  .light {
+    grid-column: 1 / -1;
+  }
+
+  .form {
+    overflow-y: auto;
+    padding-block-start: var(--space-6);
+  }
+
+  .form > * {
+    flex-shrink: 0;
+  }
+
+  .sheet {
+    --ink-height: 100%;
+    min-height: 0;
+  }
+
+  .ink {
+    border-width: 0 0 0 1px;
+  }
+}
