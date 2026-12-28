@@ -1,0 +1,8 @@
+<svg viewBox="0 0 250 280" fill="none" stroke="currentColor" stroke-width="1.5">
+  <rect x="10" y="8" width="230" height="14"/><path d="M10 22L24 8M19 22L33 8M28 22L42 8M37 22L51 8M46 22L60 8M55 22L69 8M64 22L78 8M73 22L87 8M82 22L96 8M91 22L105 8M100 22L114 8M109 22L123 8M118 22L132 8M127 22L141 8M136 22L150 8M145 22L159 8M154 22L168 8M163 22L177 8M172 22L186 8M181 22L195 8M190 22L204 8M199 22L213 8M208 22L222 8M217 22L231 8M226 22L240 8" stroke-width="1"/>
+  <path d="M85 22V100M165 22V100" stroke-width="4"/>
+  <circle cx="85" cy="100" r="25"/><circle cx="165" cy="100" r="25"/><circle cx="85" cy="100" r="4" fill="currentColor"/><circle cx="165" cy="100" r="4" fill="currentColor"/>
+  <path d="M60 100V216M110 100V158M140 100V158M190 100V216"/>
+  <rect x="93" y="158" width="64" height="36" fill="currentColor" fill-opacity=".25"/><rect x="43" y="216" width="34" height="42" fill="currentColor" fill-opacity=".12"/><rect x="173" y="216" width="34" height="42" fill="currentColor" fill-opacity=".12"/>
+  <text x="125" y="181" text-anchor="middle">*M*_3</text><text x="60" y="242" text-anchor="middle">*M*_1</text><text x="190" y="242" text-anchor="middle">*M*_2</text>
+</svg>

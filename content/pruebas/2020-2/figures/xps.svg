@@ -1,0 +1,14 @@
+<svg viewBox="0 0 330 270" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M24 62V16" marker-end="url(#flecha)"/><path d="M31 69H78" marker-end="url(#flecha)"/><circle cx="24" cy="69" r="7"/><circle cx="24" cy="69" r="2" fill="currentColor"/>
+  <path d="M96 124A92 92 0 0 1 280 124M120 124A68 68 0 0 1 256 124"/>
+  <path d="M108 236V128A80 80 0 0 1 268 128" stroke-width="4" opacity=".45"/>
+  <path d="M108 200V170" marker-end="url(#flecha)" stroke-width="2"/>
+  <path d="M188 128L222 56" marker-end="url(#flecha)" stroke-width="1"/>
+  <rect x="254" y="129" width="28" height="13" fill="currentColor" fill-opacity=".3"/>
+  <rect x="46" y="237" width="124" height="13" fill="currentColor" fill-opacity=".15"/>
+  <path d="M30 150L52 170L34 190L12 170z" fill="currentColor" fill-opacity=".25"/>
+  <path d="M42.0 184.0L44.4 182.5L46.0 182.0L46.1 183.1L45.2 185.4L43.9 188.1L43.2 190.2L43.7 190.8L45.6 189.9L48.1 188.3L50.4 187.0L51.6 187.0L51.4 188.4L50.2 190.9L49.0 193.6L48.6 195.3L49.5 195.5L51.7 194.3L54.2 192.7L56.2 191.7L57.1 192.0L56.5 193.8L55.3 196.5L54.2 199.0L54.1 200.3L55.4 200.1L57.8 198.7L60.3 197.1L62.0 196.4L62.4 197.2L61.6 199.3L60.3 202.1L59.5 204.3L59.8 205.2L61.4 204.6L63.9 203.0L66.3 201.6L67.7 201.3L67.7 202.4L66.7 204.9L65.4 207.6L64.8 209.5L65.5 210.0L67.4 209.0L70.0 207.4L72.2 206.2L73.2 206.2L72.9 207.8L71.8 210.4L70.6 213.0L70.3 214.6L71.3 214.6L73.5 213.4L76.1 211.8L78.0 210.8L78.7 211.3"/><path d="M75 213L96 233" marker-end="url(#flecha)"/>
+  <text x="16" y="24" text-anchor="end">*y*</text><text x="74" y="88" text-anchor="middle">*x*</text><text x="24" y="94" text-anchor="middle">*z*</text>
+  <text x="192" y="96" text-anchor="end">*R*</text><text x="122" y="190">*e*^−</text><text x="72" y="198">*hf*</text>
+</svg>
