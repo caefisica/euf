@@ -29,11 +29,17 @@ $$\mathbf B(z,t)=B_0\cos(\omega t-\beta z)\,\hat x.$$
 3. El módulo de $\mathbf S$ queda proporcional a $\cos^2(\omega t-\beta z)$. ¿Cuál es el promedio de un coseno al cuadrado en un periodo?
 
 # solución
-El vector de Poynting es $\mathbf S=\dfrac1{\mu_0}\mathbf E\times\mathbf B$. En una onda plana en el vacío, $\mathbf E$ y $\mathbf B$ son perpendiculares, están en fase y cumplen $E=cB$. Entonces
+El vector de Poynting, $\mathbf S=\dfrac1{\mu_0}\mathbf E\times\mathbf B$, da la energía que la onda transporta por unidad de área y de tiempo. Falta el campo eléctrico.
+
+**El campo eléctrico.** En una onda plana en el vacío, $\mathbf E$ y $\mathbf B$ son perpendiculares entre sí, están en fase y cumplen $E=cB$. La onda viaja hacia $+z$, así que $\mathbf E$ apunta en $-\hat y$, porque $-\hat y\times\hat x=\hat z$:
+
+$$\mathbf E=-cB_0\cos(\omega t-\beta z)\,\hat y$$
+
+**El módulo de $\mathbf S$.** Los campos son perpendiculares y el producto vectorial es el producto de los módulos:
 
 $$S=\frac{EB}{\mu_0}=\frac{cB_0^2}{\mu_0}\cos^2(\omega t-\beta z)$$
 
-El promedio de $\cos^2$ en un periodo es $\dfrac12$:
+**El promedio.** Escribimos $\cos^2u=\frac12(1+\cos2u)$. El término $\cos2u$ toma por igual valores positivos y negativos, y su promedio en un periodo es cero. El de $\cos^2$ es entonces $\dfrac12$:
 
 $$\langle S\rangle=\frac12\,\frac{cB_0^2}{\mu_0}$$
 

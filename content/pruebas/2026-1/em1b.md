@@ -21,7 +21,17 @@ Considera un anillo delgado de radio $R$, cargado uniformemente con carga total 
 3. Esa distancia es $\sqrt{z^2+R^2}$ y la componente a lo largo de $z$ se obtiene con el factor $\dfrac z{\sqrt{z^2+R^2}}$.
 
 # solución
-**Campo del anillo.** Cada trozo de carga $\dd q$ está a la distancia $\sqrt{z^2+R^2}$ de la partícula. Las componentes horizontales se cancelan por simetría y queda la vertical:
+La partícula queda en equilibrio si la fuerza eléctrica hacia arriba iguala al peso. Hallamos primero el campo del anillo sobre el eje.
+
+**Campo del anillo.** Cada trozo de carga $\dd q$ está a la distancia $s=\sqrt{z^2+R^2}$ de la partícula y produce un campo de módulo
+
+$$\dd E=\frac{\dd q}{4\pi\varepsilon_0s^2}$$
+
+Las componentes horizontales de dos trozos opuestos se cancelan. La vertical es $\dd E\cos\alpha$, donde $\alpha$ es el ángulo con el eje y $\cos\alpha=z/s$:
+
+$$\dd E_z=\frac{\dd q}{4\pi\varepsilon_0}\,\frac z{s^3}$$
+
+$z$ y $s$ son iguales para todos los trozos, así que la suma solo junta la carga $Q$:
 
 $$E_z=\frac Q{4\pi\varepsilon_0}\,\frac z{(z^2+R^2)^{3/2}}$$
 
@@ -29,9 +39,13 @@ $$E_z=\frac Q{4\pi\varepsilon_0}\,\frac z{(z^2+R^2)^{3/2}}$$
 
 $$mg=q_0E_z$$
 
-Con $z=R/2$ se tiene $z^2+R^2=\dfrac54R^2$, y entonces
+Con $z=R/2$ se tiene $z^2+R^2=\dfrac54R^2$. Su potencia $3/2$ es $\dfrac{5\sqrt5}8R^3$, y entonces
 
 $$\frac z{(z^2+R^2)^{3/2}}=\frac{R/2}{\dfrac{5\sqrt5}8R^3}=\frac4{5\sqrt5R^2}$$
+
+Despejamos la masa. El $4$ se cancela con el de $4\pi\varepsilon_0$:
+
+$$m=\frac{q_0}{g}\,\frac{Q}{4\pi\varepsilon_0}\,\frac4{5\sqrt5R^2}$$
 
 $$m=\frac{q_0Q}{5\sqrt5\pi\varepsilon_0gR^2}$$
 

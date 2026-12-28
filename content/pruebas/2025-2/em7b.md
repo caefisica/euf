@@ -39,9 +39,13 @@ Entre las placas no hay cargas en movimiento, pero $\mathbf E$ cambia con el tie
 
 $$\mathbf J_d=\epsilon_0\frac{\partial\mathbf E}{\partial t}=-\frac1A\frac{\dd Q}{\dd t}\,\hat z$$
 
-Va a lo largo de $\hat z$, como la corriente de un cable grueso. Con simetría alrededor del eje, $\mathbf B$ forma círculos. En un círculo de radio $\rho$, la ley de Ampère da
+**La dirección.** $\mathbf J_d$ va a lo largo de $\hat z$, como la corriente de un cable grueso. Con simetría alrededor del eje, $\mathbf B$ forma círculos, en la dirección $\hat\varphi$.
 
-$$B\cdot2\pi\rho=\mu_0J_d\,\pi\rho^2$$
+**El módulo.** Tomamos un círculo de radio $\rho$ centrado en el eje. $B$ es constante sobre él, y la corriente de desplazamiento que lo atraviesa es $J_d$ por el área $\pi\rho^2$. La ley de Ampère-Maxwell da
+
+$$B\cdot2\pi\rho=\mu_0J_d\,\pi\rho^2\quad\Rightarrow\quad B=\frac{\mu_0\rho}{2}\,J_d$$
+
+Reemplazamos $J_d=-\frac1A\frac{\dd Q}{\dd t}$:
 
 $$\mathbf B=-\frac{\mu_0\rho}{2A}\,\frac{\dd Q}{\dd t}\,\hat\varphi$$
 

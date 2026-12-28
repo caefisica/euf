@@ -20,13 +20,21 @@ En cierta región del espacio el campo eléctrico está dado, en coordenadas esf
 2. Para un campo radial, $\nabla\cdot\mathbf E=\dfrac{1}{r^2}\,\dfrac{\dd}{\dd r}\left(r^2E_r\right)$.
 
 # solución
-La ley de Gauss en forma diferencial es $\nabla\cdot\mathbf E=\rho/\epsilon_0$. Para un campo radial,
+Conocemos el campo en todo punto y queremos la carga que lo produce. Eso lo da la ley de Gauss en forma diferencial:
 
-$$\nabla\cdot\mathbf E=\frac1{r^2}\,\frac{\dd}{\dd r}\left(r^2\cdot\kappa r^2\right)=\frac{4\kappa r^3}{r^2}=4\kappa r$$
+$$\nabla\cdot\mathbf E=\frac{\rho}{\epsilon_0}$$
 
-Entonces
+**La divergencia.** El campo solo tiene componente radial, $E_r=\kappa r^2$. En coordenadas esféricas su divergencia es
 
-$$\rho=4\kappa\epsilon_0r$$
+$$\nabla\cdot\mathbf E=\frac1{r^2}\,\frac{\dd}{\dd r}\left(r^2E_r\right)$$
+
+Dentro de la derivada queda $r^2\cdot\kappa r^2=\kappa r^4$, y su derivada es $4\kappa r^3$:
+
+$$\nabla\cdot\mathbf E=\frac{4\kappa r^3}{r^2}=4\kappa r$$
+
+**La densidad.** Multiplicamos por $\epsilon_0$:
+
+$$\rho=\epsilon_0\,\nabla\cdot\mathbf E=4\kappa\epsilon_0r$$
 
 **Comprobación.** La carga dentro de una esfera de radio $r$ es
 

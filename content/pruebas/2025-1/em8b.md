@@ -21,15 +21,19 @@ Una radiación electromagnética monocromática, de intensidad uniforme, incide 
 3. La parte absorbida entrega su momento una vez. La parte reflejada lo entrega dos veces, porque la luz invierte su dirección.
 
 # solución
-La intensidad de la onda incidente es el promedio del vector de Poynting:
+La luz lleva momento, y la placa recibe el que la luz pierde al llegar. Hallamos la intensidad, después la presión y al final la fuerza.
+
+**La intensidad.** Es el promedio en el tiempo del vector de Poynting. Las partes reales de los campos son $E_0\cos(\omega t-kz)$ y $\frac{E_0}c\cos(\omega t-kz)$, y el promedio de $\cos^2$ es $\frac12$:
 
 $$I=\frac{1}{\mu_0}\mean{EB}=\frac{E_0^2}{\mu_0c}\,\mean{\cos^2(\omega t-kz)}=\frac{E_0^2}{2\mu_0c}$$
 
-La luz que llega aporta una presión $I/c$. La que se refleja sale en sentido contrario y suma otra fracción $0{,}6$ de lo mismo:
+**La presión.** Una onda con energía $U$ lleva momento $U/c$. Por unidad de área y de tiempo llega entonces un momento $I/c$, que es la presión de la luz incidente. La parte reflejada, $0{,}6\,I$, sale en sentido contrario, y la placa recibe además ese retroceso:
 
-$$P=(1+0{,}6)\frac Ic=1{,}6\cdot\frac{E_0^2}{2\mu_0c^2}=0{,}8\,\frac{E_0^2}{\mu_0c^2}$$
+$$P=\frac Ic+0{,}6\,\frac Ic=1{,}6\,\frac Ic$$
 
-La fuerza empuja en el sentido en que viaja la onda, $+\hat z$:
+$$P=1{,}6\cdot\frac{E_0^2}{2\mu_0c^2}=0{,}8\,\frac{E_0^2}{\mu_0c^2}$$
+
+**La fuerza.** Es la presión por el área $\pi R^2$. Empuja en el sentido en que viaja la onda, $+\hat z$, porque la fase es $\omega t-kz$:
 
 $$\mathbf F_{\mathrm{rad}}=0{,}8\,\frac{E_0^2}{\mu_0c^2}(\pi R^2)\,\hat z$$
 

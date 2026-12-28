@@ -21,15 +21,27 @@ Considera un capacitor esférico con dos cáscaras esféricas concéntricas de r
 3. Halla $\alpha$ y $\beta$ con los dos valores que da el enunciado.
 
 # solución
-Entre las cáscaras no hay carga. Con simetría esférica, la ecuación de Laplace da
+Entre las cáscaras no hay carga, así que el potencial cumple la ecuación de Laplace, $\nabla^2V=0$. Los dos valores en los bordes fijan las constantes.
 
-$$V(r)=\frac{\alpha}{r}+\beta$$
+**La forma del potencial.** Por la simetría esférica, $V$ depende solo de $r$:
 
-La condición $V(3a)=0$ da $\beta=-\dfrac{\alpha}{3a}$. Con $V(a)=V_0$:
+$$\frac1{r^2}\,\frac{\dd}{\dd r}\left(r^2\frac{\dd V}{\dd r}\right)=0$$
 
-$$\frac{\alpha}{a}-\frac{\alpha}{3a}=\frac{2\alpha}{3a}=V_0\quad\Rightarrow\quad\alpha=\frac{3aV_0}{2},\quad\beta=-\frac{V_0}{2}$$
+Lo que está dentro de la derivada es entonces una constante, que llamamos $-\alpha$:
 
-$$V(r)=\left(\frac{3a}{r}-1\right)\frac{V_0}{2}$$
+$$\frac{\dd V}{\dd r}=-\frac{\alpha}{r^2}\quad\Rightarrow\quad V(r)=\frac{\alpha}{r}+\beta$$
+
+**La cáscara externa.** La condición $V(3a)=0$ da
+
+$$\frac{\alpha}{3a}+\beta=0\quad\Rightarrow\quad\beta=-\frac{\alpha}{3a}$$
+
+**La cáscara interna.** Con $V(a)=V_0$:
+
+$$\frac{\alpha}{a}-\frac{\alpha}{3a}=\frac{2\alpha}{3a}=V_0\quad\Rightarrow\quad\alpha=\frac{3aV_0}{2}$$
+
+Entonces $\beta=-\dfrac{V_0}{2}$. Sacamos $V_0/2$ como factor común:
+
+$$V(r)=\frac{3aV_0}{2r}-\frac{V_0}{2}=\left(\frac{3a}{r}-1\right)\frac{V_0}{2}$$
 
 **Comprobación.** En $r=a$ da $(3-1)\frac{V_0}2=V_0$. En $r=3a$ da $(1-1)\frac{V_0}2=0$.
 

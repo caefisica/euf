@@ -21,13 +21,23 @@ En un circuito RC hay una fuente con fuerza electromotriz $\mathcal E$, un resis
 3. Si $V_C=V_R/2$ y las dos suman $\mathcal E$, ¿qué fracción de $\mathcal E$ tiene el capacitor?
 
 # solución
-Las dos tensiones suman $\mathcal E$. Con $V_C=\frac12V_R$:
+Primero hallamos cuánto vale la tensión del capacitor en ese instante, y después el tiempo que tarda en llegar a ese valor.
+
+**Las tensiones.** El capacitor y el resistor están en serie con la fuente, así que por la ley de mallas $V_C+V_R=\mathcal E$. La condición $V_C=\frac12V_R$ equivale a $V_R=2V_C$:
 
 $$V_C+2V_C=\mathcal E\quad\Rightarrow\quad V_C=\frac{\mathcal E}{3}$$
 
-Con $V_C=q/C$:
+**La tensión en función del tiempo.** Con la carga del enunciado,
+
+$$V_C(t)=\frac{q(t)}{C}=\mathcal E\left(1-e^{-t/RC}\right)$$
+
+**El instante.** Igualamos a $\mathcal E/3$, y $\mathcal E$ se cancela:
 
 $$1-e^{-t/RC}=\frac13\quad\Rightarrow\quad e^{-t/RC}=\frac23$$
+
+Tomamos el logaritmo de los dos lados, con $\ln\frac23=-\ln\frac32$:
+
+$$-\frac{t}{RC}=-\ln\left(\frac32\right)$$
 
 $$t=\ln\left(\frac32\right)RC$$
 

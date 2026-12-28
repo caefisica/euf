@@ -21,15 +21,17 @@ Un material óhmico de conductividad $\sigma$ llena el espacio entre dos cáscar
 3. Esa superficie es un cilindro de radio $\rho$ y altura $H$. Al final reemplaza $\rho=(a+b)/2$.
 
 # solución
-La corriente sale de la cáscara interna en dirección radial. A una distancia $\rho$ atraviesa un cilindro de área $2\pi\rho H$. Como la corriente es estacionaria, $I_0$ es la misma en todos esos cilindros:
+Conocemos la corriente, así que hallamos primero la densidad de corriente $\mathbf J$ y después el campo con la ley de Ohm.
+
+**La densidad de corriente.** La corriente sale de la cáscara interna en dirección radial. A una distancia $\rho$ atraviesa un cilindro de área $2\pi\rho H$. La corriente es estacionaria y la carga no se acumula, así que $I_0$ es la misma en todos esos cilindros. $\mathbf J$ es la corriente por unidad de área:
 
 $$\mathbf J=\frac{I_0}{2\pi\rho H}\,\hat\rho$$
 
-Con la ley de Ohm, $\mathbf J=\sigma\mathbf E$:
+**El campo.** En un material óhmico, $\mathbf J=\sigma\mathbf E$. Dividimos entre $\sigma$:
 
 $$\mathbf E=\frac{I_0}{2\pi\rho H\sigma}\,\hat\rho$$
 
-En $\rho=(a+b)/2$ se tiene $2\pi\rho H=\pi(a+b)H$:
+**El punto pedido.** En $\rho=(a+b)/2$ se tiene $2\pi\rho H=\pi(a+b)H$:
 
 $$\mathbf E=\frac{I_0}{\pi(a+b)H\sigma}\,\hat\rho$$
 

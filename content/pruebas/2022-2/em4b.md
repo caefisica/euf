@@ -21,21 +21,31 @@ Un conductor cilíndrico largo, de radio interno $a$, radio externo $b$ y permea
 3. Reemplaza $r=(a+b)/2$ al final, y factoriza $b^2-a^2=(b-a)(b+a)$.
 
 # solución
-El punto $r=(a+b)/2$ está dentro del material. Con densidad de corriente uniforme, la corriente encerrada es proporcional al área:
+La corriente tiene simetría cilíndrica, así que $\mathbf B$ da vueltas alrededor del eje y su módulo depende solo de $r$. La ley de Ampère en una circunferencia de radio $r$ lo relaciona con la corriente encerrada. El punto $r=(a+b)/2$ está dentro del material, entre $a$ y $b$.
 
-$$I_{\mathrm{enc}}=I\,\frac{r^2-a^2}{b^2-a^2}$$
+**La corriente encerrada.** La densidad es la corriente total entre el área de la sección:
 
-Por la ley de Ampère, $B\,(2\pi r)=\mu I_{\mathrm{enc}}$:
+$$J=\frac{I}{\pi(b^2-a^2)}$$
+
+La circunferencia encierra solo el anillo entre $a$ y $r$, de área $\pi(r^2-a^2)$:
+
+$$I_{\mathrm{enc}}=J\,\pi(r^2-a^2)=I\,\frac{r^2-a^2}{b^2-a^2}$$
+
+**La ley de Ampère.** La circulación de $\mathbf B$ es $B\,(2\pi r)$, y vale $\mu I_{\mathrm{enc}}$. Al dividir entre $2\pi r$,
 
 $$B(r)=\frac{\mu I}{2\pi r}\,\frac{r^2-a^2}{b^2-a^2}$$
 
-Ahora reemplazamos $r=(a+b)/2$ en cada parte:
+**El punto medio.** Reemplazamos $r=(a+b)/2$ en cada parte:
 
 $$\frac{\mu I}{2\pi r}=\frac{\mu I}{\pi(a+b)}$$
 
-$$r^2-a^2=\frac{(a+b)^2-4a^2}{4}$$
+$$r^2-a^2=\frac{(a+b)^2}{4}-a^2=\frac{(a+b)^2-4a^2}{4}$$
 
-Con $b^2-a^2=(b-a)(a+b)$ queda
+El denominador es una diferencia de cuadrados, $b^2-a^2=(b-a)(a+b)$. Juntamos todo:
+
+$$B=\frac{\mu I}{\pi(a+b)}\cdot\frac{(a+b)^2-4a^2}{4\,(b-a)(a+b)}$$
+
+El factor $(a+b)$ aparece dos veces en el denominador:
 
 $$B=\frac{\mu I}{4\pi}\,\frac{[(a+b)^2-4a^2]}{(a+b)^2(b-a)}$$
 

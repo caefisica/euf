@@ -25,11 +25,21 @@ El capacitor $C$ de la figura se carga con el interruptor en el punto 1. En el i
 3. Compara $L\ddot Q+Q/C=0$ con la ecuación de una masa y un resorte que se suelta desde el reposo.
 
 # solución
-En la posición 1 el capacitor se carga hasta $Q_0=CV$. En la posición 2 forma un circuito LC, donde la suma de voltajes es cero:
+En la posición 1 el capacitor se carga hasta $Q_0=CV$. En la posición 2 queda conectado solo con el inductor, y la fuente y la resistencia quedan afuera.
+
+**La ecuación.** La corriente es $I=\dot Q$. El voltaje del inductor es $L\dot I=L\ddot Q$ y el del capacitor, $Q/C$. Por la ley de Kirchhoff suman cero:
 
 $$L\,\ddot Q+\frac QC=0$$
 
-Es la ecuación del oscilador armónico, con $\omega=1/\sqrt{LC}$. Al inicio $Q=Q_0$ y la corriente $\dot Q$ es cero, como una masa que se suelta desde el reposo. La solución es
+Al dividir entre $L$ aparece la ecuación del oscilador armónico:
+
+$$\ddot Q=-\omega^2Q,\qquad \omega=\frac{1}{\sqrt{LC}}$$
+
+**Las condiciones iniciales.** La solución general es $Q=A\cos(\omega t)+D\sen(\omega t)$. En $t=0$ la carga es $Q_0$, así que $A=Q_0$. La corriente en un inductor no salta y antes de $t=0$ era cero:
+
+$$\dot Q(0)=\omega D=0\quad\Rightarrow\quad D=0$$
+
+Es como una masa en un resorte que se suelta desde el reposo:
 
 $$Q(t)=Q_0\cos(\omega t)$$
 

@@ -21,11 +21,15 @@ Un cable coaxial está formado por un cilindro conductor interno de radio $a$, r
 3. ¿Cuál de las dos corrientes atraviesa esa circunferencia?
 
 # solución
-Usamos la ley de Ampère con una circunferencia de radio $\rho$ centrada en el eje, con $a<\rho< b$. Encierra toda la corriente del cilindro interno y nada de la cáscara externa:
+La corriente va a lo largo del eje y tiene simetría cilíndrica. El campo da vueltas alrededor del eje, en la dirección $\hat\varphi$, y su módulo depende solo de $\rho$. Eso permite usar la ley de Ampère.
 
-$$B\,(2\pi\rho)=\mu_0I$$
+**La circulación.** Tomamos una circunferencia de radio $\rho$ centrada en el eje, con $a<\rho< b$. El campo es tangente a ella y tiene el mismo módulo en todos sus puntos:
 
-Entonces
+$$B\,(2\pi\rho)=\mu_0I_{\text{enc}}$$
+
+**La corriente encerrada.** El cilindro interno queda completo dentro de la circunferencia, porque $\rho>a$. La cáscara externa queda fuera, porque $\rho< b$, y no aporta. Entonces $I_{\text{enc}}=I$.
+
+**El campo.** Dividimos entre $2\pi\rho$. Con la corriente interna en $+\hat z$, la regla de la mano derecha da el sentido $+\hat\varphi$:
 
 $$\mathbf B=\frac{\mu_0I}{2\pi\rho}\,\hat\varphi$$
 

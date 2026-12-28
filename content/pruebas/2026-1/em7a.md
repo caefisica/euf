@@ -25,11 +25,15 @@ La figura representa un corte transversal, perpendicular al eje común de dos ci
 3. Lo que se compensa son las cargas, no las densidades. En un largo $\ell$, el área de una superficie de radio $\rho$ es $2\pi\rho\ell$.
 
 # solución
-Tomamos una superficie de Gauss cilíndrica, de largo $\ell$ y radio entre $c$ y $d$, dentro del metal del cilindro externo. Allí el campo es cero, así que el flujo es cero y la carga encerrada también.
+En un conductor en equilibrio el campo es cero dentro del metal, y la carga está solo en sus superficies. Con la ley de Gauss, eso relaciona las cargas de las caras.
 
-Dentro de esa superficie están las cargas de $\rho=a$, $\rho=b$ y $\rho=c$. En $\rho=a$ no hay carga: una superficie de Gauss dentro del metal del cilindro interno muestra que la carga de esa cara es cero, porque el hueco está vacío. Queda
+**La superficie de Gauss.** Tomamos un cilindro de largo $\ell$ y radio entre $c$ y $d$, dentro del metal del cilindro externo. Allí el campo es cero, así que el flujo es cero y la carga encerrada también.
+
+**La carga encerrada.** Dentro de esa superficie están las cargas de $\rho=a$, $\rho=b$ y $\rho=c$. En $\rho=a$ no hay carga: una superficie de Gauss dentro del metal del cilindro interno muestra que la carga de esa cara es cero, porque el hueco está vacío. Quedan las otras dos. Cada una es su densidad por el área de su cara, $2\pi b\ell$ o $2\pi c\ell$:
 
 $$\sigma_0(2\pi b\ell)+\sigma_c(2\pi c\ell)=0$$
+
+**La densidad.** Se cancela $2\pi\ell$, y despejamos $\sigma_c$:
 
 $$\sigma_c=-\sigma_0\frac bc$$
 

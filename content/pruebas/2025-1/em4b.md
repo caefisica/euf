@@ -20,15 +20,21 @@ Un resistor de resistencia $R$ se conecta en serie a una batería con fem $\math
 2. $P$ se anula si $R=0$ y también si $R\to\infty$, así que tiene un máximo en el medio. Deriva e iguala a cero.
 
 # solución
-La potencia disipada en el resistor es
+Escribimos la potencia en función de $R$, buscamos dónde se anula su derivada y evaluamos la potencia ahí.
+
+**La potencia.** Las dos resistencias están en serie, así que la corriente es $i=\mathcal E/(R+r)$. El resistor disipa
 
 $$P(R)=i^2R=\frac{\mathcal E^2R}{(R+r)^2}$$
 
-Buscamos el máximo:
+**La derivada.** Por la regla del cociente,
 
-$$\frac{\dd P}{\dd R}=\mathcal E^2\,\frac{(R+r)-2R}{(R+r)^3}=\mathcal E^2\,\frac{r-R}{(R+r)^3}=0\quad\Rightarrow\quad R=r$$
+$$\frac{\dd P}{\dd R}=\mathcal E^2\,\frac{(R+r)^2-2R(R+r)}{(R+r)^4}$$
 
-Al reemplazar $R=r$,
+Cancelamos un factor $(R+r)$, y $(R+r)-2R=r-R$:
+
+$$\frac{\dd P}{\dd R}=\mathcal E^2\,\frac{r-R}{(R+r)^3}$$
+
+**El máximo.** Se anula en $R=r$. La derivada es positiva para $R<r$ y negativa para $R>r$, así que es un máximo. Al reemplazar $R=r$,
 
 $$P_{\text{máx}}=\frac{\mathcal E^2r}{(2r)^2}=\frac{\mathcal E^2}{4r}$$
 

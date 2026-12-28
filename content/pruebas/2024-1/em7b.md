@@ -21,17 +21,19 @@ Considera un conjunto de dos capacitores en serie, con capacitancias $C_1=C$ y $
 3. La tensión del conjunto es la suma de las dos tensiones en el caso límite.
 
 # solución
-En serie, los dos capacitores tienen la misma carga $Q$. Sus tensiones son
+Subimos la tensión del conjunto hasta que uno de los dos capacitores llegue a $V_0$. Hace falta saber cómo se reparte la tensión entre ellos.
+
+**El reparto de la tensión.** Entre los dos capacitores hay un tramo de cable aislado, sin carga neta. Por eso, en serie, los dos tienen la misma carga $Q$. Con $V=Q/C$ en cada uno,
 
 $$V_1=\frac{Q}{C},\qquad V_2=\frac{Q}{2C}=\frac{V_1}{2}$$
 
-El de menor capacitancia recibe la mayor tensión y llega primero al límite. En el caso extremo:
+**El límite.** El de menor capacitancia recibe la mayor tensión y llega primero a $V_0$. En ese momento el otro está a la mitad:
 
 $$V_1=V_0,\qquad V_2=\frac{V_0}{2}$$
 
-La tensión del conjunto es la suma:
+**La tensión total.** En serie las tensiones se suman:
 
-$$V=V_1+V_2=\frac32V_0$$
+$$V=V_1+V_2=V_0+\frac{V_0}{2}=\frac32V_0$$
 
 **Comprobación.** La capacitancia equivalente es $\frac23C$ y la carga límite es $CV_0$. El cociente $V=CV_0/\left(\frac23C\right)=\frac32V_0$ coincide.
 

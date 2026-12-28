@@ -20,11 +20,19 @@ Considera un campo vectorial dado por $\mathbf G(x,y)=a\cos(bx)\,\hat{\mathbf x}
 2. No hay monopolos magnéticos: exige $\nabla\cdot\mathbf G=0$ en todo punto.
 
 # solución
-Todo campo magnético cumple $\nabla\cdot\mathbf B=0$. Calculamos la divergencia de $\mathbf G$:
+Todo campo magnético cumple $\nabla\cdot\mathbf B=0$, porque no existen cargas magnéticas. $\mathbf G$ tiene que cumplir lo mismo en todos los puntos.
 
-$$\nabla\cdot\mathbf G=\frac{\partial}{\partial x}\bigl[a\cos(bx)\bigr]+\frac{\partial}{\partial y}\bigl[cy\sen(bx)\bigr]=(c-ab)\sen(bx)$$
+**La divergencia.** Derivamos cada componente respecto de su propia coordenada:
 
-Para que sea cero en todo $x$, el paréntesis debe anularse:
+$$\frac{\partial G_x}{\partial x}=\frac{\partial}{\partial x}\bigl[a\cos(bx)\bigr]=-ab\sen(bx)$$
+
+$$\frac{\partial G_y}{\partial y}=\frac{\partial}{\partial y}\bigl[cy\sen(bx)\bigr]=c\sen(bx)$$
+
+La suma es
+
+$$\nabla\cdot\mathbf G=(c-ab)\sen(bx)$$
+
+**La condición.** $\sen(bx)$ no es cero en todos los puntos. Para que la divergencia lo sea, el paréntesis debe anularse:
 
 $$c=ab$$
 

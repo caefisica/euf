@@ -77,7 +77,13 @@ curves: [{dashed: true, points: [[0, 0], [500, 6]]}, {smooth: true, points: [[0,
 # solución
 Los dos componentes están en serie: por ambos pasan $3{,}0\ \mathrm{mA}$ y sus voltajes se suman, $V=V_1+V_2$. Leemos cada voltaje donde la curva cruza la horizontal $I=3{,}0\ \mathrm{mA}$.
 
-**Resistor.** La recta la cruza una sola vez, en $V_1=250\ \mathrm{mV}$.
+**Resistor.** La recta la cruza una sola vez. Pasa por $6\ \mathrm{mA}$ en $500\ \mathrm{mV}$, así que su resistencia es
+
+$$R=\frac{500\ \mathrm{mV}}{6\ \mathrm{mA}}\approx83\ \Omega$$
+
+y con $3{,}0\ \mathrm{mA}$ le corresponde
+
+$$V_1=\frac{3{,}0}{6}\,(500\ \mathrm{mV})=250\ \mathrm{mV}$$
 
 **Componente 2.** Su curva sube, baja y vuelve a subir, así que la cruza tres veces: en $V_2\approx50$, $250$ y $425\ \mathrm{mV}$.
 
@@ -89,6 +95,8 @@ $$V=250+250=500\ \mathrm{mV}$$
 
 $$V=250+425=675\ \mathrm{mV}$$
 
-**Comprobación.** La recta llega a $6\ \mathrm{mA}$ en $500\ \mathrm{mV}$. La mitad de la corriente pide la mitad del voltaje, $250\ \mathrm{mV}$.
+El dato de la corriente no dice en cuál de los tres puntos trabaja el componente, así que los tres valores son posibles.
+
+**Comprobación.** El máximo de la curva 2 es $5\ \mathrm{mA}$ y el mínimo posterior, unos $1{,}8\ \mathrm{mA}$. Como $3{,}0\ \mathrm{mA}$ está entre los dos, tiene que haber tres cruces.
 
 **Error común.** Los valores $50$, $250$ y $425\ \mathrm{mV}$ son solo el voltaje del componente 2. Falta sumar el del resistor.

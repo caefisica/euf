@@ -21,13 +21,21 @@ Dos esferas conductoras de radios $R_A$ y $R_B$, con $R_A>R_B$, están unidas po
 3. Despeja la carga de cada esfera en función de $V$ y suma.
 
 # solución
-El cable iguala los potenciales. Las esferas están muy lejos una de la otra, así que el potencial de cada una se debe solo a su propia carga:
+Las esferas y el cable son un solo conductor en equilibrio, así que todos sus puntos tienen el mismo potencial $V$. Sean $Q_A$ y $Q_B$ las cargas de las esferas.
+
+**El potencial de cada esfera.** Una esfera conductora con carga $Q_A$ crea afuera el campo de una carga puntual, y en su superficie el potencial es $Q_A/(4\pi\epsilon_0R_A)$. La otra esfera aporta cerca de $Q_B/(4\pi\epsilon_0d)$, que podemos ignorar porque $d\gg R_A$. Entonces
 
 $$V=\frac{1}{4\pi\epsilon_0}\frac{Q_A}{R_A}=\frac{1}{4\pi\epsilon_0}\frac{Q_B}{R_B}$$
 
-Entonces $Q_A=4\pi\epsilon_0R_AV$ y $Q_B=4\pi\epsilon_0R_BV$. La suma es la carga total:
+**Las cargas.** Despejamos cada una:
 
-$$Q=4\pi\epsilon_0\,(R_A+R_B)\,V$$
+$$Q_A=4\pi\epsilon_0R_AV,\qquad Q_B=4\pi\epsilon_0R_BV$$
+
+**La carga total.** El cable no guarda carga, porque su capacitancia es despreciable. La suma de las dos esferas es entonces toda la carga:
+
+$$Q=Q_A+Q_B=4\pi\epsilon_0\,(R_A+R_B)\,V$$
+
+Despejamos el potencial:
 
 $$V=\frac{1}{4\pi\epsilon_0}\frac{Q}{R_A+R_B}$$
 

@@ -25,11 +25,21 @@ El capacitor $C$ de la figura se carga con el interruptor en el punto 1. En el i
 3. Sin resistencia no se pierde energía: pasa del capacitor al inductor y de vuelta.
 
 # solución
-Con el interruptor en 2 queda un circuito LC sin resistencia. La carga cumple
+Con el interruptor en 2, el capacitor y el inductor forman un circuito cerrado, y la fuente y la resistencia quedan afuera.
 
-$$L\,\frac{\dd^2Q}{\dd t^2}+\frac QC=0,\qquad \omega=\frac{1}{\sqrt{LC}}$$
+**La ecuación.** Llamamos $Q$ a la carga del capacitor e $I=\dfrac{\dd Q}{\dd t}$ a la corriente. El voltaje del inductor es $L\,\dfrac{\dd I}{\dd t}$ y el del capacitor, $\dfrac QC$. Por la ley de Kirchhoff suman cero:
 
-Al inicio el capacitor tiene su carga máxima, $Q_0=CV$, y por el inductor no pasa corriente. Entonces $Q=Q_0\cos(\omega t)$ y, con $I=\dfrac{\dd Q}{\dd t}$,
+$$L\,\frac{\dd^2Q}{\dd t^2}+\frac QC=0$$
+
+Al dividir entre $L$ aparece la ecuación del oscilador armónico:
+
+$$\frac{\dd^2Q}{\dd t^2}=-\omega^2Q,\qquad \omega=\frac{1}{\sqrt{LC}}$$
+
+**Las condiciones iniciales.** La solución general es $Q=A\cos(\omega t)+D\sen(\omega t)$. En la posición 1 el capacitor se cargó hasta $Q_0=CV$, así que $A=Q_0$. La corriente en un inductor no salta y antes de $t=0$ era cero:
+
+$$I(0)=\omega D=0\quad\Rightarrow\quad D=0$$
+
+**La corriente.** Queda $Q=Q_0\cos(\omega t)$. Su derivada es
 
 $$I(t)=-\omega Q_0\sen(\omega t)$$
 

@@ -21,11 +21,25 @@ El campo eléctrico en el interior de un cilindro en el que se hizo vacío es $\
 3. Una de las dos funciones se deriva en el tiempo y la otra no.
 
 # solución
-Dentro del cilindro no hay corriente. La ley de Ampère-Maxwell en un círculo de radio $\rho$ alrededor del eje da
+El vector de Poynting es $\vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$. Falta el campo magnético, que nace del campo eléctrico variable según la ley de Ampère-Maxwell.
 
-$$2\pi\rho\,B_\varphi=\mu_0\epsilon_0\,\pi\rho^2\,\frac{\dd E}{\dd t}\quad\Rightarrow\quad B_\varphi=-\frac12\mu_0\epsilon_0\omega\rho\,E_0\sen(\omega t)$$
+**El campo magnético.** Por simetría, $\vec B$ da vueltas alrededor del eje y su módulo depende solo de $\rho$. Tomamos un círculo de radio $\rho$ alrededor del eje. En el vacío no hay corriente, y el flujo eléctrico por el círculo es $\pi\rho^2E$:
 
-El vector de Poynting es $\vec S=\vec E\times\vec B/\mu_0$. Como $\hat e_z\times\hat e_\varphi=-\hat e_\rho$, los dos signos negativos se cancelan:
+$$2\pi\rho\,B_\varphi=\mu_0\epsilon_0\,\pi\rho^2\,\frac{\dd E}{\dd t}$$
+
+Dividimos entre $2\pi\rho$:
+
+$$B_\varphi=\frac12\mu_0\epsilon_0\rho\,\frac{\dd E}{\dd t}$$
+
+La derivada de $E_0\cos(\omega t)$ es $-\omega E_0\sen(\omega t)$:
+
+$$B_\varphi=-\frac12\mu_0\epsilon_0\omega\rho\,E_0\sen(\omega t)$$
+
+**El vector de Poynting.** Los dos campos son perpendiculares:
+
+$$\vec S=\frac{1}{\mu_0}E\,B_\varphi\,(\hat e_z\times\hat e_\varphi)$$
+
+En coordenadas cilíndricas $\hat e_z\times\hat e_\varphi=-\hat e_\rho$. Ese signo se cancela con el de $B_\varphi$, y $\mu_0$ también se cancela:
 
 $$\vec S=\frac12\epsilon_0\omega\rho\,E_0^2\sen(\omega t)\cos(\omega t)\,\hat e_\rho$$
 

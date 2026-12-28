@@ -29,15 +29,23 @@ donde $\mathbf k=k\hat y$ es el vector de onda. Determina el campo magnético $\
 3. Los productos que necesitas son $\hat y\times\hat x$ y $\hat y\times\hat z$. Cuida el signo de cada uno con el ciclo $x\to y\to z\to x$.
 
 # solución
-Para una onda plana, $\nabla\to i\mathbf k$ y $\partial/\partial t\to-i\omega$. La ley de Faraday queda
+La ley de Faraday relaciona los dos campos de la onda:
 
-$$\mathbf k\times\mathbf E=\omega\mathbf B$$
+$$\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}$$
 
-Con $\omega=ck$:
+**Las derivadas.** Los dos campos llevan el mismo factor $e^{i(ky-\omega t)}$, que es la exponencial del enunciado escrita con un solo signo. Derivar respecto de $y$ lo multiplica por $ik$, y derivar respecto de $t$, por $-i\omega$. No depende de $x$ ni de $z$. Entonces $\nabla$ actúa como $i\mathbf k$, con $\mathbf k=k\hat y$:
+
+$$i\mathbf k\times\mathbf E=i\omega\mathbf B\quad\Rightarrow\quad\mathbf B=\frac{1}{\omega}\,\mathbf k\times\mathbf E$$
+
+**El módulo.** En el vacío $\omega=ck$, así que $k/\omega=1/c$:
 
 $$\mathbf B=\frac1c\,\hat y\times\mathbf E$$
 
-Los productos son $\hat y\times\hat x=-\hat z$ y $\hat y\times\hat z=\hat x$, así que
+**La dirección.** Los productos son $\hat y\times\hat x=-\hat z$ y $\hat y\times\hat z=\hat x$, y la suma es
+
+$$\hat y\times(\hat x+\hat z)=\hat x-\hat z$$
+
+Queda
 
 $$\mathbf B=\frac{E_0}{c}\,e^{-i(\omega t-ky)}(\hat x-\hat z)$$
 

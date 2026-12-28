@@ -21,17 +21,23 @@ Un anillo circular de plástico de diámetro $D$ tiene una carga $q$ distribuida
 3. El dato es el diámetro, no el radio.
 
 # solución
-El anillo da una vuelta en un tiempo $2\pi/\omega$, así que equivale a una espira con corriente
+El anillo cargado que gira equivale a una espira con corriente. Hallamos esa corriente y después el campo con la ley de Biot-Savart.
 
-$$I=\frac{q\omega}{2\pi}$$
+**La corriente.** El anillo da una vuelta en un tiempo $T=2\pi/\omega$, y en ese tiempo toda la carga $q$ pasa por un punto fijo:
 
-El campo en el centro de una espira de radio $r=D/2$ es
+$$I=\frac qT=\frac{q\omega}{2\pi}$$
 
-$$B=\frac{\mu_0I}{2r}=\frac{\mu_0I}{D}$$
+**El campo.** Sea $r=D/2$ el radio. Cada tramo $\dd l$ de la espira está a la distancia $r$ del centro y es perpendicular a la línea que lo une con él, así que aporta
 
-Entonces
+$$\dd B=\frac{\mu_0}{4\pi}\,\frac{I\,\dd l}{r^2}$$
 
-$$B=\frac{\mu_0\omega q}{2\pi D}$$
+Todos los aportes apuntan a lo largo del eje, en el mismo sentido. La longitud total es $2\pi r$:
+
+$$B=\frac{\mu_0I}{4\pi r^2}\,(2\pi r)=\frac{\mu_0I}{2r}$$
+
+Como $2r=D$, queda $B=\mu_0I/D$. Reemplazamos la corriente:
+
+$$B=\frac{\mu_0}{D}\,\frac{q\omega}{2\pi}=\frac{\mu_0\omega q}{2\pi D}$$
 
 **Comprobación.** Cada carga se mueve con rapidez $v=\omega D/2$ a una distancia $D/2$ del centro. Por Biot-Savart, $B=\dfrac{\mu_0}{4\pi}\dfrac{qv}{(D/2)^2}=\dfrac{\mu_0\omega q}{2\pi D}$, lo mismo.
 

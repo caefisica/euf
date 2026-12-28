@@ -39,9 +39,13 @@ Entre las placas no hay cargas en movimiento, pero $\mathbf E$ cambia con el tie
 
 $$\oint\mathbf B\cdot\dd\boldsymbol\ell=\mu_0\epsilon_0\frac{\dd}{\dd t}\int\mathbf E\cdot\dd\mathbf A$$
 
-El campo eléctrico va a lo largo de $\hat z$. Con simetría alrededor del eje, $\mathbf B$ forma círculos, en la dirección $\hat\varphi$. En un círculo de radio $\rho$:
+**La dirección.** El campo eléctrico va a lo largo de $\hat z$, y su cambio hace el papel de una corriente en esa dirección. Con simetría alrededor del eje, $\mathbf B$ forma círculos, en la dirección $\hat\varphi$, como alrededor de un cable.
+
+**El módulo.** Tomamos un círculo de radio $\rho$ centrado en el eje. A la izquierda, $B$ es constante sobre el círculo y la circulación es $B\cdot2\pi\rho$. A la derecha, $\mathbf E$ es uniforme y el flujo es $E_z\,\pi\rho^2$, con $E_z=-\sigma/\epsilon_0$:
 
 $$B\cdot2\pi\rho=\mu_0\epsilon_0\cdot\pi\rho^2\left(-\frac{1}{\epsilon_0}\frac{\dd\sigma}{\dd t}\right)$$
+
+Se cancela $\epsilon_0$. Dividimos entre $2\pi\rho$:
 
 $$\mathbf B=-\frac{\mu_0\rho}{2}\,\frac{\dd\sigma}{\dd t}\,\hat\varphi$$
 

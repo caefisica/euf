@@ -27,11 +27,17 @@ Considera un cilindro con una magnetización permanente paralela a su eje de sim
 3. Evalúa $\mathbf M\times\hat n$ por separado: en la superficie lateral $\hat n=\hat\rho$ y en las tapas $\hat n=\pm\hat z$.
 
 # solución
-**Volumen.** La magnetización es uniforme dentro del cilindro, así que
+Un material magnetizado produce el mismo campo que dos corrientes ligadas, una en el volumen y otra en la superficie:
+
+$$\mathbf J_M=\nabla\times\mathbf M,\qquad\mathbf K_M=\mathbf M\times\hat n$$
+
+$\hat n$ es el vector unitario perpendicular a la superficie, hacia afuera.
+
+**Volumen.** El rotacional solo contiene derivadas de $\mathbf M$. La magnetización $M_0\hat z$ es la misma en todos los puntos del cilindro, así que todas esas derivadas son cero:
 
 $$\mathbf J_M=\nabla\times\mathbf M=0$$
 
-**Superficie.** Usamos $\mathbf K_M=\mathbf M\times\hat n$, con $\hat n$ hacia afuera.
+**Superficie.** Hay que mirar por separado las tapas y la pared lateral.
 
 - En las tapas, $\hat n=\pm\hat z$ es paralela a $\mathbf M$ y el producto es cero.
 - En la superficie lateral, $\hat n=\hat\rho$:

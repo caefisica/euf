@@ -25,16 +25,22 @@ Una barra conductora, de longitud $L$, resistencia eléctrica $r$ y masa $M$, pu
 3. Al inicio $v=0$, y eso da $i_0$.
 
 # solución
-La barra que se mueve con velocidad $v$ genera una fem $LBv$. Por la ley de Lenz, se opone a la corriente que la empuja. La corriente es entonces
+La batería empuja una corriente por la barra, y el campo ejerce una fuerza sobre esa corriente. Al moverse, la barra genera una fem que reduce la corriente.
+
+**La fem inducida.** Cuando la barra avanza $v\,\dd t$, el área del circuito cambia en $Lv\,\dd t$ y el flujo en $BLv\,\dd t$. Por la ley de Faraday, la fem tiene módulo $LBv$. Por la ley de Lenz, se opone a la corriente que empuja la barra.
+
+**La corriente.** Por la ley de mallas, $\varphi_0-LBv=ir$:
 
 $$i=\frac{\varphi_0-LBv}{r}$$
 
-y la fuerza magnética sobre la barra vale
+**La fuerza.** La barra, de longitud $L$, es perpendicular a $\mathbf B$, así que la fuerza vale
 
 $$F(v)=iLB=\frac{LB}{r}(\varphi_0-LBv)$$
 
-Al inicio $v=0$ e $i_0=\varphi_0/r$. Cuando $i=i_0/5$,
+**La velocidad pedida.** Al inicio $v=0$ e $i_0=\varphi_0/r$. Cuando $i=i_0/5$,
 
-$$\varphi_0-LBv=\frac{\varphi_0}{5}\quad\Rightarrow\quad v=\frac{4\varphi_0}{5LB}$$
+$$\frac{\varphi_0-LBv}{r}=\frac{\varphi_0}{5r}\quad\Rightarrow\quad LBv=\varphi_0-\frac{\varphi_0}{5}=\frac{4\varphi_0}{5}$$
+
+$$v=\frac{4\varphi_0}{5LB}$$
 
 **Comprobación.** La barra se acelera hasta que su fem iguala a la de la batería, en $v=\varphi_0/(LB)$. Ahí la corriente y la fuerza se anulan. La velocidad hallada es menor que ese límite, como debe ser, y no depende de la masa.

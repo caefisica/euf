@@ -63,15 +63,25 @@ curves:
 3. Halla primero $Q(t)$ con la ley de Kirchhoff. Después usa $I=\dfrac{\dd Q}{\dd t}$.
 
 # solución
-Tomamos $t=0$ como el instante en que se cierra el circuito. La ley de Kirchhoff da
+Tomamos $t=0$ como el instante en que se cierra el circuito. Hallamos la carga $Q(t)$ y la derivamos para obtener la corriente.
 
-$$L\ddot Q+\frac QC=0$$
+**La ecuación.** La tensión del capacitor es $Q/C$ y la del inductor es $L\,\dd I/\dd t$. Con $I=\dot Q$, esta última es $L\ddot Q$. La ley de mallas dice que la suma en el circuito cerrado es cero:
 
-Es un oscilador armónico con $\omega=\dfrac1{\sqrt{LC}}$. Con $Q(0)=Q_0$ e $I(0)=0$, la carga es $Q=Q_0\cos\omega t$. La corriente es su derivada:
+$$L\ddot Q+\frac QC=0\quad\Rightarrow\quad\ddot Q=-\frac1{LC}\,Q$$
+
+Es la ecuación de un oscilador armónico, $\ddot Q=-\omega^2Q$, con $\omega=\dfrac1{\sqrt{LC}}$.
+
+**La carga.** La solución general es
+
+$$Q(t)=A\cos\omega t+B\sen\omega t$$
+
+La carga inicial es $Q(0)=Q_0$, y da $A=Q_0$. El inductor no permite un salto de la corriente, así que $I(0)=\omega B=0$, y $B=0$. Queda $Q=Q_0\cos\omega t$.
+
+**La corriente.** Es la derivada de la carga. Al derivar sale un factor $-\omega$:
 
 $$I(t)=\frac{\dd Q}{\dd t}=-\frac{Q_0}{\sqrt{LC}}\sen\left(\frac t{\sqrt{LC}}\right)$$
 
-La curva parte de cero, baja hasta $-1$ en un cuarto de periodo y sube hasta $1$ en tres cuartos. Es la curva II.
+**La curva.** En las unidades del gráfico el periodo vale $1$ y la amplitud también. La curva parte de cero, baja hasta $-1$ en un cuarto de periodo y sube hasta $1$ en tres cuartos. Es la curva II.
 
 **Comprobación.** Solo las curvas II y III parten de cero. La III se queda en un valor constante, y una corriente constante descargaría el capacitor sin fin. Queda la II.
 

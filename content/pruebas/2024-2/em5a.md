@@ -25,9 +25,19 @@ Una espira está en el plano $xy$ y está formada por dos arcos de circunferenci
 3. Una espira circular completa da $\mu_0I/2R$ en su centro. Usa la regla de la mano derecha para el sentido de cada arco.
 
 # solución
-**Segmentos rectos.** Su prolongación pasa por $C$, así que $\dd\boldsymbol\ell\times\hat r=0$ y no aportan.
+La ley de Biot-Savart da el campo de cada tramo $\dd\boldsymbol\ell$ de la espira. Con $r$ la distancia del tramo a $C$ y $\hat r$ el vector unitario que va del tramo a $C$,
 
-**Arcos.** Una circunferencia completa da $\mu_0I_0/2R$ en su centro. Cada arco es media circunferencia y da la mitad, $\mu_0I_0/4R$.
+$$\dd\mathbf B=\frac{\mu_0I_0}{4\pi}\,\frac{\dd\boldsymbol\ell\times\hat r}{r^2}$$
+
+Sumamos por separado los segmentos rectos y los arcos.
+
+**Segmentos rectos.** Su prolongación pasa por $C$, así que $\dd\boldsymbol\ell$ y $\hat r$ son paralelos, $\dd\boldsymbol\ell\times\hat r=0$, y no aportan.
+
+**Arcos.** En un arco de radio $R$, $\dd\boldsymbol\ell$ es perpendicular a $\hat r$ y la distancia es siempre $R$. Todos los aportes van en la misma dirección, perpendicular al plano. La longitud de media circunferencia es $\pi R$:
+
+$$B=\frac{\mu_0I_0}{4\pi R^2}\,(\pi R)=\frac{\mu_0I_0}{4R}$$
+
+El arco menor da $\mu_0I_0/4R_1$ y el mayor, $\mu_0I_0/4R_2$.
 
 **Sentido.** La corriente rodea $C$ en sentido antihorario en los dos arcos: hacia la izquierda por arriba y hacia la derecha por abajo. Por la regla de la mano derecha, los dos campos apuntan en $+\hat z$ y se suman:
 

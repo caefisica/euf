@@ -21,15 +21,25 @@ Un electrón de masa $m_e$ se lanza con una velocidad inicial de módulo $v_0$ h
 3. El dato es sobre la energía cinética, no sobre la velocidad. ¿Cuánta energía cinética ganó el electrón?
 
 # solución
-La energía se conserva, y muy lejos la potencial es cero. Con $K_0=\frac12m_ev_0^2$:
+La fuerza eléctrica es conservativa y el protón está fijo, así que la energía mecánica del electrón se conserva.
+
+**La energía potencial.** El electrón tiene carga $-e$ y el protón $+e$. A una distancia $r$,
+
+$$U(r)=-\frac{e^2}{4\pi\epsilon_0r}$$
+
+Al inicio están muy lejos y $U\approx0$.
+
+**La conservación.** Sea $K_0=\frac12m_ev_0^2$ la energía cinética inicial. En el punto que buscamos la cinética es $3K_0$:
 
 $$K_0=3K_0-\frac{e^2}{4\pi\epsilon_0r}$$
 
-El electrón ganó $2K_0$:
+Pasamos el término con $r$ a la izquierda y los demás a la derecha:
 
 $$\frac{e^2}{4\pi\epsilon_0r}=2K_0=m_ev_0^2$$
 
-Al despejar:
+**La distancia.** Despejamos $r$:
+
+$$r=\frac{e^2}{4\pi\epsilon_0\,m_ev_0^2}$$
 
 $$r=\frac{1}{4\pi\epsilon_0m_e}\left(\frac{e}{v_0}\right)^2$$
 

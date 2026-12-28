@@ -21,13 +21,23 @@ Considera un capacitor de placas paralelas, cargado con una carga $q$ y formado 
 3. Con la carga como dato, conviene escribir la energía con $q$ y $C$.
 
 # solución
-Las placas son discos de área $\pi R^2$, así que
+La energía guardada es el trabajo que cuesta cargar el capacitor. Hace falta su capacitancia $C=q/V$, donde $V$ es la diferencia de potencial entre las placas.
 
-$$C=\frac{\epsilon_0\pi R^2}{d}$$
+**La capacitancia.** Como $d\ll R$, ignoramos los bordes y el campo entre los discos es uniforme. La densidad de carga es $\sigma=q/(\pi R^2)$, y la ley de Gauss da
 
-La energía de un capacitor con carga $q$ es
+$$E=\frac{\sigma}{\epsilon_0}=\frac{q}{\epsilon_0\pi R^2}$$
 
-$$U=\frac{q^2}{2C}=\frac{q^2d}{2\pi\epsilon_0R^2}$$
+La diferencia de potencial es el campo por la distancia:
+
+$$V=Ed=\frac{qd}{\epsilon_0\pi R^2}\quad\Rightarrow\quad C=\frac qV=\frac{\epsilon_0\pi R^2}{d}$$
+
+**La energía.** Cuando las placas ya tienen carga $q'$, su voltaje es $q'/C$, y pasar una carga $\dd q'$ más cuesta $(q'/C)\,\dd q'$. Sumamos desde cero hasta $q$:
+
+$$U=\int_0^q\frac{q'}{C}\,\dd q'=\frac{q^2}{2C}$$
+
+Reemplazamos $C$:
+
+$$U=\frac{q^2}{2}\cdot\frac{d}{\epsilon_0\pi R^2}=\frac{q^2d}{2\pi\epsilon_0R^2}$$
 
 **Comprobación.** El campo es $E=\dfrac{q}{\epsilon_0\pi R^2}$ y el volumen entre las placas es $\pi R^2d$. Entonces
 

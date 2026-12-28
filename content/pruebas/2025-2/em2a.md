@@ -21,13 +21,21 @@ Considera el potencial vectorial magnético $\mathbf A=(\alpha x+\beta e^{\gamma
 3. Deriva primero y evalúa en el origen después. Usa $B_z=\dfrac{\partial A_y}{\partial x}-\dfrac{\partial A_x}{\partial y}$.
 
 # solución
-El campo es $\mathbf B=\nabla\times\mathbf A$. Como $A_z=0$ y nada depende de $z$, solo queda la componente $z$:
+El campo magnético es el rotacional del potencial vectorial, $\mathbf B=\nabla\times\mathbf A$. Primero derivamos y al final evaluamos en el origen.
+
+**Las componentes $x$ e $y$.** Contienen derivadas de $A_z$ o derivadas respecto de $z$. Aquí $A_z=0$ y nada depende de $z$, así que $B_x=B_y=0$.
+
+**La componente $z$.**
 
 $$B_z=\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}$$
 
+Con $A_y=\delta\cos(\epsilon x)$ y $A_x=\alpha x+\beta e^{\gamma y}$, las dos derivadas son
+
+$$\frac{\partial A_y}{\partial x}=-\delta\epsilon\sen(\epsilon x),\qquad\frac{\partial A_x}{\partial y}=\beta\gamma e^{\gamma y}$$
+
 $$B_z=-\delta\epsilon\sen(\epsilon x)-\beta\gamma e^{\gamma y}$$
 
-En el origen, $\sen0=0$ y $e^0=1$:
+**El origen.** Con $x=y=0$, $\sen0=0$ y $e^0=1$:
 
 $$\mathbf B(0)=-\beta\gamma\hat z$$
 

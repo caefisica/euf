@@ -63,17 +63,23 @@ curves:
 3. Hacen falta dos condiciones iniciales: la carga en $t=0$ y la corriente en $t=0$. El inductor no deja que la corriente salte.
 
 # solución
-La ley de Kirchhoff para el circuito cerrado es
+Buscamos la ecuación que cumple $Q(t)$, la resolvemos con las condiciones iniciales y la comparamos con las curvas.
 
-$$L\ddot Q+\frac QC=0$$
+**La ecuación.** La tensión del capacitor es $Q/C$ y la del inductor es $L\,\dd I/\dd t$. Con $I=\dot Q$, esta última es $L\ddot Q$. La ley de mallas dice que la suma en el circuito cerrado es cero:
 
-Es un oscilador armónico con $\omega=\dfrac1{\sqrt{LC}}$ y periodo $2\pi\sqrt{LC}$, que es justo la unidad de tiempo del gráfico.
+$$L\ddot Q+\frac QC=0\quad\Rightarrow\quad\ddot Q=-\frac1{LC}\,Q$$
 
-**Condiciones iniciales.** La carga es $Q(0)=Q_0$. La corriente es cero antes de cerrar el interruptor y el inductor no permite un salto, así que $\dot Q(0)=0$. Entonces
+Es la ecuación de un oscilador armónico, $\ddot Q=-\omega^2Q$, con $\omega=\dfrac1{\sqrt{LC}}$. Su periodo es $2\pi/\omega=2\pi\sqrt{LC}$, que es justo la unidad de tiempo del gráfico.
+
+**Condiciones iniciales.** La solución general es
+
+$$Q(t)=A\cos\omega t+B\sen\omega t$$
+
+La carga inicial es $Q(0)=Q_0$, y da $A=Q_0$. La corriente es cero antes de cerrar el interruptor y el inductor no permite un salto, así que $\dot Q(0)=\omega B=0$, y $B=0$. Entonces
 
 $$Q(t)=Q_0\cos\left(\frac t{\sqrt{LC}}\right)$$
 
-La curva parte de $1$ con pendiente cero, llega a $-1$ en $0{,}5$ y vuelve a $1$ al cumplir un periodo. Es la curva I.
+**La curva.** La curva parte de $1$ con pendiente cero, llega a $-1$ en $0{,}5$ y vuelve a $1$ al cumplir un periodo. Es la curva I.
 
 **Comprobación.** Las curvas que tienden a un valor fijo necesitan una resistencia que disipe energía. La curva V oscila, pero no parte de $Q_0$.
 

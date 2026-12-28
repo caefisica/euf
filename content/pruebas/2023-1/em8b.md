@@ -32,13 +32,23 @@ En una región del espacio hay un campo eléctrico $\vec E=E_0\hat y$ y un campo
 # solución
 **Las rectas.** Buscamos una velocidad $\vec v=v\,\hat x$ que anule la fuerza $q(\vec E+\vec v\times\vec B)$:
 
-$$E_0\,\hat y+vB_0\,\hat x\times\hat z=(E_0-vB_0)\,\hat y=0$$
+$$E_0\,\hat y+vB_0\,\hat x\times\hat z=0$$
 
-$$v=\frac{E_0}{B_0}$$
+Como $\hat x\times\hat z=-\hat y$,
+
+$$(E_0-vB_0)\,\hat y=0\quad\Rightarrow\quad v=\frac{E_0}{B_0}$$
 
 Es positiva, así que la partícula va hacia la derecha. La trayectoria 4 es posible y la 2 no.
 
-**Las curvas.** En un marco que se mueve con esa velocidad $E_0/B_0$ hacia la derecha, solo queda la fuerza magnética y la partícula gira en un círculo. De vuelta en el laboratorio, el círculo se traslada **hacia la derecha**. Las trayectorias 5 y 6 avanzan hacia arriba y la 1 hacia la izquierda, así que no son posibles. Queda la 3.
+**Las curvas.** Llamamos $\vec v_d=\dfrac{E_0}{B_0}\,\hat x$ a esa velocidad y escribimos cualquier otra como $\vec v=\vec v_d+\vec u$. La fuerza es
+
+$$\vec F=q(\vec E+\vec v_d\times\vec B)+q\,\vec u\times\vec B$$
+
+El paréntesis es cero, porque así elegimos $\vec v_d$. Como $\vec v_d$ es constante, la segunda ley de Newton queda
+
+$$m\,\frac{\dd\vec u}{\dd t}=q\,\vec u\times\vec B$$
+
+Es la ecuación de una carga en un campo magnético solo: $\vec u$ gira en círculos con módulo constante. En el movimiento completo, ese círculo se traslada **hacia la derecha** con velocidad $\vec v_d$. Las trayectorias 5 y 6 avanzan hacia arriba y la 1 hacia la izquierda, así que no son posibles. Queda la 3.
 
 **Comprobación.** En la 3, la partícula parte del reposo y $\vec E$ la empuja hacia arriba. La fuerza magnética la desvía hacia la derecha, porque $\hat y\times\hat z=\hat x$. Eso es lo que muestra cada arco.
 

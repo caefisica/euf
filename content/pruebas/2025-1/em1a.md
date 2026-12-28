@@ -20,13 +20,23 @@ Considera dos espiras circulares, concéntricas y coplanares, de radios $R_1=R$ 
 2. Usa la ley de Biot-Savart en el centro de una espira: todos los trozos de corriente están a la misma distancia $R$ y aportan en la misma dirección.
 
 # solución
-En el centro de una espira de radio $R$, la ley de Biot-Savart da
+El campo total es la suma de los campos de las dos espiras. Hallamos primero el de una sola.
+
+**Una espira.** La ley de Biot-Savart da el aporte de cada tramo $\dd\boldsymbol\ell$, con $\hat r$ el vector unitario que va del tramo al centro:
+
+$$\dd\mathbf B=\frac{\mu_0i}{4\pi}\,\frac{\dd\boldsymbol\ell\times\hat r}{R^2}$$
+
+Cada tramo es perpendicular a $\hat r$ y está a la misma distancia $R$. Todos los aportes apuntan igual, perpendiculares al plano, así que se suman los módulos. La longitud total es $2\pi R$:
 
 $$B=\frac{\mu_0 i}{4\pi R^2}\,(2\pi R)=\frac{\mu_0 i}{2R}$$
 
-Los campos se anulan cuando sus módulos coinciden:
+**Las dos espiras.** Las corrientes circulan en sentidos opuestos, así que los dos campos también son opuestos. Se anulan cuando sus módulos coinciden:
 
-$$\frac{\mu_0 i_1}{2R_1}=\frac{\mu_0 i_2}{2R_2}\quad\Rightarrow\quad i_1=\frac{R_1}{R_2}\,i_2=2\,i_2$$
+$$\frac{\mu_0 i_1}{2R_1}=\frac{\mu_0 i_2}{2R_2}\quad\Rightarrow\quad i_1=\frac{R_1}{R_2}\,i_2$$
+
+Con $R_1=R$ y $R_2=R/2$, el cociente $R_1/R_2$ vale $2$:
+
+$$i_1=2\,i_2$$
 
 **Comprobación.** La espira grande está más lejos del centro, así que necesita más corriente para igualar a la pequeña.
 

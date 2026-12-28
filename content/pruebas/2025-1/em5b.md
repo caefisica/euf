@@ -25,7 +25,9 @@ Un cubo conductor macizo tiene una cavidad esférica cuyo centro coincide con el
 3. El metal aísla el exterior de lo que hay en la cavidad, y las seis caras son equivalentes.
 
 # solución
-**Superficie de la cavidad.** Tomamos una superficie cerrada dentro del metal, alrededor de la cavidad. Ahí $\mathbf E=0$, así que la carga total encerrada es cero:
+En un conductor en equilibrio el campo es cero dentro del metal. Si no lo fuera, las cargas libres se moverían. Con la ley de Gauss, eso dice dónde está cada carga.
+
+**Superficie de la cavidad.** Tomamos una superficie cerrada dentro del metal, alrededor de la cavidad. Ahí $\mathbf E=0$, así que el flujo es cero y la carga total encerrada también. Encierra la carga $q$ y la de la superficie de la cavidad:
 
 $$q+q_C=0\quad\Rightarrow\quad q_C=-q=12{,}0\ \mu\mathrm C$$
 
@@ -33,7 +35,7 @@ $$q+q_C=0\quad\Rightarrow\quad q_C=-q=12{,}0\ \mu\mathrm C$$
 
 $$Q-q_C=36{,}0-12{,}0=24{,}0\ \mu\mathrm C$$
 
-Por simetría, esa carga se reparte por igual entre las seis caras:
+El metal aísla la superficie externa de lo que pasa en la cavidad, y las seis caras del cubo son equivalentes. Esa carga se reparte por igual entre ellas:
 
 $$q_F=\frac{24{,}0\ \mu\mathrm C}{6}=4{,}0\ \mu\mathrm C$$
 

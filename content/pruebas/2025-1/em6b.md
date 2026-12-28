@@ -59,16 +59,28 @@ curves: [{points: [[0, 0], [10, 0.4]]}]
 3. Elimina $v$ para escribir $r^2$ como función de $\phi$. Luego usa un punto de la recta, no un punto medido.
 
 # solución
-La diferencia de potencial le da a la partícula
+Buscamos cómo depende $r^2$ de $\phi$ y comparamos con la recta del gráfico.
+
+**La aceleración.** La partícula parte del reposo, y el campo eléctrico hace sobre ella un trabajo $q\phi$. Ese trabajo es la energía cinética que gana:
 
 $$\frac12mv^2=q\phi\quad\Rightarrow\quad v^2=\frac{2q\phi}{m}$$
 
-En el campo magnético, $qvB=mv^2/r$, así que $r=mv/(qB)$. Elevamos al cuadrado y reemplazamos $v^2$:
+**La trayectoria circular.** La fuerza magnética $qvB$ es perpendicular a la velocidad y hace de fuerza centrípeta:
 
-$$r^2=\frac{m^2v^2}{q^2B^2}=\frac{2}{B^2}\,\frac{m}{q}\,\phi$$
+$$qvB=\frac{mv^2}{r}\quad\Rightarrow\quad r=\frac{mv}{qB}$$
 
-Es una recta que pasa por el origen, como en el gráfico. Despejamos $q/m$ y leemos el extremo de la recta, $r^2=0{,}4\ \mathrm{m^2}$ en $\phi=10\times10^4\ \mathrm V$:
+**La recta.** Elevamos al cuadrado y reemplazamos $v^2$:
 
-$$\frac qm=\frac{2\phi}{B^2r^2}=\frac{2\,(1{,}0\times10^{5})}{(0{,}25)(0{,}4)}=2{,}0\times10^{6}\ \mathrm{C/kg}$$
+$$r^2=\frac{m^2}{q^2B^2}\,\frac{2q\phi}{m}=\frac{2}{B^2}\,\frac{m}{q}\,\phi$$
+
+Es una recta que pasa por el origen, como en el gráfico.
+
+**La lectura.** Despejamos $q/m$:
+
+$$\frac qm=\frac{2\phi}{B^2r^2}$$
+
+El extremo de la recta está en $r^2=0{,}4\ \mathrm{m^2}$ con $\phi=10\times10^4\ \mathrm V=1{,}0\times10^5\ \mathrm V$, y $B^2=0{,}25\ \mathrm{T^2}$:
+
+$$\frac qm=\frac{2\,(1{,}0\times10^{5})}{(0{,}25)(0{,}4)}=2{,}0\times10^{6}\ \mathrm{C/kg}$$
 
 **Error común.** El eje horizontal está en unidades de $10^4\ \mathrm V$. Si olvidas ese factor, obtienes $2{,}0\times10^2$.

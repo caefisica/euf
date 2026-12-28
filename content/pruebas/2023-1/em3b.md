@@ -21,13 +21,19 @@ Un solenoide largo de $n$ vueltas por unidad de longitud conduce una corriente $
 3. Deriva el flujo y no olvides el signo de la ley de Faraday.
 
 # solución
-Dentro del solenoide $B=\mu_0ni$, uniforme y paralelo al eje de la espira. El flujo es
+La corriente del solenoide cambia, así que cambia el flujo magnético $\Phi$ por la espira. La ley de Faraday da la fem: $\mathcal E=-\dd\Phi/\dd t$.
 
-$$\Phi=\mu_0nA\,i_0\sen(\omega t)$$
+**El campo.** Dentro de un solenoide largo, la ley de Ampère da un campo uniforme y paralelo al eje:
 
-y la ley de Faraday da
+$$B=\mu_0ni=\mu_0ni_0\sen(\omega t)$$
 
-$$\mathcal E=-\frac{\dd\Phi}{\dd t}=-A\omega\mu_0i_0n\cos(\omega t)$$
+**El flujo.** El eje de la espira tiene la misma dirección que el campo, así que $\vec B$ atraviesa su área de frente:
+
+$$\Phi=BA=\mu_0nA\,i_0\sen(\omega t)$$
+
+**La fem.** Solo el seno depende del tiempo, y su derivada es $\omega\cos(\omega t)$. El signo negativo de la ley de Faraday se queda:
+
+$$\mathcal E=-\mu_0nA\,i_0\,\frac{\dd}{\dd t}\sen(\omega t)=-A\omega\mu_0i_0n\cos(\omega t)$$
 
 **Comprobación.** En $t=0$ la corriente es cero, pero crece con su máxima rapidez. La fem tiene ahí su mayor módulo, y es negativa porque se opone al aumento del flujo.
 

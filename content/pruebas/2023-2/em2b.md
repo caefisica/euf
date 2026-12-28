@@ -21,17 +21,21 @@ Dos espiras conductoras concéntricas $A$ y $B$, de radios $a$ y $b$ respectivam
 3. Halla primero la fem con la ley de Faraday. La corriente sale de la ley de Ohm.
 
 # solución
-El campo de la espira $B$ en su centro es
+La espira $B$ crea un campo magnético constante. La espira $A$ gira dentro de él y su flujo $\Phi$ cambia. La ley de Faraday da la fem, $\mathcal E=-\dd\Phi/\dd t$, y la ley de Ohm, la corriente.
 
-$$B=\frac{\mu_0I_B}{2b}$$
+**El campo.** En el centro de $B$, cada tramo $\dd l$ está a la distancia $b$ y es perpendicular a la línea que lo une con el centro. Por la ley de Biot-Savart, los aportes van todos a lo largo del eje y suman
 
-Como $b\gg a$, lo tomamos uniforme sobre toda la espira $A$. La normal de $A$ forma un ángulo $\omega t$ con el campo, porque en $t=0$ las dos espiras están en el mismo plano:
+$$B=\frac{\mu_0I_B}{4\pi b^2}\,(2\pi b)=\frac{\mu_0I_B}{2b}$$
+
+**El flujo.** Como $b\gg a$, la espira $A$ ocupa solo una zona pequeña cerca del centro, y ahí tomamos el campo uniforme. En $t=0$ las dos espiras están en el mismo plano y la normal de $A$ es paralela al campo. Después de girar un tiempo $t$, el ángulo entre las dos es $\omega t$:
 
 $$\Phi=B\,\pi a^2\cos(\omega t)=\frac{\mu_0I_B\pi a^2}{2b}\cos(\omega t)$$
 
-La ley de Faraday da la fem y la ley de Ohm da la corriente:
+**La fem.** Solo el coseno depende del tiempo, y su derivada es $-\omega\sen(\omega t)$. Ese signo se cancela con el de la ley de Faraday:
 
 $$\mathcal E=-\frac{\dd\Phi}{\dd t}=\frac{\mu_0\omega I_B\pi a^2}{2b}\sen(\omega t)$$
+
+**La corriente.** Sin autoinductancia, toda la fem cae en la resistencia de $A$:
 
 $$I_A=\frac{\mathcal E}{R}=\frac{\mu_0\omega I_B\pi a^2}{2Rb}\sen(\omega t)$$
 

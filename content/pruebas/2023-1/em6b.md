@@ -25,15 +25,25 @@ Una lámpara de resistencia $R$ tiene sus terminales conectados por un cable que
 3. Relaciona el cambio de la longitud, $\pi D$, con el cambio del área, $\pi D^2/4$.
 
 # solución
-Sea $s=\pi D$ la longitud del lazo. Se jala de los dos extremos, así que $\dot s=-2v$ y
+El área del lazo se achica y con ella el flujo magnético. La ley de Faraday da la fem, $\left|\mathcal E\right|=\left|\dd\Phi/\dd t\right|$, y la ley de Ohm, la corriente.
 
-$$s=\pi D_0-2vt\quad\Rightarrow\quad D(t)=D_0-\frac{2vt}{\pi}$$
+**La longitud del lazo.** Sea $s=\pi D$ la circunferencia. Cada extremo saca del lazo una longitud $vt$ de cable, y son dos:
 
-El área de un círculo de circunferencia $s$ es $s^2/(4\pi)$. El campo es normal al lazo, y la fem vale
+$$s=\pi D_0-2vt\quad\Rightarrow\quad D(t)=\frac s\pi=D_0-\frac{2vt}{\pi}$$
 
-$$\left|\mathcal E\right|=B\left|\frac{\dd}{\dd t}\frac{s^2}{4\pi}\right|=B\,\frac{s}{2\pi}\,(2v)=BvD$$
+La longitud disminuye con rapidez $\left|\dot s\right|=2v$.
 
-La corriente en la lámpara es $\left|\mathcal E\right|/R$:
+**El flujo.** El radio del círculo es $s/(2\pi)$, así que su área es
+
+$$\pi\left(\frac{s}{2\pi}\right)^2=\frac{s^2}{4\pi}$$
+
+El campo es normal al lazo, y el flujo es $\Phi=Bs^2/(4\pi)$.
+
+**La fem.** Al derivar, $s^2$ da $2s\dot s$. Después usamos $s=\pi D$:
+
+$$\left|\mathcal E\right|=\frac{B}{4\pi}\,2s\left|\dot s\right|=\frac{Bs}{2\pi}\,(2v)=\frac{Bvs}{\pi}=BvD$$
+
+**La corriente.** El cable no tiene resistencia apreciable, así que $I=\left|\mathcal E\right|/R$:
 
 $$I=\frac{Bv}{R}\left(D_0-\frac{2vt}{\pi}\right)$$
 

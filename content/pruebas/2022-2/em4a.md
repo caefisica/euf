@@ -21,15 +21,21 @@ Un conductor cilíndrico largo, de radio interno $a$, radio externo $b$ y permea
 3. Con densidad uniforme, la corriente encerrada es proporcional al área del anillo que atraviesa.
 
 # solución
-El material ocupa la región $a<r<b$. La densidad de corriente es la corriente entre el área del anillo completo:
+La corriente tiene simetría cilíndrica, así que $\mathbf B$ da vueltas alrededor del eje y su módulo depende solo de $r$. La ley de Ampère en una circunferencia de radio $r$ lo relaciona con la corriente que esa circunferencia encierra.
+
+**La densidad de corriente.** El material ocupa la región $a<r<b$, cuya sección tiene área $\pi b^2-\pi a^2$. La corriente se reparte de manera uniforme:
 
 $$J=\frac{I}{\pi(b^2-a^2)}$$
 
-Una circunferencia de radio $r$ encierra solo el anillo entre $a$ y $r$:
+**La corriente encerrada.** Una circunferencia de radio $r$, con $a<r<b$, encierra solo el anillo entre $a$ y $r$. Multiplicamos $J$ por el área de ese anillo, y $\pi$ se cancela:
 
 $$I_{\mathrm{enc}}=J\,\pi(r^2-a^2)=I\,\frac{r^2-a^2}{b^2-a^2}$$
 
-Por la ley de Ampère en el material, $B\,(2\pi r)=\mu I_{\mathrm{enc}}$, y entonces
+**La ley de Ampère.** $\mathbf B$ es tangente a la circunferencia y tiene el mismo módulo en toda ella, así que su circulación es $B\,(2\pi r)$. Dentro del material la permeabilidad es $\mu$:
+
+$$B\,(2\pi r)=\mu I_{\mathrm{enc}}=\mu I\,\frac{r^2-a^2}{b^2-a^2}$$
+
+Dividimos entre $2\pi r$:
 
 $$B(r)=\frac{\mu I}{2\pi r}\,\frac{(r^2-a^2)}{(b^2-a^2)}$$
 

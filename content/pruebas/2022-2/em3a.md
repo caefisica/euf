@@ -21,17 +21,25 @@ En cierto instante una partícula con carga $q$ se mueve con una velocidad $\mat
 3. Iguala $qE$ con $qvB$ y mira qué se cancela.
 
 # solución
-A la distancia $R$ del hilo, las leyes de Gauss y de Ampère dan
+La partícula sigue en línea recta si la fuerza de Lorentz $q(\mathbf E+\mathbf v\times\mathbf B)$ es cero. Hace falta el campo eléctrico de la carga del hilo y el campo magnético de su corriente, los dos a la distancia $R$.
 
-$$E=\frac{\lambda}{2\pi\epsilon_0R},\qquad B=\frac{\mu_0I}{2\pi R}$$
+**El campo eléctrico.** Por simetría es radial. Tomamos un cilindro de radio $R$ y largo $L$ alrededor del hilo, que encierra la carga $\lambda L$. El flujo sale solo por la pared lateral, y la ley de Gauss da
 
-La fuerza eléctrica es radial. Si $q$ y $\lambda$ tienen el mismo signo, por ejemplo positivo, aleja la partícula del hilo. La fuerza magnética sobre una carga positiva que se mueve en el sentido de $I$ apunta hacia el hilo. Las dos se cancelan si
+$$E\,(2\pi RL)=\frac{\lambda L}{\epsilon_0}\quad\Rightarrow\quad E=\frac{\lambda}{2\pi\epsilon_0R}$$
+
+**El campo magnético.** Da vueltas alrededor del hilo. En una circunferencia de radio $R$, la ley de Ampère da
+
+$$B\,(2\pi R)=\mu_0I\quad\Rightarrow\quad B=\frac{\mu_0I}{2\pi R}$$
+
+**Las direcciones.** Tomamos $q$, $\lambda$ e $I$ positivas. La fuerza eléctrica aleja la partícula del hilo. Con el hilo y $\mathbf v$ a lo largo de $\hat z$, el campo magnético va en la dirección $\hat\varphi$, y como $\hat z\times\hat\varphi=-\hat\rho$, la fuerza magnética apunta hacia el hilo. Son opuestas, y pueden cancelarse. $\mathbf v$ es perpendicular a $\mathbf B$, así que la fuerza magnética vale $qvB$.
+
+**El equilibrio.** Igualamos los módulos:
 
 $$qE=qvB$$
 
 $$\frac{\lambda}{2\pi\epsilon_0R}=\frac{\mu_0Iv}{2\pi R}$$
 
-Se cancelan $q$, $R$ y $2\pi$:
+Se cancelan $q$, $R$ y $2\pi$, y queda $\lambda/\epsilon_0=\mu_0Iv$. Despejamos la velocidad:
 
 $$v=\frac{\lambda}{\epsilon_0\mu_0I}$$
 

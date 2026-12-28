@@ -21,17 +21,21 @@ Considera un conjunto de dos capacitores en serie, con capacitancias $C_1=C$ y $
 3. Con las dos tensiones en el caso límite, suma las energías $\frac12C_iV_i^2$.
 
 # solución
-En serie, los dos capacitores tienen la misma carga $Q$. Sus tensiones son
+La energía crece con la tensión, así que hay que subir la tensión del conjunto hasta que uno de los dos capacitores llegue a $V_0$.
+
+**El reparto de la tensión.** Entre los dos capacitores hay un tramo de cable aislado, sin carga neta. Por eso, en serie, los dos tienen la misma carga $Q$. Con $V=Q/C$ en cada uno,
 
 $$V_1=\frac{Q}{C},\qquad V_2=\frac{Q}{2C}=\frac{V_1}{2}$$
 
-El de menor capacitancia recibe la mayor tensión y llega primero al límite. En el caso extremo:
+**El límite.** El de menor capacitancia recibe la mayor tensión y llega primero a $V_0$. En ese momento el otro está a la mitad:
 
 $$V_1=V_0,\qquad V_2=\frac{V_0}{2}$$
 
-La energía total es
+**La energía.** Cada capacitor guarda $\frac12C_iV_i^2$:
 
 $$U=\frac12CV_0^2+\frac12(2C)\left(\frac{V_0}{2}\right)^2$$
+
+El segundo término es $C\,V_0^2/4$:
 
 $$U=\frac12CV_0^2+\frac14CV_0^2=\frac34CV_0^2$$
 

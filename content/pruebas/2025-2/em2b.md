@@ -21,15 +21,23 @@ Considera el potencial vectorial magnético $\mathbf A=(\alpha x+\beta e^{\gamma
 3. Deriva primero y evalúa en el origen después. ¿Cuánto vale $\sen(\epsilon x)$ allí?
 
 # solución
-El campo es $\mathbf B=\nabla\times\mathbf A$, con $A_x=0$ y sin dependencia en $z$:
+El campo magnético es el rotacional del potencial vectorial, $\mathbf B=\nabla\times\mathbf A$. Primero derivamos y al final evaluamos en el origen. Las componentes de $\mathbf A$ son
+
+$$A_x=0,\qquad A_y=\alpha x+\beta e^{\gamma y},\qquad A_z=\delta\cos(\epsilon x)$$
+
+**La componente $x$.** $A_z$ no depende de $y$, y $A_y$ no depende de $z$:
 
 $$B_x=\frac{\partial A_z}{\partial y}-\frac{\partial A_y}{\partial z}=0$$
 
+**La componente $y$.** Con $A_x=0$ solo queda la derivada de $A_z$, que es $-\delta\epsilon\sen(\epsilon x)$:
+
 $$B_y=\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x}=\delta\epsilon\sen(\epsilon x)$$
+
+**La componente $z$.** Al derivar $A_y$ respecto de $x$, el término con $e^{\gamma y}$ es constante:
 
 $$B_z=\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}=\alpha$$
 
-En el origen $\sen0=0$, así que
+**El origen.** Con $x=0$, $\sen0=0$ y $B_y=0$. Solo queda
 
 $$\mathbf B(0)=\alpha\hat z$$
 

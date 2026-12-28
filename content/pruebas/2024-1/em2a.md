@@ -21,17 +21,27 @@ El potencial eléctrico $V$ en la superficie de una cáscara esférica de radio 
 3. Dentro de la esfera, el potencial debe ser finito en $r=0$. Eso elimina una de las dos soluciones.
 
 # solución
-El borde solo contiene $P_1(\cos\theta)=\cos\theta$, así que basta el término $l=1$:
+Dentro de la esfera no hay carga, así que el potencial cumple la ecuación de Laplace, $\nabla^2V=0$. El potencial del borde determina la solución de manera única.
+
+**La solución general.** El problema no depende del ángulo $\varphi$. En ese caso la solución en coordenadas esféricas es una suma con los polinomios de Legendre $P_l$:
+
+$$V(r,\theta)=\sum_{l=0}^{\infty}\left(A_lr^l+\frac{B_l}{r^{l+1}}\right)P_l(\cos\theta)$$
+
+**Los términos que quedan.** El borde es proporcional a $\cos\theta=P_1(\cos\theta)$. Los $P_l$ son independientes entre sí, así que solo puede aparecer $l=1$:
 
 $$V(r,\theta)=\left(Ar+\frac{B}{r^2}\right)\cos\theta$$
 
-Dentro de la esfera $V$ es finito en el centro, de modo que $B=0$. En $r=R$:
+En el centro no hay ninguna carga puntual y $V$ debe ser finito. El término $B/r^2$ crece sin límite en $r=0$, de modo que $B=0$.
+
+**El borde.** En $r=R$ el potencial es el dado:
 
 $$AR\cos\theta=\frac{V_0R}{a}\cos\theta\quad\Rightarrow\quad A=\frac{V_0}{a}$$
 
-Entonces
+Entonces, en todo el interior,
 
 $$V(r,\theta)=\frac{V_0}{a}\,r\cos\theta$$
+
+**El punto pedido.** Con $r=R/2$,
 
 $$V(R/2,\theta)=\frac{V_0}{2a}\,R\cos\theta$$
 

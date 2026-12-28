@@ -39,7 +39,13 @@ III. El torque total debido a $\vec B$ sobre la barra no es cero.
 3. Dos fuerzas opuestas aplicadas en puntos distintos pueden hacer girar un cuerpo. Mira si son paralelas a la barra.
 
 # solución
-**I es verdadera.** La fuerza $q\,\vec v\times\vec B$ tiene una componente a lo largo de la barra que separa las cargas, hasta que el campo eléctrico interno la equilibra. La diferencia de potencial es
+Las cargas de la barra se mueven con ella, así que el campo actúa sobre cada una con la fuerza $q\,\vec v\times\vec B$. Vemos qué hace esa fuerza con la barra.
+
+**I es verdadera.** El vector $\vec v\times\vec B$ es perpendicular a $\vec v$ y vale $vB$, porque $\vec v$ y $\vec B$ son perpendiculares. La barra forma un ángulo $\theta$ con $\vec v$, así que la componente de $\vec v\times\vec B$ a lo largo de la barra es $vB\sen\theta$. Esa componente separa las cargas, hasta que el campo eléctrico interno $E$ la equilibra:
+
+$$qE=qvB\sen\theta\quad\Rightarrow\quad E=vB\sen\theta$$
+
+La diferencia de potencial es ese campo por la longitud:
 
 $$\left|\Delta V\right|=vBd\sen\theta\neq0$$
 
@@ -49,9 +55,11 @@ $$\vec F=\left(\sum q\right)\vec v\times\vec B=0$$
 
 En el equilibrio tampoco hay corriente, así que no aparece ninguna fuerza adicional.
 
-**III es verdadera.** Un extremo queda con carga positiva y el otro con carga negativa. El campo empuja esas cargas en sentidos opuestos, y las dos fuerzas son perpendiculares a $\vec v$. Como $\theta\neq\frac\pi2$, no son paralelas a la barra y forman un par. Si $\vec p$ es el momento dipolar de la barra,
+**III es verdadera.** Un extremo queda con carga positiva y el otro con carga negativa. El campo empuja esas cargas en sentidos opuestos, y las dos fuerzas son perpendiculares a $\vec v$. Como $\theta\neq\frac\pi2$, no son paralelas a la barra y forman un par. Para calcularlo sumamos el torque de cada carga $q_i$, en la posición $\vec r_i$. La fuerza por unidad de carga es igual para todas y sale de la suma:
 
-$$\vec\tau=\vec p\times(\vec v\times\vec B)$$
+$$\vec\tau=\sum_i\vec r_i\times(q_i\,\vec v\times\vec B)=\vec p\times(\vec v\times\vec B)$$
+
+donde $\vec p=\sum_iq_i\vec r_i$ es el momento dipolar de la barra, que apunta a lo largo de ella. El ángulo entre la barra y $\vec v\times\vec B$ es el complemento de $\theta$, y su seno es $\left|\cos\theta\right|$:
 
 $$\left|\vec\tau\right|=p\,vB\left|\cos\theta\right|\neq0$$
 

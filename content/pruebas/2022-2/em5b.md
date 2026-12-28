@@ -21,15 +21,25 @@ Una esfera conductora de radio $a$ tiene inicialmente una carga eléctrica $q$. 
 3. La ley de Ohm da la corriente, $V/R$, y esa corriente es $-\dfrac{\dd Q}{\dd t}$.
 
 # solución
-Cuando la esfera tiene carga $Q$, su potencial respecto de tierra es
+La esfera se descarga por el hilo como un capacitor por una resistencia. La ley de Ohm relaciona su potencial con la corriente, y la corriente es la carga que la esfera pierde por segundo.
+
+**El potencial.** Afuera de una esfera conductora con carga $Q$, el campo es el de una carga puntual en su centro. Su potencial respecto de tierra, que está a potencial cero, es
 
 $$V=\frac{Q}{4\pi\epsilon_0a}$$
 
-La corriente en el hilo es $V/R$, y es la carga que la esfera pierde por segundo:
+**La ecuación de la descarga.** La corriente en el hilo es $i=V/R$. Como la carga de la esfera disminuye, $i=-\dd Q/\dd t$:
 
 $$-\frac{\dd Q}{\dd t}=\frac{V}{R}=\frac{Q}{4\pi\epsilon_0Ra}$$
 
-La solución con $Q(0)=q$ es
+**La solución.** Para escribir menos, llamamos $\tau=4\pi\epsilon_0Ra$. Separamos las variables:
+
+$$\frac{\dd Q}{Q}=-\frac{\dd t}{\tau}$$
+
+Integramos desde $t=0$, cuando la carga es $q$, hasta un instante $t$:
+
+$$\ln\frac{Q}{q}=-\frac t\tau$$
+
+Aplicamos la exponencial a los dos lados y ponemos el valor de $\tau$:
 
 $$Q(t)=q\,e^{-t/(4\pi\epsilon_0Ra)}$$
 

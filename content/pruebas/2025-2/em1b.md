@@ -21,13 +21,17 @@ Un capacitor de placas paralelas tiene placas de área $A$ separadas por una dis
 3. En serie se suman los inversos: $\dfrac1C=\dfrac1{C_1}+\dfrac1{C_2}$.
 
 # solución
-La frontera $z=D/2$ es paralela a las placas, así que el capacitor equivale a dos **en serie**, cada uno de espesor $D/2$:
+La frontera $z=D/2$ es paralela a las placas, así que toda ella está al mismo potencial. Se puede imaginar ahí una lámina conductora muy delgada sin que nada cambie. El capacitor equivale entonces a dos **en serie**, cada uno de espesor $D/2$.
 
-$$C_1=\frac{2\kappa\epsilon_0A}{D},\qquad C_2=\frac{2\epsilon_0A}{D}$$
+**Cada mitad.** Un capacitor de placas de área $A$ y separación $d$, lleno con un dieléctrico, tiene $C=\kappa\epsilon_0A/d$. Aquí $d=D/2$, y en el vacío la constante es $1$:
 
-En serie,
+$$C_1=\frac{\kappa\epsilon_0A}{D/2}=\frac{2\kappa\epsilon_0A}{D},\qquad C_2=\frac{2\epsilon_0A}{D}$$
 
-$$\frac1C=\frac{D}{2\epsilon_0A}\left(\frac1\kappa+1\right)=\frac{D}{2\epsilon_0A}\,\frac{\kappa+1}{\kappa}$$
+**En serie.** Las dos mitades tienen la misma carga y sus tensiones se suman, así que se suman los inversos:
+
+$$\frac1C=\frac1{C_1}+\frac1{C_2}=\frac{D}{2\epsilon_0A}\left(\frac1\kappa+1\right)$$
+
+El paréntesis es $(\kappa+1)/\kappa$. Invertimos toda la fracción:
 
 $$C=\frac{2\epsilon_0A}{D}\,\frac{\kappa}{\kappa+1}$$
 

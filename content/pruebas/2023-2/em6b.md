@@ -31,7 +31,13 @@ La figura muestra un conductor cúbico, aislado y neutro, que tiene una cavidad 
 3. En la superficie de afuera, la carga se acumula donde el conductor es más puntiagudo.
 
 # solución
-**Pared de la cavidad.** El campo es cero dentro del metal. Por la ley de Gauss, la pared tiene carga total $-q$, que es **positiva** porque $q<0$. La carga puntual está en el centro de una cavidad esférica, así que por simetría esa carga se reparte de manera **uniforme**.
+En un conductor en equilibrio el campo es cero dentro del metal, y la carga queda solo en sus superficies. Vemos cada una por separado.
+
+**Pared de la cavidad.** Tomamos una superficie cerrada dentro del metal que rodea la cavidad. Ahí $\vec E=0$, así que el flujo es cero, y por la ley de Gauss la carga encerrada también:
+
+$$q+Q_{\mathrm{pared}}=0\quad\Rightarrow\quad Q_{\mathrm{pared}}=-q$$
+
+Esa carga es **positiva**, porque $q<0$. La carga puntual está en el centro de una cavidad esférica, así que por simetría esa carga se reparte de manera **uniforme**.
 
 **Superficie externa.** El conductor es neutro, así que afuera queda una carga total $q$, **negativa**. El metal apantalla lo que pasa en la cavidad, y esta carga se reparte como en un cubo sólido y cargado. Las cargas se repelen y se juntan en las **aristas y los vértices**, que en el dibujo son las esquinas.
 

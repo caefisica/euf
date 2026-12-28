@@ -21,9 +21,23 @@ En un circuito RC hay una fuente con fuerza electromotriz $\mathcal E$, un resis
 3. Si las dos son iguales y suman $\mathcal E$, ¿qué fracción de $\mathcal E$ tiene cada una?
 
 # solución
-Las dos tensiones suman $\mathcal E$. Si son iguales, cada una vale $\mathcal E/2$. Con $V_C=q/C$:
+Primero hallamos cuánto vale la tensión del capacitor en ese instante, y después el tiempo que tarda en llegar a ese valor.
+
+**Las tensiones.** El capacitor y el resistor están en serie con la fuente, así que por la ley de mallas $V_C+V_R=\mathcal E$. Con $V_R=V_C$:
+
+$$2V_C=\mathcal E\quad\Rightarrow\quad V_C=\frac{\mathcal E}{2}$$
+
+**La tensión en función del tiempo.** Con la carga del enunciado,
+
+$$V_C(t)=\frac{q(t)}{C}=\mathcal E\left(1-e^{-t/RC}\right)$$
+
+**El instante.** Igualamos a $\mathcal E/2$, y $\mathcal E$ se cancela:
 
 $$1-e^{-t/RC}=\frac12\quad\Rightarrow\quad e^{-t/RC}=\frac12$$
+
+Tomamos el logaritmo de los dos lados, con $\ln\frac12=-\ln2$:
+
+$$-\frac{t}{RC}=-\ln2$$
 
 $$t=\ln(2)\,RC$$
 

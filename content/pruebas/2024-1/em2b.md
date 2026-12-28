@@ -21,17 +21,27 @@ El potencial eléctrico $V$ en la superficie de una cáscara esférica de radio 
 3. Fuera de la esfera, el potencial debe anularse muy lejos. Eso elimina una de las dos soluciones.
 
 # solución
-El borde solo contiene $P_1(\cos\theta)=\cos\theta$, así que basta el término $l=1$:
+Fuera de la esfera no hay carga, así que el potencial cumple la ecuación de Laplace, $\nabla^2V=0$. El potencial del borde, junto con $V\to0$ muy lejos, determina la solución de manera única.
+
+**La solución general.** El problema no depende del ángulo $\varphi$. En ese caso la solución en coordenadas esféricas es una suma con los polinomios de Legendre $P_l$:
+
+$$V(r,\theta)=\sum_{l=0}^{\infty}\left(A_lr^l+\frac{B_l}{r^{l+1}}\right)P_l(\cos\theta)$$
+
+**Los términos que quedan.** El borde es proporcional a $\cos\theta=P_1(\cos\theta)$. Los $P_l$ son independientes entre sí, así que solo puede aparecer $l=1$:
 
 $$V(r,\theta)=\left(Ar+\frac{B}{r^2}\right)\cos\theta$$
 
-Fuera de la esfera $V\to0$ cuando $r\to\infty$, de modo que $A=0$. En $r=R$:
+El término $Ar$ crece sin límite cuando $r\to\infty$, y ahí el potencial debe ser cero. De modo que $A=0$.
+
+**El borde.** En $r=R$ el potencial es el dado:
 
 $$\frac{B}{R^2}\cos\theta=\frac{V_0R}{a}\cos\theta\quad\Rightarrow\quad B=\frac{V_0R^3}{a}$$
 
-Entonces
+Entonces, en todo el exterior,
 
 $$V(r,\theta)=\frac{V_0R}{a}\,\frac{R^2}{r^2}\cos\theta$$
+
+**El punto pedido.** Con $r=2R$, el factor $R^2/r^2$ vale $\frac14$:
 
 $$V(2R,\theta)=\frac{V_0R}{4a}\cos\theta$$
 
