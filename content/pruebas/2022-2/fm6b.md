@@ -21,11 +21,23 @@ Una nave espacial se mueve a lo largo de un eje $x$ fijo a la Tierra con velocid
 3. Halla $\gamma$ para la velocidad de la nave y compara $\Delta t$ con $\Delta t'$.
 
 # solución
-La distancia perpendicular es la misma en los dos sistemas, $\Delta y=\Delta y'$. En la nave la pelota no avanza en $x'$, así que el tiempo se dilata de forma simple, $\Delta t=\gamma\Delta t'$. Entonces
+Una velocidad es una distancia entre un tiempo. Miramos cómo pasa cada una de la nave a la Tierra con las transformaciones de Lorentz, con $\gamma=1/\sqrt{1-v^2/c^2}$.
+
+**La distancia.** La nave se mueve en $x$, y las longitudes perpendiculares a ese movimiento no cambian:
+
+$$\Delta y=\Delta y'$$
+
+**El tiempo.** La transformación general es
+
+$$\Delta t=\gamma\left(\Delta t'+\frac{v\,\Delta x'}{c^2}\right)$$
+
+El astronauta lanza la pelota a lo largo de $y'$, así que $\Delta x'=0$ y queda $\Delta t=\gamma\,\Delta t'$.
+
+**La velocidad.** Dividimos:
 
 $$u_y=\frac{\Delta y}{\Delta t}=\frac{\Delta y'}{\gamma\,\Delta t'}=\frac{u'_y}{\gamma}$$
 
-Con $v=0{,}80c$:
+**Los números.** Con $v=0{,}80c$ y $u'_y=15\un{m/s}$:
 
 $$\frac1\gamma=\sqrt{1-0{,}80^2}=0{,}60$$
 

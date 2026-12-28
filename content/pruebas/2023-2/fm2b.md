@@ -20,13 +20,23 @@ Considera un reactor nuclear en el que se emiten neutrones, de masa $m_N$, y hay
 2. La longitud de onda de De Broglie es $\lambda=h/p$. Escribe $p$ con la energía cinética y la masa.
 
 # solución
-A la misma temperatura, las dos partículas tienen la misma energía cinética media, $K=\frac32\kB T$. Son partículas lentas, así que $p=\sqrt{2mK}$ y
+La longitud de onda de De Broglie de una partícula es $\lambda=h/p$. La temperatura fija la energía, y de la energía sale el momento $p$.
+
+**La energía.** Según la equipartición, cada una de las tres direcciones de movimiento aporta $\frac12\kB T$. A la misma temperatura, las dos partículas tienen la misma energía cinética media:
+
+$$K=\frac32\kB T$$
+
+**El momento.** Las partículas térmicas son mucho más lentas que la luz, así que vale $K=p^2/2m$:
+
+$$p=\sqrt{2mK}=\sqrt{2m\cdot\tfrac32\kB T}=\sqrt{3m\kB T}$$
+
+**La longitud de onda.**
 
 $$\lambda=\frac hp=\frac{h}{\sqrt{3m\kB T}}$$
 
-Solo cambia la masa: $\lambda\propto1/\sqrt m$. Entonces
+**La razón.** Al dividir, $h$ y $3\kB T$ se cancelan porque son iguales para las dos:
 
-$$\frac{\lambda_D}{\lambda_N}=\sqrt{\frac{m_N}{m_D}}$$
+$$\frac{\lambda_D}{\lambda_N}=\frac{\sqrt{3m_N\kB T}}{\sqrt{3m_D\kB T}}=\sqrt{\frac{m_N}{m_D}}$$
 
 **Comprobación.** El deuterón tiene casi el doble de masa que el neutrón. La razón vale $1/\sqrt2\approx0{,}7$: la partícula más pesada tiene la onda más corta.
 

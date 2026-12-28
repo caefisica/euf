@@ -21,13 +21,23 @@ Una de las líneas del espectro emitido por una estrella que se mueve respecto d
 3. Eleva al cuadrado la razón entre las dos longitudes de onda y despeja $\beta$.
 
 # solución
-La longitud de onda crece, así que la estrella se aleja. Para una fuente que se aleja en la línea de visión,
+La longitud de onda crece, así que la estrella se aleja. Usamos el efecto Doppler relativista, y lo deducimos para no confundir los signos.
 
-$$\frac{\lambda}{\lambda_0}=\sqrt{\frac{1+\beta}{1-\beta}}=\frac{1000}{500}=2$$
+**La distancia entre crestas.** Sea $T_0$ el periodo de la luz en el sistema de la estrella, con $\lambda_0=cT_0$. En la Tierra ese tiempo se dilata, y la estrella emite una cresta cada $\gamma T_0$. En ese tiempo la cresta anterior avanza $c\gamma T_0$ hacia nosotros y la estrella se aleja $v\gamma T_0$. La distancia entre crestas es la suma:
 
-Al elevar al cuadrado, $1+\beta=4(1-\beta)$, y entonces
+$$\lambda=\gamma T_0(c+v)=\gamma\lambda_0(1+\beta),\qquad\beta=\frac vc$$
 
-$$\beta=\frac{4-1}{4+1}=0{,}60$$
+**La razón.** Con $\gamma=1/\sqrt{(1-\beta)(1+\beta)}$, un factor $\sqrt{1+\beta}$ se cancela:
+
+$$\frac{\lambda}{\lambda_0}=\frac{1+\beta}{\sqrt{(1-\beta)(1+\beta)}}=\sqrt{\frac{1+\beta}{1-\beta}}$$
+
+**Los números.** La razón observada es $1000/500=2$. Elevamos al cuadrado y despejamos $\beta$:
+
+$$\frac{1+\beta}{1-\beta}=4$$
+
+$$1+\beta=4-4\beta\quad\Rightarrow\quad5\beta=3$$
+
+$$\beta=0{,}60$$
 
 La velocidad es $v=0{,}60c$.
 

@@ -39,7 +39,11 @@ III. Si la frecuencia de la luz se reduce a $f=2{,}0\times10^{14}\un{Hz}$, no ha
 3. En electronvolts, $h\approx4{,}14\times10^{-15}\un{eV\,s}$. Una luz de $10^{15}\un{Hz}$ tiene fotones de unos $4{,}1\un{eV}$.
 
 # solución
-La energía de cada fotón es
+En el efecto fotoeléctrico, un fotón entrega toda su energía $hf$ a un solo electrón. El electrón gasta al menos la función trabajo $\phi$ en salir del metal, y solo sale si $hf>\phi$. Le queda como máximo
+
+$$K_{\text{máx}}=hf-\phi$$
+
+**El fotón.** Con $h=4{,}14\times10^{-15}\un{eV\,s}$, cada fotón tiene
 
 $$hf=(4{,}14\times10^{-15})(5{,}0\times10^{14})\approx2{,}1\un{eV}$$
 

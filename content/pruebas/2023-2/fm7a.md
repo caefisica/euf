@@ -27,13 +27,19 @@ Se prepara una muestra con $1{,}0\times10^{20}$ partículas radiactivas de vida 
 3. Un año tiene unos $3{,}15\times10^7\ \mathrm s$, y $hc\approx1{,}99\times10^{-25}\ \mathrm{J\,m}$.
 
 # solución
-**Actividad.** Con vida media $\tau$, al cabo de $t=\tau$ quedan $N_0/e$ partículas, y decaen por segundo
+La potencia es el número de decaimientos por segundo multiplicado por la energía que emite cada uno.
+
+**Ley de decaimiento.** Cada partícula tiene en todo momento la misma probabilidad por segundo de decaer, $1/\tau$, donde $\tau$ es la vida media. Por eso el número de partículas cae como una exponencial:
+
+$$\frac{\dd N}{\dd t}=-\frac N\tau\quad\Rightarrow\quad N(t)=N_0\,e^{-t/\tau}$$
+
+**Actividad.** Es el número de decaimientos por segundo, $A=-\dd N/\dd t=N/\tau$. El tiempo pasado es justo una vida media, $t=\tau=1{,}0$ año, que son $3{,}15\times10^7\ \mathrm s$:
 
 $$A=\frac{N_0}{\tau}\,e^{-1}=\frac{1{,}0\times10^{20}}{3{,}15\times10^7\ \mathrm s}\,(0{,}368)$$
 
 $$A\approx1{,}17\times10^{12}\ \mathrm{s^{-1}}$$
 
-**Energía por decaimiento.** Son 10 fotones:
+**Energía por decaimiento.** Son 10 fotones de energía $hc/\lambda$ cada uno. En el SI, $hc=(6{,}63\times10^{-34})(3{,}0\times10^8)$, es decir, $1{,}99\times10^{-25}\ \mathrm{J\,m}$:
 
 $$10\,\frac{hc}{\lambda}=10\cdot\frac{1{,}99\times10^{-25}}{1{,}0\times10^{-12}}\ \mathrm J=1{,}99\times10^{-12}\ \mathrm J$$
 

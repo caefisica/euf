@@ -21,17 +21,23 @@ Un planeta describe una órbita circular de radio $R$ alrededor de una estrella 
 3. El planeta, de radio $r$, intercepta la luz con su sección $\pi r^2$, pero emite por toda su superficie, $4\pi r^2$.
 
 # solución
-Sea $r$ el radio del planeta. La intensidad que le llega es $P/(4\pi R^2)$ y la intercepta con su sección transversal:
+En equilibrio térmico la temperatura no cambia, así que el planeta emite tanta potencia como absorbe. Sea $r$ el radio del planeta, que no conocemos.
+
+**Lo que absorbe.** La potencia $P$ de la estrella se reparte sobre una esfera de radio $R$. A la distancia del planeta, cada unidad de área recibe $P/(4\pi R^2)$. Vista desde la estrella, la esfera del planeta tapa un disco de área $\pi r^2$, y como cuerpo negro absorbe todo lo que le llega:
 
 $$P_{\text{abs}}=\frac{P}{4\pi R^2}\,\pi r^2$$
 
-Como cuerpo negro emite por toda su superficie:
+**Lo que emite.** La ley de Stefan-Boltzmann da $\sigma T^4$ por unidad de área, y emite por toda su superficie:
 
 $$P_{\text{em}}=4\pi r^2\,\sigma T^4$$
 
-En equilibrio las dos son iguales y $r$ se cancela:
+**El equilibrio.** Igualamos las dos. El factor $\pi r^2$ se cancela, y por eso el radio del planeta no importa:
 
-$$\frac{P}{16\pi R^2}=\sigma T^4\quad\Rightarrow\quad T=\left(\frac{P}{16\pi\sigma R^2}\right)^{1/4}$$
+$$\frac{P}{4\pi R^2}=4\sigma T^4$$
+
+Dividimos entre $4\sigma$ y sacamos la raíz cuarta:
+
+$$T^4=\frac{P}{16\pi\sigma R^2}\quad\Rightarrow\quad T=\left(\frac{P}{16\pi\sigma R^2}\right)^{1/4}$$
 
 **Comprobación.** Para la Tierra, con $P\approx3{,}8\times10^{26}\un{W}$ y $R\approx1{,}5\times10^{11}\un{m}$, sale $T\approx280\un{K}$, un valor razonable.
 

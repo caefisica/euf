@@ -20,13 +20,23 @@ El planeta B se encuentra a una distancia de 10 años luz de la Tierra. Si una n
 2. En la Tierra el viaje dura $\gamma\tau$, así que $d=v\gamma\tau$.
 
 # solución
-Sea $\tau=20$ años el tiempo en la nave y $d=10$ años luz la distancia en el sistema de la Tierra. Desde la Tierra el viaje dura $\gamma\tau$, por la dilatación del tiempo:
+Sea $\tau=20$ años el tiempo en la nave y $d=10$ años luz la distancia en el sistema de la Tierra. La salida y la llegada ocurren en el mismo lugar de la nave, así que $\tau$ es el tiempo propio del viaje. Desde la Tierra el viaje dura más, por la dilatación del tiempo:
 
-$$d=v\,\gamma\,\tau\quad\Rightarrow\quad \gamma\beta=\frac{d}{c\tau}=\frac12,\qquad \beta=\frac vc$$
+$$t=\gamma\tau,\qquad \gamma=\frac1{\sqrt{1-\beta^2}},\qquad \beta=\frac vc$$
 
-Elevamos al cuadrado:
+**La ecuación.** En el sistema de la Tierra, la distancia es velocidad por tiempo:
 
-$$\frac{\beta^2}{1-\beta^2}=\frac14\quad\Rightarrow\quad \beta^2=\frac15\quad\Rightarrow\quad v=\frac{c\sqrt5}{5}\approx0{,}45\,c$$
+$$d=vt=\beta c\,\gamma\tau$$
+
+Dividimos entre $c\tau$. En 20 años la luz recorre $c\tau=20$ años luz:
+
+$$\gamma\beta=\frac{d}{c\tau}=\frac12$$
+
+**La velocidad.** Elevamos al cuadrado, con $\gamma^2=1/(1-\beta^2)$:
+
+$$\frac{\beta^2}{1-\beta^2}=\frac14\quad\Rightarrow\quad 4\beta^2=1-\beta^2$$
+
+$$\beta^2=\frac15\quad\Rightarrow\quad v=\frac{c\sqrt5}{5}\approx0{,}45\,c$$
 
 **Comprobación.** Desde la Tierra el viaje dura $d/v\approx22$ años, más que los 20 de la nave.
 

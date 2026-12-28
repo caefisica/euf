@@ -21,7 +21,13 @@ En un experimento de efecto fotoeléctrico, una superficie metálica se ilumina 
 3. Usa $hc\approx1240\un{eV\,nm}$. La luz verde te da $W$.
 
 # solución
-**Función trabajo.** Los fotones verdes tienen $1240/500=2{,}48\un{eV}$. De la medida con esa luz sale
+En el efecto fotoeléctrico, cada electrón absorbe un fotón de energía $hc/\lambda$. Gasta al menos la función trabajo $W$ en salir del metal y le queda, como máximo, el resto. El potencial de frenado $V$ es el que quita justo esa energía máxima:
+
+$$eV=\frac{hc}\lambda-W$$
+
+$W$ depende solo del metal, así que es la misma con las dos luces. La primera medida la da, y con ella se halla el segundo potencial.
+
+**Función trabajo.** Con $hc=1240\un{eV\,nm}$, los fotones verdes tienen $1240/500=2{,}48\un{eV}$. Despejamos $W$:
 
 $$W=\frac{hc}{\lambda_1}-eV_1=2{,}48\un{eV}-0{,}48\un{eV}=2{,}00\un{eV}$$
 

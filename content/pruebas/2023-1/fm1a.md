@@ -21,13 +21,29 @@ En el sistema de referencia $S$, la partícula A está en reposo, mientras que l
 3. Queda una ecuación de segundo grado en $u/c$. Descarta la raíz mayor que 1.
 
 # solución
-En $S'$ la partícula A tiene velocidad $-u$, así que B debe tener velocidad $+u$:
+Las velocidades pasan de un sistema a otro con la transformación relativista. Si algo se mueve con velocidad $v$ en $S$, en $S'$ tiene
 
-$$\frac{v-u}{1-uv/c^2}=u\quad\Rightarrow\quad v=\frac{2u}{1+u^2/c^2}$$
+$$v'=\frac{v-u}{1-uv/c^2}$$
 
-Con $v=3c/5$ y $x=u/c$ queda
+**La partícula A.** En $S$ está en reposo. Con $v=0$ sale $v'_A=-u$.
 
-$$3x^2-10x+3=0\quad\Rightarrow\quad x=\frac13\ \text{ o }\ x=3$$
+**La partícula B.** Debe tener la misma rapidez en sentido opuesto, $v'_B=+u$. Con $v=3c/5$, la velocidad de B en $S$:
+
+$$\frac{v-u}{1-uv/c^2}=u$$
+
+**Despejamos $v$.** Pasamos el denominador al otro lado y juntamos los términos con $v$:
+
+$$v-u=u-\frac{u^2v}{c^2}$$
+
+$$v\left(1+\frac{u^2}{c^2}\right)=2u\quad\Rightarrow\quad v=\frac{2u}{1+u^2/c^2}$$
+
+**La ecuación para $u$.** Llamamos $x=u/c$ y reemplazamos $v=3c/5$:
+
+$$\frac35\left(1+x^2\right)=2x\quad\Rightarrow\quad3x^2-10x+3=0$$
+
+$$x=\frac{10\pm\sqrt{100-36}}{6}=\frac{10\pm8}{6}$$
+
+Las raíces son $x=\frac13$ y $x=3$.
 
 La raíz $x=3$ supera la velocidad de la luz. Entonces $u=c/3$.
 

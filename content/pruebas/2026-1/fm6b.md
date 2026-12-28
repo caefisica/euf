@@ -45,7 +45,9 @@ Marca la alternativa correcta.
 # solución
 **I es verdadera.** En una órbita circular la velocidad cambia de dirección: hay aceleración centrípeta. Según el electromagnetismo clásico, toda carga acelerada en una órbita así radia.
 
-**II es falsa.** Al radiar, el electrón pierde energía y su órbita se achica poco a poco. De $\dfrac{e^2}{4\pi\epsilon_0r^2}=m\omega^2r$ sale
+**II es falsa.** Al radiar, el electrón pierde energía y su órbita se achica poco a poco. En el modelo clásico, la luz sale con la frecuencia de giro del electrón. Esa frecuencia se halla igualando la atracción eléctrica con la fuerza centrípeta, donde $\omega$ es la velocidad angular:
+
+$$\frac{e^2}{4\pi\epsilon_0r^2}=m\omega^2r$$
 
 $$\omega=\sqrt{\frac{e^2}{4\pi\epsilon_0mr^3}}$$
 

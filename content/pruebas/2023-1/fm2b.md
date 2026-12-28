@@ -21,13 +21,21 @@ Un fotón de energía $60\un{keV}$ choca con un electrón en reposo. Después de
 3. Rebotar hacia atrás significa $\theta=180^\circ$.
 
 # solución
-**Longitud de onda inicial.**
+El choque de un fotón con un electrón en reposo es el efecto Compton. La conservación de la energía y del momento relaciona las longitudes de onda de antes y después con el ángulo $\theta$ en que se desvía el fotón:
+
+$$\lambda'-\lambda=\frac h{mc}\,(1-\cos\theta)$$
+
+**Longitud de onda inicial.** Un fotón cumple $E=hc/\lambda$. Usamos $hc=1240\un{eV\,nm}$ y $1\un{nm}=1000\un{pm}$:
 
 $$\lambda=\frac{hc}{E}=\frac{1240\un{eV\,nm}}{60\times10^3\un{eV}}\approx20{,}7\un{pm}$$
 
-**Efecto Compton.** Con $\theta=180^\circ$, $1-\cos\theta=2$:
+**El ángulo.** El fotón vuelve hacia atrás, así que $\theta=180^\circ$. Como $\cos180^\circ=-1$, queda $1-\cos\theta=2$.
 
-$$\lambda'=\lambda+\frac{2h}{mc}=20{,}7+4{,}8\approx25{,}5\un{pm}$$
+**Longitud de onda final.** Con $h/mc=2{,}4\un{pm}$:
+
+$$\lambda'=\lambda+\frac{2h}{mc}=20{,}7\un{pm}+2\cdot2{,}4\un{pm}$$
+
+$$\lambda'\approx25{,}5\un{pm}$$
 
 La opción más cercana es $25\un{pm}$.
 

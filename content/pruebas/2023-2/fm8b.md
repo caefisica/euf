@@ -57,7 +57,9 @@ curves: [{points: [[0, 0.000], [20, 0.000], [40, 0.000], [60, 0.000], [80, 0.000
 3. Usa la ley de Wien, $\lambda_{\text{máx}}T=2{,}9\times10^{-3}\ \mathrm{m\,K}$.
 
 # solución
-**Corrimiento al rojo.** Las líneas aparecen en 450, 900 y 1200 nm. Cada una está corrida por el mismo factor:
+La ley de Wien da la temperatura de un cuerpo negro a partir de la longitud de onda en que más emite. Pero esa longitud de onda es la que se mide en el marco del cuerpo, y la figura muestra la que llega a la Tierra. Las líneas de absorción dicen cuánto se estiró la luz.
+
+**Corrimiento al rojo.** En la figura, las líneas aparecen en 450, 900 y 1200 nm. Cada una está corrida por el mismo factor:
 
 $$\frac{\lambda_{\text{obs}}}{\lambda_0}=\frac{450}{300}=\frac{900}{600}=\frac{1200}{800}=1{,}5$$
 
@@ -65,7 +67,9 @@ $$\frac{\lambda_{\text{obs}}}{\lambda_0}=\frac{450}{300}=\frac{900}{600}=\frac{1
 
 $$\lambda_{\text{máx}}=\frac{600\ \mathrm{nm}}{1{,}5}=400\ \mathrm{nm}$$
 
-**Ley de Wien.**
+**Ley de Wien.** El máximo cumple $\lambda_{\text{máx}}T=b$, con $b\approx2{,}9\times10^{-3}\ \mathrm{m\,K}$. Despejamos $T$:
+
+$$T=\frac b{\lambda_{\text{máx}}}$$
 
 $$T=\frac{2{,}9\times10^{-3}\ \mathrm{m\,K}}{400\times10^{-9}\ \mathrm m}\approx7{,}2\times10^3\ \mathrm K$$
 

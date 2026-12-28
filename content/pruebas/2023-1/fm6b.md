@@ -21,13 +21,19 @@ Un cuerpo de masa $M$ está en reposo en el sistema de referencia del laboratori
 3. Cada parte tiene energía $\gamma mc^2$, y con $v=3c/5$ el factor $\gamma$ es una fracción sencilla.
 
 # solución
-La energía total se conserva. El cuerpo está en reposo al inicio y las dos partes tienen la misma rapidez:
+En la explosión se conserva la energía relativista total, que incluye la energía de reposo. La masa total, en cambio, no se conserva.
+
+**Antes.** El cuerpo está en reposo, y toda su energía es de reposo: $E=Mc^2$.
+
+**Después.** Una partícula de masa $m$ y rapidez $v$ tiene energía $\gamma mc^2$, con $\gamma=1/\sqrt{1-v^2/c^2}$. Las dos partes tienen la misma masa y la misma rapidez, así que suman $2\gamma mc^2$. Salen en sentidos opuestos, y el momento total sigue siendo cero.
+
+**Igualamos.** El factor $c^2$ se cancela:
 
 $$Mc^2=2\gamma mc^2\quad\Rightarrow\quad M=2\gamma m$$
 
-Con $v=3c/5$,
+**Los números.** Con $v=3c/5$,
 
-$$\gamma=\frac{1}{\sqrt{1-9/25}}=\frac54$$
+$$\gamma=\frac{1}{\sqrt{1-9/25}}=\frac1{\sqrt{16/25}}=\frac54$$
 
 $$M=2\cdot\frac54\cdot8{,}0\un{kg}=20\un{kg}$$
 

@@ -21,17 +21,25 @@ En cierto sistema de referencia inercial, una partícula relativista se mueve en
 3. Calcula $\gamma_0=\dfrac{1}{\sqrt{1-v_0^2/c^2}}$. Con $v_0=4c/5$ sale una fracción exacta.
 
 # solución
-La energía $\gamma mc^2+\frac12kx^2$ se conserva. En el origen no hay energía potencial, y en la distancia máxima $x_m$ la partícula se detiene ($\gamma=1$):
+La única fuerza viene del potencial, así que la energía total se conserva. Es la suma de la energía relativista de la partícula y la potencial:
+
+$$E=\gamma mc^2+\frac12kx^2,\qquad \gamma=\frac1{\sqrt{1-v^2/c^2}}$$
+
+**Dos puntos del movimiento.** En el origen no hay energía potencial, y $\gamma=\gamma_0$. En la distancia máxima $x_m$ la partícula se detiene, y $\gamma=1$. Igualamos la energía en los dos:
 
 $$\gamma_0mc^2=mc^2+\frac12kx_m^2$$
 
-Con $v_0=4c/5$,
+**El factor inicial.** Con $v_0=4c/5$,
 
 $$\gamma_0=\frac{1}{\sqrt{1-16/25}}=\frac53$$
 
 Entonces
 
 $$\frac12kx_m^2=\left(\frac53-1\right)mc^2=\frac23\,mc^2$$
+
+Multiplicamos por $2/k$ y sacamos la raíz:
+
+$$x_m^2=\frac{4mc^2}{3k}$$
 
 $$x_m=\sqrt{\frac{4mc^2}{3k}}$$
 

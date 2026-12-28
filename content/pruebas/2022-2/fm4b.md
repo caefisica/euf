@@ -27,11 +27,13 @@ Una superficie de litio se irradia con radiación monocromática de longitud de 
 3. La función trabajo es lo mínimo que cuesta sacar al electrón del metal. ¿Qué hace el electrón con el resto?
 
 # solución
-La energía de cada fotón es
+En el efecto fotoeléctrico, un electrón absorbe un solo fotón y se queda con toda su energía. Una parte la gasta en salir del metal, y el resto es energía cinética.
+
+**La energía del fotón.** Es $E=hf$, y con $f=c/\lambda$ queda en función de la longitud de onda. Usamos $hc=1240\un{eV\,nm}$:
 
 $$E=\frac{hc}{\lambda}=\frac{1240\un{eV\,nm}}{200\un{nm}}=6{,}2\un{eV}$$
 
-El electrón gasta al menos $W=3{,}0\un{eV}$ en salir. Lo que le queda, como máximo, es
+**La energía que queda.** La función trabajo $W=3{,}0\un{eV}$ es lo mínimo que un electrón gasta en salir. Los que gastan solo ese mínimo salen con la energía cinética máxima:
 
 $$K_{\text{máx}}=\frac{hc}{\lambda}-W=6{,}2\un{eV}-3{,}0\un{eV}=3{,}2\un{eV}$$
 

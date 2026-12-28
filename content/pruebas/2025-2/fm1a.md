@@ -27,11 +27,19 @@ Un acelerador produce un haz colimado de partículas con velocidad $v=\frac13c$.
 3. Entonces $\gamma v$ tiene que multiplicarse por 2. Con $\beta=v/c$, trabaja con $\gamma\beta=\dfrac{\beta}{\sqrt{1-\beta^2}}$.
 
 # solución
-En el laboratorio el viaje dura $L/v$. En el reloj de las partículas dura $L/(\gamma v)$, y la fracción que llega es
+Las partículas decaen durante el viaje. De $N_0$ quedan $N=N_0\,\ee^{-t'/\tau}$, donde $t'$ es el tiempo que pasa en el reloj de las partículas, porque $\tau$ se mide en su propio marco.
 
-$$\frac{N}{N_0}=\ee^{-L/(\gamma v\tau)}$$
+**La fracción que llega.** En el laboratorio el viaje dura $t=L/v$. En el reloj de las partículas dura menos, por la dilatación del tiempo:
 
-Para que no cambie al pasar de $L$ a $2L$, el producto $\gamma\beta$ (con $\beta=v/c$) debe duplicarse.
+$$t'=\frac t\gamma=\frac{L}{\gamma v},\qquad \gamma=\frac1{\sqrt{1-v^2/c^2}}$$
+
+Con $\beta=v/c$, la fracción es
+
+$$\frac{N}{N_0}=\ee^{-L/(\gamma v\tau)}=\ee^{-L/(\gamma\beta c\tau)}$$
+
+**La condición.** Para que llegue la misma cantidad, el exponente no debe cambiar. Como $c\tau$ es fijo,
+
+$$\frac{L}{\gamma\beta}=\frac{2L}{\gamma'\beta'}\quad\Rightarrow\quad\gamma'\beta'=2\,\gamma\beta$$
 
 **Al inicio**, con $\beta=1/3$:
 
@@ -39,7 +47,11 @@ $$\gamma\beta=\frac{1/3}{\sqrt{1-1/9}}=\frac{1}{\sqrt8}$$
 
 **Al final**, debe ser $\gamma'\beta'=\dfrac{2}{\sqrt8}=\dfrac{1}{\sqrt2}$:
 
-$$\frac{\beta'^2}{1-\beta'^2}=\frac12\quad\Rightarrow\quad\beta'^2=\frac13$$
+Elevamos al cuadrado, con $\gamma'^2=1/(1-\beta'^2)$, y despejamos:
+
+$$\frac{\beta'^2}{1-\beta'^2}=\frac12\quad\Rightarrow\quad2\beta'^2=1-\beta'^2$$
+
+$$\beta'^2=\frac13$$
 
 $$v'=\frac{1}{\sqrt3}\,c$$
 

@@ -39,17 +39,27 @@ Solo son correctas las siguientes afirmaciones
 3. Para que un evento cause otro, algo tiene que viajar entre los dos. ¿Con qué rapidez, como máximo?
 
 # solución
-Las transformaciones de Lorentz son
+Las transformaciones de Lorentz dan las separaciones en un sistema que se mueve con velocidad $v$ respecto del primero:
 
 $$\Delta t'=\gamma\left(\Delta t-\frac{v\,\Delta x}{c^2}\right)$$
 
 $$\Delta x'=\gamma\left(\Delta x-v\,\Delta t\right)$$
 
-**I es verdadera.** $\Delta t'=0$ pide $v=c^2\,\Delta t/\Delta x$. Como $\Delta x/\Delta t>c$, esa velocidad es menor que $c$ y el sistema existe.
+Para cada afirmación buscamos la velocidad $v$ que haría falta. El sistema existe solo si $v<c$.
 
-**II es verdadera.** $\Delta x'=0$ pide $v=\Delta x/\Delta t$. Como $\Delta x/\Delta t<c$, el sistema también existe.
+**I es verdadera.** Dos eventos son simultáneos si $\Delta t'=0$. El paréntesis de la primera ecuación se anula con
 
-**III es verdadera.** Si $\Delta x/\Delta t<c$, una señal más lenta que la luz alcanza a ir de un evento al otro. El primero puede causar el segundo, y el orden temporal es el mismo en todos los sistemas inerciales.
+$$v=\frac{c^2\,\Delta t}{\Delta x}=\frac{c}{\Delta x/\Delta t}\;c$$
+
+Como $\Delta x/\Delta t>c$, el factor que multiplica a $c$ es menor que 1. Entonces $v<c$ y el sistema existe.
+
+**II es verdadera.** Ocurren en la misma posición si $\Delta x'=0$. El paréntesis de la segunda ecuación se anula con
+
+$$v=\frac{\Delta x}{\Delta t}$$
+
+La afirmación supone $\Delta x/\Delta t<c$, así que el sistema también existe.
+
+**III es verdadera.** Para que un evento cause el otro, algo tiene que viajar entre los dos. Esa señal necesita la velocidad $\Delta x/\Delta t$, que es menor que $c$, y eso es posible. Además el orden no cambia: si $\Delta t>0$, el producto $v\,\Delta x/c^2$ es menor que $\Delta t$ para todo $v<c$, y $\Delta t'$ también es positivo. El primero va antes en todos los sistemas inerciales.
 
 Las tres afirmaciones son correctas.
 

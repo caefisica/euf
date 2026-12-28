@@ -20,9 +20,19 @@ Un satélite se aleja de la Tierra con una velocidad constante de $0{,}60c$. En 
 2. Los dos juntos son el efecto Doppler relativista. Si la fuente se aleja, el período aumenta.
 
 # solución
-En el sistema de la Tierra, entre dos señales pasa un tiempo $\gamma T_0$. En ese tiempo el satélite se aleja $v\gamma T_0$, y la segunda señal tarda $v\gamma T_0/c$ más en llegar. El período medido es
+Es el efecto Doppler relativista. Dos efectos alargan el período: la dilatación del tiempo y el camino extra de cada señal. Sea $T_0=2{,}0\un{s}$ el período en el satélite, $\beta=v/c$ y $\gamma=1/\sqrt{1-\beta^2}$.
 
-$$T=\gamma T_0(1+\beta)=T_0\sqrt{\frac{1+\beta}{1-\beta}}$$
+**Dilatación del tiempo.** En el sistema de la Tierra, entre la emisión de dos señales pasa un tiempo $\gamma T_0$.
+
+**Camino extra.** En ese tiempo el satélite se aleja $v\gamma T_0$. La segunda señal viaja a $c$ y tarda $v\gamma T_0/c=\beta\gamma T_0$ más en llegar.
+
+**Período medido.** Es la suma de los dos tiempos:
+
+$$T=\gamma T_0+\beta\gamma T_0=\gamma T_0(1+\beta)$$
+
+Como $1-\beta^2=(1-\beta)(1+\beta)$, un factor $\sqrt{1+\beta}$ se cancela:
+
+$$T=T_0\,\frac{1+\beta}{\sqrt{(1-\beta)(1+\beta)}}=T_0\sqrt{\frac{1+\beta}{1-\beta}}$$
 
 Con $\beta=0{,}60$:
 

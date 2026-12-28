@@ -31,11 +31,19 @@ Los fragmentos tienen la misma masa $m$ y el mismo momento $p$, así que tienen 
 
 $$E=\frac{E_0}{3}$$
 
-De $E^2=(pc)^2+(mc^2)^2$ se obtiene la energía de reposo de un fragmento:
+**Un fragmento.** La energía, el momento y la masa de una partícula relativista cumplen
+
+$$E^2=(pc)^2+(mc^2)^2$$
+
+Reemplazamos $E=E_0/3$ y despejamos la energía de reposo:
+
+$$(mc^2)^2=\frac{E_0^2}{9}-(pc)^2$$
 
 $$mc^2=\sqrt{\frac{E_0^2}{9}-(pc)^2}$$
 
-Cuando se detienen, solo queda la energía de reposo de los tres:
+**Los tres fragmentos.** Cuando se detienen, solo queda su energía de reposo, $3\,mc^2$. El 3 entra en la raíz como 9:
+
+$$3\,mc^2=\sqrt{9\left(\frac{E_0^2}{9}-p^2c^2\right)}$$
 
 $$3\,mc^2=\sqrt{E_0^2-(3pc)^2}$$
 

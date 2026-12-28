@@ -21,11 +21,17 @@ La densidad de estados electrónicos en un metal en función de la energía $E$ 
 3. Despeja $E_F$ al final. Cuida la fracción y el exponente.
 
 # solución
-A $T=0$ están llenos todos los estados con $E<E_F$ y vacíos los demás:
+La densidad de estados dice cuántos hay por unidad de energía: entre $E$ y $E+\dd E$ hay $g(E)\,\dd E$ estados. Los electrones son fermiones y no comparten estado, así que llenan los niveles desde abajo. A $T=0$ están llenos todos los estados con $E<E_F$ y vacíos los demás.
 
-$$N=\int_0^{E_F}A\sqrt E\,\dd E=\frac23AE_F^{3/2}$$
+**La suma.** El número de estados ocupados es
 
-Al despejar,
+$$N=\int_0^{E_F}g(E)\,\dd E=A\int_0^{E_F}E^{1/2}\,\dd E$$
+
+La primitiva de $E^{1/2}$ es $\frac23E^{3/2}$, que vale cero en $E=0$:
+
+$$N=\frac23AE_F^{3/2}$$
+
+**Despeje.** Multiplicamos por $3/(2A)$ y elevamos los dos lados a $2/3$:
 
 $$E_F^{3/2}=\frac{3N}{2A}\quad\Rightarrow\quad E_F=\left(\frac{3N}{2A}\right)^{2/3}$$
 

@@ -25,11 +25,21 @@ Una molécula diatómica está compuesta por dos átomos iguales, cada uno de ma
 
 $$I=2m\left(\frac d2\right)^2=\frac{md^2}{2}$$
 
-**Energía.** Con $L^2=\ell(\ell+1)\hbar^2$, los niveles son $E_\ell=\ell(\ell+1)\hbar^2/(2I)$. Entre $\ell=0$ y $\ell=1$ hay
+**Niveles de energía.** La energía de rotación es $L^2/2I$, y el momento angular está cuantizado: $L^2=\ell(\ell+1)\hbar^2$, con $\ell=0,1,2,\dots$ Entonces
 
-$$\mathcal E=\frac{2\hbar^2}{2I}=\frac{\hbar^2}{I}=\frac{2\hbar^2}{md^2}$$
+$$E_\ell=\frac{\ell(\ell+1)\hbar^2}{2I}$$
 
-Despejamos la distancia:
+**La diferencia.** El estado fundamental tiene $\ell=0$ y energía $E_0=0$. El primer excitado tiene $\ell=1$, con $\ell(\ell+1)=2$:
+
+$$\mathcal E=E_1-E_0=\frac{2\hbar^2}{2I}=\frac{\hbar^2}{I}$$
+
+Reemplazamos $I=md^2/2$:
+
+$$\mathcal E=\frac{2\hbar^2}{md^2}$$
+
+**La distancia.** Despejamos $d^2$ y sacamos la raíz:
+
+$$d^2=\frac{2\hbar^2}{m\mathcal E}$$
 
 $$d=\sqrt{\frac{2\hbar^2}{m\mathcal E}}$$
 

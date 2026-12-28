@@ -21,13 +21,21 @@ Una estrella tiene radio $R=2R_S$, donde $R_S$ es el radio del Sol. Si la potenc
 3. Con potencias iguales, $R^2T^4$ es el mismo para las dos.
 
 # solución
-Un cuerpo negro esférico emite
+Tratamos a las dos estrellas como cuerpos negros. La ley de Stefan-Boltzmann dice que cada unidad de área emite una potencia $\sigma T^4$, y la superficie de una esfera es $4\pi R^2$:
 
 $$P=\sigma T^4\,(4\pi R^2)$$
 
-Si las potencias son iguales, $R^2T^4=R_S^2T_S^4$, y entonces
+**Las potencias son iguales.** Los factores $4\pi\sigma$ se cancelan:
 
-$$T=T_S\sqrt{\frac{R_S}{R}}=\frac{T_S}{\sqrt2}$$
+$$R^2T^4=R_S^2T_S^4$$
+
+**Despejamos $T$.** Dividimos entre $R^2$ y sacamos la raíz cuarta. La raíz cuarta de un cuadrado es una raíz cuadrada:
+
+$$T^4=T_S^4\left(\frac{R_S}R\right)^2\quad\Rightarrow\quad T=T_S\sqrt{\frac{R_S}{R}}$$
+
+**El resultado.** Con $R=2R_S$, $R_S/R=\frac12$:
+
+$$T=\frac{T_S}{\sqrt2}$$
 
 **Comprobación.** Con el doble de radio el área es 4 veces mayor. Y $T^4=T_S^4/4$ compensa justo ese 4. La estrella más grande debe ser más fría.
 

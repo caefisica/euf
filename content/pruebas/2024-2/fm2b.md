@@ -23,6 +23,12 @@ Una bomba de masa en reposo $m$ explota y se rompe en tres pedazos cuyas masas e
 # solución
 La bomba está en reposo, así que los momentos de los tres fragmentos suman cero. Cada uno vale $\mathbf p=\gamma m\mathbf v$, con $\gamma=1/\sqrt{1-v^2/c^2}$.
 
+**Los factores $\gamma$.** Con $v_1=\frac35c$ y $v_2=\frac45c$:
+
+$$\gamma_1=\frac1{\sqrt{1-\frac9{25}}}=\frac54,\qquad\gamma_2=\frac1{\sqrt{1-\frac{16}{25}}}=\frac53$$
+
+**Los momentos.** El fragmento 2 va hacia $-\hat x$, y su momento es negativo:
+
 $$p_1=\gamma_1m_1v_1=\frac54\cdot\frac59\cdot\frac35\,mc=\frac5{12}\,mc$$
 
 $$p_2=\gamma_2m_2v_2=-\frac53\cdot\frac5{16}\cdot\frac45\,mc=-\frac5{12}\,mc$$

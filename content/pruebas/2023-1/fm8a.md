@@ -39,13 +39,21 @@ Solo son correctas las afirmaciones
 3. Halla $j$ en cada caso. En la tercera, resuelve $j(j+1)=15/4$. En el helio, los espines de los dos electrones están apareados.
 
 # solución
-El gradiente del campo empuja a cada átomo según su proyección $m_j$. Por eso el haz se divide en $2j+1$ haces.
+En un campo no uniforme, un átomo con momento magnético $\boldsymbol\mu$ siente la fuerza
+
+$$F_z=\mu_z\,\frac{\partial B_z}{\partial z}$$
+
+El momento magnético es proporcional al momento angular de los electrones, así que $\mu_z$ es proporcional a la proyección $m_j$. Esa proyección toma los $2j+1$ valores $-j,-j+1,\dots,j$. Cada valor recibe una fuerza distinta, y el haz se divide en $2j+1$ haces.
 
 **I es verdadera.** El hidrógeno en el estado fundamental tiene $l=0$ y $s=\frac12$, así que $j=\frac12$: salen 2 haces. El espín del protón casi no influye, porque su momento magnético es muchísimo menor.
 
 **II es falsa.** El helio en el estado fundamental tiene los dos electrones en $1s$ con espines opuestos. Entonces $j=0$ y sale un solo haz, sin desviarse.
 
-**III es verdadera.** De $j(j+1)=\frac{15}{4}$ sale $j=\frac32$:
+**III es verdadera.** El valor de $J^2$ es $j(j+1)\hbar^2$, así que $j(j+1)=\frac{15}{4}$. Multiplicamos por 4 y completamos el cuadrado:
+
+$$4j^2+4j+1=16\quad\Rightarrow\quad(2j+1)^2=16$$
+
+La raíz positiva da el número de haces, que corresponde a $j=\frac32$:
 
 $$2j+1=2\cdot\frac32+1=4$$
 

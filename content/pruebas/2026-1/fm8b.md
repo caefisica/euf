@@ -24,9 +24,15 @@ La autofunción normalizada del estado fundamental, con el pozo entre $0$ y $L$,
 
 $$\psi(x)=\sqrt{\frac2L}\sen\frac{\pi x}{L}$$
 
-En el centro el seno vale 1, y la densidad de probabilidad es $|\psi(L/2)|^2=2/L$. Como es casi constante en la sonda,
+**La densidad en el centro.** La probabilidad por unidad de longitud es $|\psi|^2$. En $x=L/2$ el seno es $\sen(\pi/2)=1$, y
 
-$$P\approx\frac{2a}{L}=\frac{1}{25}$$
+$$|\psi(L/2)|^2=\frac2L$$
+
+**La probabilidad.** La sonda detecta al electrón si está en un tramo de ancho $a$. Como $a\ll L$, la densidad casi no cambia en ese tramo, y la integral es densidad por ancho:
+
+$$P=\int_{\text{sonda}}|\psi|^2\,\dd x\approx\frac{2a}{L}=\frac{1}{25}$$
+
+**El ancho del pozo.** Multiplicamos por $25L$:
 
 $$L=50\,a=100\un{nm}$$
 

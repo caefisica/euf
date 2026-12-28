@@ -25,7 +25,9 @@ La relación de incertidumbre entre energía y tiempo es
 
 $$\Delta E\,\Delta t\ge\frac\hbar2$$
 
-Con $\Delta t=13{,}2\times10^{-3}\un{s}$, el mínimo es
+Aquí $\Delta t$ es el tiempo que el sistema tarda en cambiar de forma apreciable. Para un estado excitado, ese tiempo es su tiempo de vida, $\Delta t=13{,}2\times10^{-3}\un{s}$.
+
+**El mínimo.** La incertidumbre es la menor posible cuando la relación se cumple como igualdad. Usamos $\hbar=6{,}58\times10^{-16}\un{eV\,s}$ para tener el resultado en eV:
 
 $$\Delta E=\frac{\hbar}{2\,\Delta t}=\frac{6{,}58\times10^{-16}\un{eV\,s}}{2\,(13{,}2\times10^{-3}\un{s})}$$
 

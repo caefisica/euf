@@ -49,15 +49,19 @@ Una partícula de masa $m$ está sometida al potencial unidimensional $V(x)=V_0\
 3. Compara con $\frac12m\omega^2x^2$. ¿Cuánto separa dos niveles vecinos de un oscilador?
 
 # solución
-Con $V_0$ grande, los primeros estados están concentrados cerca de $x=0$. Ahí
+Cerca de su mínimo, un potencial suave se parece a una parábola, que es el potencial de un oscilador armónico. Con $V_0$ grande el pozo es profundo, y los estados de menor energía quedan concentrados cerca de $x=0$, donde ese parecido vale.
 
-$$V(x)\approx V_0\frac{x^2}{d^2}$$
+**El potencial cerca del mínimo.** Para $u$ pequeño, $\tanh u\approx u$. Con $u=x/d$:
 
-Es un oscilador armónico. Al comparar con $\frac12m\omega^2x^2$ queda
+$$V(x)=V_0\tanh^2\frac xd\approx V_0\frac{x^2}{d^2}$$
 
-$$\frac12m\omega^2=\frac{V_0}{d^2}\quad\Rightarrow\quad\omega=\frac1d\sqrt{\frac{2V_0}{m}}$$
+**La frecuencia.** El potencial de un oscilador es $\frac12m\omega^2x^2$. Igualamos los coeficientes de $x^2$:
 
-Los niveles vecinos de un oscilador están separados por $\hbar\omega$:
+$$\frac12m\omega^2=\frac{V_0}{d^2}$$
+
+$$\omega^2=\frac{2V_0}{md^2}\quad\Rightarrow\quad\omega=\frac1d\sqrt{\frac{2V_0}{m}}$$
+
+**La diferencia de energía.** Los niveles del oscilador son $E_n=\hbar\omega\left(n+\frac12\right)$. Los niveles vecinos de un oscilador están separados por $\hbar\omega$:
 
 $$E_1-E_0\approx\hbar\omega=\frac{\hbar}{d}\sqrt{\frac{2V_0}{m}}$$
 

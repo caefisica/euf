@@ -2,7 +2,7 @@
 
 import sympy as sp
 from canonical import average
-from check import same
+from check import near, same
 
 R = sp.Rational
 
@@ -162,5 +162,25 @@ def mechanics():
     same("mc8b", sp.solve(m * v0 - (m + M) * needed, M)[0] / m, v0 / sp.sqrt(5 * L * g) - 1)
 
 
-for area in (mechanics, electromagnetism, thermal):
+def modern():
+    A, C, sigma, T, theta = positive("A C sigma T theta")
+    for version, final, stated in (("a", R(1, 2), R(7, 3)), ("b", R(2, 3), R(19, 24))):
+        time = sp.integrate(C / (sigma * A * theta**4), (theta, final * T, T))
+        same(f"fm1{version}", time, stated * C / (sigma * A * T**3))
+
+    beta, z = positive("beta z")
+    found = sp.solve((z + 1) ** 2 * (1 - beta) - (1 + beta), beta)[0]
+    same("fm2", found, ((z + 1) ** 2 - 1) / ((z + 1) ** 2 + 1))
+
+    for version, speed, stated in (("a", R(3, 5), R(1, 2)), ("b", R(4, 5), R(4, 3))):
+        same(f"fm4{version}", 2 * (1 / sp.sqrt(1 - speed**2) - 1), stated)
+
+    x = sp.symbols("x", real=True)
+    for version, probe, width, stated in (("a", 1, 40, 0.05), ("b", 2, 100, 0.04)):
+        density = 2 * sp.sin(sp.pi * x / width) ** 2 / width
+        found = sp.integrate(density, (x, R(width - probe, 2), R(width + probe, 2)))
+        near(f"fm8{version}", found, stated, tolerance=0.001)
+
+
+for area in (mechanics, electromagnetism, thermal, modern):
     area()

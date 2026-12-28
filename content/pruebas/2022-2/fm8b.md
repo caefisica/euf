@@ -21,11 +21,17 @@ En un tubo de rayos X, los electrones se aceleran con una diferencia de potencia
 3. Usa $hc\approx1240\un{eV\,nm}$.
 
 # solución
-Toda la energía cinética del electrón pasa a los dos fotones:
+La energía se conserva. El electrón llega al ánodo con la energía cinética $eV$ que ganó en el tubo y queda en reposo, así que toda esa energía pasa a los dos fotones.
 
-$$eV=\frac{hc}{\lambda_1}+\frac{hc}{\lambda_2}=\frac{hc}{\lambda_1}+\frac{hc}{4\lambda_1}=\frac54\,\frac{hc}{\lambda_1}$$
+**La energía de los fotones.** Un fotón de longitud de onda $\lambda$ lleva $hc/\lambda$:
 
-Entonces
+$$eV=\frac{hc}{\lambda_1}+\frac{hc}{\lambda_2}$$
+
+**La relación entre los dos.** Reemplazamos $\lambda_2=4\lambda_1$ y sacamos factor común:
+
+$$eV=\frac{hc}{\lambda_1}\left(1+\frac14\right)=\frac54\,\frac{hc}{\lambda_1}$$
+
+**La longitud de onda.** Despejamos $\lambda_1$. Con $V=31{,}0\un{kV}$, $eV=31{,}0\times10^3\un{eV}$, y $hc=1240\un{eV\,nm}$:
 
 $$\lambda_1=\frac54\,\frac{hc}{eV}=\frac54\cdot\frac{1240\un{eV\,nm}}{31{,}0\times10^3\un{eV}}$$
 

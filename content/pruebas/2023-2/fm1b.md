@@ -31,15 +31,21 @@ Si un proceso de dispersión se detecta con $\Delta\left(\frac1\lambda\right)=20
 3. Usa $hc\approx1240\ \mathrm{eV\,nm}$ y pasa los nanómetros a centímetros: $1\ \mathrm{nm}=10^{-7}\ \mathrm{cm}$.
 
 # solución
-La energía de cada fotón es $hc/\lambda$. El fonón se lleva la diferencia:
+La energía se conserva: lo que el fotón pierde al dispersarse se lo lleva la vibración de la red.
+
+**La energía del fonón.** Un fotón de longitud de onda $\lambda$ tiene energía $hc/\lambda$. Si $\lambda_i$ es la del fotón incidente y $\lambda_d$ la del dispersado,
+
+$$E=\frac{hc}{\lambda_i}-\frac{hc}{\lambda_d}=hc\left(\frac1{\lambda_i}-\frac1{\lambda_d}\right)$$
+
+El paréntesis es justo el dato del problema:
 
 $$E=hc\,\Delta\left(\frac1\lambda\right)$$
 
-En las unidades del problema,
+**Las unidades.** El dato está en $\mathrm{cm^{-1}}$, así que pasamos $hc$ a eV por centímetro con $1\ \mathrm{nm}=10^{-7}\ \mathrm{cm}$:
 
 $$hc=1240\ \mathrm{eV\,nm}=1{,}24\times10^{-4}\ \mathrm{eV\,cm}$$
 
-Entonces
+**Los números.**
 
 $$E=(1{,}24\times10^{-4})(200)\ \mathrm{eV}$$
 

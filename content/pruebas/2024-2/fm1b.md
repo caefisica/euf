@@ -165,6 +165,8 @@ El voltímetro está en paralelo con la resistencia, así que $V'=RI$. El gráfi
 
 En régimen estacionario el capacitor está cargado. La única corriente posible es la de los electrones que la luz arranca de la placa inferior y que cruzan hasta la superior.
 
+En el efecto fotoeléctrico, un fotón entrega toda su energía $hf$ a un solo electrón. Para salir de la placa, el electrón gasta al menos la función trabajo $\phi$.
+
 **Frecuencia $f_2$.** Como $hf_2<\phi$, ningún fotón arranca electrones. Entonces $V'$ es cero para todo $V$. La batería no cambia esto, porque la energía la tiene que dar un solo fotón.
 
 **Frecuencia $f_1$.** Los electrones salen con energía cinética de hasta

@@ -21,11 +21,15 @@ En un choque totalmente inelástico, una partícula de masa en reposo $2{,}00\ \
 3. Para el conjunto final, $(Mc^2)^2=E_{\text{total}}^2-(p_{\text{total}}c)^2$.
 
 # solución
-**Antes del choque.** La partícula incidente tiene energía total
+En el choque se conservan la energía total y el momento. La masa del conjunto sale de esas dos cantidades con la relación que cumple todo cuerpo libre:
 
-$$E_1=2+1=3\ \mathrm{MeV}$$
+$$E^2=(pc)^2+(mc^2)^2$$
 
-y su momento cumple
+**Antes del choque.** La energía total de la partícula incidente es la de reposo más la cinética:
+
+$$E_1=mc^2+K=2+1=3\ \mathrm{MeV}$$
+
+De la relación anterior despejamos su momento:
 
 $$(pc)^2=E_1^2-(mc^2)^2=3^2-2^2=5\ \mathrm{MeV^2}$$
 
@@ -34,6 +38,8 @@ La otra partícula aporta su energía de reposo y nada de momento.
 **Después del choque.** El conjunto tiene la misma energía total y el mismo momento:
 
 $$E=3+1=4\ \mathrm{MeV},\qquad (pc)^2=5\ \mathrm{MeV^2}$$
+
+Si $M$ es la masa del conjunto, la misma relación da
 
 $$Mc^2=\sqrt{E^2-(pc)^2}=\sqrt{16-5}=\sqrt{11}\ \mathrm{MeV}$$
 

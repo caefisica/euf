@@ -21,11 +21,13 @@ Una molécula diatómica está formada por dos partículas puntuales idénticas 
 3. Las dos masas giran alrededor del centro, cada una a distancia $d/2$.
 
 # solución
-**Momento de inercia.** Respecto del centro de masa,
+La molécula es un rotor rígido: su energía de rotación depende del momento angular $L$ y del momento de inercia $I$. Hallamos $I$, los niveles de energía y el momento angular que entregan los fotones.
+
+**Momento de inercia.** Las masas son iguales, así que el centro de masa está en el medio y cada una queda a $d/2$ de él:
 
 $$I=2m\left(\frac d2\right)^2=\frac{md^2}{2}$$
 
-**Niveles.** La energía de rotación es
+**Niveles.** La energía de rotación es $L^2/2I$, y el momento angular está cuantizado, $L^2=l(l+1)\hbar^2$ con $l=0,1,2,\ldots$ Como $2I=md^2$,
 
 $$E_l=\frac{l(l+1)\hbar^2}{2I}=\frac{l(l+1)\hbar^2}{md^2}$$
 

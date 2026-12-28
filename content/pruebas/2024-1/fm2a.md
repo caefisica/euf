@@ -25,9 +25,17 @@ Una molécula diatómica está formada por dos átomos idénticos cuyos núcleos
 
 $$I=2m\left(\frac d2\right)^2=\frac{md^2}{2}$$
 
-**Energía.** Con $L^2=\ell(\ell+1)\hbar^2$, los niveles son $E_\ell=\ell(\ell+1)\hbar^2/(2I)$. Entre $\ell=0$ y $\ell=1$ hay
+**Niveles de energía.** La energía de rotación es $L^2/2I$, y el momento angular está cuantizado: $L^2=\ell(\ell+1)\hbar^2$, con $\ell=0,1,2,\dots$ Entonces
 
-$$\Delta E=\frac{2\hbar^2}{2I}=\frac{\hbar^2}{I}=\frac{2\hbar^2}{md^2}$$
+$$E_\ell=\frac{\ell(\ell+1)\hbar^2}{2I}$$
+
+**La diferencia.** El estado fundamental tiene $\ell=0$ y energía $E_0=0$. El primer excitado tiene $\ell=1$, con $\ell(\ell+1)=2$:
+
+$$\Delta E=E_1-E_0=\frac{2\hbar^2}{2I}=\frac{\hbar^2}{I}$$
+
+Reemplazamos $I=md^2/2$:
+
+$$\Delta E=\frac{2\hbar^2}{md^2}$$
 
 **Comprobación.** Para el hidrógeno, con $m\approx1{,}67\times10^{-27}\un{kg}$ y $d\approx0{,}074\un{nm}$, sale $\Delta E\approx0{,}015\un{eV}$, el valor conocido.
 
