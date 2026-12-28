@@ -1,0 +1,10 @@
+<svg viewBox="0 0 350 150" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g fill="currentColor" fill-opacity=".12"><circle cx="24" cy="75" r="17"/><circle cx="112" cy="75" r="29"/><circle cx="220" cy="75" r="17"/><circle cx="276" cy="34" r="17"/><circle cx="276" cy="116" r="17"/></g>
+  <path d="M41 75H76" marker-end="url(#flecha)"/>
+  <path d="M152 75H182M182 63L200 75L182 87z"/>
+  <path d="M237 75H344M276 34H328M276 116H328" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M276 34L315.8 11.0" marker-end="url(#flecha)"/><path d="M276 116L315.8 139.0" marker-end="url(#flecha)"/>
+  <path d="M305.4 17.0A34 34 0 0 1 310 34M310 116A34 34 0 0 1 305.4 133.0" stroke-width="1"/>
+  <text x="24" y="80" text-anchor="middle">*m*</text><text x="58" y="65" text-anchor="middle">*v*</text><text x="112" y="80" text-anchor="middle">2*m*</text><text x="220" y="80" text-anchor="middle">*m*</text><text x="276" y="66" text-anchor="middle">*m*</text><text x="276" y="94" text-anchor="middle">*m*</text><text x="320" y="29" text-anchor="middle">*θ*</text><text x="320" y="131" text-anchor="middle">*θ*</text>
+</svg>
