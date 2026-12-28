@@ -15,6 +15,7 @@ import { Content } from "./content.tsx";
 import { FormulasDrawer } from "./formulas.tsx";
 import { LanguageToggle } from "./language-toggle.tsx";
 import { Options } from "./options.tsx";
+import { ReportLink } from "./report-link.tsx";
 import { Sheet, SheetToggle } from "./sheet.tsx";
 
 /** A question of the mock by its place in it, from 1, or its index without one. */
@@ -71,6 +72,7 @@ export function MockQuestion(props: MockQuestionProps) {
           <section class="question-help">
             <h2>Solución</h2>
             <Content html={body().solution} />
+            <ReportLink question={props.question} />
           </section>
         </Show>
         <div class="question-theory">

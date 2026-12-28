@@ -9,6 +9,11 @@
   z-index: var(--z-sticky);
 }
 
+/* The page ends with the answer, not with a footer to scroll to. */
+:root:has(.question) .footer {
+  display: none;
+}
+
 .question-form {
   display: flex;
   flex-direction: column;
@@ -80,6 +85,12 @@
   flex-direction: column;
   gap: var(--space-3);
   padding-block-start: var(--space-4);
+}
+
+.question-report {
+  align-self: start;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
 }
 
 /* The answer stays under the thumb however long the question is. */
@@ -161,16 +172,17 @@
   }
 }
 
-/* A desk: the question on the left, and paper to the edge of the screen. */
+/* A desk: the question on the left, and paper to the edge of the screen. The
+   page stays still, and each side scrolls by itself. */
 @media (min-width: 60rem) {
   :root:has(.question) {
     --page-width: 100vw;
   }
 
   .question {
-    --_top: calc(var(--header-height) + var(--spectrum-height));
     display: grid;
-    grid-template-columns: minmax(24rem, 5fr) 6fr;
+    grid-template: auto minmax(0, 1fr) / minmax(24rem, 5fr) 6fr;
+    height: calc(100dvh - var(--header-height));
   }
 
   .question > :is(.spectrum, .mock-strip) {
@@ -178,15 +190,17 @@
   }
 
   .question-form {
-    min-height: calc(100dvh - var(--_top));
+    overflow-y: auto;
     padding-block-start: var(--space-6);
   }
 
+  .question-form > * {
+    flex-shrink: 0;
+  }
+
   .question-sheet {
-    --ink-height: calc(100dvh - var(--_top));
-    position: sticky;
-    top: var(--_top);
-    align-self: start;
+    --ink-height: 100%;
+    min-height: 0;
   }
 
   .question-sheet [data-slot="ink"] {
