@@ -47,11 +47,11 @@ el vector de estado normalizado de un oscilador armónico unidimensional, donde 
 
 $$R_2^2=1-0{,}3-0{,}2=0{,}5\quad\Rightarrow\quad R_2=\sqrt{0{,}5}$$
 
-**Energía media.** Con $E_0=\frac12\hbar\omega$, $E_1=\frac32\hbar\omega$ y $E_2=\frac52\hbar\omega$,
+**Energía media.** Es la suma de cada energía por su probabilidad. Con $E_0=\frac12\hbar\omega$, $E_1=\frac32\hbar\omega$ y $E_2=\frac52\hbar\omega$,
 
 $$\mean H=\left[0{,}3\left(\tfrac12\right)+0{,}2\left(\tfrac32\right)+0{,}5\left(\tfrac52\right)\right]\hbar\omega$$
 
-$$\mean H=1{,}7\hbar\omega$$
+$$\mean H=(0{,}15+0{,}30+1{,}25)\hbar\omega=1{,}7\hbar\omega$$
 
 **Comprobación.** El número medio es $\mean n=0{,}2+2(0{,}5)=1{,}2$, y $\mean H=(\mean n+\frac12)\hbar\omega$ da lo mismo.
 

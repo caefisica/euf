@@ -24,9 +24,13 @@ Después de la segunda medida, el electrón queda en el autoestado de $S_x$ con 
 
 $$\ket{\chi}=\frac{1}{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix},\qquad \ket{\phi}=\frac{1}{\sqrt2}\begin{bmatrix}1\\-i\end{bmatrix}$$
 
-La probabilidad es el módulo al cuadrado de la proyección:
+La proyección es la fila conjugada de $\ket{\phi}$ por la columna $\ket{\chi}$. Al conjugar, $-i$ pasa a $+i$:
 
-$$P=\left|\langle\phi|\chi\rangle\right|^2=\left|\frac{1+i}{2}\right|^2=\frac{1+1}{4}=\frac12$$
+$$\langle\phi|\chi\rangle=\frac12\left[1\cdot1+i\cdot1\right]=\frac{1+i}{2}$$
+
+La probabilidad es su módulo al cuadrado:
+
+$$P=\left|\frac{1+i}{2}\right|^2=\frac{1+1}{4}=\frac12$$
 
 **Comprobación.** Un espín bien definido en $x$ no prefiere ningún sentido en $y$: los dos resultados deben tener la misma probabilidad.
 

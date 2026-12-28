@@ -41,7 +41,11 @@ $$\mean x=\frac{0+b+a}{3}$$
 
 Está a la derecha del máximo cuando
 
-$$\frac{b+a}{3}>b\quad\Rightarrow\quad a>2b$$
+$$\frac{b+a}{3}>b$$
+
+$$b+a>3b$$
+
+$$a>2b$$
 
 **Comprobación.** Si $a=2b$, el triángulo es simétrico y $\mean x=b$. Si $a<2b$, la cola larga es la de la izquierda y $\mean x<b$.
 

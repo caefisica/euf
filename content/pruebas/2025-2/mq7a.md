@@ -53,7 +53,13 @@ III. El estado fundamental es degenerado.
 # solución
 Con $\vec S=\vec S_1+\vec S_2$ se tiene $S^2=S_1^2+S_2^2+2\vec S_1\cdot\vec S_2$, de donde
 
+$$\vec S_1\cdot\vec S_2=\frac12\left(S^2-S_1^2-S_2^2\right)$$
+
+$S^2$ vale $s(s+1)\hbar^2$, y cada espín $\tfrac12$ aporta $\tfrac12\cdot\tfrac32\,\hbar^2=\tfrac34\hbar^2$:
+
 $$\vec S_1\cdot\vec S_2=\frac{\hbar^2}{2}\left[s(s+1)-\frac32\right]$$
+
+Dos espines $\tfrac12$ suman $s=0$ o $s=1$. El corchete vale $-\tfrac32$ en el primer caso y $2-\tfrac32=\tfrac12$ en el segundo. Hay $2s+1$ estados de cada tipo:
 
 | $s$ | Estados | Energía |
 |:-:|:-:|:-:|

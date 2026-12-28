@@ -45,15 +45,25 @@ $$\int\cos(x)\cos(x/2)\,dx=\sen(x/2)+\sen(3x/2)/3$$
 3. La función de onda vale cero fuera de $|x|<a/2$. Eso fija los límites de la integral.
 
 # solución
-**Fundamental del pozo nuevo.** Con ancho $2a$,
+La probabilidad de encontrar un estado es el cuadrado de la proyección de la función de onda sobre él. La función de onda sigue siendo $\psi_0$, y el estado que buscamos es el fundamental del pozo nuevo.
+
+**Fundamental del pozo nuevo.** Es la misma función, con $2a$ en el lugar de $a$:
 
 $$\phi_0(x)=\sqrt{\frac{2}{2a}}\cos\left(\frac{\pi x}{2a}\right)$$
 
-**Proyección.** $\psi_0$ solo existe en $|x|<a/2$. Con $u=\pi x/a$,
+**Proyección.** $\psi_0$ vale cero fuera de $|x|<a/2$, así que basta integrar ahí:
 
-$$c=\int_{-a/2}^{a/2}\phi_0\psi_0\,\dd x=\frac{\sqrt2}{\pi}\int_{-\pi/2}^{\pi/2}\cos u\cos\frac u2\,\dd u$$
+$$c=\int_{-a/2}^{a/2}\phi_0\psi_0\,\dd x$$
 
-Con la integral dada, el valor es $2\left(\sen\frac\pi4+\frac13\sen\frac{3\pi}4\right)=\frac{4\sqrt2}{3}$. Entonces
+El producto de las constantes es $\sqrt{\frac1a}\sqrt{\frac2a}=\frac{\sqrt2}{a}$. Cambiamos a $u=\pi x/a$, con $\dd x=\frac a\pi\,\dd u$ y límites $\pm\pi/2$:
+
+$$c=\frac{\sqrt2}{\pi}\int_{-\pi/2}^{\pi/2}\cos u\cos\frac u2\,\dd u$$
+
+**Integral.** La primitiva dada es impar, así que entre $-\pi/2$ y $\pi/2$ vale el doble que en $\pi/2$. Los dos senos valen $\frac{\sqrt2}{2}$:
+
+$$2\left(\sen\frac\pi4+\frac13\sen\frac{3\pi}4\right)=2\cdot\frac{\sqrt2}{2}\cdot\frac43=\frac{4\sqrt2}{3}$$
+
+Entonces
 
 $$c=\frac{\sqrt2}{\pi}\cdot\frac{4\sqrt2}{3}=\frac{8}{3\pi}$$
 

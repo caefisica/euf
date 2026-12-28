@@ -34,7 +34,11 @@ donde $\theta$ y $\varphi$ son los ángulos polar y azimutal, respectivamente. �
 2. Escribe el seno como suma de exponenciales. ¿Qué valores de $m$ aparecen?
 
 # solución
-El operador es $L_z=-i\hbar\,\partial/\partial\varphi$, y sus autofunciones van como $e^{im\varphi}$ con autovalor $m\hbar$. Solo importa la dependencia en $\varphi$:
+Los resultados posibles de una medida son los autovalores cuyas autofunciones aparecen en el estado. El operador es $L_z=-i\hbar\,\partial/\partial\varphi$, y sus autofunciones van como $e^{im\varphi}$:
+
+$$L_z\,e^{im\varphi}=-i\hbar\,(im)\,e^{im\varphi}=m\hbar\,e^{im\varphi}$$
+
+El autovalor es $m\hbar$. Solo importa la dependencia en $\varphi$:
 
 $$\sen\varphi=\frac{e^{i\varphi}-e^{-i\varphi}}{2i}$$
 

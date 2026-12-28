@@ -21,11 +21,19 @@ El positronio es un átomo exótico, que puede formarse en condiciones especiale
 3. Un nivel excitado está menos ligado que el fundamental. ¿Qué opciones son compatibles con eso?
 
 # solución
-Los niveles de un sistema de dos cargas $+e$ y $-e$ son
+Dos cargas $+e$ y $-e$ que se atraen equivalen a una sola partícula con la masa reducida $\mu$. Sus niveles son los del hidrógeno con $\mu$ en el lugar de la masa:
+
+$$E_n=-\frac{\mu e^4}{2(4\pi\epsilon_0)^2\hbar^2}\frac{1}{n^2}$$
+
+La energía es proporcional a $\mu$. Con $\mu=m_e$ y $n=1$ vale $-E_0$, así que
 
 $$E_n=-\frac{\mu}{m_e}\frac{E_0}{n^2}$$
 
-En el hidrógeno $\mu\approx m_e$. En el positronio las dos masas son iguales y $\mu=m_e/2$. Con $n=3$,
+En el hidrógeno el protón es tan pesado que $\mu\approx m_e$. En el positronio las dos masas son iguales:
+
+$$\mu=\frac{m_e\cdot m_e}{m_e+m_e}=\frac{m_e}{2}$$
+
+Con $n=3$,
 
 $$E_3=-\frac12\cdot\frac{E_0}{9}=-\frac{E_0}{18}$$
 

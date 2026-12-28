@@ -27,7 +27,11 @@ Supón que se preparan átomos con momento angular orbital total nulo y espín t
 
 $$\ket{\mathord{+}}_x=\frac{1}{\sqrt2}\left(\ket{\mathord{+}}+\ket{\mathord{-}}\right)$$
 
-Desde cualquiera de los dos estados, la probabilidad es $\left(\frac{1}{\sqrt2}\right)^2=\frac12$. En total,
+Se confirma con la matriz de $\hat S_x$:
+
+$$\frac\hbar2\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\frac\hbar2\begin{pmatrix}1\\1\end{pmatrix}$$
+
+La probabilidad es el cuadrado del producto escalar con el estado que dejó la primera medición. Ese producto es $1/\sqrt2$ desde cualquiera de los dos estados, y su cuadrado, $\frac12$. En total,
 
 $$P=\cos^2\theta\cdot\frac12+\sen^2\theta\cdot\frac12=\frac12$$
 

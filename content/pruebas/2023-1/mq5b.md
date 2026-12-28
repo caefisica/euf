@@ -47,7 +47,9 @@ curves: [{points: [[0, 0], [0, 1], [2, 1], [2, 2], [3, 2], [3, 3], [4, 3], [4, 1
 3. Cuenta cuadros: anota la altura de cada tramo de ancho 1 y elévala al cuadrado.
 
 # solución
-Cada tramo tiene ancho 1. Con $A$ como altura de un cuadro, las alturas de los cinco tramos son $A$, $A$, $2A$, $3A$ y $A$.
+La probabilidad de estar en un intervalo es la integral de $|\Psi|^2$ en él, dividida entre la integral en todo el espacio. La división hace falta porque la escala del gráfico no está normalizada.
+
+En cada tramo $\Psi$ es constante, así que la integral es la altura al cuadrado por el ancho. Cada tramo tiene ancho 1. Con $A$ como altura de un cuadro, las alturas de los cinco tramos son $A$, $A$, $2A$, $3A$ y $A$.
 
 **Todo el espacio.**
 

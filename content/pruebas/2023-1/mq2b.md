@@ -37,7 +37,11 @@ III. La *densidad de probabilidad* de encontrar la partícula en una posición d
 # solución
 **I es falsa.** $\psi_1$ es un estado estacionario. Con el tiempo solo gana la fase $e^{-iE_1t/\hbar}$, y $|\psi|^2$ no cambia.
 
-**II es verdadera.** Cada término gana una fase distinta, y queda un término cruzado:
+**II es verdadera.** Cada término gana una fase distinta:
+
+$$\psi=\frac{1}{\sqrt2}\left(\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}\right)$$
+
+Al calcular $\psi^*\psi$, las fases se cancelan en $\psi_1^2$ y $\psi_2^2$. En los dos productos cruzados queda la diferencia de fases, y como $\psi_1$ y $\psi_2$ son reales, suman $e^{i\omega_{21}t}+e^{-i\omega_{21}t}=2\cos\omega_{21}t$:
 
 $$|\psi|^2=\frac12\left(\psi_1^2+\psi_2^2\right)+\psi_1\psi_2\cos\omega_{21}t$$
 

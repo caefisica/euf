@@ -33,6 +33,8 @@ donde $Y_{lm}(\theta,\varphi)$ son los armónicos esféricos, $\theta$ y $\varph
 3. Suma las probabilidades, no los coeficientes.
 
 # solución
+Los armónicos esféricos son ortonormales. Por eso la probabilidad de cada par $(l,m)$ es el cuadrado de su coeficiente, con el factor $1/\sqrt{15}$ incluido.
+
 Los términos con $m=2$ son $Y_{42}$ e $Y_{62}$. Tienen distinto $l$, así que son ortogonales y sus probabilidades se suman:
 
 $$P(m=2)=\frac{3^2+(-1)^2}{15}=\frac{10}{15}=\frac23$$

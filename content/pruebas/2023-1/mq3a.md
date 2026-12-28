@@ -45,15 +45,17 @@ III. $\hat J_x$ y $\hat J_z$ son observables compatibles.
 # solución
 **I es verdadera.** Como $\hat J{}_x^2+\hat J{}_y^2=\hat J{}^2-\hat J{}_z^2$,
 
+$$\hat H=\alpha\left(\hat J{}^2-\hat J{}_z^2\right)+\beta\hat J{}_z^2$$
+
 $$\hat H=\alpha\hat J{}^2+(\beta-\alpha)\hat J{}_z^2$$
 
 Los estados $\ket{j,m}$ son autoestados, con energía $[\alpha j(j+1)+(\beta-\alpha)m^2]\hbar^2$.
 
-**II es verdadera.** Con $\beta>\alpha$, la mayor energía para un $j$ dado está en $m=\pm j$. Como $\hat J_x=\frac12(\hat J_++\hat J_-)$ cambia $m$ en una unidad,
+**II es verdadera.** Con $\beta>\alpha$, la energía crece con $m^2$, y la mayor para un $j$ dado está en $m=\pm j$. El operador $\hat J_x=\frac12(\hat J_++\hat J_-)$ lleva $\ket{j,m}$ a estados con $m+1$ y $m-1$, que son ortogonales a $\ket{j,m}$:
 
 $$\bra{j,m}\hat J_x\ket{j,m}=0$$
 
-**III es falsa.** El conmutador no es cero:
+**III es falsa.** Dos observables son compatibles si conmutan. Aquí el conmutador no es cero:
 
 $$[\hat J_z,\hat J_x]=i\hbar\hat J_y$$
 

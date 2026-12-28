@@ -20,9 +20,11 @@ El operador hamiltoniano de un oscilador armónico cuántico es $H=\hbar\omega(a
 2. La probabilidad de cada energía es el módulo al cuadrado de su coeficiente.
 
 # solución
-Las energías son $E_n=\hbar\omega(n+\frac12)$: $E_2=2{,}5\,\hbar\omega$ y $E_3=3{,}5\,\hbar\omega$. Sus probabilidades son $0{,}4$ y $0{,}6$. El promedio es
+Las energías son $E_n=\hbar\omega(n+\frac12)$: $E_2=2{,}5\,\hbar\omega$ y $E_3=3{,}5\,\hbar\omega$. Sus probabilidades son los coeficientes al cuadrado, $0{,}4$ y $0{,}6$. El valor esperado es la suma de cada energía por su probabilidad:
 
-$$\mean{H}=\left(0{,}4\cdot2{,}5+0{,}6\cdot3{,}5\right)\hbar\omega=3{,}1\,\hbar\omega$$
+$$\mean{H}=\left(0{,}4\cdot2{,}5+0{,}6\cdot3{,}5\right)\hbar\omega$$
+
+$$\mean{H}=\left(1{,}0+2{,}1\right)\hbar\omega=3{,}1\,\hbar\omega$$
 
 **Comprobación.** El promedio cae entre $2{,}5\,\hbar\omega$ y $3{,}5\,\hbar\omega$, más cerca del nivel más probable. Las opciones con $\hbar\omega^2$ no tienen unidades de energía.
 

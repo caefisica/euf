@@ -29,11 +29,15 @@ donde $\hat S_x$ es la componente $x$ del operador de espín y $\omega=Bgq/2m$, 
 3. Para el cálculo completo, escribe el estado inicial en la base de $S_x$ y agrega la fase $\ee^{-iEt/\hbar}$ a cada parte.
 
 # solución
-Las energías son $\pm\hbar\omega/2$, con autoestados de $\hat S_x$. El operador de evolución es
+$H$ no depende del tiempo, así que el estado evoluciona con $U(t)=\ee^{-iHt/\hbar}$. Escribimos $\hat S_x=\frac\hbar2\sigma_x$, con $\sigma_x$ la matriz de Pauli:
 
-$$U(t)=\ee^{-i\omega\hat S_xt/\hbar}=\cos\frac{\omega t}{2}-i\sigma_x\sen\frac{\omega t}{2}$$
+$$U(t)=\ee^{-i\theta\sigma_x},\qquad\theta=\frac{\omega t}{2}$$
 
-Como $\sigma_x$ intercambia los dos estados de $\hat S_z$,
+**Exponencial.** Como $\sigma_x^2=1$, en la serie de la exponencial las potencias pares dan $1$ y las impares, $\sigma_x$. Las pares suman el coseno y las impares, el seno:
+
+$$U(t)=\cos\frac{\omega t}{2}-i\sigma_x\sen\frac{\omega t}{2}$$
+
+**Estado.** $\sigma_x$ intercambia los dos estados de $\hat S_z$. Entonces
 
 $$\ket{\psi(t)}=\cos\frac{\omega t}{2}\ket{\mathord{\uparrow}}-i\sen\frac{\omega t}{2}\ket{\mathord{\downarrow}}$$
 

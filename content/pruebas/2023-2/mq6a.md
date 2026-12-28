@@ -35,7 +35,12 @@ donde $a$ es una constante positiva con dimensión de longitud. Las soluciones d
 3. Una función impar se anula en el origen. Una función par tiene ahí derivada nula.
 
 # solución
-El pozo es simétrico, así que cada autofunción es par o impar. Las que se anulan en $x=\pm a/2$ son
+Dentro del pozo no hay potencial, y la ecuación de Schrödinger es $\psi''=-k^2\psi$, con $k=\sqrt{2mE}/\hbar$. El pozo es simétrico, así que cada autofunción es par, $\cos kx$, o impar, $\sen kx$. Además debe anularse en $x=\pm a/2$:
+
+- $\cos(ka/2)=0$ pide $ka/2=n\pi/2$ con $n$ impar;
+- $\sen(ka/2)=0$ pide $ka/2=n\pi/2$ con $n$ par.
+
+En los dos casos $k=n\pi/a$. Las autofunciones normalizadas son
 
 $$\psi_n=\sqrt{\frac2a}\cos\left(\frac{n\pi x}a\right)\quad(n\text{ impar})$$
 

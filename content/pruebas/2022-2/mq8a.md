@@ -59,7 +59,11 @@ Los tres términos son autofunciones distintas. La probabilidad de cada uno es e
 
 **II es verdadera.** Solo el primer término tiene $m=-1$, y su probabilidad es $1/2$.
 
-**III es falsa.** El valor $2\hbar^2=l(l+1)\hbar^2$ corresponde a $l=1$. Quedan los dos primeros términos, con probabilidad total $\tfrac12+\tfrac14=\tfrac34$. Hay que dividirlos por la raíz de ese número:
+**III es falsa.** El valor $2\hbar^2=l(l+1)\hbar^2$ corresponde a $l=1$. Quedan los dos primeros términos, con probabilidad total $\tfrac12+\tfrac14=\tfrac34$. Hay que dividirlos por la raíz de ese número, $\sqrt3/2$, para que la norma vuelva a ser 1:
+
+$$\frac{1/\sqrt2}{\sqrt3/2}=\sqrt{\frac23},\qquad\frac{1/2}{\sqrt3/2}=\sqrt{\frac13}$$
+
+El estado después de la medida es
 
 $$\Psi(\mathbf r)=\begin{aligned}&\sqrt{\frac23}R_{1,1}(r)Y_{1,-1}(\theta,\varphi)\\&+\sqrt{\frac13}R_{2,1}(r)Y_{1,0}(\theta,\varphi)\end{aligned}$$
 

@@ -51,7 +51,9 @@ Marca la alternativa correcta.
 3. Para $A$ y $B$ busca los autovectores. Prueba si $\ket{\psi(0)}$ ya es autovector de alguna de las dos.
 
 # solución
-**Energía.** $\ket{u_1}$ tiene energía $\hbar\omega_0$. $\ket{u_2}$ y $\ket{u_3}$ tienen $2\hbar\omega_0$:
+Los resultados posibles de una medición son los autovalores del observable. La probabilidad de cada uno es la suma de los módulos al cuadrado de los coeficientes de sus autoestados.
+
+**Energía.** $\hat H$ es diagonal, así que los $\ket{u_i}$ son sus autoestados. $\ket{u_1}$ tiene energía $\hbar\omega_0$. $\ket{u_2}$ y $\ket{u_3}$ tienen $2\hbar\omega_0$:
 
 $$P(\hbar\omega_0)=\left(\frac{1}{\sqrt2}\right)^2=\frac12$$
 
@@ -60,7 +62,7 @@ $$P(2\hbar\omega_0)=\frac14+\frac14=\frac12$$
 **Las otras afirmaciones son falsas.**
 
 - **Observable $\hat A$.** La matriz intercambia $\ket{u_2}$ y $\ket{u_3}$, que tienen el mismo coeficiente. Entonces $\hat A\ket{\psi(0)}=a\ket{\psi(0)}$, y sale $a$ con probabilidad 1.
-- **Observable $\hat B$.** El autovector de $-b$ es $\frac{1}{\sqrt2}(\ket{u_1}-\ket{u_2})$. Su probabilidad es $\frac12\left(\frac{1}{\sqrt2}-\frac12\right)^2\approx0{,}02$, y la de $b$ es $0{,}98$.
+- **Observable $\hat B$.** La matriz intercambia $\ket{u_1}$ y $\ket{u_2}$, así que cambia el signo de $\frac{1}{\sqrt2}(\ket{u_1}-\ket{u_2})$: es el autovector de $-b$. Su probabilidad es $\frac12\left(\frac{1}{\sqrt2}-\frac12\right)^2\approx0{,}02$, y la de $b$ es $0{,}98$.
 - **Estado en $t$.** $\ket{u_3}$ tiene energía $2\hbar\omega_0$, así que su fase es $e^{-i2\omega_0t}$, no $e^{-i\omega_0t}$.
 - **Valor medio de la energía.** $\hat H$ no depende del tiempo, y $\mean{H}$ se conserva.
 

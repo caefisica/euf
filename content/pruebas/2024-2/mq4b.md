@@ -39,9 +39,17 @@ Las componentes son $c_1=\frac12\ee^{i\omega t/2}$ y $c_2=\frac{\sqrt3}{2}\ee^{-
 
 $$\mean{S_z}=\frac\hbar2\left(\frac14-\frac34\right)=-\frac\hbar4$$
 
-Para la otra componente hace falta $c_1^*c_2=\frac{\sqrt3}{4}\ee^{-i\omega t}$:
+Para la otra componente, $\sigma_y$ convierte la columna $(c_1,c_2)$ en $(-ic_2,ic_1)$:
 
-$$\mean{S_y}=\hbar\,\mathrm{Im}(c_1^*c_2)=-\frac{\sqrt3}{4}\hbar\sen\omega t$$
+$$\mean{S_y}=\frac\hbar2\left(-ic_1^*c_2+ic_2^*c_1\right)=\hbar\,\mathrm{Im}(c_1^*c_2)$$
+
+Los dos términos son conjugados, y por eso suman dos veces la parte real de $-ic_1^*c_2$, que es la parte imaginaria de $c_1^*c_2$. El producto es
+
+$$c_1^*c_2=\frac12\ee^{-i\omega t/2}\cdot\frac{\sqrt3}{2}\ee^{-i\omega t/2}=\frac{\sqrt3}{4}\ee^{-i\omega t}$$
+
+y su parte imaginaria da
+
+$$\mean{S_y}=-\frac{\sqrt3}{4}\hbar\sen\omega t$$
 
 Esta componente oscila y $\mean{S_z}$ es constante. Entonces $\mean{\mathbf S}$ gira alrededor de $z$, la dirección del campo, con un ángulo fijo.
 

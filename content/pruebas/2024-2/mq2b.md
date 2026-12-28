@@ -31,13 +31,17 @@ En la base $\{\ket{C},\ket{D}\}$ las amplitudes son $c$ y $d$, así que las prob
 
 Para la otra base, sustituye $\ket{C}$ y $\ket{D}$:
 
+$$\ket\Psi=c\,\frac{\ket1+\ket2}{\sqrt2}+d\,\frac{-\ket1+\ket2}{\sqrt2}$$
+
+Junta los términos de cada estado:
+
 $$\ket\Psi=\frac{c-d}{\sqrt2}\ket1+\frac{c+d}{\sqrt2}\ket2$$
 
-Con $c^2+d^2=1$,
+Cada probabilidad es la amplitud al cuadrado. El estado está normalizado, así que $c^2+d^2=1$:
 
-$$P_1=\frac{(c-d)^2}{2}=\frac12-cd$$
+$$P_1=\frac{(c-d)^2}{2}=\frac{c^2+d^2-2cd}{2}=\frac12-cd$$
 
-$$P_2=\frac{(c+d)^2}{2}=\frac12+cd$$
+$$P_2=\frac{(c+d)^2}{2}=\frac{c^2+d^2+2cd}{2}=\frac12+cd$$
 
 **Comprobación.** $P_1+P_2=1$. Además, si $c=d=1/\sqrt2$, el estado es $\ket2$, y las fórmulas dan $P_1=0$ y $P_2=1$.
 

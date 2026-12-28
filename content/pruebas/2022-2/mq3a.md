@@ -39,13 +39,15 @@ La matriz tiene un bloque $2\times2$ y un elemento suelto. El elemento suelto da
 
 $$\frac{-9e_1^2-16e_1^2}{25}=-e_1^2$$
 
-así que sus autovalores son $-e_1$ y $+e_1$. El orden de las energías es $-e_1<e_1<e_2$, y el estado fundamental tiene energía $-e_1$.
+Dos números de suma cero y producto $-e_1^2$ son $-e_1$ y $+e_1$: esos son sus autovalores. El orden de las energías es $-e_1<e_1<e_2$, y el estado fundamental tiene energía $-e_1$.
 
-Sea $u\ket{a_1}+w\ket{a_2}$ ese estado. La primera fila da
+Sea $u\ket{a_1}+w\ket{a_2}$ ese estado. La primera fila de la ecuación de autovalores, dividida entre $e_1$, da
 
-$$\frac{3u+4w}{5}=-u\;\Rightarrow\;w=-2u$$
+$$\frac{3u+4w}{5}=-u$$
 
-Al normalizar:
+$$4w=-8u\;\Rightarrow\;w=-2u$$
+
+Para normalizar pedimos $u^2+w^2=1$. Con $w=-2u$ queda $5u^2=1$, y $u=1/\sqrt5$:
 
 $$\ket\psi=\frac{1}{\sqrt5}\left(\ket{a_1}-2\ket{a_2}\right)$$
 

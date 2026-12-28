@@ -43,7 +43,7 @@ III. Cada intervalo de tiempo $\tau=2\pi/\Delta$ el vector de estado de la part�
 3. Para el retorno, mira el factor $\ee^{\mp i\Delta\tau/2}$ y fíjate en el 2 del denominador.
 
 # solución
-Las energías son $\pm\hbar\Delta/2$. Un estado inicial $a\ket{\mathord{+}}+b\ket{\mathord{-}}$ evoluciona así:
+Los autoestados de $\hat\sigma_z$, $\ket{\mathord{+}}$ y $\ket{\mathord{-}}$, lo son también de $H$, con energías $\pm\hbar\Delta/2$. Cada uno gana la fase $\ee^{-iEt/\hbar}$. Un estado inicial $a\ket{\mathord{+}}+b\ket{\mathord{-}}$ evoluciona así:
 
 $$\ket{\psi(t)}=a\,\ee^{-i\Delta t/2}\ket{\mathord{+}}+b\,\ee^{i\Delta t/2}\ket{\mathord{-}}$$
 
@@ -53,7 +53,19 @@ $$\mean{S_z}=\frac\hbar2\left(|a|^2-|b|^2\right)$$
 
 No depende del tiempo para **ningún** estado inicial, porque $\hat\sigma_z$ conmuta con $H$. La palabra «solo» la hace falsa.
 
-**II es falsa.** Con $a=b=1/\sqrt2$,
+**II es falsa.** Llamamos $c_+$ y $c_-$ a los dos coeficientes en el instante $t$. Con la matriz $\hat\sigma_y$,
+
+$$\mean{S_y}=\frac\hbar2\left(-i\,c_+^*c_-+i\,c_-^*c_+\right)$$
+
+Con $a=b=1/\sqrt2$, el primer producto es
+
+$$c_+^*c_-=\frac12\,\ee^{i\Delta t/2}\,\ee^{i\Delta t/2}=\frac12\,\ee^{i\Delta t}$$
+
+El segundo es su conjugado, y el paréntesis queda
+
+$$\frac{\ee^{i\Delta t}-\ee^{-i\Delta t}}{2i}=\sen\Delta t$$
+
+Entonces
 
 $$\mean{S_y}=\frac\hbar2\,\sen\Delta t$$
 

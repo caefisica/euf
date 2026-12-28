@@ -43,9 +43,11 @@ III. El estado $\ket\psi$ es un autovector del observable $A$ correspondiente al
 3. Para saber si $\ket\psi$ es un autovector, multiplica la matriz por él y compara.
 
 # solución
-La matriz tiene un elemento suelto, que da el autovalor $a$, y un bloque $2\times2$. En el bloque,
+La matriz tiene un elemento suelto, que da el autovalor $a$, y un bloque $2\times2$. En el bloque, sin el factor $a$, los autovalores $\lambda$ anulan el determinante:
 
-$$(1-\lambda)(-1-\lambda)-3=\lambda^2-4=0\;\Rightarrow\;\lambda=\pm2$$
+$$(1-\lambda)(-1-\lambda)-\sqrt3\cdot\sqrt3=0$$
+
+$$\lambda^2-1-3=0\;\Rightarrow\;\lambda=\pm2$$
 
 Los autovalores de $A$ son $a$, $2a$ y $-2a$.
 
@@ -56,6 +58,10 @@ Los autovalores de $A$ son $a$, $2a$ y $-2a$.
 **III es verdadera.** Se aplica la matriz al estado:
 
 $$a\begin{pmatrix}1&0&0\\0&1&\sqrt3\\0&\sqrt3&-1\end{pmatrix}\frac12\begin{pmatrix}0\\\sqrt3\\1\end{pmatrix}=\frac a2\begin{pmatrix}0\\2\sqrt3\\2\end{pmatrix}$$
+
+La segunda fila es $1\cdot\sqrt3+\sqrt3\cdot1=2\sqrt3$, y la tercera, $\sqrt3\cdot\sqrt3-1\cdot1=2$. Sacamos el factor $2$ del vector:
+
+$$\frac a2\begin{pmatrix}0\\2\sqrt3\\2\end{pmatrix}=2a\cdot\frac12\begin{pmatrix}0\\\sqrt3\\1\end{pmatrix}$$
 
 El resultado es $2a\ket\psi$. Es un autovector con el autovalor pedido.
 

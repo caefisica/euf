@@ -51,7 +51,9 @@ Marca la alternativa correcta.
 3. Para la evolución, cada $\ket{u_i}$ lleva la fase de su propia energía. Compara cada exponente con la matriz $H$.
 
 # solución
-**Energía.** $\ket{u_1}$ y $\ket{u_2}$ tienen energía $2\hbar\omega_0$. $\ket{u_3}$ tiene $\hbar\omega_0$:
+Los resultados posibles de una medición son los autovalores del observable. La probabilidad de cada uno es la suma de los módulos al cuadrado de los coeficientes de sus autoestados.
+
+**Energía.** $\hat H$ es diagonal, así que los $\ket{u_i}$ son sus autoestados. $\ket{u_1}$ y $\ket{u_2}$ tienen energía $2\hbar\omega_0$. $\ket{u_3}$ tiene $\hbar\omega_0$:
 
 $$P(\hbar\omega_0)=\left(\frac12\right)^2=\frac14$$
 
@@ -59,7 +61,7 @@ $$P(2\hbar\omega_0)=\frac12+\frac14=\frac34$$
 
 **Las otras afirmaciones son falsas.**
 
-- **Observable $\hat A$.** El autovector de $-a$ es $\frac{1}{\sqrt2}(\ket{u_1}-\ket{u_2})$. Su probabilidad es $\frac12\left(\frac{1}{\sqrt2}-\frac12\right)^2\approx0{,}02$, y la de $a$ es $0{,}98$.
+- **Observable $\hat A$.** La matriz intercambia $\ket{u_1}$ y $\ket{u_2}$, así que cambia el signo de $\frac{1}{\sqrt2}(\ket{u_1}-\ket{u_2})$: es el autovector de $-a$. Su probabilidad es $\frac12\left(\frac{1}{\sqrt2}-\frac12\right)^2\approx0{,}02$, y la de $a$ es $0{,}98$.
 - **Observable $\hat B$.** La matriz intercambia $\ket{u_2}$ y $\ket{u_3}$, que tienen el mismo coeficiente. Entonces $\hat B\ket{\psi(0)}=b\ket{\psi(0)}$, y sale $b$ con probabilidad 1.
 - **Estado en $t$.** Las fases de $\ket{u_1}$ y $\ket{u_3}$ están cambiadas: $\ket{u_1}$ lleva $e^{-i2\omega_0t}$ y $\ket{u_3}$ lleva $e^{-i\omega_0t}$.
 - **Valor medio de la energía.** $\hat H$ no depende del tiempo, y $\mean{H}$ se conserva.

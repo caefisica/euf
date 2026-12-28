@@ -21,7 +21,11 @@ Considera un sistema de dos niveles con estados de base $\ket{u_1}$ y $\ket{u_2}
 3. Las potencias pares de $\sigma_x$ dan la identidad y las impares dan $\sigma_x$. ¿Qué hace $\sigma_x$ con $\ket{u_1}$?
 
 # solución
-Como $\sigma_x^2=1$, la serie de la exponencial se separa en potencias pares e impares:
+Al reemplazar $H$ en $U(t)$, $\hbar$ se cancela:
+
+$$U(t)=e^{-i\theta\sigma_x},\qquad\theta=\frac{\Omega t}2$$
+
+Como $\sigma_x^2=1$, en la serie de la exponencial las potencias pares dan $1$ y las impares, $\sigma_x$. Las pares suman el coseno y las impares, el seno:
 
 $$U(t)=\cos\frac{\Omega t}2-i\,\sigma_x\sen\frac{\Omega t}2$$
 

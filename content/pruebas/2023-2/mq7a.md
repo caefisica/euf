@@ -33,7 +33,11 @@ donde $J>0$ tiene dimensión de energía. La energía del estado fundamental de 
 3. Dos espines 1/2 dan $S=0$ o $S=1$. Calcula la energía de cada caso y compara, con cuidado con el signo de $H$.
 
 # solución
-Con el espín total $\vec S=\vec S_1+\vec S_2$,
+Escribimos el producto con el espín total, $\vec S=\vec S_1+\vec S_2$, porque sus autovalores son conocidos. Al elevar al cuadrado,
+
+$$S^2=S_1^2+S_2^2+2\,\vec S_1\cdot\vec S_2$$
+
+Despejamos el producto:
 
 $$\vec S_1\cdot\vec S_2=\frac12\left(S^2-S_1^2-S_2^2\right)$$
 
@@ -41,7 +45,7 @@ Los autovalores son $S(S+1)\hbar^2$ para $S^2$ y $\frac34\hbar^2$ para cada esp�
 
 $$\vec S_1\cdot\vec S_2\to\frac{\hbar^2}2\left[S(S+1)-\frac32\right]$$
 
-Vale $-\frac34\hbar^2$ en el singlete ($S=0$) y $+\frac14\hbar^2$ en el triplete ($S=1$). Las energías son
+Dos espines $\frac12$ suman $S=0$, el singlete, o $S=1$, el triplete. El corchete vale $0-\frac32=-\frac32$ en el singlete y $2-\frac32=\frac12$ en el triplete. Así, el producto es $-\frac34\hbar^2$ en el primero y $+\frac14\hbar^2$ en el segundo. Las energías son
 
 $$S=0:\quad E=-\frac{3J}4$$
 

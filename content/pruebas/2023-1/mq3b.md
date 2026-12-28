@@ -45,6 +45,8 @@ III. $\hat J{}^2$ y $\hat J_z$ son observables compatibles.
 # solución
 **I es verdadera.** Como $\hat J{}_x^2+\hat J{}_y^2=\hat J{}^2-\hat J{}_z^2$,
 
+$$\hat H=\alpha\left(\hat J{}^2-\hat J{}_z^2\right)+\beta\hat J{}_z^2$$
+
 $$\hat H=\alpha\hat J{}^2+(\beta-\alpha)\hat J{}_z^2$$
 
 y al aplicarlo a $\ket{j,m}$ sale la energía $[\alpha j(j+1)+(\beta-\alpha)m^2]\hbar^2$.
