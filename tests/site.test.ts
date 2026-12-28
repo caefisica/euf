@@ -1,6 +1,8 @@
 // Drives the built site in a browser: `bun run build` comes first.
+import { readFileSync } from "node:fs";
+
 import { chromium, type Browser, type Page } from "playwright";
-import { preview, type PreviewServer } from "vite";
+import { preview, type Plugin, type PreviewServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 
 let server: PreviewServer;
@@ -72,6 +74,56 @@ test("the theory opens beside a question, which can still be answered", async ()
   await theory.getByRole("button", { name: "Cerrar" }).click();
   await theory.waitFor({ state: "hidden" });
 });
+
+/** Serves the built site as an older version until `publish` is called. */
+const serveWithUpdate = async () => {
+  let isPublished = false;
+  const olderVersion: Plugin = {
+    name: "older-version",
+    configurePreviewServer({ middlewares }) {
+      middlewares.use((request, response, next) => {
+        const path = request.url === "/sw.js" ? "sw.js" : "index.html";
+        if (isPublished || !["/", "/sw.js"].includes(request.url!)) return next();
+
+        const newer = readFileSync(`dist/${path}`, "utf8");
+        const older = newer
+          .replace('const CACHE = "euf-', 'const CACHE = "euf-older-')
+          .replace("<head>", '<head><meta name="older-version">');
+        response.setHeader("Content-Type", path === "sw.js" ? "text/javascript" : "text/html");
+        response.end(older);
+      });
+    },
+  };
+  const updated = await preview({
+    preview: { port: 0 },
+    logLevel: "silent",
+    plugins: [olderVersion],
+  });
+  return { server: updated, publish: () => (isPublished = true) };
+};
+
+test("an open tab shows a published update when it is loaded again", async () => {
+  const { server: updated, publish } = await serveWithUpdate();
+  const page = await browser.newPage({ baseURL: updated.resolvedUrls!.local[0]! });
+  const isOlder = async () => (await page.locator('meta[name="older-version"]').count()) === 1;
+  await page.goto("/");
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  expect(await isOlder()).toBe(true);
+
+  publish();
+  await page.evaluate(async () => {
+    const newWorker = new Promise((resolve) =>
+      navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }),
+    );
+    await (await navigator.serviceWorker.ready).update();
+    await newWorker;
+  });
+  await page.reload();
+  expect(await isOlder()).toBe(false);
+
+  await page.close();
+  await updated.close();
+}, 30_000);
 
 test("after one visit every question opens with no connection", async () => {
   const page = await open("/");

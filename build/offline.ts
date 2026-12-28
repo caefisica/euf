@@ -55,28 +55,38 @@ const isNeeded = (name: string) =>
 // A server may answer with `Vary: Origin`, which would hide a saved script from
 // the page that asks for it. A name never has two contents, so it is ignored.
 //
-// A new version waits until every tab of the old one closes, so a page never
-// asks for a file that the update removed.
+// A new version takes over at once, so the next page load shows it. A tab that
+// is still open runs the version before it and asks for that version's files,
+// so the two caches before the newest one are kept. `caches.keys` lists them
+// from the oldest to the newest.
 const workerSource = (version: string, urls: string[]) => `const CACHE = "euf-${version}";
 const FILES = ${JSON.stringify(urls)};
+const OLD_CACHES_KEPT = 2;
+
+const deleteOldCaches = async () => {
+  const old = (await caches.keys()).filter((name) => name !== CACHE);
+  await Promise.all(old.slice(0, -OLD_CACHES_KEPT).map((name) => caches.delete(name)));
+};
+
+const findSaved = async (wanted) => {
+  const newest = await caches.open(CACHE);
+  const options = { ignoreVary: true };
+  return (await newest.match(wanted, options)) ?? caches.match(wanted, options);
+};
 
 addEventListener("install", (event) => {
+  skipWaiting();
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
 });
 
 addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((names) => Promise.all(names.filter((name) => name !== CACHE).map((name) => caches.delete(name))))
-      .then(() => clients.claim()),
-  );
+  event.waitUntil(deleteOldCaches().then(() => clients.claim()));
 });
 
 addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
   const wanted = request.mode === "navigate" ? "/" : request;
-  event.respondWith(caches.match(wanted, { ignoreVary: true }).then((saved) => saved ?? fetch(request)));
+  event.respondWith(findSaved(wanted).then((saved) => saved ?? fetch(request)));
 });
 `;
