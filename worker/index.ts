@@ -16,6 +16,7 @@ const STATUS: Record<SyncError, number> = {
 export default {
   async fetch(request, env) {
     const { pathname, origin } = new URL(request.url);
+    if (isPage(pathname)) return env.ASSETS.fetch(request);
     if (pathname !== SYNC_PATH) return reply({ error: "not found" }, 404);
     if (request.method !== "POST") return reply({ error: "use POST" }, 405, { Allow: "POST" });
     if (request.headers.get("Origin") !== origin) return reply({ error: "other origin" }, 403);
@@ -31,6 +32,13 @@ export default {
     }
   },
 } satisfies ExportedHandler<Env>;
+
+/**
+ * Old browsers do not say that they are opening a page, so those requests arrive
+ * here. A missing file must not get the app: the browser would keep that HTML as
+ * the script it asked for.
+ */
+const isPage = (pathname: string) => !pathname.startsWith("/api/") && !/\.\w+$/.test(pathname);
 
 async function sync(request: Request, env: Env): Promise<SyncAnswer | SyncError> {
   const network = networkOf(request.headers.get("CF-Connecting-IP") ?? "");
