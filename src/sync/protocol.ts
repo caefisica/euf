@@ -1,8 +1,7 @@
 // What a device and the server say to each other, in the body of
-// `POST /api/sync`. The code never goes in the address, which logs keep.
+// `POST /api/sync`. The session cookie says whose practice it is.
 
 import type { Attempt } from "../practice/progress.ts";
-import { isCode } from "./code.ts";
 
 export const SYNC_PATH = "/api/sync";
 
@@ -14,9 +13,6 @@ export const MAX_PAGE = 1000;
 export const MAX_ATTEMPTS = 20_000;
 
 export type SyncRequest = {
-  code: string;
-  /** Starts the practice when the server does not have it. */
-  create: boolean;
   /** The `epoch` and `after` of the last answer, if there was one. */
   epoch?: string;
   after: number;
@@ -24,7 +20,7 @@ export type SyncRequest = {
 };
 
 export type SyncAnswer = {
-  /** Names one life of the practice. It changes when an expired one starts again. */
+  /** Names one life of the practice. It changes when a deleted one starts again. */
   epoch: string;
   /** How far into the practice this device has read. */
   after: number;
@@ -32,21 +28,20 @@ export type SyncAnswer = {
   attempts: Attempt[];
 };
 
-export type SyncError = "invalid" | "unknown" | "full" | "busy" | "unavailable";
+export type SyncError = "invalid" | "signed-out" | "full" | "busy" | "unavailable";
 
 const QUESTION = /^[a-z0-9-]{1,16}\/[a-z0-9-]{1,8}$/;
 const YEAR_2100 = Date.UTC(2100);
 
 export function parseRequest(value: unknown): SyncRequest | undefined {
   if (!isRecord(value)) return undefined;
-  const { code, create, epoch, after, attempts } = value;
+  const { epoch, after, attempts } = value;
 
-  if (!isCode(code) || typeof create !== "boolean" || !isCount(after)) return undefined;
-  if (epoch !== undefined && !isEpoch(epoch)) return undefined;
+  if (!isCount(after) || (epoch !== undefined && !isEpoch(epoch))) return undefined;
   if (!Array.isArray(attempts) || attempts.length > MAX_BATCH) return undefined;
   if (!attempts.every(isAttempt)) return undefined;
 
-  return { code, create, epoch, after, attempts: attempts.map(plainAttempt) };
+  return { epoch, after, attempts: attempts.map(plainAttempt) };
 }
 
 export function parseAnswer(value: unknown): SyncAnswer | undefined {

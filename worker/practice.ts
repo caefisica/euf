@@ -17,12 +17,20 @@ type Row = {
 
 /** The attempts of one practice, in the order in which they reached the server. */
 export class Practice extends DurableObject<Env> {
-  async sync(request: Omit<SyncRequest, "code">): Promise<SyncAnswer | "unknown" | "full"> {
-    // An object that never wrote ceases to exist when it shuts down, so a guess
-    // costs no storage.
-    const epoch = this.epoch() ?? (request.create ? this.start() : undefined);
-    if (!epoch) return "unknown";
-    this.addMissingColumns();
+  /** Starts the practice if it is not there. Returns the epoch that a session carries. */
+  async open(): Promise<string> {
+    const epoch = this.epoch() ?? this.start();
+    await this.keep();
+    return epoch;
+  }
+
+  /** Deletes everything, and with it every session that carries this epoch. */
+  async close(epoch: string): Promise<void> {
+    if (epoch === this.epoch()) await this.ctx.storage.deleteAll();
+  }
+
+  async sync(epoch: string, request: SyncRequest): Promise<SyncAnswer | "signed-out" | "full"> {
+    if (epoch !== this.epoch()) return "signed-out";
 
     const after = request.epoch === epoch ? request.after : 0;
     const page = this.read(after);
@@ -61,16 +69,6 @@ export class Practice extends DurableObject<Env> {
     `);
     this.ctx.storage.kv.put("epoch", epoch);
     return epoch;
-  }
-
-  /** The first practices were stored without these columns. */
-  private addMissingColumns(): void {
-    const { sql } = this.ctx.storage;
-    const columns = sql.exec<{ name: string }>("PRAGMA table_info(attempts)").toArray();
-    for (const added of ["hints", "seconds"]) {
-      if (columns.some(({ name }) => name === added)) continue;
-      sql.exec(`ALTER TABLE attempts ADD COLUMN ${added} INTEGER`);
-    }
   }
 
   private read(after: number): Row[] {

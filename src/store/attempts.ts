@@ -38,4 +38,9 @@ export function forgetSynced(): void {
   updateAttempts((saved) => saved.map(plainAttempt));
 }
 
+/** Takes from this device what the server has. */
+export function dropSynced(): void {
+  updateAttempts((saved) => saved.filter(({ synced }) => !synced));
+}
+
 const identity = ({ question, right, at }: Attempt) => `${at} ${question} ${right}`;

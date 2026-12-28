@@ -1,4 +1,13 @@
-import { parseRequest, SYNC_PATH, type SyncAnswer, type SyncError } from "../src/sync/protocol.ts";
+import { parseRequest, SYNC_PATH, type SyncError } from "../src/sync/protocol.ts";
+import {
+  DELETE_PATH,
+  FINISH_PATH,
+  parseFinish,
+  parseSignIn,
+  SIGN_IN_PATH,
+  SIGN_OUT_PATH,
+} from "../src/sync/sign-in.ts";
+import { endedSession, finishSignIn, practiceOf, sessionOf, startSignIn } from "./accounts.ts";
 import { readJson } from "./body.ts";
 import type { Env } from "./env.ts";
 import { networkOf } from "./network.ts";
@@ -7,28 +16,74 @@ export { Practice } from "./practice.ts";
 
 const STATUS: Record<SyncError, number> = {
   invalid: 400,
-  unknown: 404,
+  "signed-out": 401,
   full: 409,
   busy: 429,
   unavailable: 503,
+};
+
+type Handler = (request: Request, env: Env) => Promise<Response>;
+
+const API: Partial<Record<string, Handler>> = {
+  [SIGN_IN_PATH]: async (request, env) => {
+    const wanted = parseSignIn(await readJson(request));
+    if (!wanted) return refuse("invalid");
+
+    const { url, cookies } = await startSignIn(env, new URL(request.url).origin, wanted.provider);
+    return reply({ url }, 200, { cookies });
+  },
+
+  [FINISH_PATH]: async (request, env) => {
+    const wanted = parseFinish(await readJson(request));
+    if (!wanted) return refuse("invalid");
+
+    const entered = await finishSignIn(env, request, wanted);
+    if (!entered) return refuse("signed-out");
+    return reply({ email: entered.email }, 200, { cookies: entered.cookies });
+  },
+
+  [SYNC_PATH]: async (request, env) => {
+    const wanted = parseRequest(await readJson(request));
+    if (!wanted) return refuse("invalid");
+    const session = await sessionOf(env, request);
+    if (!session) return refuse("signed-out");
+
+    const practice = await practiceOf(env, session.email);
+    const answer = await practice.sync(session.epoch, wanted);
+    return typeof answer === "string" ? refuse(answer) : reply(answer, 200);
+  },
+
+  [SIGN_OUT_PATH]: async () => reply({}, 200, { cookies: [endedSession()] }),
+
+  [DELETE_PATH]: async (request, env) => {
+    const session = await sessionOf(env, request);
+    if (!session) return refuse("signed-out");
+
+    const practice = await practiceOf(env, session.email);
+    await practice.close(session.epoch);
+    return reply({}, 200, { cookies: [endedSession()] });
+  },
 };
 
 export default {
   async fetch(request, env) {
     const { pathname, origin } = new URL(request.url);
     if (isPage(pathname)) return env.ASSETS.fetch(request);
-    if (pathname !== SYNC_PATH) return reply({ error: "not found" }, 404);
-    if (request.method !== "POST") return reply({ error: "use POST" }, 405, { Allow: "POST" });
+
+    const handler = API[pathname];
+    if (!handler) return reply({ error: "not found" }, 404);
+    if (request.method !== "POST") {
+      return reply({ error: "use POST" }, 405, { headers: { Allow: "POST" } });
+    }
     if (request.headers.get("Origin") !== origin) return reply({ error: "other origin" }, 403);
 
     try {
-      const answer = await sync(request, env);
-      return typeof answer === "string"
-        ? reply({ error: answer }, STATUS[answer])
-        : reply(answer, 200);
+      const network = networkOf(request.headers.get("CF-Connecting-IP") ?? "");
+      if (!(await env.REQUESTS.limit({ key: network })).success) return refuse("busy");
+      return await handler(request, env);
     } catch (error) {
-      console.error("The sync failed", error);
-      return reply({ error: "unavailable" }, STATUS.unavailable);
+      console.error(`${pathname} failed`, error);
+      return refuse("unavailable");
     }
   },
 } satisfies ExportedHandler<Env>;
@@ -40,32 +95,17 @@ export default {
  */
 const isPage = (pathname: string) => !pathname.startsWith("/api/") && !/\.\w+$/.test(pathname);
 
-async function sync(request: Request, env: Env): Promise<SyncAnswer | SyncError> {
-  const network = networkOf(request.headers.get("CF-Connecting-IP") ?? "");
-  if (!(await env.REQUESTS.limit({ key: network })).success) return "busy";
+const refuse = (error: SyncError) => reply({ error }, STATUS[error]);
 
-  const wanted = parseRequest(await readJson(request));
-  if (!wanted) return "invalid";
-  if (wanted.create && !(await env.NEW_PRACTICES.limit({ key: network })).success) return "busy";
+type ReplyOptions = { cookies?: string[]; headers?: Record<string, string> };
 
-  const { code, ...rest } = wanted;
-  return env.PRACTICES.getByName(await practiceName(code)).sync(rest);
-}
-
-/** Cloudflare shows the names of objects, so a name must not give the code away. */
-async function practiceName(code: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
-  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-function reply(body: SyncAnswer | { error: string }, status: number, headers = {}): Response {
-  return Response.json(body, {
-    status,
-    headers: {
-      "Cache-Control": "no-store",
-      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
-      "X-Content-Type-Options": "nosniff",
-      ...headers,
-    },
+function reply(body: object, status: number, { cookies = [], headers }: ReplyOptions = {}) {
+  const all = new Headers({
+    "Cache-Control": "no-store",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    ...headers,
   });
+  for (const cookie of cookies) all.append("Set-Cookie", cookie);
+  return Response.json(body, { status, headers: all });
 }

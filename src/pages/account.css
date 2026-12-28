@@ -1,0 +1,40 @@
+.account-title:focus {
+  outline: none;
+}
+
+.account-state {
+  max-width: 36rem;
+  color: var(--fg-muted);
+  font-size: var(--text-xl);
+}
+
+.listing > .account-actions {
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+.account-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.account-email {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.account-note {
+  max-width: 32rem;
+  color: var(--fg-muted);
+}
+
+.account-failure {
+  max-width: 32rem;
+  color: var(--danger);
+}
+
+.account-failure:empty {
+  display: none;
+}
