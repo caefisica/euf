@@ -1,0 +1,9 @@
+<svg viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M1.9 170.0L182.0 66.0L286.0 170.0z" stroke-width="2"/>
+  <g fill="currentColor" fill-opacity=".12"><path d="M119.6 102.0L100.6 69.1L62.5 91.1L81.5 124.0z"/><path d="M215.9 99.9L241.4 74.5L272.5 105.6L247.1 131.1z"/></g>
+  <circle cx="182" cy="53" r="13" fill="currentColor" fill-opacity=".35"/><circle cx="182" cy="53" r="1.5" fill="currentColor"/>
+  <path d="M175.5 41.7L107.5 81.0"/><path d="M191.2 43.8L231.6 84.2"/>
+  <path d="M31.9 170A30 30 0 0 0 27.8 155.0M262.0 170A24 24 0 0 1 269.0 153.0" stroke-width="1"/>
+  <text x="91" y="102" text-anchor="middle">*m*</text><text x="244" y="108" text-anchor="middle">*m*</text><text x="127" y="58" text-anchor="middle">*T*_1</text><text x="230" y="62" text-anchor="middle">*T*_2</text><text x="182" y="32" text-anchor="middle">*I*, *R*</text><text x="46" y="163" text-anchor="middle">*α*</text><text x="250" y="162" text-anchor="middle">*β*</text>
+</svg>

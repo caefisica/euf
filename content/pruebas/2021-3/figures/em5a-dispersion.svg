@@ -1,0 +1,8 @@
+<svg viewBox="0 0 326 246" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <g stroke="none" fill-opacity=".75"><rect x="40" y="126.8" width="276" height="10.4" fill="#d93025"/><rect x="40" y="116.7" width="276" height="10.4" fill="#ef8a17"/><rect x="40" y="106.5" width="276" height="10.4" fill="#d9b800"/><rect x="40" y="96.3" width="276" height="10.4" fill="#3a9d4a"/><rect x="40" y="86.2" width="276" height="10.4" fill="#2f6fd6"/><rect x="40" y="76.0" width="276" height="10.4" fill="#6a2fb0"/></g>
+  <path d="M40 222V12" marker-end="url(#flecha)"/><path d="M40 222H316" marker-end="url(#flecha)"/>
+  <path d="M40.0 222.0L131.0 130.0M40 222L215.0 91.0" stroke-dasharray="4 4" stroke-width="1.2"/>
+  <path d="M81.0 188.0C84.7 183.8 95.5 171.5 103.0 163.0C110.5 154.5 119.3 143.7 126.0 137.0C132.7 130.3 137.2 126.7 143.0 123.0C148.8 119.3 154.3 117.7 161.0 115.0C167.7 112.3 175.2 110.3 183.0 107.0C190.8 103.7 199.7 100.0 208.0 95.0C216.3 90.0 219.0 87.5 233.0 77.0C247.0 66.5 282.2 39.5 292.0 32.0" stroke-width="2.6"/>
+  <text x="32" y="24" text-anchor="end">*ω*_{*k*}</text><text x="32" y="236" text-anchor="end">0</text><text x="306" y="241" text-anchor="middle">*k*</text>
+</svg>
