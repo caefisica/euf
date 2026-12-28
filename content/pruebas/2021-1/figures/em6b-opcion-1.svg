@@ -1,0 +1,9 @@
+<svg viewBox="0 0 164 150" fill="none" stroke="currentColor" stroke-width="1.5">
+  
+  <path fill-rule="evenodd" d="M17 75a65 65 0 1 0 130 0a65 65 0 1 0 -130 0zM40.2 75a41.8 41.8 0 1 0 83.6 0a41.8 41.8 0 1 0 -83.6 0z" fill="currentColor" fill-opacity=".15"/>
+  <path d="M53.4 48.8h7M43.9 66.3h7M42.8 75h7M43.9 83.7h7M53.4 101.2h7M103.6 48.8h7M107.1 45.3v7M113.1 66.3h7M116.6 62.8v7M114.2 75h7M117.7 71.5v7M113.1 83.7h7M116.6 80.2v7M103.6 101.2h7M107.1 97.7v7"/>
+  <circle cx="58.8" cy="75" r="3" fill="currentColor"/>
+  <text x="58.8" y="92" text-anchor="middle" font-size="13">*q*</text>
+  <circle cx="105.2" cy="75" r="3" fill="currentColor"/>
+  <text x="105.2" y="92" text-anchor="middle" font-size="13">−*q*</text>
+</svg>

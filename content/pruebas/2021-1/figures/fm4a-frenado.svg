@@ -1,0 +1,9 @@
+<svg viewBox="0 0 200 312" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M17 9L70 61C95 84 116 104 116 132C116 160 104 171 91 191C75 216 58 232 40 232C32 232 22 230 15 226" stroke-dasharray="7 5"/>
+  <circle cx="76" cy="120" r="20" fill="currentColor" fill-opacity=".2"/><circle cx="41" cy="190" r="20" fill="currentColor" fill-opacity=".2"/>
+  <circle cx="70" cy="61" r="5" fill="currentColor" stroke="none"/><circle cx="91" cy="191" r="5" fill="currentColor" stroke="none"/>
+  <text x="86" y="50">e^−</text>
+  <path d="M126 132q4 -20 8 0t8 0 8 0 8 0 8 0h16" marker-end="url(#flecha)"/>
+  <path d="M41 242q20 4 0 8t0 8 0 8 0 8 0 8v18" marker-end="url(#flecha)"/>
+</svg>

@@ -1,0 +1,66 @@
+---
+title: "Dos niveles del oscilador: momento lineal medio y densidad en el tiempo"
+topics: [oscilador, evolucion]
+paper: true
+---
+# pt
+Considere o caso de uma partícula quântica sujeita a um potencial harmônico de frequência $\omega$ centrado em $x=0$, cujo estado inicial seja dado pela função de onda normalizada
+
+$$\Psi(x,0)=\alpha\psi_n(x)+\beta\psi_m(x),$$
+
+onde $\alpha$ e $\beta$ são constantes reais, e $\psi_n(x)$ e $\psi_m(x)$ são duas das possíveis autofunções de energia, normalizadas, que nesse problema podem ser escritas como funções reais.
+
+Assinale abaixo a alternativa correta sobre o valor médio do momentum linear $\langle\hat p\rangle_\Psi$ da partícula no estado $\Psi(x,0)$ e a probabilidade $P(x,t)dx$ de se encontrar a partícula entre $x$ e $x+dx$ no instante $t$.
+
+- [x] $\langle\hat p\rangle_\Psi=0$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos[(n-m)\omega t]\big)dx$
+- [ ] $\langle\hat p\rangle_\Psi=\frac\hbar i\int_{-\infty}^{\infty}\Psi(x,0)\left(\frac{\partial}{\partial x}\Psi(x,0)\right)dx$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos(\omega t)\big)dx$
+- [ ] $\langle\hat p\rangle_\Psi=\frac\hbar i\int_{-\infty}^{\infty}\big[\alpha^2\psi_n(x)\left(\frac{\partial}{\partial x}\psi_n(x)\right)\allowbreak+\beta^2\psi_m(x)\left(\frac{\partial}{\partial x}\psi_m(x)\right)\big]dx$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos(\omega t)\big)dx$
+- [ ] $\langle\hat p\rangle_\Psi=0$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos(\omega t)\big)dx$
+- [ ] $\langle\hat p\rangle_\Psi=0$, $P(x,t)dx=\big(2\alpha\beta\psi_n(x)\psi_m(x)\cos[(n-m)\omega t]\big)dx$
+
+# es
+Considera una partícula cuántica en un potencial armónico de frecuencia $\omega$ centrado en $x=0$, cuyo estado inicial es la función de onda normalizada
+
+$$\Psi(x,0)=\alpha\psi_n(x)+\beta\psi_m(x),$$
+
+donde $\alpha$ y $\beta$ son constantes reales, y $\psi_n(x)$ y $\psi_m(x)$ son dos de las posibles autofunciones de energía, normalizadas, que en este problema se pueden escribir como funciones reales.
+
+Marca la alternativa correcta sobre el valor medio del momento lineal $\langle\hat p\rangle_\Psi$ de la partícula en el estado $\Psi(x,0)$ y la probabilidad $P(x,t)dx$ de encontrar la partícula entre $x$ y $x+dx$ en el instante $t$.
+
+# pistas
+1. Cada autofunción se multiplica por $e^{-iE_nt/\hbar}$, con $E_n=\hbar\omega\left(n+\frac12\right)$. ¿Qué queda en el término cruzado de $\lvert\Psi\rvert^2$?
+2. La función $\Psi(x,0)$ es real. ¿Qué es $\Psi\,\frac{\dd\Psi}{\dd x}$, visto como una derivada?
+3. Una función de onda normalizada se anula en el infinito.
+
+# solución
+**El momento lineal medio en $t=0$.** La función $\Psi(x,0)$ es real, porque $\alpha$, $\beta$, $\psi_n$ y $\psi_m$ lo son. Entonces
+
+$$\langle\hat p\rangle_\Psi=\frac\hbar i\int_{-\infty}^\infty\Psi\,\frac{\dd\Psi}{\dd x}\,\dd x$$
+
+El integrando es la derivada de un cuadrado:
+
+$$\Psi\,\frac{\dd\Psi}{\dd x}=\frac12\frac{\dd}{\dd x}\left(\Psi^2\right)$$
+
+La integral es la diferencia de $\Psi^2$ en los extremos, y ahí la función de onda se anula:
+
+$$\langle\hat p\rangle_\Psi=\frac{\hbar}{2i}\Big[\Psi^2\Big]_{-\infty}^{\infty}=0$$
+
+**La evolución.** Cada autofunción de energía gana su propia fase:
+
+$$\Psi(x,t)=\alpha\psi_ne^{-iE_nt/\hbar}+\beta\psi_me^{-iE_mt/\hbar}$$
+
+con $E_n=\hbar\omega\left(n+\frac12\right)$.
+
+**La densidad de probabilidad.** Es $P=\Psi^*\Psi$. Como $\alpha$, $\beta$, $\psi_n$ y $\psi_m$ son reales:
+
+$$P(x,t)=\alpha^2\psi_n^2+\beta^2\psi_m^2+\alpha\beta\psi_n\psi_m\Big[e^{i(E_n-E_m)t/\hbar}\allowbreak+e^{-i(E_n-E_m)t/\hbar}\Big]$$
+
+La suma de las dos exponenciales es el doble de un coseno. En la diferencia de energías se cancela el $\frac12$:
+
+$$\frac{E_n-E_m}{\hbar}=(n-m)\omega$$
+
+$$P(x,t)=\alpha^2\psi_n^2+\beta^2\psi_m^2\allowbreak+2\alpha\beta\psi_n\psi_m\cos[(n-m)\omega t]$$
+
+**Comprobación.** En $t=0$ el coseno vale 1 y $P=(\alpha\psi_n+\beta\psi_m)^2=\Psi(x,0)^2$. Al integrar en $x$, el término cruzado se anula, porque las autofunciones son ortogonales, y queda $\alpha^2+\beta^2=1$ en todo instante.
+
+**Un detalle de las opciones.** Las dos opciones con integrales también dan cero si se calculan, porque son integrales de derivadas de cuadrados. No fallan en $\langle\hat p\rangle_\Psi$, sino en $P(x,t)$: tienen la frecuencia $\omega$ en lugar de $(n-m)\omega$.
