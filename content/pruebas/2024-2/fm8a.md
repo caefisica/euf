@@ -27,9 +27,13 @@ $$E=\frac{hc}{\lambda}\approx\frac{1240}{121{,}6}\ \mathrm{eV}\approx10{,}2\ \ma
 
 **Nivel final.** Una transición que termina en $n=2$ o más arriba libera como máximo $13{,}6/4=3{,}4\ \mathrm{eV}$. Este fotón tiene más, así que el electrón terminó en $n=1$.
 
-**Nivel inicial.** La energía del fotón es la diferencia de niveles:
+**Nivel inicial.** La energía del fotón es la diferencia $E_n-E_1$ entre los niveles:
 
-$$13{,}6\left(1-\frac1{n^2}\right)=10{,}2\quad\Rightarrow\quad\frac1{n^2}\approx0{,}25$$
+$$-\frac{13{,}6}{n^2}+13{,}6=13{,}6\left(1-\frac1{n^2}\right)=10{,}2$$
+
+Dividimos entre 13,6 y despejamos:
+
+$$1-\frac1{n^2}\approx0{,}75\quad\Rightarrow\quad\frac1{n^2}\approx0{,}25$$
 
 Entonces $n^2\approx4$ y $n=2$.
 

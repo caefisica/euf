@@ -20,7 +20,15 @@ Supón que el máximo de la radiación emitida por la Estrella X corresponde a l
 2. La ley de Wien dice que $\lambda_{\text{máx}}T$ es la misma constante para todo cuerpo negro.
 
 # solución
-Por la ley de desplazamiento de Wien, $\lambda_{\text{máx}}T=b$ para cualquier cuerpo negro. Entonces $\lambda_XT_X=\lambda_YT_Y$ y
+La ley de desplazamiento de Wien relaciona la temperatura de un cuerpo negro con la longitud de onda en la que emite más:
+
+$$\lambda_{\text{máx}}T=b$$
+
+La constante $b$ es la misma para todos los cuerpos negros, así que vale para las dos estrellas:
+
+$$\lambda_XT_X=\lambda_YT_Y$$
+
+Dividimos entre $\lambda_XT_Y$:
 
 $$\frac{T_X}{T_Y}=\frac{\lambda_Y}{\lambda_X}=\frac{300}{600}=\frac12$$
 

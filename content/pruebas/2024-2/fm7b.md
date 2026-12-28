@@ -21,15 +21,23 @@ Según el modelo de Bohr, ¿cuál es la razón entre los radios de la primera ó
 3. ¿Cómo depende el radio de la carga nuclear $Ze$ cuando $n$ está fijo?
 
 # solución
-La fuerza de Coulomb es la centrípeta y el momento angular está cuantizado:
+En el modelo de Bohr, el electrón gira en una órbita circular alrededor de un núcleo de carga $Ze$, y su momento angular solo puede ser un múltiplo de $\hbar$.
+
+**Las dos condiciones.** La atracción de Coulomb es la fuerza centrípeta, y el momento angular está cuantizado:
 
 $$\frac{Ze^2}{4\pi\epsilon_0r^2}=\frac{mv^2}{r},\qquad mvr=n\hbar$$
 
-Al eliminar $v$ queda
+**El radio.** De la segunda, $v=n\hbar/(mr)$. La reemplazamos en la primera:
+
+$$\frac{Ze^2}{4\pi\epsilon_0r^2}=\frac mr\cdot\frac{n^2\hbar^2}{m^2r^2}=\frac{n^2\hbar^2}{mr^3}$$
+
+Multiplicamos por $r^3$ y despejamos $r$:
 
 $$r_n=\frac{4\pi\epsilon_0\hbar^2}{me^2}\,\frac{n^2}{Z}=a_0\,\frac{n^2}{Z}$$
 
-En la primera órbita, $n=1$. El hidrógeno tiene $Z=1$ y el helio $Z=2$:
+Aquí $a_0$ es el radio de Bohr, que no depende del núcleo.
+
+**La razón.** En la primera órbita, $n=1$. El hidrógeno tiene $Z=1$ y el helio $Z=2$:
 
 $$\frac{r_{\mathrm{He^+}}}{r_{\mathrm H}}=\frac{a_0/2}{a_0}=\frac12$$
 

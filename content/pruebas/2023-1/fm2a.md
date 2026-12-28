@@ -21,13 +21,21 @@ Un fotón de energía $50\un{keV}$ choca con un electrón en reposo. Después de
 3. La longitud de onda inicial sale de $\lambda=hc/E$, con $hc\approx1240\un{eV\,nm}$.
 
 # solución
-**Longitud de onda inicial.**
+El choque de un fotón con un electrón en reposo es el efecto Compton. La conservación de la energía y del momento relaciona las longitudes de onda de antes y después con el ángulo $\theta$ en que se desvía el fotón:
+
+$$\lambda'-\lambda=\frac h{mc}\,(1-\cos\theta)$$
+
+**Longitud de onda inicial.** Un fotón cumple $E=hc/\lambda$. Usamos $hc=1240\un{eV\,nm}$ y $1\un{nm}=1000\un{pm}$:
 
 $$\lambda=\frac{hc}{E}=\frac{1240\un{eV\,nm}}{50\times10^3\un{eV}}=24{,}8\un{pm}$$
 
-**Efecto Compton.** El fotón vuelve hacia atrás, $\theta=180^\circ$ y $1-\cos\theta=2$:
+**El ángulo.** El fotón vuelve hacia atrás, así que $\theta=180^\circ$. Como $\cos180^\circ=-1$, queda $1-\cos\theta=2$.
 
-$$\lambda'=\lambda+\frac{2h}{mc}=24{,}8+4{,}8=29{,}6\un{pm}\approx30\un{pm}$$
+**Longitud de onda final.** Con $h/mc=2{,}4\un{pm}$:
+
+$$\lambda'=\lambda+\frac{2h}{mc}=24{,}8\un{pm}+2\cdot2{,}4\un{pm}$$
+
+$$\lambda'=29{,}6\un{pm}\approx30\un{pm}$$
 
 **Comprobación.** El fotón le entrega energía al electrón, así que su longitud de onda debe crecer. La energía final es $1240/0{,}0296\approx42\un{keV}$, menor que $50\un{keV}$.
 

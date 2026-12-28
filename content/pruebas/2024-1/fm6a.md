@@ -20,15 +20,19 @@ Considera que el objetivo de cierto microscopio es alcanzar una resolución sufi
 2. Con el mismo $p$, las energías son distintas: una es $pc$ y la otra es $\dfrac{p^2}{2m_e}$. ¿Cuál es de quién?
 
 # solución
-La misma $\lambda$ quiere decir el mismo momento lineal, $p=h/\lambda$. Las energías son
+La relación de De Broglie, $p=h/\lambda$, vale para fotones y para electrones. La misma $\lambda$ quiere decir el mismo momento lineal, pero la energía depende de $p$ de forma distinta en cada caso.
+
+**El fotón.** No tiene masa, y su energía es
 
 $$E_{\text{fotón}}=pc=\frac{hc}{\lambda}$$
 
+**El electrón.** A la escala de un átomo es lento frente a la luz, así que usamos la energía cinética no relativista:
+
 $$E_{\text{electrón}}=\frac{p^2}{2m_e}=\frac{h^2}{2m_e\lambda^2}$$
 
-La razón pedida es
+**La razón.** Dividimos. Un factor $h$ y un factor $\lambda$ se cancelan:
 
-$$\frac{E_{\text{electrón}}}{E_{\text{fotón}}}=\frac{p}{2m_ec}=\left(\frac{h}{2m_ec}\right)\frac1\lambda$$
+$$\frac{E_{\text{electrón}}}{E_{\text{fotón}}}=\frac{h^2}{2m_e\lambda^2}\cdot\frac{\lambda}{hc}=\left(\frac{h}{2m_ec}\right)\frac1\lambda$$
 
 **Comprobación.** $h/(m_ec)\approx2{,}4\times10^{-12}\un{m}$ es la longitud de onda de Compton, así que la razón no tiene unidades. Para $\lambda=0{,}1\un{nm}$, el tamaño de un átomo, el fotón necesita $12{,}4\un{keV}$ y el electrón solo $150\un{eV}$. Ese electrón es lento frente a la luz, y por eso vale $p^2/2m_e$.
 

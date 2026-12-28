@@ -26,15 +26,25 @@ Se sabe que cierto elemento radiactivo de masa molar $M_A$ decae solo por decaim
 2. En el decaimiento exponencial, el ritmo de decaimiento es $N/\tau$.
 
 # solución
-La muestra tiene $m/M_A$ moles, es decir,
+Cada núcleo que decae emite una partícula alfa. Por eso $R$ es también el número de núcleos que decaen por unidad de tiempo.
+
+**Número de núcleos.** La muestra tiene $m/M_A$ moles, y cada mol tiene $N_A$ núcleos:
 
 $$N=\frac{m}{M_A}N_A$$
 
-núcleos. El número de núcleos sigue $N(t)=N(0)\,\ee^{-t/\tau}$, así que el ritmo de decaimiento es
+**Ritmo de decaimiento.** El número de núcleos que quedan sigue la ley exponencial
+
+$$N(t)=N(0)\,\ee^{-t/\tau}$$
+
+Su derivada es
+
+$$\frac{\dd N}{\dd t}=-\frac1\tau N(0)\,\ee^{-t/\tau}=-\frac N\tau$$
+
+El signo menos dice que $N$ disminuye. Los decaimientos por unidad de tiempo son
 
 $$R=-\frac{\dd N}{\dd t}=\frac N\tau=\frac{mN_A}{M_A\tau}$$
 
-Al despejar,
+**Despeje.** Multiplicamos por $\tau$ y dividimos entre $R$:
 
 $$\tau=\frac{mN_A}{RM_A}$$
 

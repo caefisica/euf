@@ -20,17 +20,23 @@ Según el modelo de Bohr para el átomo de hidrógeno, ¿cuál es la razón entr
 2. Escribe la fuerza centrípeta con $mvr$ y el radio desaparece.
 
 # solución
-La fuerza eléctrica es la centrípeta:
+En el modelo de Bohr, el electrón gira en una órbita circular alrededor del protón, y su momento angular solo puede valer $mvr=n\hbar$, con $n=1,2,3,\ldots$
 
-$$\frac{mv^2}{r}=\frac{e^2}{4\pi\varepsilon_0r^2}\quad\Rightarrow\quad (mvr)\,v=\frac{e^2}{4\pi\varepsilon_0}$$
+**La fuerza.** La atracción eléctrica es la fuerza centrípeta:
 
-Con $mvr=n\hbar$ queda
+$$\frac{mv^2}{r}=\frac{e^2}{4\pi\varepsilon_0r^2}$$
+
+Multiplicamos por $r^2$ y agrupamos el momento angular:
+
+$$(mvr)\,v=\frac{e^2}{4\pi\varepsilon_0}$$
+
+**La velocidad.** Reemplazamos $mvr=n\hbar$ y despejamos $v$:
 
 $$v_n=\frac{e^2}{4\pi\varepsilon_0\hbar}\,\frac1n$$
 
-La velocidad es proporcional a $1/n$, así que
+**La razón.** El primer factor es igual en todas las órbitas y se cancela:
 
-$$\frac{v_1}{v_2}=2$$
+$$\frac{v_1}{v_2}=\frac{1/1}{1/2}=2$$
 
 **Comprobación.** La energía cinética es $\frac12mv_n^2\propto1/n^2$, como los niveles $E_n=-13{,}6\un{eV}/n^2$.
 

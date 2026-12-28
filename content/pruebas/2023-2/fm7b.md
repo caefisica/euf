@@ -27,15 +27,27 @@ Se prepara una muestra con $2{,}0\times10^{20}$ partículas radiactivas de vida 
 3. Despeja $\lambda$ de $P=A\cdot6\,\dfrac{hc}{\lambda}$. Un año tiene unos $3{,}15\times10^7\ \mathrm s$, y $hc\approx1{,}99\times10^{-25}\ \mathrm{J\,m}$.
 
 # solución
-**Actividad.** Pasó justo una vida media, $t=\tau=6{,}3\times10^7\ \mathrm s$:
+La potencia es el número de decaimientos por segundo multiplicado por la energía que emite cada uno.
+
+**Ley de decaimiento.** Cada partícula tiene en todo momento la misma probabilidad por segundo de decaer, $1/\tau$, donde $\tau$ es la vida media. Por eso el número de partículas cae como una exponencial:
+
+$$\frac{\dd N}{\dd t}=-\frac N\tau\quad\Rightarrow\quad N(t)=N_0\,e^{-t/\tau}$$
+
+**Actividad.** Es el número de decaimientos por segundo, $A=-\dd N/\dd t=N/\tau$. El tiempo pasado es justo una vida media, $t=\tau=2{,}0$ años, que son $6{,}3\times10^7\ \mathrm s$:
 
 $$A=\frac{N_0}{\tau}\,e^{-1}=\frac{2{,}0\times10^{20}}{6{,}3\times10^7\ \mathrm s}\,(0{,}368)$$
 
 $$A\approx1{,}17\times10^{12}\ \mathrm{s^{-1}}$$
 
-**Longitud de onda.** Cada decaimiento emite 6 fotones de energía $hc/\lambda$, así que $P=6A\,hc/\lambda$:
+**Potencia.** Cada decaimiento emite 6 fotones de energía $hc/\lambda$:
 
-$$\lambda=\frac{6A\,hc}{P}=\frac{6(1{,}17\times10^{12})(1{,}99\times10^{-25})}{2{,}0}\ \mathrm m$$
+$$P=A\cdot6\,\frac{hc}\lambda$$
+
+**Longitud de onda.** Despejamos $\lambda$. En el SI, $hc=(6{,}63\times10^{-34})(3{,}0\times10^8)$, es decir, $1{,}99\times10^{-25}\ \mathrm{J\,m}$:
+
+$$\lambda=\frac{6A\,hc}{P}$$
+
+$$\lambda=\frac{6(1{,}17\times10^{12})(1{,}99\times10^{-25})}{2{,}0}\ \mathrm m$$
 
 $$\lambda\approx7{,}0\times10^{-13}\ \mathrm m=0{,}70\ \mathrm{pm}$$
 

@@ -43,7 +43,11 @@ Solo son correctas las afirmaciones
 3. La parte espacial debe quedar igual o cambiar de signo al intercambiar $x_1$ y $x_2$. Prueba las tres.
 
 # solución
-La función total de dos electrones es antisimétrica. Eso obliga a que la parte espacial sea simétrica, con el singlete de espín, o antisimétrica, con el triplete.
+Los electrones son fermiones idénticos: la función de onda total, espacio por espín, debe cambiar de signo al intercambiarlos.
+
+**El espín.** Dos espines $\frac12$ forman un singlete, que cambia de signo al intercambiarlos, o un triplete de 3 estados, que no cambia. Para que el producto cambie de signo hay dos casos: parte espacial simétrica con el singlete, o antisimétrica con el triplete.
+
+**La energía.** Los electrones no interactúan, así que la energía es la suma de las de cada uno. La menor es $2E_1$, con los dos en el nivel 1. La siguiente es $E_1+E_2$, con uno en cada nivel.
 
 **I es verdadera.** $\psi_1(x_1)\psi_1(x_2)$ es simétrica y tiene la energía mínima, $2E_1$. Los dos electrones ocupan el nivel 1 con espines opuestos, en el singlete.
 

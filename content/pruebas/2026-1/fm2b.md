@@ -21,17 +21,23 @@ La ley de Hubble dice que la velocidad de recesión $v$ de una galaxia es propor
 3. Escribe $(z+1)^2$ en función de $\beta$, despeja $\beta$ y luego usa $v=Hx$.
 
 # solución
-Para una fuente que se aleja con $\beta=v/c$, el efecto Doppler relativista da
+El corrimiento al rojo da la velocidad de la galaxia por el efecto Doppler. La ley de Hubble une después esa velocidad con la distancia.
+
+**Efecto Doppler.** En un espacio-tiempo estático, el corrimiento se debe solo al movimiento de la fuente. Si se aleja con $\beta=v/c$, la fórmula relativista da
 
 $$z+1=\frac{f_{\mathrm e}}{f_{\mathrm o}}=\sqrt{\frac{1+\beta}{1-\beta}}$$
 
-Elevamos al cuadrado y despejamos $\beta$:
+**La velocidad.** Elevamos al cuadrado y multiplicamos por $1-\beta$:
 
 $$(z+1)^2(1-\beta)=1+\beta$$
 
+Juntamos los términos con $\beta$ a la derecha:
+
+$$(z+1)^2-1=\beta\left[(z+1)^2+1\right]$$
+
 $$\beta=\frac{(z+1)^2-1}{(z+1)^2+1}$$
 
-Por la ley de Hubble, $H=v/x=\beta c/x$. Entonces
+**La constante.** Por la ley de Hubble, $H=v/x=\beta c/x$. Entonces
 
 $$H=\frac{(z+1)^2-1}{(z+1)^2+1}\left(\frac cx\right)$$
 

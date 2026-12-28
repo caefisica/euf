@@ -39,15 +39,23 @@ Solo son correctas las afirmaciones
 3. Para la tercera, encuentra $j$ con $\mean{J^2}=j(j+1)\hbar^2$ y cuenta las proyecciones.
 
 # solución
-La fuerza del campo no uniforme depende de la proyección $m_j$, que toma $2j+1$ valores. Ese es el número de haces.
+En un campo no uniforme, un átomo con momento magnético $\boldsymbol\mu$ siente la fuerza
+
+$$F_z=\mu_z\,\frac{\partial B_z}{\partial z}$$
+
+El momento magnético es proporcional al momento angular de los electrones, así que $\mu_z$ es proporcional a la proyección $m_j$. Esa proyección toma los $2j+1$ valores $-j,-j+1,\dots,j$. Cada valor recibe una fuerza distinta, y el haz se divide en $2j+1$ haces.
 
 **I es verdadera.** En el hidrógeno en el estado fundamental solo cuenta el espín del electrón, $j=\frac12$. Salen 2 haces.
 
 **II es falsa.** En el helio en el estado fundamental los dos electrones están en $1s$ con espines opuestos, y $j=0$. Sale un solo haz.
 
-**III es falsa.** De $j(j+1)=\frac{15}{4}$ sale $j=\frac32$, y
+**III es falsa.** El valor de $J^2$ es $j(j+1)\hbar^2$, así que $j(j+1)=\frac{15}{4}$. Multiplicamos por 4 y completamos el cuadrado:
 
-$$2j+1=4$$
+$$4j^2+4j+1=16\quad\Rightarrow\quad(2j+1)^2=16$$
+
+La raíz positiva da el número de haces, que corresponde a $j=\frac32$:
+
+$$2j+1=2\cdot\frac32+1=4$$
 
 Salen 4 haces, no 2.
 

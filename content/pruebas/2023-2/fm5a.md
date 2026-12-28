@@ -29,13 +29,13 @@ La astronauta Aline está en reposo en un marco inercial cuando, a las 08h00 de 
 # solución
 Beto está presente en la salida y en la llegada, así que su reloj mide el tiempo propio: $\Delta\tau=1\ \mathrm h=3600\ \mathrm s$.
 
-$$\gamma=\frac{1}{\sqrt{1-0{,}64}}=\frac53$$
+**El tiempo de Aline.** Por la dilatación del tiempo, para ella el viaje dura más, $\Delta t=\gamma\,\Delta\tau$. Con $v=0{,}80c$:
 
-Para Aline el viaje dura más:
+$$\gamma=\frac{1}{\sqrt{1-v^2/c^2}}=\frac{1}{\sqrt{1-0{,}64}}=\frac1{0{,}60}=\frac53$$
 
-$$\Delta t=\gamma\,\Delta\tau=6000\ \mathrm s$$
+$$\Delta t=\frac53\cdot3600\ \mathrm s=6000\ \mathrm s$$
 
-En ese tiempo Beto recorre
+**La distancia.** Para Aline, Beto va a $0{,}80c$ durante esos 6000 s. Con $c=3{,}0\times10^5\ \mathrm{km/s}$:
 
 $$d=v\,\Delta t=(0{,}80)(3{,}0\times10^5)(6000)\ \mathrm{km}$$
 

@@ -21,11 +21,13 @@ Considera un sistema de referencia inercial $S$ asociado a los ejes $x$ e $y$ y 
 3. $u_x=\dfrac{u_x'+v}{1+u_x'v/c^2}$.
 
 # solución
-En $S'$ el fotón tiene $u_x'=0$ y $u_y'=c$. Con la transformación de velocidades,
+El coseno del ángulo es la componente $x$ de la velocidad del fotón dividida entre su rapidez, las dos medidas en $S$.
 
-$$u_x=\frac{u_x'+v}{1+u_x'v/c^2}=v$$
+**La componente $x$.** En $S'$ el fotón va por el eje $y'$, así que $u_x'=0$ y $u_y'=c$. La transformación relativista de velocidades da
 
-La rapidez del fotón en $S$ también es $c$, así que
+$$u_x=\frac{u_x'+v}{1+u_x'v/c^2}=\frac{0+v}{1+0}=v$$
+
+**La rapidez.** La luz viaja a $c$ en todos los sistemas inerciales. La rapidez del fotón en $S$ también es $c$, así que
 
 $$\cos\theta=\frac{u_x}{c}=\frac vc=0{,}6$$
 

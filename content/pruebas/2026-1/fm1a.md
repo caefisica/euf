@@ -21,13 +21,25 @@ Un objeto (que se puede considerar un cuerpo negro perfecto) de área superficia
 3. Separa variables e integra $\theta^{-4}$ desde $T$ hasta la temperatura final.
 
 # solución
-Sea $\theta(t)$ la temperatura en cada instante. La energía que emite el objeto sale de su energía interna:
+Sea $\theta(t)$ la temperatura en cada instante. Planteamos la conservación de la energía: lo que el objeto emite sale de su energía interna.
+
+**La ecuación.** Por la ley de Stefan-Boltzmann, un cuerpo negro de área $A$ emite la potencia $\sigma A\theta^4$. El vacío a $0\un{K}$ no le devuelve nada. Al perder esa energía, su temperatura baja según la capacidad térmica $C$:
 
 $$C\,\frac{\dd\theta}{\dd t}=-\sigma A\,\theta^4$$
 
-Separamos variables e integramos desde $T$ hasta $\frac12T$:
+**Separación de variables.** Dejamos el tiempo a un lado y la temperatura al otro:
 
-$$\sigma A\,\Delta t=C\int_{\frac12T}^{T}\frac{\dd\theta}{\theta^4}=\frac C3\left[\frac{1}{(\frac12T)^3}-\frac1{T^3}\right]$$
+$$\sigma A\,\dd t=-C\,\frac{\dd\theta}{\theta^4}$$
+
+Integramos el tiempo de $0$ a $\Delta t$ y la temperatura de $T$ a $\frac12T$. El signo menos se va al invertir los límites:
+
+$$\sigma A\,\Delta t=C\int_{\frac12T}^{T}\frac{\dd\theta}{\theta^4}$$
+
+**La integral.** La primitiva de $\theta^{-4}$ es $-\frac13\theta^{-3}$:
+
+$$\sigma A\,\Delta t=\frac C3\left[\frac{1}{(\frac12T)^3}-\frac1{T^3}\right]$$
+
+Como $1/(\frac12)^3=8$,
 
 $$\Delta t=\frac{C}{3\sigma AT^3}\left(8-1\right)=\frac{7C}{3\sigma AT^3}$$
 

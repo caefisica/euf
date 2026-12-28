@@ -25,12 +25,14 @@ La relación de incertidumbre entre energía y tiempo es
 
 $$\Delta E\,\Delta t\ge\frac\hbar2$$
 
-El estado dura $\Delta t=3{,}29\times10^{-3}\un{s}$, así que la incertidumbre mínima es
+Aquí $\Delta t$ es el tiempo que el sistema tarda en cambiar de forma apreciable. Para un estado excitado, ese tiempo es su tiempo de vida, $\Delta t=3{,}29\times10^{-3}\un{s}$.
+
+**El mínimo.** La incertidumbre es la menor posible cuando la relación se cumple como igualdad. Usamos $\hbar=6{,}58\times10^{-16}\un{eV\,s}$ para tener el resultado en eV:
 
 $$\Delta E=\frac{\hbar}{2\,\Delta t}=\frac{6{,}58\times10^{-16}\un{eV\,s}}{2\,(3{,}29\times10^{-3}\un{s})}$$
 
 $$\Delta E=1{,}00\times10^{-13}\un{eV}$$
 
-**Comprobación.** En joules, $\Delta E=1{,}055\times10^{-34}/(6{,}58\times10^{-3})\approx1{,}60\times10^{-32}\un{J}$. Al dividir entre $1{,}60\times10^{-19}$ sale $1{,}00\times10^{-13}\un{eV}$.
+**Comprobación.** En joules, con $\hbar=1{,}055\times10^{-34}\un{J\,s}$ y $2\,\Delta t=6{,}58\times10^{-3}\un{s}$, sale $\Delta E\approx1{,}60\times10^{-32}\un{J}$. Al dividir entre $1{,}60\times10^{-19}$ sale $1{,}00\times10^{-13}\un{eV}$.
 
 **Error común.** Usar $h$ en lugar de $\hbar$ multiplica el resultado por $2\pi$, y olvidar el $1/2$ lo duplica.

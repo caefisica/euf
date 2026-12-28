@@ -21,13 +21,27 @@ Un electrón se acelera desde el reposo entre las placas de un capacitor. Si la 
 3. Multiplica arriba y abajo por $c$ y usa $hc\approx1240\un{eV\,nm}$ y $mc^2\approx5{,}11\times10^5\un{eV}$.
 
 # solución
-La energía cinética final es $K=eV=16\un{eV}$. De $K=p^2/2m$ sale $p=\sqrt{2mK}$, y
+La relación de De Broglie da la longitud de onda de una partícula a partir de su momento, $\lambda=h/p$. El momento sale de la energía que el electrón gana entre las placas.
 
-$$\lambda=\frac hp=\frac{hc}{\sqrt{2mc^2K}}$$
+**La energía cinética.** El electrón parte del reposo, y el campo eléctrico le entrega $eV$. Con $V=16\un V$:
 
-El denominador vale
+$$K=eV=16\un{eV}$$
 
-$$\sqrt{2\cdot5{,}11\times10^5\cdot16}\un{eV}\approx4{,}04\times10^3\un{eV}$$
+**El momento.** En el límite no relativista $K=p^2/2m$, y despejamos
+
+$$p=\sqrt{2mK}$$
+
+**La longitud de onda.** Reemplazamos $p$ y multiplicamos arriba y abajo por $c$. Dentro de la raíz, $c$ entra como $c^2$:
+
+$$\lambda=\frac h{\sqrt{2mK}}=\frac{hc}{\sqrt{2mc^2K}}$$
+
+Así basta con dos datos conocidos: $hc=1240\un{eV\,nm}$ y la energía de reposo del electrón, $mc^2=5{,}11\times10^5\un{eV}$.
+
+**Los números.** El denominador vale
+
+$$\sqrt{2\cdot5{,}11\times10^5\cdot16}\un{eV}=\sqrt{1{,}635\times10^7}\un{eV}$$
+
+$$\sqrt{1{,}635\times10^7}\un{eV}\approx4{,}04\times10^3\un{eV}$$
 
 Entonces
 

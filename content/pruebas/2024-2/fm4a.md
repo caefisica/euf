@@ -21,11 +21,13 @@ En un sauna, la temperatura del ambiente es de $45°\mathrm C$. ¿Cuál es el or
 3. Para estimar, $T\approx3{,}2\times10^2\ \mathrm K$ y $\sigma\approx5{,}7\times10^{-8}\ \mathrm{W/(m^2K^4)}$.
 
 # solución
-La persona está rodeada por paredes a temperatura $T$, y absorbe toda la radiación que le llega. La potencia absorbida es
+La persona está rodeada por un ambiente a temperatura $T$, que como cuerpo negro emite $\sigma T^4$ por unidad de área (ley de Stefan-Boltzmann). Ese mismo flujo llega a cada parte de la piel. La persona también es un cuerpo negro, y absorbe todo lo que le llega. Con un área $A$, la potencia absorbida es
 
 $$P=\sigma AT^4$$
 
-Con $T=45+273=318\ \mathrm K$, $T^4\approx1{,}0\times10^{10}\ \mathrm{K^4}$. El flujo que llega es
+**La temperatura.** La ley usa kelvin: $T=45+273=318\ \mathrm K$. Entonces $T^4\approx1{,}02\times10^{10}\ \mathrm{K^4}$.
+
+**El flujo.** Con $\sigma=5{,}67\times10^{-8}\ \mathrm{W/(m^2\,K^4)}$,
 
 $$\sigma T^4\approx580\ \mathrm{W/m^2}$$
 

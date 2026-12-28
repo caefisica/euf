@@ -21,9 +21,17 @@ El experimento de Millikan, que permitió obtener el valor de la carga eléctric
 3. El arrastre tiene módulo $bv_T$ y va a lo largo de la trayectoria. Halla su componente horizontal con el ángulo medido desde la horizontal.
 
 # solución
-La gota se mueve con velocidad constante, así que las fuerzas se equilibran. En la horizontal actúan la fuerza eléctrica $qE$ y la componente horizontal del arrastre.
+La gota se mueve con velocidad constante, así que su aceleración es cero y la suma de las fuerzas también:
 
-El ángulo $\theta$ se mide desde la horizontal, y por eso la componente horizontal de la velocidad es $v_T\cos\theta$. Entonces
+$$q\vec E+m\vec g-b\vec v=0$$
+
+**La dirección que sirve.** El peso es vertical y el campo es horizontal. Si miramos solo la horizontal, el peso no aparece, y quedan la fuerza eléctrica $qE$ y el arrastre $bv_x$, que se le opone:
+
+$$qE=bv_x$$
+
+**La componente horizontal.** El ángulo $\theta$ se mide desde la horizontal. La componente de la velocidad a lo largo de la horizontal es $v_x=v_T\cos\theta$, y la vertical, $v_T\sen\theta$.
+
+**La carga.** Reemplazamos y dividimos entre $E$:
 
 $$qE=bv_T\,\cos\theta\quad\Rightarrow\quad q=\frac{bv_T}{E}\,\cos\theta$$
 

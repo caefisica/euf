@@ -25,9 +25,15 @@ Una nave se mueve con velocidad $3c/5$ respecto de un eje $x$ fijo a la Tierra. 
 
 $$\Delta t=\frac{18000\un{km}}{1{,}8\times10^5\un{km/s}}=0{,}1\un{s}=100\un{ms}$$
 
-**En la nave.** El cronómetro está presente en los dos eventos, así que mide el tiempo propio:
+**En la nave.** Los dos eventos son "la nave pasa por $x=0$" y "la nave pasa por $x=18000\un{km}$". El cronómetro está presente en los dos, así que mide el tiempo propio $\Delta\tau$. La dilatación del tiempo dice que en la Tierra pasa más tiempo, $\Delta t=\gamma\,\Delta\tau$, con $\gamma=1/\sqrt{1-v^2/c^2}$. Entonces
 
-$$\Delta\tau=\Delta t\sqrt{1-\frac{v^2}{c^2}}=100\cdot\frac45=80\un{ms}$$
+$$\Delta\tau=\frac{\Delta t}\gamma=\Delta t\sqrt{1-\frac{v^2}{c^2}}$$
+
+La raíz vale
+
+$$\sqrt{1-\frac9{25}}=\sqrt{\frac{16}{25}}=\frac45$$
+
+$$\Delta\tau=100\un{ms}\cdot\frac45=80\un{ms}$$
 
 **Comprobación.** Desde la nave, la distancia se contrae a $18000\cdot\frac45=14400\un{km}$. A $1{,}8\times10^5\un{km/s}$ tarda $80\un{ms}$, el mismo resultado.
 

@@ -21,13 +21,21 @@ Una estrella tiene temperatura $T=2T_S$, donde $T_S$ es la temperatura del Sol. 
 3. El área de la esfera tiene que compensar ese factor, y el área va con $R^2$.
 
 # solución
-Un cuerpo negro esférico emite
+Tratamos a las dos estrellas como cuerpos negros. La ley de Stefan-Boltzmann dice que cada unidad de área emite una potencia $\sigma T^4$, y la superficie de una esfera es $4\pi R^2$:
 
 $$P=\sigma T^4\,(4\pi R^2)$$
 
-Si las potencias son iguales, $R^2T^4=R_S^2T_S^4$, y entonces
+**Las potencias son iguales.** Los factores $4\pi\sigma$ se cancelan:
 
-$$R=R_S\left(\frac{T_S}{T}\right)^2=\frac{R_S}{4}$$
+$$R^2T^4=R_S^2T_S^4$$
+
+**Despejamos $R$.** Dividimos entre $T^4$ y sacamos la raíz cuadrada:
+
+$$R^2=R_S^2\left(\frac{T_S}T\right)^4\quad\Rightarrow\quad R=R_S\left(\frac{T_S}{T}\right)^2$$
+
+**El resultado.** Con $T=2T_S$, $T_S/T=\frac12$:
+
+$$R=R_S\left(\frac12\right)^2=\frac{R_S}{4}$$
 
 **Comprobación.** Cada metro cuadrado emite $2^4=16$ veces más que en el Sol, y el área es $4^2=16$ veces menor. La potencia queda igual.
 

@@ -20,7 +20,11 @@ En un experimento de efecto fotoeléctrico, los electrones salen de un metal sol
 2. Usa $hc\approx1240\un{eV\,nm}$.
 
 # solución
-**Función trabajo.** Un fotón de $300\un{nm}$ apenas libera un electrón:
+En el efecto fotoeléctrico, un fotón entrega toda su energía $hf$ a un solo electrón. Una parte, la función trabajo $W$, se gasta en salir del metal. El resto es, como máximo, la energía cinética del electrón:
+
+$$K_{\text{máx}}=hf-W$$
+
+**Función trabajo.** Los fotones de mayor longitud de onda tienen menos energía, $hc/\lambda$. Un fotón de $\lambda_0=300\un{nm}$ apenas libera un electrón, sin energía cinética, así que toda su energía es $W$. Con $hc=1240\un{eV\,nm}$:
 
 $$W=\frac{hc}{\lambda_0}=\frac{1240\un{eV\,nm}}{300\un{nm}}\approx4{,}1\un{eV}$$
 

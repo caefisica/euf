@@ -21,15 +21,27 @@ En un marco inercial, la fuerza resultante sobre una partícula de masa en repos
 3. Despeja $v$ de $p=\dfrac{mv}{\sqrt{1-v^2/c^2}}$.
 
 # solución
-**Momento lineal.** Como $\mathbf F=\dd\mathbf p/\dd t$ y $p(0)=0$,
+En relatividad la segunda ley se escribe con el momento lineal, $\mathbf F=\dd\mathbf p/\dd t$, y el momento es $p=\gamma mv$ con $\gamma=1/\sqrt{1-v^2/c^2}$. Primero hallamos $p(t)$ y después despejamos $v$.
+
+**Momento lineal.** Integramos la fuerza desde $t=0$, donde $p=0$:
 
 $$p=\int_0^tAt'\,\dd t'=\frac{At^2}{2}$$
 
-**Velocidad.** Al elevar al cuadrado $p=\gamma mv$ se obtiene $p^2(1-v^2/c^2)=m^2v^2$, y de ahí
+**Despejamos la velocidad.** Elevamos $p=\gamma mv$ al cuadrado y pasamos la raíz al otro lado:
+
+$$p^2\left(1-\frac{v^2}{c^2}\right)=m^2v^2$$
+
+Juntamos los términos con $v^2$ y multiplicamos por $c^2$:
+
+$$p^2c^2=v^2\left(m^2c^2+p^2\right)$$
 
 $$v=\frac{pc}{\sqrt{m^2c^2+p^2}}$$
 
-Reemplazamos $p$ y multiplicamos arriba y abajo por 2:
+**El resultado.** Reemplazamos $p=At^2/2$:
+
+$$v=\frac{At^2c/2}{\sqrt{m^2c^2+A^2t^4/4}}$$
+
+Multiplicamos arriba y abajo por 2, que dentro de la raíz entra como 4:
 
 $$\mathbf v=\frac{At^2c}{\sqrt{4m^2c^2+A^2t^4}}\,\hat x$$
 

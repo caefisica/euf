@@ -29,7 +29,11 @@ $$E=\frac{hc}{\lambda}\approx\frac{1240}{102{,}6}\ \mathrm{eV}\approx12{,}1\ \ma
 
 **Nivel inicial.** La energía del fotón es la diferencia de niveles:
 
-$$13{,}6\left(1-\frac1{n^2}\right)=12{,}1\quad\Rightarrow\quad\frac1{n^2}\approx0{,}11$$
+$$-\frac{13{,}6}{n^2}+13{,}6=13{,}6\left(1-\frac1{n^2}\right)=12{,}1$$
+
+Dividimos entre 13,6 y despejamos:
+
+$$1-\frac1{n^2}\approx0{,}89\quad\Rightarrow\quad\frac1{n^2}\approx0{,}11$$
 
 Entonces $n^2\approx9$ y $n=3$.
 

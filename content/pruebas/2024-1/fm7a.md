@@ -20,9 +20,17 @@ En un acelerador de partículas se estudia el choque frontal de dos partículas 
 2. Usa $u'=\dfrac{u-v}{1-uv/c^2}$, con cuidado con el signo de cada velocidad.
 
 # solución
-En el laboratorio, una partícula tiene velocidad $v=+0{,}50c$ y la otra $u=-0{,}50c$. En el marco de la primera,
+Las velocidades pasan de un marco a otro con la transformación relativista. Si el nuevo marco se mueve con velocidad $v$ respecto del laboratorio, algo que en el laboratorio va a $u$ tiene en el nuevo marco
 
-$$u'=\frac{u-v}{1-uv/c^2}=\frac{-1{,}00c}{1+(0{,}50)^2}$$
+$$u'=\frac{u-v}{1-uv/c^2}$$
+
+**Los datos.** Nos ponemos en el marco de la primera partícula, que va a $v=+0{,}50c$. La otra va en sentido opuesto, $u=-0{,}50c$.
+
+**La cuenta.** El numerador es $-0{,}50c-0{,}50c=-1{,}00c$. En el denominador, $uv/c^2=-(0{,}50)^2=-0{,}25$, y el signo menos lo vuelve una suma:
+
+$$u'=\frac{-1{,}00c}{1+0{,}25}$$
+
+El signo negativo dice que la otra partícula se acerca. Su rapidez es
 
 $$|u'|=\frac{1{,}00c}{1{,}25}=0{,}80c$$
 

@@ -139,9 +139,13 @@ Un conjunto de partículas que no interactúan está confinado en un potencial d
 # solución
 **Picos o valles.** Las partículas excitadas añaden luz al fondo en sus frecuencias características. Son líneas de emisión: picos hacia arriba.
 
-**Posición de las líneas.** Los niveles del oscilador isotrópico son $E_N=\hbar\omega\left(N+\frac32\right)$. La diferencia entre dos niveles es un múltiplo de $\hbar\omega$:
+**Posición de las líneas.** Los niveles del oscilador isotrópico son $E_N=\hbar\omega\left(N+\frac32\right)$. Al restar dos niveles, el $\frac32$ se cancela y queda un múltiplo de $\hbar\omega$:
 
-$$hf_n=n\hbar\omega\quad\Rightarrow\quad f_n=n\,\frac{\omega}{2\pi},\qquad n=1,2,3,\dots$$
+$$E_{N+n}-E_N=n\hbar\omega$$
+
+Esa diferencia es la energía $hf_n$ del fotón. Con $\hbar=h/2\pi$, la $h$ se cancela:
+
+$$hf_n=n\,\frac{h}{2\pi}\,\omega\quad\Rightarrow\quad f_n=n\,\frac{\omega}{2\pi},\qquad n=1,2,3,\dots$$
 
 En longitud de onda queda
 

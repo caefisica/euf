@@ -21,13 +21,23 @@ Radiación electromagnética con longitud de onda de $3\ \mathrm{pm}$ incide sob
 3. El electrón recibe la diferencia de energía entre los dos fotones. Usa $hc\approx1240\ \mathrm{keV\cdot pm}$.
 
 # solución
-La longitud de onda del fotón aumenta en
+El choque de un fotón con un electrón en reposo es el efecto Compton. La conservación de la energía y del momento da cuánto crece la longitud de onda del fotón cuando se desvía un ángulo $\theta$:
 
-$$\Delta\lambda=\frac{h}{mc}(1-\cos60^\circ)=2\left(1-\frac12\right)\mathrm{pm}=1\ \mathrm{pm}$$
+$$\Delta\lambda=\frac{h}{mc}(1-\cos\theta)$$
 
-El fotón dispersado tiene $\lambda'=4\ \mathrm{pm}$. La energía que pierde el fotón la recibe el electrón:
+**El fotón dispersado.** Con $h/mc=2\ \mathrm{pm}$ y $\cos60^\circ=\frac12$:
 
-$$K=hc\left(\frac1\lambda-\frac1{\lambda'}\right)=1240\left(\frac13-\frac14\right)\mathrm{keV}$$
+$$\Delta\lambda=2\left(1-\frac12\right)\mathrm{pm}=1\ \mathrm{pm}$$
+
+$$\lambda'=\lambda+\Delta\lambda=4\ \mathrm{pm}$$
+
+**La energía transferida.** El electrón recibe lo que pierde el fotón, cuya energía es $hc/\lambda$:
+
+$$K=\frac{hc}\lambda-\frac{hc}{\lambda'}=hc\left(\frac1\lambda-\frac1{\lambda'}\right)$$
+
+En estas unidades, $hc=1240\ \mathrm{eV\,nm}=1240\ \mathrm{keV\,pm}$:
+
+$$K=1240\left(\frac13-\frac14\right)\mathrm{keV}$$
 
 $$K=\frac{1240}{12}\ \mathrm{keV}\approx103\ \mathrm{keV}$$
 

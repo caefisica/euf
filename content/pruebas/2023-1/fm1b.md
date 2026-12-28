@@ -21,13 +21,29 @@ En el sistema de referencia $S$, la partícula A se mueve con velocidad $(4c/5,0
 3. Resuelve la ecuación de segundo grado para $u/c$ y quédate con la raíz menor que 1.
 
 # solución
-En $S'$ la partícula B tiene velocidad $-u$, así que A debe tener velocidad $+u$:
+Las velocidades pasan de un sistema a otro con la transformación relativista. Si algo se mueve con velocidad $v$ en $S$, en $S'$ tiene
 
-$$\frac{v-u}{1-uv/c^2}=u\quad\Rightarrow\quad v=\frac{2u}{1+u^2/c^2}$$
+$$v'=\frac{v-u}{1-uv/c^2}$$
 
-Con $v=4c/5$ y $x=u/c$ queda
+**La partícula B.** En $S$ está en reposo. Con $v=0$ sale $v'_B=-u$.
 
-$$2x^2-5x+2=0\quad\Rightarrow\quad x=\frac12\ \text{ o }\ x=2$$
+**La partícula A.** Debe tener la misma rapidez en sentido opuesto, $v'_A=+u$. Con $v=4c/5$, la velocidad de A en $S$:
+
+$$\frac{v-u}{1-uv/c^2}=u$$
+
+**Despejamos $v$.** Pasamos el denominador al otro lado y juntamos los términos con $v$:
+
+$$v-u=u-\frac{u^2v}{c^2}$$
+
+$$v\left(1+\frac{u^2}{c^2}\right)=2u\quad\Rightarrow\quad v=\frac{2u}{1+u^2/c^2}$$
+
+**La ecuación para $u$.** Llamamos $x=u/c$ y reemplazamos $v=4c/5$:
+
+$$\frac45\left(1+x^2\right)=2x\quad\Rightarrow\quad2x^2-5x+2=0$$
+
+$$x=\frac{5\pm\sqrt{25-16}}{4}=\frac{5\pm3}{4}$$
+
+Las raíces son $x=\frac12$ y $x=2$.
 
 La raíz $x=2$ supera la velocidad de la luz. Entonces $u=c/2$.
 

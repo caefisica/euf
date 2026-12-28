@@ -35,7 +35,11 @@ III. La bomba en $x=+a$ explota antes que la bomba en $x=-a$.
 3. Las bombas están en reposo en $S$. ¿Quién mide la distancia propia entre ellas?
 
 # solución
-Toma $t=0$ para las dos explosiones en $S$ y $\gamma=1/\sqrt{1-v^2/c^2}$. La transformación de Lorentz da
+Dos eventos simultáneos en un referencial no lo son en otro que se mueve. El instante de cada explosión en $S'$ sale de la transformación de Lorentz, con $\gamma=1/\sqrt{1-v^2/c^2}$:
+
+$$t'=\gamma\left(t-\frac{vx}{c^2}\right)$$
+
+En $S$ las dos explosiones ocurren en el mismo instante, y tomamos $t=0$. Reemplazamos $x=+a$ y $x=-a$:
 
 $$t'_{+a}=-\frac{\gamma va}{c^2},\qquad t'_{-a}=+\frac{\gamma va}{c^2}$$
 

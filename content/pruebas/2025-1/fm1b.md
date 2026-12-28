@@ -31,11 +31,19 @@ Los fragmentos tienen la misma masa $m$ y el mismo momento $p$, así que tienen 
 
 $$E=\frac{E_0}{4}$$
 
-De $E^2=(pc)^2+(mc^2)^2$ se obtiene la energía de reposo de un fragmento:
+**Un fragmento.** La energía, el momento y la masa de una partícula relativista cumplen
+
+$$E^2=(pc)^2+(mc^2)^2$$
+
+Reemplazamos $E=E_0/4$ y despejamos la energía de reposo:
+
+$$(mc^2)^2=\frac{E_0^2}{16}-(pc)^2$$
 
 $$mc^2=\sqrt{\frac{E_0^2}{16}-(pc)^2}$$
 
-Cuando se detienen, solo queda la energía de reposo de los cuatro:
+**Los cuatro fragmentos.** Cuando se detienen, solo queda su energía de reposo, $4\,mc^2$. El 4 entra en la raíz como 16:
+
+$$4\,mc^2=\sqrt{16\left(\frac{E_0^2}{16}-p^2c^2\right)}$$
 
 $$4\,mc^2=\sqrt{E_0^2-(4pc)^2}$$
 

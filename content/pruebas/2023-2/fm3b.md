@@ -21,13 +21,19 @@ Una molécula diatómica está formada por un átomo de masa $2M$ y otro de masa
 3. Cuidado con $\hbar=\dfrac{h}{2\pi}$: las opciones usan $h$.
 
 # solución
-La masa reducida es
+La regla de Bohr dice que el momento angular $L$ solo puede ser un múltiplo entero de $\hbar$. Para un cuerpo que gira, $L=I\omega$, así que primero hace falta el momento de inercia $I$.
 
-$$\mu=\frac{(2M)(3M)}{2M+3M}=\frac{6}{5}M$$
+**El momento de inercia.** Dos masas $m_1$ y $m_2$ que giran alrededor de su centro de masa equivalen a una sola masa, la reducida $\mu$, a la distancia $d$ del eje:
 
-y el momento de inercia respecto del centro de masa es $I=\mu d^2=\frac{6}{5}Md^2$. La regla de Bohr da
+$$\mu=\frac{m_1m_2}{m_1+m_2}=\frac{(2M)(3M)}{2M+3M}=\frac{6}{5}M$$
 
-$$I\omega=n\hbar=\frac{nh}{2\pi}$$
+$$I=\mu d^2=\frac65Md^2$$
+
+**La cuantización.** Igualamos $L$ a $n\hbar$, con $\hbar=h/2\pi$:
+
+$$I\omega_n=n\hbar=\frac{nh}{2\pi}$$
+
+**La velocidad angular.** Dividimos entre $I$:
 
 $$\omega_n=\frac{nh}{2\pi}\cdot\frac{5}{6\,Md^2}=\frac{5h}{12\pi Md^2}\,n$$
 

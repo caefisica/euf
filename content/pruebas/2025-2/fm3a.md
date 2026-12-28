@@ -27,19 +27,27 @@ Según el modelo de Bohr, el radio de la órbita $n=1$ del átomo de hidrógeno 
 3. Combina las dos relaciones para ver cómo dependen $r$ y $v$ de $n$.
 
 # solución
-La fuerza eléctrica da la aceleración centrípeta:
+En el modelo de Bohr, el electrón gira en una órbita circular alrededor del protón, y su momento angular solo puede valer $m_evr=n\hbar$, con $n=1,2,3,\ldots$
+
+**La fuerza.** La atracción eléctrica da la aceleración centrípeta. Multiplicamos la ecuación por $r^2$:
 
 $$\frac{m_ev^2}{r}=\frac{e^2}{4\pi\epsilon_0r^2}\quad\Rightarrow\quad m_ev^2r=\frac{e^2}{4\pi\epsilon_0}$$
 
-Si se divide entre la condición de Bohr, $m_evr=n\hbar$, queda
+**La velocidad.** El lado izquierdo es $(m_evr)\,v=n\hbar\,v$. Entonces
 
-$$v_n=\frac{e^2}{4\pi\epsilon_0\hbar}\,\frac1n=\frac{v_0}{n}$$
+$$v_n=\frac{e^2}{4\pi\epsilon_0\hbar}\,\frac1n$$
 
-Y de $r_n=\dfrac{n\hbar}{m_ev_n}$ sale
+Con $n=1$, el primer factor es $v_0$, así que $v_n=v_0/n$.
+
+**El radio.** De la condición de Bohr, con $v_n=v_0/n$:
+
+$$r_n=\frac{n\hbar}{m_ev_n}=n^2\,\frac{\hbar}{m_ev_0}$$
+
+Con $n=1$, el último factor es $a_0$, así que
 
 $$r_n=n^2a_0$$
 
-Para $n=3$, $r=9a_0$ y $v=\dfrac{v_0}{3}$. En números, $r\approx4{,}8$ Å y $v\approx0{,}73\times10^6\un{m/s}$.
+**La órbita pedida.** Para $n=3$, $r=9a_0$ y $v=\dfrac{v_0}{3}$. En números, $r\approx4{,}8$ Å y $v\approx0{,}73\times10^6\un{m/s}$.
 
 **Comprobación.** El producto $vr$ debe crecer como $n$: $\dfrac{v_0}{3}\cdot9a_0=3\,v_0a_0$.
 

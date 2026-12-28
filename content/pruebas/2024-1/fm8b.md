@@ -20,9 +20,21 @@ El ojo humano es un sensor óptico extremadamente sensible a los fotones de la r
 2. Cada fotón lleva $E=\dfrac{hc}{\lambda}$, con $hc\approx2{,}0\times10^{-25}\un{J\,m}$.
 
 # solución
-**Energía de un fotón.** Con $hc=(6{,}63\times10^{-34})(3{,}0\times10^8)\approx2{,}0\times10^{-25}\un{J\,m}$,
+La luz se absorbe en fotones enteros, cada uno con la misma energía $E$. Si llegan $n$ fotones por segundo, la potencia absorbida es $P=nE$. Falta hallar $E$.
 
-$$E=\frac{hc}{\lambda}=\frac{2{,}0\times10^{-25}\un{J\,m}}{4{,}5\times10^{-7}\un{m}}\approx4{,}4\times10^{-19}\un{J}$$
+**Energía de un fotón.** La relación de Planck da $E=hf$, donde $h$ es la constante de Planck y $f$ la frecuencia. La onda viaja a la velocidad de la luz, $c=\lambda f$, así que $f=c/\lambda$ y
+
+$$E=\frac{hc}{\lambda}$$
+
+El producto de las constantes es
+
+$$hc=(6{,}63\times10^{-34}\un{J\,s})(3{,}0\times10^8\un{m/s})$$
+
+$$hc\approx2{,}0\times10^{-25}\un{J\,m}$$
+
+La longitud de onda en metros es $\lambda=450\times10^{-9}\un{m}=4{,}5\times10^{-7}\un{m}$. Entonces
+
+$$E\approx\frac{2{,}0\times10^{-25}\un{J\,m}}{4{,}5\times10^{-7}\un{m}}\approx4{,}4\times10^{-19}\un{J}$$
 
 **Potencia.** En cada segundo llegan 50 de esos fotones:
 
