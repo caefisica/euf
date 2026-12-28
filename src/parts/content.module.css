@@ -5,14 +5,23 @@
   gap: var(--space-3);
   min-width: 0;
   font-family: var(--font-text);
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   line-height: 1.45;
   overflow-wrap: break-word;
 }
 
 .content[data-size="large"] {
-  font-size: clamp(1.3125rem, 1.2rem + 0.45vw, 1.5625rem);
-  line-height: 1.45;
+  font-size: 1.1875rem;
+}
+
+@media (min-width: 40rem) {
+  .content {
+    font-size: 1.25rem;
+  }
+
+  .content[data-size="large"] {
+    font-size: 1.375rem;
+  }
 }
 
 .content :is(h2, h3) {

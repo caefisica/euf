@@ -1,34 +1,34 @@
+/* The rows reach out at the sides, so their letters line up with the statement
+   and the colour under the mouse has room around them. */
 .options {
-  container: options / inline-size;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
+  display: grid;
+  margin: 0 calc(-1 * var(--space-3));
   padding: 0;
   border: 0;
 }
 
 /* Graphs are compared side by side where they fit. */
-.options:has(svg) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+.options:has(:global(.figure)) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 }
 
+/* The last column holds the room of the verdict from the start, so nothing
+   moves when it appears. */
 .option {
   position: relative;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) auto;
-  gap: var(--space-3);
+  grid-template-columns: 2rem minmax(0, auto) minmax(1.25rem, 1fr);
+  column-gap: var(--space-3);
   align-content: center;
   align-items: baseline;
   min-height: 3.5rem;
-  padding: var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
 }
 
-.option:has(svg) {
+.option:has(:global(.figure)) {
   align-items: start;
+  padding-block: var(--space-3);
 }
 
 .option:not([data-checked]) {
@@ -36,7 +36,6 @@
 }
 
 .option:not([data-checked]):hover {
-  border-color: var(--border-strong);
   background: var(--surface-raised);
 }
 
@@ -49,7 +48,7 @@
 
 .option:has(.input:focus-visible) {
   outline: var(--focus-width) solid var(--focus);
-  outline-offset: var(--focus-offset);
+  outline-offset: calc(-1 * var(--focus-width));
 }
 
 /* A circle to fill in, as on the answer sheet. */
@@ -58,60 +57,59 @@
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid var(--fg-subtle);
   border-radius: 50%;
-  font-weight: var(--weight-medium);
-}
-
-.option:has(.input:checked) {
-  border-color: var(--fg);
-  box-shadow: inset 0 0 0 1px var(--fg);
+  font-weight: var(--weight-strong);
 }
 
 .option:has(.input:checked) .letter {
-  border-color: var(--accent-fill);
-  background: var(--accent-fill);
-  color: var(--on-accent);
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--surface);
 }
 
-.option[data-mark] {
-  border-color: transparent;
-  box-shadow: none;
+/* Once checked, only the right one and the one chosen still count. */
+.option[data-checked]:not([data-mark]) {
+  color: var(--fg-muted);
+}
+
+.option[data-checked]:not([data-mark]) .letter {
+  border-color: var(--border-strong);
 }
 
 .option[data-mark="right"] {
-  background: var(--success-soft);
+  --_verdict: var(--success);
 }
 
 .option[data-mark="wrong"] {
-  background: var(--danger-soft);
+  --_verdict: var(--danger);
+}
+
+.option[data-mark] .letter {
+  border-color: var(--_verdict);
+  background: var(--_verdict);
+  color: var(--surface);
 }
 
 .verdict {
-  font-weight: var(--weight-medium);
+  align-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--_verdict);
 }
 
-.option[data-mark="right"] .verdict {
-  color: var(--success);
+.verdict svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.option[data-mark="wrong"] .verdict {
-  color: var(--danger);
-}
-
-/* Under the graph, which would shrink beside it. */
-.option:has(svg) .verdict {
-  grid-column: 2;
-}
-
-/* On a phone the answer needs the whole width, so the verdict goes under it. */
-@container options (max-width: 30rem) {
+@media (min-width: 40rem) {
   .option {
-    grid-template-columns: 2rem minmax(0, 1fr);
-    row-gap: var(--space-1);
-  }
-
-  .verdict {
-    grid-column: 2;
+    column-gap: var(--space-4);
+    min-height: 4rem;
   }
 }

@@ -6,11 +6,15 @@ import styles from "./question-desk.module.css";
 import { Sheet } from "./sheet.tsx";
 
 type QuestionDeskProps = {
-  /** The spectrum across the top. */
+  /** The spectrum along the top edge of the screen. */
   light: JSX.Element;
+  /** The line over the question. */
+  place: JSX.Element;
   /** The name that the working is saved under. */
   sheet: string;
-  /** What the bar starts with. The verdict takes its place. */
+  /** What can be opened or done beside the question. A phone puts it at the end. */
+  links: JSX.Element;
+  /** What a thumb needs at hand while solving. */
   start?: JSX.Element;
   /** The button that goes on. */
   main: JSX.Element;
@@ -20,7 +24,10 @@ type QuestionDeskProps = {
   children: JSX.Element;
 };
 
-/** A question and a sheet to work it out on: side by side, or stacked on a narrow screen. */
+/**
+ * A question and a sheet to work it out on, over the whole screen: side by
+ * side, or stacked on a narrow one.
+ */
 export function QuestionDesk(props: QuestionDeskProps) {
   const [sheetOpen, setSheetOpen] = createSignal(false);
   return (
@@ -33,18 +40,12 @@ export function QuestionDesk(props: QuestionDeskProps) {
           props.onSubmit?.();
         }}
       >
-        {props.children}
+        <div class={styles.place}>{props.place}</div>
+        <div class={styles.read}>{props.children}</div>
+        <div class={styles.links}>{props.links}</div>
         <div class={styles.bar} data-outcome={props.outcome}>
-          <Show when={props.outcome} fallback={props.start}>
-            {(outcome) => (
-              <span class={styles.verdict} role="status">
-                {outcome() === "right" ? "Correcto" : "Incorrecto"}
-              </span>
-            )}
-          </Show>
           <Button
             type="button"
-            size="lg"
             variant="ghost"
             class={styles.toggle}
             aria-expanded={sheetOpen() ? "true" : "false"}
@@ -52,11 +53,19 @@ export function QuestionDesk(props: QuestionDeskProps) {
           >
             Hoja
           </Button>
+          <div class={styles.start}>{props.start}</div>
+          <Show when={props.outcome}>
+            {(outcome) => (
+              <span class={styles.verdict} role="status">
+                {outcome() === "right" ? "Correcto" : "Incorrecto"}
+              </span>
+            )}
+          </Show>
           <div class={styles.main}>{props.main}</div>
         </div>
       </form>
       <aside class={styles.sheet}>
-        <Sheet question={props.sheet} class={styles.ink} />
+        <Sheet question={props.sheet} />
       </aside>
     </div>
   );

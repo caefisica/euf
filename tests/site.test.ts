@@ -61,9 +61,9 @@ test("the working on the sheet is there when the question is opened again", asyn
 
 test("the theory opens beside a question, which can still be answered", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
-  const theory = page.getByRole("dialog", { name: "Leyes de Newton" });
-  await page.getByRole("button", { name: "Leyes de Newton" }).click();
-  await theory.getByRole("heading", { name: "Ideas" }).waitFor();
+  const theory = page.getByRole("dialog", { name: "Teoría" });
+  await page.getByRole("button", { name: "Teoría" }).click();
+  await theory.getByRole("heading", { name: "Leyes de Newton" }).waitFor();
 
   await optionsOf(page)
     .first()

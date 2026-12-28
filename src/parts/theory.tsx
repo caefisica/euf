@@ -40,15 +40,31 @@ function FurtherLinks(props: { title: string; links: PageLink[] }) {
   );
 }
 
-/** The theory of a topic beside a question. */
-export function TheoryDrawer(props: { topic: Topic }) {
+/** The theory of a question's topics beside it. Several topics each get a title. */
+export function TheoryDrawer(props: { topics: Topic[] }) {
+  const only = () => (props.topics.length === 1 ? props.topics[0] : undefined);
+  const page = () => {
+    const topic = only();
+    return topic && paths.teoria(topic.id);
+  };
   return (
-    <SideDrawer
-      trigger={props.topic.name}
-      title={props.topic.name}
-      href={paths.teoria(props.topic.id)}
-    >
-      <Theory topic={props.topic} />
+    <SideDrawer trigger="Teoría" title={only()?.name ?? "Teoría"} href={page()}>
+      <Show
+        when={only()}
+        fallback={
+          <div class={styles.topics}>
+            <For each={props.topics}>
+              {(topic) => (
+                <Section title={topic.name} size="medium">
+                  <Theory topic={topic} />
+                </Section>
+              )}
+            </For>
+          </div>
+        }
+      >
+        {(topic) => <Theory topic={topic()} />}
+      </Show>
     </SideDrawer>
   );
 }

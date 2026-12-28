@@ -2,6 +2,7 @@ import { Ink } from "@risinghq/ui/solid/ink";
 import { createMemo, Loading, Show } from "solid-js";
 
 import { loadDrawing, saveDrawing } from "../store/drawings.ts";
+import styles from "./sheet.module.css";
 
 const LABELS = {
   ink: "Lápiz",
@@ -14,7 +15,7 @@ const LABELS = {
 };
 
 /** The working for one question. Mount another to open another question's. */
-export function Sheet(props: { question: string; class?: string }) {
+export function Sheet(props: { question: string }) {
   const question = createMemo(() => props.question);
   const strokes = createMemo(() => loadDrawing(question()));
   return (
@@ -22,7 +23,7 @@ export function Sheet(props: { question: string; class?: string }) {
       <Show when={strokes()} keyed>
         {(saved) => (
           <Ink
-            class={props.class}
+            class={styles.sheet}
             label="Hoja para resolver"
             labels={LABELS}
             defaultValue={saved}

@@ -21,6 +21,11 @@ beforeAll(async () => {
   });
   await site.listen();
   browser = await chromium.launch();
+
+  // The server compiles the app for its first visitor, which is no test's wait.
+  const visitor = await browser.newPage({ baseURL: site.resolvedUrls!.local[0]! });
+  await visitor.goto("/pruebas/2025-1/mc1a", { timeout: 50_000 });
+  await visitor.close();
 }, 60_000);
 
 afterAll(async () => {
@@ -58,6 +63,9 @@ const signIn = async (page: Page, email: string) => {
   await inSync(page);
 };
 
+/** Leaves a question, which has no link to the account, for the home page. */
+const goHome = (page: Page) => page.getByRole("link", { name: "EUF", exact: true }).click();
+
 /** Presses the button that asks, and then the one that does it. */
 const confirm = async (page: Page, name: string) => {
   await page.getByRole("button", { name }).click();
@@ -93,8 +101,10 @@ test("devices that answer apart end with the same progress", async () => {
   await answer(phone);
   await answer(laptop);
 
+  await goHome(phone);
   await signIn(phone, "ana@example.com");
   expect(new URL(phone.url()).search).toBe("");
+  await goHome(laptop);
   await signIn(laptop, "ana@example.com");
   await expect.poll(() => answered(laptop)).toEqual(["2025-1/em1a", "2025-1/mc1a"]);
 
