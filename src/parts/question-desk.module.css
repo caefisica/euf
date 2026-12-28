@@ -102,6 +102,12 @@
   margin-inline-start: auto;
 }
 
+/* A button without a background ends where the others' background does. */
+.main > [data-variant="ghost"] {
+  justify-self: end;
+  margin-inline-end: calc(-1 * var(--space-2));
+}
+
 .verdict + .main {
   margin-inline-start: var(--space-2);
 }

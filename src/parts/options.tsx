@@ -1,7 +1,8 @@
-import { For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 
 import { Content } from "./content.tsx";
 import styles from "./options.module.css";
+import { onPageKey } from "./shortcuts.ts";
 
 type OptionsProps = {
   options: string[];
@@ -17,14 +18,27 @@ type Mark = "right" | "wrong";
 
 const OFFICIAL = 0;
 
+const LETTERS = ["A", "B", "C", "D", "E"];
+
 export function Options(props: OptionsProps) {
   const mark = (option: number): Mark | undefined => {
     if (!props.checked) return undefined;
     if (option === OFFICIAL) return "right";
     return option === props.chosen ? "wrong" : undefined;
   };
+
+  const [fieldset, setFieldset] = createSignal<HTMLFieldSetElement>();
+  // The option takes the focus with its letter, so Enter then checks the answer.
+  onPageKey((event) => {
+    const place = LETTERS.indexOf(event.key.toUpperCase());
+    if (place < 0 || event.shiftKey || props.checked) return;
+    const input = fieldset()?.querySelectorAll("input")[place];
+    input?.focus();
+    input?.click();
+  });
+
   return (
-    <fieldset class={styles.options} disabled={props.checked}>
+    <fieldset ref={setFieldset} class={styles.options} disabled={props.checked}>
       <legend class="visually-hidden">Opciones</legend>
       <For each={props.order}>
         {(option, place) => (
@@ -41,7 +55,7 @@ export function Options(props: OptionsProps) {
               checked={props.chosen === option}
               onChange={() => props.onChoose(option)}
             />
-            <span class={styles.letter}>{"ABCDE"[place()]}</span>
+            <span class={styles.letter}>{LETTERS[place()]}</span>
             <Content size="large" html={props.options[option]!} />
             <Show when={mark(option)}>{(shown) => <Verdict mark={shown()} />}</Show>
           </label>

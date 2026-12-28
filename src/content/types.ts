@@ -8,7 +8,10 @@ export type QuestionSummary = {
   id: string;
   paper: string;
   code: string;
+  /** Its place in the paper, from 1. */
   number: number;
+  /** What the original PDF calls it: its number, or its code in a paper without them. */
+  label: string;
   area: AreaId;
   topics: string[];
   title: string;
