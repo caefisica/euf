@@ -1,0 +1,11 @@
+.button {
+  --control: 3rem;
+  --label-size: var(--text-base);
+  gap: var(--space-3);
+}
+
+.logo {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}

@@ -11,8 +11,6 @@ type LeadProps = {
   above?: { name: string; href: JSX.IntrinsicElements["a"]["href"] };
   /** The home page has the largest title. */
   size?: "display";
-  /** Receives the title, for a page that moves the focus to it. */
-  titleRef?: (title: HTMLElement) => void;
   class?: string;
   /** Paragraphs. */
   children?: JSX.Element;
@@ -29,11 +27,7 @@ export function Lead(props: LeadProps) {
           </a>
         )}
       </Show>
-      <h1
-        ref={(title) => props.titleRef?.(title)}
-        tabindex={props.titleRef ? "-1" : undefined}
-        class={styles.title}
-      >
+      <h1 class={styles.title}>
         {props.title}{" "}
         <Show when={props.rest}>{(rest) => <span class={styles.rest}>{rest()}</span>}</Show>
       </h1>

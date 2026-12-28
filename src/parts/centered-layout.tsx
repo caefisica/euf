@@ -1,0 +1,29 @@
+import type { JSX } from "@solidjs/web";
+
+import styles from "./centered-layout.module.css";
+
+type CenteredLayoutProps = {
+  /** The name of the page, in the browser's tab and over what it holds. */
+  title: string;
+  /** Receives the title, for a page that moves the focus to it. */
+  titleRef?: (title: HTMLElement) => void;
+  /** The spectrum that runs across the top. */
+  light: JSX.Element;
+  children: JSX.Element;
+};
+
+/** A page with one small thing to do, in the middle of the screen. */
+export function CenteredLayout(props: CenteredLayoutProps) {
+  return (
+    <div class={styles.layout}>
+      <title>{`${props.title}: EUF`}</title>
+      {props.light}
+      <div class={styles.column}>
+        <h1 ref={(title) => props.titleRef?.(title)} tabindex="-1" class={styles.title}>
+          {props.title}
+        </h1>
+        {props.children}
+      </div>
+    </div>
+  );
+}

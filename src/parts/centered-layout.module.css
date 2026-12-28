@@ -1,0 +1,27 @@
+/* The height leaves room for the header and the footer on the same screen. */
+.layout {
+  --spectrum-height: 0.625rem;
+  display: flex;
+  flex-direction: column;
+  min-height: max(26rem, 100dvh - 9rem);
+}
+
+/* It holds the margin of the page, so the parts inside add none. */
+.column {
+  --page-margin: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(22rem, 100% - 2 * var(--space-5));
+  margin: auto;
+  padding-block: var(--space-10);
+  text-align: center;
+}
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+.title:focus {
+  outline: none;
+}

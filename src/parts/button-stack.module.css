@@ -1,0 +1,7 @@
+.stack {
+  --control: 3rem;
+  --label-size: var(--text-base);
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+}

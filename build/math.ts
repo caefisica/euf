@@ -30,7 +30,7 @@ export function toMathML(tex: string): string {
     strict: true,
     macros: { ...MACROS },
   });
-  return withLeans(withRootStruts(math));
+  return withLevelExponents(withLeans(withRootStruts(math)));
 }
 
 /**
@@ -52,3 +52,14 @@ const withRootStruts = (math: string) =>
   math
     .replaceAll("<msqrt>", '<msqrt><mrow><mspace height="0.8em" depth="0.2em"></mspace>')
     .replaceAll("</msqrt>", "</mrow></msqrt>");
+
+/** A single letter or digit with an exponent. */
+const EXPONENT_BASE = /(?<=<(?:msup|msubsup)>)<(mi|mn)([^>]*)>.<\/\1>/gu;
+
+/**
+ * Puts the exponent of "M" as high as that of "m". TeX does so when the base is
+ * one character. MathML measures the base instead, so each base gets the height
+ * of a short letter.
+ */
+const withLevelExponents = (math: string) =>
+  math.replaceAll(EXPONENT_BASE, (base) => `<mpadded height="0.5em">${base}</mpadded>`);
