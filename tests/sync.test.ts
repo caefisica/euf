@@ -48,10 +48,12 @@ const providerSends = (page: Page, sent: Record<string, string>) =>
     return route.fulfill({ status: 302, headers: { Location: back.href } });
   });
 
-const signIn = async (page: Page, email: string, provider: string) => {
+const signInButton = (page: Page) => page.getByRole("button", { name: "Entrar con GitHub" });
+
+const signIn = async (page: Page, email: string) => {
   await providerSends(page, { code: email });
   await page.getByRole("link", { name: "Entrar", exact: true }).click();
-  await page.getByRole("button", { name: `Entrar con ${provider}` }).click();
+  await signInButton(page).click();
   await page.getByText(email).waitFor();
   await inSync(page);
 };
@@ -60,7 +62,7 @@ const signIn = async (page: Page, email: string, provider: string) => {
 const confirm = async (page: Page, name: string) => {
   await page.getByRole("button", { name }).click();
   await page.getByRole("dialog").getByRole("button", { name }).click();
-  await page.getByRole("button", { name: "Entrar con Google" }).waitFor();
+  await signInButton(page).waitFor();
 };
 
 const answer = async (page: Page) => {
@@ -91,9 +93,9 @@ test("devices that answer apart end with the same progress", async () => {
   await answer(phone);
   await answer(laptop);
 
-  await signIn(phone, "ana@example.com", "Google");
+  await signIn(phone, "ana@example.com");
   expect(new URL(phone.url()).search).toBe("");
-  await signIn(laptop, "ana@example.com", "GitHub");
+  await signIn(laptop, "ana@example.com");
   await expect.poll(() => answered(laptop)).toEqual(["2025-1/em1a", "2025-1/mc1a"]);
 
   await laptop.goto("/pruebas/2025-1/te1a");
@@ -113,7 +115,7 @@ test("devices that answer apart end with the same progress", async () => {
   // Someone else may use the device next, and the account still has it all.
   await confirm(phone, "Salir");
   expect(await answered(phone)).toEqual([]);
-  await signIn(phone, "ana@example.com", "Google");
+  await signIn(phone, "ana@example.com");
   await expect.poll(() => answered(phone)).toEqual(all);
 
   await confirm(phone, "Borrar la cuenta");
@@ -126,7 +128,7 @@ test("devices that answer apart end with the same progress", async () => {
 test("someone who says no to the provider can try again", async () => {
   const phone = await openDevice("/cuenta");
   await providerSends(phone, { error: "access_denied" });
-  const enter = phone.getByRole("button", { name: "Entrar con GitHub" });
+  const enter = signInButton(phone);
   const back = phone.waitForEvent("load");
   await enter.click();
   await back;
@@ -137,6 +139,6 @@ test("someone who says no to the provider can try again", async () => {
 test("an address that the provider did not verify is refused", async () => {
   const phone = await openDevice("/cuenta");
   await providerSends(phone, { code: "unverified@example.com" });
-  await phone.getByRole("button", { name: "Entrar con Google" }).click();
+  await signInButton(phone).click();
   await phone.getByRole("alert").getByText("No se pudo confirmar tu correo").waitFor();
 }, 60_000);

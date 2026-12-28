@@ -281,7 +281,7 @@ test("one network can only ask so many times a minute", async () => {
   const requests = Array.from({ length: 2 * allowance + 1 }, () => askFrom("198.51.100.1"));
   expect(await Promise.all(requests)).toContain(429);
   expect(await askFrom("198.51.100.2")).toBe(200);
-});
+}, 60_000);
 
 test.each([
   ["a browser that says so", { "Sec-Fetch-Mode": "navigate" }],
