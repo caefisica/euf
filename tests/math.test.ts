@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+
+import { chromium } from "playwright";
 import { expect, test } from "vitest";
 
 import { toMathML } from "../build/math.ts";
@@ -22,4 +25,23 @@ test.each([
 test("a leaning letter leaves room for the next one, but not for its own exponent", () => {
   expect(toMathML("Mm")).toContain("--lean:0.102em");
   expect(toMathML("M^2")).not.toContain("--lean");
+});
+
+test("the exponents of a tall and a short letter are at the same height", async () => {
+  const font = readFileSync("src/fonts/newcm-math-book.woff2", "base64");
+  const browser = await chromium.launch();
+  const page = await browser.newPage();
+  await page.setContent(`
+    <style>
+      @font-face { font-family: M; src: url(data:font/woff2;base64,${font}) }
+      math { font: 100px M }
+    </style>
+    ${toMathML("\\sqrt{M^2m^2}")}`);
+  const tops = await page.evaluate(async () => {
+    await document.fonts.load("100px M");
+    return [...document.querySelectorAll("mn")].map((mn) => mn.getBoundingClientRect().top);
+  });
+  await browser.close();
+  expect(tops).toHaveLength(2);
+  expect(tops[0]).toBeCloseTo(tops[1]!, 0);
 });

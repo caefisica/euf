@@ -21,19 +21,23 @@ const displayMath: TokenizerAndRendererExtension = {
 /**
  * A formula in a sentence, with the comma, period or suffix ("$i$-ésimo") that
  * touches it. A browser may break the line between the two, so they are tied.
+ * Two formulas in a row ("$L=1$; $K=2$") get a wider space between them.
  */
 const inlineMath: TokenizerAndRendererExtension = {
   name: "inlineMath",
   level: "inline",
   start: (source) => source.indexOf("$"),
   tokenizer(source) {
-    const match = /^\$([^$]+)\$([,.;:?!)]+|-\p{L}+)?/u.exec(source);
-    return match ? { type: "inlineMath", raw: match[0], tex: match[1], tail: match[2] } : undefined;
+    const match = /^\$([^$]+)\$([,.;:?!)]+|-\p{L}+)?((?<=;) (?=\$))?/u.exec(source);
+    if (!match) return undefined;
+    const [raw, tex, tail, gap] = match;
+    return { type: "inlineMath", raw, tex, tail, gap };
   },
   renderer(token) {
     const math = toMathML(token["tex"]);
-    const tail = token["tail"];
-    return tail ? `<span class="tied">${math}${tail}</span>` : math;
+    const { tail, gap } = token;
+    const tied = tail ? `<span class="tied">${math}${tail}</span>` : math;
+    return gap ? `${tied}&emsp;` : tied;
   },
 };
 
