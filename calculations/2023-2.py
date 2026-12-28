@@ -11,6 +11,38 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    Q, share, A, B, eps, mu, w, I, a, b, t, tau = positive("Q share A B eps mu w I a b t tau")
+    r, E0, J, d = positive("r E0 J d")
+
+    potential = share / (4 * sp.pi * eps * A)
+    other = (Q - share) / (4 * sp.pi * eps * B)
+    common = potential.subs(share, sp.solve(potential - other, share)[0])
+    same("em1a", common, Q / (4 * sp.pi * eps * (A + B)))
+    same("em1b", common.subs(A, 2 * B), Q / (4 * sp.pi * eps * 3 * B))
+
+    flux = mu * I / (2 * b) * sp.pi * a**2 * sp.cos(w * t)
+    same("em2", -sp.diff(flux, t), mu * w * I * sp.pi * a**2 * sp.sin(w * t) / (2 * b))
+
+    for version, part in (("a", 4), ("b", 3)):
+        moment = sp.solve(sp.exp(-2 * t / tau) - R(1, part), t)[0]
+        same(f"em3{version}", sp.expand_log(moment, force=True), sp.expand_log(sp.log(part) / 2 * tau))
+
+    for version, field, stated in (("a", (t / tau) ** 2, t / tau**2), ("b", t / tau, 1 / (2 * tau))):
+        around = mu * eps * sp.pi * r**2 * sp.diff(E0 * field, t) / (2 * sp.pi * r)
+        same(f"em4{version}", around, r * mu * eps * E0 * stated)
+
+    near("em7a", 0.60 * 0.20 * 8.0, 0.96)
+    near("em7b", 0.70 * 0.10 * 9.0, 0.63)
+
+    # Two full cylinders with opposite currents and axes at x = -d/2 and x = d/2.
+    X, Y = sp.symbols("X Y", real=True)
+    along = sp.Matrix([0, 0, mu * J / 2])
+    total = along.cross(sp.Matrix([X + d / 2, Y, 0])) - along.cross(sp.Matrix([X - d / 2, Y, 0]))
+    for found, stated in zip(total, (0, mu * J * d / 2, 0)):
+        same("em8", found, stated)
+
+
 def thermal():
     beta, gap, mass, w, h, moment, field, D = positive("beta gap mass w h moment field D")
     volts, ohms, m, c, rise, time = positive("volts ohms m c rise time")
@@ -107,5 +139,5 @@ def mechanics():
     same("mc8a stable", sp.diff(effective, r, 2).subs({r: a, L: circular}), 5 * k * a)
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()

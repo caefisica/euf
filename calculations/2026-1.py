@@ -11,6 +11,50 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    q, Q, eps, mu, c, g, radius, z, line, a, x = positive("q Q eps mu c g radius z line a x")
+    E0, B0, w, t, M0, L, C, s0, b, d = positive("E0 B0 w t M0 L C s0 b d")
+    theta = sp.symbols("theta", real=True)
+
+    ring = Q * z / (4 * sp.pi * eps * (z**2 + radius**2) ** R(3, 2))
+    same("em1a", q * ring.subs(z, radius) / g, q * Q / (8 * sp.sqrt(2) * sp.pi * eps * g * radius**2))
+    same("em1b", q * ring.subs(z, radius / 2) / g, q * Q / (5 * sp.sqrt(5) * sp.pi * eps * g * radius**2))
+
+    for version, growth in (("a", 2), ("b", 3)):
+        change = -sp.integrate(line / (2 * sp.pi * eps * x), (x, a, growth * a))
+        same(f"em2{version}", sp.expand_log(change, force=True), -line / (2 * sp.pi * eps) * sp.log(growth))
+
+    for version, edge, stated in (("a", sp.pi / 4, sp.sqrt(2) / 2), ("b", sp.pi / 6, sp.sqrt(3) / 2)):
+        solid = 2 * sp.pi * sp.integrate(sp.sin(theta), (theta, 0, edge))
+        same(f"em3{version}", Q / (4 * sp.pi * eps) * solid, Q / (2 * eps) * (1 - stated))
+
+    mean = sp.integrate(sp.cos(w * t) ** 2, (t, 0, 2 * sp.pi / w)) * w / (2 * sp.pi)
+    same("em4a", E0 * E0 / c / mu * mean, E0**2 / (2 * c * mu))
+    same("em4b", c * B0 * B0 / mu * mean, c * B0**2 / (2 * mu))
+
+    # The bound current M x n, with components along rho, phi and z.
+    for name, magnetization, normal, stated in (
+        ("em5a side", (0, 0, 1), (1, 0, 0), 1),
+        ("em5a top", (0, 0, 1), (0, 0, 1), 0),
+        ("em5b top", (1, 0, 0), (0, 0, 1), -1),
+        ("em5b bottom", (1, 0, 0), (0, 0, -1), 1),
+        ("em5b side", (1, 0, 0), (1, 0, 0), 0),
+    ):
+        same(name, sp.Matrix(magnetization).cross(sp.Matrix(normal))[1], stated)
+
+    charge = Q * sp.cos(t / sp.sqrt(L * C))
+    same("em6a", L * sp.diff(charge, t, 2) + charge / C, 0)
+    same("em6b", sp.diff(charge, t), -Q / sp.sqrt(L * C) * sp.sin(t / sp.sqrt(L * C)))
+
+    inner, outer = positive("inner outer")
+    induced = sp.symbols("induced", real=True)
+    balance = s0 * 2 * sp.pi * inner + induced * 2 * sp.pi * outer
+    same("em7", sp.solve(balance, induced)[0], -s0 * inner / outer)
+
+    same("em8a", sp.cos(sp.pi / 6) ** 2 / 2, R(3, 8))
+    same("em8b", sp.cos(sp.pi / 3) ** 2 / 2, R(1, 8))
+
+
 def thermal():
     a, b, v, U, V, N, A, beta, T = positive("a b v U V N A beta T")
 
@@ -118,5 +162,5 @@ def mechanics():
     same("mc8b", sp.solve(m * v0 - (m + M) * needed, M)[0] / m, v0 / sp.sqrt(5 * L * g) - 1)
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()

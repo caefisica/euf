@@ -13,6 +13,50 @@ def positive(names):
     return sp.symbols(names, positive=True)
 
 
+def electromagnetism():
+    density, eps, mu, rho, radius, x, I, a, r, kappa = positive("density eps mu rho radius x I a r kappa")
+    C0, w, t, turns, length, side, R1, R2 = positive("C0 w t turns length side R1 R2")
+
+    def cylinder(edge):
+        return sp.integrate(density * 2 * sp.pi * x, (x, 0, edge)) / (2 * sp.pi * eps * rho)
+
+    same("em1a", cylinder(rho), density * rho / (2 * eps))
+    same("em1b", cylinder(radius), density * radius**2 / (2 * eps * rho))
+
+    for version, part in (("a", 2), ("b", 3)):
+        same(f"em2{version}", sp.exp(-sp.log(part)), R(1, part))
+
+    current = I / (sp.pi * a**2)
+    around = mu * sp.integrate(current * 2 * sp.pi * x, (x, 0, rho)) / (2 * sp.pi * rho)
+    same("em3a", around, mu * I * rho / (2 * sp.pi * a**2))
+    same("em3b", around.subs(rho, a), mu * I / (2 * sp.pi * a))
+
+    for version, power, stated in (("a", 2, 4 * r), ("b", 3, 5 * r**2)):
+        same(f"em4{version}", sp.diff(r**2 * kappa * r**power, r) / r**2, kappa * stated)
+
+    def arc(size):
+        return mu * I / (4 * sp.pi * size**2) * sp.pi * size
+
+    same("em5a", arc(R1) + arc(R2), mu * I / 4 * (1 / R1 + 1 / R2))
+    same("em5b", arc(R2) - arc(R1), mu * I / 4 * (1 / R2 - 1 / R1))
+
+    same("em6a", sp.diff(rho * C0 * rho / 2, rho) / rho, C0)
+    same("em6b", -sp.diff(-C0 * sp.log(rho / a), rho), C0 / rho)
+
+    for version, k, frequency, speed, index, electric, magnetic in (
+        ("a", R(18, 10), R(36, 10), 2, R(3, 2), (1, 3, 0), (-3, 1, 0)),
+        ("b", R(12, 10), 3, R(5, 2), R(6, 5), (2, -1, 0), (1, 2, 0)),
+    ):
+        same(f"em7{version} speed", frequency / k, speed)
+        same(f"em7{version} index", 3 / R(speed), index)
+        for found, stated in zip(sp.Matrix([0, 0, 1]).cross(sp.Matrix(electric)), magnetic):
+            same(f"em7{version} field", found, stated)
+
+    for version, wave, stated in (("a", sp.cos(w * t), sp.sin(w * t)), ("b", sp.sin(w * t), -sp.cos(w * t))):
+        flux = mu * turns / length * I * wave * side**2
+        same(f"em8{version}", -sp.diff(flux, t), w * mu * I * turns * side**2 / length * stated)
+
+
 def thermal():
     T0, v0, a, c, gas, V, t, k, m, g, z = positive("T0 v0 a c gas V t k m g z")
 
@@ -95,5 +139,5 @@ def mechanics():
     same("mc8b", sp.diff(kinetic, turn), m * L**2 * turn + m * L * slide * sp.cos(angle))
 
 
-for area in (mechanics, thermal):
+for area in (mechanics, electromagnetism, thermal):
     area()
