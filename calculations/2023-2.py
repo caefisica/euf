@@ -68,4 +68,44 @@ def thermal():
     same("fe4b", average([(energy[s], moment * s) for s in spins], beta), magnet.rewrite(sp.exp))
 
 
-thermal()
+def mechanics():
+    a, c, C, D, G, k, L, m, M, r, t, w, x = positive("a c C D G k L m M r t w x")
+
+    speed = sp.sqrt(G * M / r)
+    same("mc1 momentum", m * speed * r, sp.sqrt(G * M * m**2 * r))
+    same("mc1a", m * speed**2 / 2 - G * M * m / r, -G * M * m / (2 * r))
+    same("mc1b", m * speed**2 / 2, G * M * m / (2 * r))
+
+    ionic = a * (C / (7 * r**7) - 1 / r)
+    same("mc3a equilibrium", sp.diff(ionic, r).subs(r, C ** R(1, 6)), 0)
+    same("mc3a", sp.diff(ionic, r, 2).subs(r, C ** R(1, 6)), 6 * a / sp.sqrt(C))
+    noble = D / 12 * (a**12 / r**12 - 2 * a**6 / r**6)
+    same("mc3b equilibrium", sp.diff(noble, r).subs(r, a), 0)
+    same("mc3b", sp.diff(noble, r, 2).subs(r, a), 6 * D / a**2)
+
+    for version, added, stated in (("a", R(1, 2), R(2, 3)), ("b", 2, R(1, 3))):
+        same(f"mc4{version}", 1 / (1 + added), stated)
+        same(f"mc4{version} energy", (1 + added) * stated**2, stated)
+
+    path = x**2 / c
+    slope = sp.diff(path, x)
+    same("mc5a", sp.integrate(4 * x * path + 3 * path**2 * slope, (x, 0, c)), 2 * c**3)
+    same("mc5b", sp.integrate(5 * path**2 + 4 * x**2 * slope, (x, 0, c)), 3 * c**3)
+
+    for version, power, stated in (("a", 1, -m * k**2 / x**3), ("b", 2, -2 * m * k**2 / x**5)):
+        velocity = k / x**power
+        same(f"mc6{version}", m * velocity * sp.diff(velocity, x), stated)
+
+    radius = sp.Function("radius")(t)
+    place = [radius * sp.cos(w * t), radius * sp.sin(w * t)]
+    kinetic = m / 2 * sum(sp.diff(coordinate, t) ** 2 for coordinate in place)
+    same("mc7", kinetic, m / 2 * (sp.diff(radius, t) ** 2 + radius**2 * w**2))
+
+    effective = L**2 / (2 * m * r**2) + k * r**3 / 3
+    circular = sp.sqrt(m * k * a**5)
+    same("mc8a", sp.diff(effective, r).subs({r: a, L: circular}), 0)
+    same("mc8a stable", sp.diff(effective, r, 2).subs({r: a, L: circular}), 5 * k * a)
+
+
+for area in (mechanics, thermal):
+    area()

@@ -51,4 +51,45 @@ def thermal():
     same("fe4b", R(sp.binomial(lower + upper, lower - 1), ways), R(lower, upper + 1))
 
 
-thermal()
+def mechanics():
+    a, g, L, m1, m2, M, t, v, v0, w0, mu, density, radius = positive("a g L m1 m2 M t v v0 w0 mu density radius")
+
+    lifted = density * v * t
+    same("mc1", lifted * g + sp.diff(lifted * v, t), density * v * g * t + density * v**2)
+
+    b, p, q, speed = sp.symbols("b p q speed", real=True)
+    for version, sign in (("a", 1), ("b", -1)):
+        lagrangian = (a * speed + sign * b * q) ** 2
+        found = sp.solve(sp.diff(lagrangian, speed) - p, speed)[0]
+        same(f"mc3{version}", (p * speed - lagrangian).subs(speed, found), p**2 / (4 * a**2) - sign * b * p * q / a)
+
+    for version, matrix, stated in (
+        ("a", [[R(5, 2), R(-3, 2)], [-2, 2]], (R(1, 2), 4)),
+        ("b", [[R(8, 5), R(-3, 5)], [R(-4, 5), R(4, 5)]], (R(2, 5), 2)),
+    ):
+        for found, expected in zip(sorted(sp.Matrix(matrix).eigenvals()), stated, strict=True):
+            same(f"mc4{version}", found, expected)
+
+    air, gas, volume = positive("air gas volume")
+    same("mc5", (air - gas) * volume * g / (gas * volume * L), (air / gas - 1) * g / L)
+
+    total = M + m1 + m2
+    acceleration = m2 * g / m1
+    same("mc6a", total * acceleration, m2 / m1 * total * g)
+    push = positive("push")
+    same("mc6b", push / acceleration - m1 - m2, m1 * push / (m2 * g) - m1 - m2)
+
+    for version, start, slide, rim in (
+        ("a", radius * w0, mu * g * t, radius * w0 - 2 * mu * g * t),
+        ("b", v0, v0 - mu * g * t, 2 * mu * g * t),
+    ):
+        meeting = sp.solve(slide - rim, t)[0]
+        same(f"mc7{version} time", meeting, start / (3 * mu * g))
+        same(f"mc7{version}", slide.subs(t, meeting), start * (R(1, 3) if version == "a" else R(2, 3)))
+
+    for version, inertia, stated in (("a", R(1, 2), R(1, 3)), ("b", R(2, 5), R(5, 14))):
+        same(f"mc8{version}", 2 * R(1, 2) / (2 * (inertia + 1)), stated)
+
+
+for area in (mechanics, thermal):
+    area()

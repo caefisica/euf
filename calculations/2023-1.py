@@ -65,4 +65,45 @@ def thermal():
         same(name, sum(x**total for total in totals if total <= highest), stated)
 
 
-thermal()
+def mechanics():
+    b, c, g, k, l, m, M, t, v, w, tau, rate = positive("b c g k l m M t v w tau rate")
+    x, y = sp.symbols("x y", real=True)
+
+    q = sp.Function("q")(t)
+    for version, growth in (("a", 2), ("b", 3)):
+        lagrangian = sp.exp(growth * rate * t) * (m * sp.diff(q, t) ** 2 - m * w**2 * q**2) / 2
+        equation = sp.diff(sp.diff(lagrangian, sp.diff(q, t)), t) - sp.diff(lagrangian, q)
+        damped = sp.diff(q, t, 2) + growth * rate * sp.diff(q, t) + w**2 * q
+        same(f"mc1{version}", equation / (m * sp.exp(growth * rate * t)), damped)
+
+    push = positive("push")
+    for version, drag in (("a", b), ("b", 2 * b)):
+        speed = push / drag * (1 - sp.exp(-drag * t / m))
+        same(f"mc2{version}", m * sp.diff(speed, t), push - drag * speed)
+        same(f"mc2{version} start", speed.subs(t, 0), 0)
+
+    pulse = sp.integrate(t / tau, (t, 0, tau)) + sp.integrate(2 - t / tau, (t, tau, 2 * tau))
+    same("mc3a", m * (4 * v) / pulse, 4 * m * v / tau)
+    same("mc3b", 2 * m * (3 * v / 2) / pulse, 3 * m * v / tau)
+
+    same("mc4a", sp.diff(-20 * b * x**3 * y**2, y), sp.diff(-10 * b * x**4 * y, x))
+    same("mc4a potential", -sp.diff(5 * b * x**4 * y**2, x), -20 * b * x**3 * y**2)
+
+    top = g * c
+    same("mc5", sp.sqrt(m * (top + 4 * g * c) / k), sp.sqrt(5 * m * c * g / k))
+
+    inertia = M * l**2 / 3
+    spin = sp.sqrt(M * g * l / inertia)
+    same("mc6a", inertia * spin / (m * l), M / m * sp.sqrt(g * l / 3))
+
+    places = sp.symbols("x1:5", real=True)
+    springs = sp.symbols("k1:6", positive=True)
+    walls = (0, *places, 0)
+    potential = sum(spring * (walls[i + 1] - walls[i]) ** 2 for i, spring in enumerate(springs)) / 2
+    x1, x2, x3, x4 = places
+    same("mc8a", sp.diff(potential, x2), springs[1] * (x2 - x1) + springs[2] * (x2 - x3))
+    same("mc8b", sp.diff(potential, x3), springs[2] * (x3 - x2) + springs[3] * (x3 - x4))
+
+
+for area in (mechanics, thermal):
+    area()

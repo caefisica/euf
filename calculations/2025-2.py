@@ -69,4 +69,39 @@ def thermal():
     same("fe4b", sp.Integer(ground(R(3, 5)) == [(0, 0)]), 1)
 
 
-thermal()
+def mechanics():
+    b, g, G, h, H, k, L, m, M, t, density, radius = positive("b g G h H k L m M t density radius")
+
+    for version, friction, stated in (("a", 2, R(1, 3)), ("b", R(3, 2), R(1, 5))):
+        down = friction * sp.cos(sp.pi / 4) - sp.sin(sp.pi / 4)
+        up = friction * sp.cos(sp.pi / 4) + sp.sin(sp.pi / 4)
+        same(f"mc1{version}", down / up, stated)
+
+    mass = 4 * sp.pi * radius**3 * density / 3
+    same("mc2a", G * mass / radius**3, 4 * sp.pi * density * G / 3)
+
+    rate = positive("rate")
+    period = sp.Function("period")(t)
+    energy = R(2, 5) * M * radius**2 * (2 * sp.pi / period) ** 2 / 2
+    power = -sp.diff(energy, t).subs(sp.diff(period, t), rate)
+    same("mc4a", power, 8 * sp.pi**2 * rate * M * radius**2 / (5 * period**3))
+
+    along, down = sp.sqrt(2 * g * (H - h)), sp.sqrt(2 * g * h)
+    same("mc5a", (along * down / g) ** 2, 4 * (H - h) * h)
+    same("mc5b", (down / along) ** 2, h / (H - h))
+
+    same("mc7a", k * b**2 / (M * radius**2 / 2), 2 * k * b**2 / (M * radius**2))
+    same("mc7b", k * (L / 2) ** 2 / (M * L**2 / 12), 3 * k / M)
+
+    field = sp.Function("field")(t)
+    x, y = sp.Function("x")(t), sp.Function("y")(t)
+    vx, vy = sp.diff(x, t), sp.diff(y, t)
+    lagrangian = m * (vx**2 + vy**2) / 2 + x * vy * field
+    px, py = sp.diff(lagrangian, vx), sp.diff(lagrangian, vy)
+    same("mc8a", px * vx + py * vy - lagrangian, px**2 / (2 * m) + (py - field * x) ** 2 / (2 * m))
+    same("mc8b first", sp.diff(px, t) - sp.diff(lagrangian, x), m * sp.diff(vx, t) - vy * field)
+    same("mc8b second", sp.diff(py, t), m * sp.diff(vy, t) + vx * field + x * sp.diff(field, t))
+
+
+for area in (mechanics, thermal):
+    area()

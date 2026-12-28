@@ -73,4 +73,50 @@ def thermal():
         same(f"fe4{version} hot", sp.limit(excited, beta, 0), limit)
 
 
-thermal()
+def mechanics():
+    b, g, k, L, m, M, r, t, v0, flow = positive("b g k L m M r t v0 flow")
+
+    velocity = sp.Function("velocity")(t)
+    momentum = (m + flow * t) * velocity
+    same("mc1a", sp.diff(momentum, t), (m + flow * t) * sp.diff(velocity, t) + flow * velocity)
+
+    for version, springs in (("a", 2), ("b", 1)):
+        pull = springs * k
+        modes = sp.Matrix([[pull / m, -pull / m], [-pull / M, pull / M]]).eigenvals()
+        same(f"mc2{version}", sum(modes), (1 + m / M) * pull / m)
+
+    contact, angle = sp.Function("contact")(t), sp.Function("angle")(t)
+    place = [contact + L / 2 * sp.cos(angle), L / 2 * sp.sin(angle)]
+    turn = sp.diff(angle, t)
+    kinetic = m * sum(sp.diff(coordinate, t) ** 2 for coordinate in place) / 2 + m * L**2 / 12 * turn**2 / 2
+    slide = sp.diff(contact, t)
+    stated = m * slide**2 / 2 - m * L / 2 * slide * turn * sp.sin(angle) + m * L**2 / 6 * turn**2
+    same("mc3b", kinetic, stated)
+
+    tilt, force = positive("tilt force")
+    turned = sp.solve(force * L / 3 - k * tilt * L**2 * (R(2, 3) ** 2 + R(1, 3) ** 2), tilt)[0]
+    same("mc4a", k * turned * 2 * L / 3, R(2, 5) * force)
+    same("mc4b", k * turned * L / 3, force / 5)
+
+    wheel, person, w0, spin = positive("wheel person w0 spin")
+    balance = -wheel * w0 + (person + M * b**2) * spin - wheel * w0
+    same("mc5a", sp.solve(balance, spin)[0], 2 * wheel * w0 / (person + M * b**2))
+    same("mc5b", sp.solve(balance, M)[0], 2 * wheel * w0 / (b**2 * spin) - person / b**2)
+
+    V0, V1 = positive("V0 V1")
+    barrier = L**2 / (2 * m * r**2)
+    same("mc6a", sp.diff(barrier - V0 / r + V1 / r**2, r).subs(r, (L**2 / m + 2 * V1) / V0), 0)
+    circle = ((L**2 / m + V1) / k) ** R(1, 4)
+    same("mc6b", sp.diff(barrier + k * r**2 / 2 + V1 / (2 * r**2), r).subs(r, circle), 0)
+
+    square = 2 * (m * g * L + m * g * L / 2) / (m * L**2 / 3 + m * L**2)
+    same("mc7a", sp.sqrt(square), R(3, 2) * sp.sqrt(g / L))
+    same("mc7b", sp.sqrt(square) * L, R(3, 2) * sp.sqrt(g * L))
+
+    needed = sp.sqrt(g * L + 4 * g * L)
+    same("mc8a", (m + M) * needed / m, (m + M) / m * sp.sqrt(5 * L * g))
+    same("mc8b", sp.solve(m * v0 - (m + M) * needed, M)[0] / m, v0 / sp.sqrt(5 * L * g) - 1)
+
+
+for area in (mechanics, thermal):
+    area()
