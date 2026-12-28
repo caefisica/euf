@@ -1,0 +1,15 @@
+<svg viewBox="0 0 305 186" fill="none" stroke="currentColor" stroke-width="1.5">
+  
+  <path d="M19 6.8L81.3 6.8L81.3 69.2L19 69.2z" fill="currentColor" fill-opacity=".12"/>
+  <path d="M3.8 69.9L202.2 69.9L202.2 37.2L222.7 37.2L222.7 180.9L203.7 180.9L203.7 85.1L3.8 85.1z" fill="currentColor" fill-opacity=".12"/>
+  <path d="M81.3 26.6L119.3 31.9L119.3 41.8L81.3 50.2z" fill="currentColor" fill-opacity=".12"/>
+  <path d="M222.7 50.2L261.4 31.2L269 42.6L222.7 81.3z" fill="currentColor" fill-opacity=".12"/>
+  <circle cx="119.3" cy="36.5" r="16.5"/>
+  <circle cx="264.5" cy="36.5" r="16.5"/>
+  <circle cx="119.3" cy="36.5" r="3" fill="currentColor"/>
+  <circle cx="264.5" cy="36.5" r="3" fill="currentColor"/>
+  <path d="M119.3 20L264.5 20M119.3 53L202.2 53M281 36.5L281 101.1"/>
+  <path d="M261.4 101.1L301 101.1L301 133.8L261.4 133.8z" fill="currentColor" fill-opacity=".12"/>
+  <text x="50.2" y="44.1" text-anchor="middle">*M*</text>
+  <text x="281.2" y="121.6" text-anchor="middle">*m*</text>
+</svg>
