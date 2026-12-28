@@ -19,7 +19,7 @@
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.0",
-    "@risinghq/ui": "0.0.46",
+    "@risinghq/ui": "0.0.47",
     "@solidjs/router": "^2",
     "@solidjs/web": "^2",
     "@ui-sdk/core": "^0.1.0-beta.26",

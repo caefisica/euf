@@ -12,6 +12,10 @@ const LABELS = {
   undo: "Deshacer",
   redo: "Rehacer",
   clear: "Borrar todo",
+  hand: "Mover la hoja",
+  zoomOut: "Alejar",
+  zoomIn: "Acercar",
+  showAll: "Ver todo",
 };
 
 /** The working for one question. Mount another to open another question's. */
