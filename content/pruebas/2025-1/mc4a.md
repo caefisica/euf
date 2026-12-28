@@ -35,16 +35,28 @@ donde $x_i(t)$ es la posición de la $i$-ésima partícula y $\omega_0$ es una c
 3. En una matriz de $2\times2$, los autovalores suman la traza y multiplicados dan el determinante.
 
 # solución
-Con $x_i=A_i\cos\omega t$ la ecuación queda $M\mathbf A=\lambda\mathbf A$, con $\lambda=\omega^2/\omega_0^2$. De la matriz se leen
+En un modo normal, las dos partículas oscilan con la misma frecuencia $\omega$. Esas son las frecuencias naturales.
 
-$$\operatorname{tr}M=\frac52+2=\frac92,\qquad \det M=\frac52\cdot2-\frac32\cdot2=2$$
+**Problema de autovalores.** Se prueba $x_i=A_i\cos\omega t$. Derivar dos veces multiplica por $-\omega^2$. Con $M$ como la matriz de números,
 
-Los autovalores cumplen $\lambda^2-\frac92\lambda+2=0$:
+$$-\omega^2\mathbf A=-\omega_0^2M\mathbf A\quad\Rightarrow\quad M\mathbf A=\lambda\mathbf A,\quad\lambda=\frac{\omega^2}{\omega_0^2}$$
+
+Hay solución con $\mathbf A\ne0$ solo si $\det(M-\lambda\mathbb 1)=0$:
+
+$$\left(\frac52-\lambda\right)(2-\lambda)-\left(-\frac32\right)(-2)=0$$
+
+**Ecuación para $\lambda$.** Se desarrolla el producto:
+
+$$5-\frac92\lambda+\lambda^2-3=0$$
+
+$$\lambda^2-\frac92\lambda+2=0$$
+
+**Solución.** El discriminante es $\frac{81}4-8=\frac{49}4$, y su raíz es $\frac72$:
 
 $$\lambda=\frac12\left(\frac92\pm\frac72\right)\quad\Rightarrow\quad\lambda=\frac12\ \text{ o }\ \lambda=4$$
 
-Como $\omega=\sqrt\lambda\omega_0$, las frecuencias son
+**Frecuencias.** De $\lambda=\omega^2/\omega_0^2$ sale $\omega=\sqrt\lambda\,\omega_0$:
 
 $$\omega_-=\frac{\omega_0}{\sqrt2},\qquad\omega_+=2\omega_0$$
 
-**Atajo.** El producto de las dos frecuencias tiene que ser $\sqrt{\det M}\omega_0^2=\sqrt2\omega_0^2$. Solo una alternativa lo cumple.
+**Atajo.** El producto de los autovalores es $\det M=2$, así que el producto de las dos frecuencias tiene que ser $\sqrt{\det M}\omega_0^2=\sqrt2\omega_0^2$. Solo una alternativa lo cumple.

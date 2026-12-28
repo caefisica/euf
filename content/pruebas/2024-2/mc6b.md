@@ -35,15 +35,19 @@ Supón que el centro de masa del sistema "barra + proyectil" después del choque
 3. Antes del choque, el momento angular respecto al centro es $mv_0$ por la distancia entre el centro y la recta en que viaja el proyectil.
 
 # solución
-No hay fuerzas externas en el plano. Se conservan el momento lineal y el momento angular.
+La superficie no tiene fricción y no hay fuerzas externas en el plano. La fuerza entre el proyectil y la barra es interna. Por eso se conservan el momento lineal y el momento angular del sistema. La energía cinética no, porque el choque es inelástico.
 
-**Traslación.**
+**Traslación.** Antes solo se mueve el proyectil. Después, todo el sistema avanza con $V_f$. Con $M+m\approx M$,
 
 $$mv_0=(M+m)V_f\approx MV_f\quad\Rightarrow\quad V_f=\frac mMv_0$$
 
-**Rotación.** Respecto al centro de la barra, el proyectil llega con momento angular $mv_0L/4$. Después del choque ese momento angular es $I\omega$:
+**Rotación.** Se toma el momento angular respecto al punto donde está el centro de la barra, que es también el centro de masa del sistema. La recta del proyectil pasa a una distancia $L/4$ de ese punto, así que llega con $mv_0L/4$. Después del choque, el centro de masa avanza sobre una recta que pasa por ese punto y no aporta. Queda solo el giro, $I\omega$:
 
-$$mv_0\frac L4=\frac{ML^2}{12}\,\omega\quad\Rightarrow\quad\omega=3\,\frac mM\,\frac{v_0}{L}$$
+$$mv_0\frac L4=\frac{ML^2}{12}\,\omega$$
+
+Se multiplica por $12/(ML^2)$, con $12/4=3$:
+
+$$\omega=3\,\frac mM\,\frac{v_0}{L}$$
 
 **Comprobación.** La energía cinética final es
 

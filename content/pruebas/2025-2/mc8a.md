@@ -29,19 +29,31 @@ donde $b(t)$ es una función conocida del tiempo. Determina el hamiltoniano $\ma
 3. Forma $\mathcal H=p_x\dot x+p_y\dot y-\mathcal L$ y deja todo en función de $x$, $p_x$ y $p_y$. El término lineal en $\dot y$ se cancela.
 
 # solución
-Los momentos canónicos son
+El hamiltoniano se define como
 
-$$p_x=m\dot x,\qquad p_y=m\dot y+x\,b(t)$$
+$$\mathcal H=p_x\dot x+p_y\dot y-\mathcal L$$
 
-de donde
+y se escribe en función de las coordenadas y los momentos. Por eso hay que hallar los momentos, despejar las velocidades y reemplazarlas.
+
+**Momentos canónicos.** Se deriva $\mathcal L$ respecto de cada velocidad. El término $x\,\dot y\,b(t)$ solo contiene $\dot y$:
+
+$$p_x=\frac{\partial\mathcal L}{\partial\dot x}=m\dot x$$
+
+$$p_y=\frac{\partial\mathcal L}{\partial\dot y}=m\dot y+x\,b(t)$$
+
+**Velocidades.** Se despejan:
 
 $$\dot x=\frac{p_x}{m},\qquad\dot y=\frac{p_y-b(t)x}{m}$$
 
-En $\mathcal H=p_x\dot x+p_y\dot y-\mathcal L$, el término $x\dot yb(t)$ aparece una vez en $p_y\dot y$ y otra en $\mathcal L$, y se cancela:
+**Hamiltoniano.** Los dos primeros términos de la definición son
+
+$$p_x\dot x+p_y\dot y=m\dot x^2+m\dot y^2+x\,\dot y\,b(t)$$
+
+Al restar $\mathcal L$, el término $x\,\dot y\,b(t)$ se cancela:
 
 $$\mathcal H=m\dot x^2+m\dot y^2-\frac m2\left(\dot x^2+\dot y^2\right)=\frac m2\left(\dot x^2+\dot y^2\right)$$
 
-En función de los momentos:
+Se reemplazan las velocidades. En cada término, $\frac m2\cdot\frac1{m^2}=\frac1{2m}$:
 
 $$\mathcal H=\frac{p_x^2}{2m}+\frac{\left[p_y-b(t)x\right]^2}{2m}$$
 

@@ -25,11 +25,17 @@ Un disco homogéneo de masa $M$ y radio $R$ se desplaza sobre una superficie hor
 3. El momento de inercia final es el de los dos discos alrededor del punto de contacto: usa el teorema de los ejes paralelos.
 
 # solución
-**Antes del choque.** El CM está a mitad de camino entre los centros y se mueve con $V_0/2$. Respecto de él, los discos van en sentidos opuestos con velocidad $V_0/2$, cada uno sobre una recta que pasa a distancia $R$ del CM:
+La superficie no tiene fricción, y las fuerzas entre los discos son internas. No hay torque externo, y el momento angular respecto del CM se conserva. La energía no, porque los discos quedan pegados.
+
+**Antes del choque.** Las masas son iguales, así que el CM está a mitad de camino entre los centros y se mueve con
+
+$$V=\frac{MV_0+0}{2M}=\frac{V_0}2$$
+
+Respecto del CM, el disco que llega va con $V_0-\frac{V_0}2=\frac{V_0}2$, y el otro con $0-\frac{V_0}2=-\frac{V_0}2$. En el contacto los centros están separados $2R$, y cada disco va sobre una recta que pasa a distancia $R$ del CM. Los dos giran en el mismo sentido alrededor de él, y sus momentos angulares se suman:
 
 $$L=2\cdot M\frac{V_0}2R=MV_0R$$
 
-**Después del choque.** Los dos discos giran como un solo cuerpo alrededor del CM, que es el punto de contacto. Por el teorema de los ejes paralelos
+**Después del choque.** Los dos discos giran como un solo cuerpo alrededor del CM, que es el punto de contacto. El centro de cada disco está a una distancia $R$ de ese eje. Por el teorema de los ejes paralelos, a cada $I_{CM}$ se le suma $MR^2$:
 
 $$I=2\left(\frac12MR^2+MR^2\right)=3MR^2$$
 

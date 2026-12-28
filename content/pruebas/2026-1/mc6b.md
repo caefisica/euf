@@ -28,15 +28,25 @@ donde $k$ y $\gamma$ son constantes positivas y $r=|\mathbf r|$. Supón que el m
 2. El término $\frac12\gamma r^{-2}$ tiene la misma forma que la barrera centrífuga $\dfrac{L^2}{2mr^2}$. Júntalos.
 
 # solución
-El término en $\gamma$ y la barrera centrífuga tienen la misma forma, así que se suman en el potencial efectivo:
+En un potencial central el momento angular se conserva. Eso permite tratar el movimiento de $r$ como si fuera en una sola dimensión.
+
+**Potencial efectivo.** La energía cinética tiene una parte radial y una angular:
+
+$$E=\frac12m\dot r^2+\frac12mr^2\dot\phi^2+V(r)$$
+
+Con $L=mr^2\dot\phi$, la parte angular solo depende de $r$: $\frac12mr^2\dot\phi^2=\dfrac{L^2}{2mr^2}$. Tiene la misma forma que el término en $\gamma$, y los dos se juntan:
 
 $$V_{\mathrm{ef}}(r)=\frac12kr^2+\frac1{2r^2}\left(\frac{L^2}m+\gamma\right)$$
 
-En una órbita circular $V_{\mathrm{ef}}'(r_0)=0$:
+**Órbita circular.** En ella $r$ es constante, y la fuerza radial efectiva $-V_{\mathrm{ef}}'(r_0)$ es cero. Se deriva con $(r^{-2})'=-2r^{-3}$:
 
 $$kr_0-\frac1{r_0^3}\left(\frac{L^2}m+\gamma\right)=0$$
 
-Entonces
+**Radio.** Se multiplica por $r_0^3$ y se divide entre $k$:
+
+$$r_0^4=\frac1k\left(\frac{L^2}m+\gamma\right)$$
+
+Se saca la raíz cuarta:
 
 $$r_0=\left[\frac1k\left(\frac{L^2}m+\gamma\right)\right]^{1/4}$$
 

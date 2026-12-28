@@ -25,17 +25,23 @@ Una barra delgada y homogénea, de longitud $L$ y masa $m$, está sujeta por uno
 3. Las dos partes giran con la misma $\omega$. Suma el momento de inercia de la partícula, $ML^2$, al de la barra.
 
 # solución
-Tomamos la energía entre la posición horizontal y la vertical. La partícula baja $L$ y el centro de masa de la barra baja $L/2$:
+No hay fricción, y la fuerza del eje actúa sobre un punto fijo y no hace trabajo. Se conserva la energía mecánica entre la posición horizontal y la vertical.
+
+**Energía potencial perdida.** La partícula baja $L$. La barra es homogénea, y su centro de masa está en la mitad y baja $L/2$:
 
 $$|\Delta U|=mgL+mg\,\frac L2=\frac32mgL$$
 
-El momento de inercia total respecto al eje es
+**Momento de inercia.** Todo gira alrededor del eje. Se suma el de la barra y el de la partícula, que está a una distancia $L$:
 
 $$I=\frac{mL^2}3+mL^2=\frac43mL^2$$
 
-La energía potencial perdida es la energía cinética ganada:
+**Velocidad angular.** El sistema parte del reposo. La energía potencial perdida es la energía cinética ganada, $\frac12I\omega^2$:
 
-$$\frac12\cdot\frac43mL^2\omega^2=\frac32mgL\quad\Rightarrow\quad\omega^2=\frac94\,\frac gL$$
+$$\frac12\cdot\frac43mL^2\omega^2=\frac32mgL$$
+
+Se divide entre $\frac23mL^2$, y $\frac32\cdot\frac32=\frac94$:
+
+$$\omega^2=\frac94\,\frac gL$$
 
 $$\omega=\frac32\sqrt{\frac gL}$$
 

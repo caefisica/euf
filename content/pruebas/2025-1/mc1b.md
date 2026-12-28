@@ -47,19 +47,29 @@ Marca la alternativa correcta:
 3. Para hallar $F$, suma a la fuerza resultante el peso de la parte levantada.
 
 # solución
-La masa levantada es $m(t)=\dfrac{M}{L}\,l$, con $l=vt$.
+La soga es homogénea, y cada unidad de longitud tiene masa $M/L$. En el instante $t$ se levantó una longitud $l=vt$, porque la velocidad es constante. Solo esa parte se mueve, y su masa es
 
-**I es falsa.** El centro de masa de la parte levantada subió $l/2$:
+$$m(t)=\frac{M}{L}\,l=\frac{M}{L}\,vt$$
+
+**I es falsa.** La parte levantada va de la altura $0$ a la altura $l$, así que su centro de masa subió $l/2$:
 
 $$\Delta U=\frac{Ml}{L}\,g\,\frac{l}{2}=\frac{Mgl^2}{2L}$$
 
 Es igual a $Mgl/2$ solo cuando $l=L$.
 
-**II es verdadera.** El momento lineal es $p=mv=\dfrac{M}{L}v^2t$, así que
+**II es verdadera.** La masa en movimiento cambia, así que no sirve $F_R=ma$. La segunda ley se usa en su forma general, $F_R=\dd p/\dd t$. El momento lineal de la soga es el de la parte levantada:
+
+$$p=mv=\frac{M}{L}\,v^2t$$
 
 $$F_R=\frac{\dd p}{\dd t}=\frac{Mv^2}{L}$$
 
-**III es falsa.** De $F-mg=F_R$ sale
+No depende del tiempo.
+
+**III es falsa.** Sobre la soga actúan $F$, el peso total y la normal del piso. La normal sostiene la parte apoyada, y la fuerza resultante es $F$ menos el peso de la parte levantada:
+
+$$F-mg=\frac{Mv^2}{L}$$
+
+Se despeja $F$ y se reemplaza $m=Mvt/L$:
 
 $$F=\frac{Mvgt}{L}+\frac{Mv^2}{L}$$
 

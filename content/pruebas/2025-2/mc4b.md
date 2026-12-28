@@ -21,15 +21,21 @@ Algunas nebulosas brillan a costa de la energía de rotación de su estrella de 
 3. Deriva respecto del tiempo sin olvidar que $T$ cambia, y despeja $\dfrac{\dd T}{\dd t}$.
 
 # solución
-Con $I=\frac25MR^2$ y $\omega=2\pi/T$, la energía de rotación es
+La nebulosa brilla con la energía de rotación que pierde la estrella. Se escribe esa energía en función del período y se deriva en el tiempo.
 
-$$E=\frac12I\omega^2=\frac{4\pi^2MR^2}{5T^2}$$
+**Energía de rotación.** Es $E=\frac12I\omega^2$. Para una esfera homogénea que gira alrededor de un diámetro, $I=\frac25MR^2$. En un período da una vuelta completa, así que $\omega=2\pi/T$:
 
-La potencia emitida es la energía perdida por unidad de tiempo:
+$$E=\frac12\cdot\frac25MR^2\cdot\frac{4\pi^2}{T^2}=\frac{4\pi^2MR^2}{5T^2}$$
 
-$$P=-\frac{\dd E}{\dd t}=\frac{8\pi^2MR^2}{5T^3}\,\frac{\dd T}{\dd t}$$
+**Potencia.** La potencia emitida es la energía perdida por unidad de tiempo, $P=-\dd E/\dd t$. La masa y el radio no cambian. Solo cambia $T$, y por la regla de la cadena
 
-Al despejar,
+$$\frac{\dd}{\dd t}\left(\frac1{T^2}\right)=-\frac{2}{T^3}\frac{\dd T}{\dd t}$$
+
+Los dos signos menos se cancelan:
+
+$$P=\frac{8\pi^2MR^2}{5T^3}\,\frac{\dd T}{\dd t}$$
+
+**Tasa.** Se multiplica por $5T^3$ y se divide entre $8\pi^2MR^2$:
 
 $$\frac{\dd T}{\dd t}=\frac{5PT^3}{8\pi^2MR^2}$$
 

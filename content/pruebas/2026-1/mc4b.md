@@ -25,15 +25,24 @@ La figura muestra una barra muy delgada de longitud $L$ y perfectamente rígida 
 3. Iguala a cero la suma de torques respecto a O. La fuerza del eje no aparece porque su brazo es cero.
 
 # solución
-La fuerza $F$ hace girar la barra un ángulo pequeño $\phi$ alrededor de O. El extremo A sube $\frac23L\phi$ y el extremo B baja $\frac13L\phi$. Los dos resortes se comprimen:
+La barra es rígida y solo puede girar alrededor de O. El giro dice cuánto se deforma cada resorte, y el equilibrio de torques dice cuánta fuerza hace cada uno.
+
+**Deformaciones.** La fuerza $F$ hace girar la barra un ángulo pequeño $\phi$ alrededor de O. Un punto a distancia $r$ del eje se mueve $r\phi$. El extremo A está a $\frac23L$ y sube $\frac23L\phi$. El extremo B está a $\frac13L$ del otro lado y baja $\frac13L\phi$. Los dos resortes se comprimen y hacen una fuerza $k$ por la compresión:
 
 $$F_{\mathrm A}=\tfrac23kL\phi,\qquad F_{\mathrm B}=\tfrac13kL\phi$$
 
-El resorte de A empuja hacia abajo y el de B hacia arriba. Los dos torques se oponen al de $F$. En equilibrio, respecto a O,
+**Torques.** El resorte de A empuja hacia abajo y el de B hacia arriba, en lados opuestos del eje. Los dos torques se oponen al de $F$. La fuerza del eje actúa en O y no produce torque. En equilibrio, respecto a O,
 
 $$F\,\frac L3=F_{\mathrm A}\,\frac{2L}3+F_{\mathrm B}\,\frac L3$$
 
-Como $F_{\mathrm A}=2F_{\mathrm B}$, queda $F=4F_{\mathrm B}+F_{\mathrm B}=5F_{\mathrm B}$, y entonces
+Se multiplica por $3/L$:
+
+$$F=2F_{\mathrm A}+F_{\mathrm B}$$
+
+**Fuerza en B.** Al dividir las dos fuerzas, $F_{\mathrm A}=2F_{\mathrm B}$. Se reemplaza:
+
+$$F=4F_{\mathrm B}+F_{\mathrm B}=5F_{\mathrm B}$$
+
 
 $$F_{\mathrm B}=\frac15F$$
 

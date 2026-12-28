@@ -62,4 +62,37 @@ def thermal():
     near("fe4b", spin.subs(beta, -sp.atanh(R(1, 5))), -0.2, tolerance=1e-9)
 
 
-thermal()
+def mechanics():
+    g, H, k, L, m, M, radius, v0, x, force = positive("g H k L m M radius v0 x force")
+
+    for version, inertia, stated in (("a", R(2, 3), R(3, 5)), ("b", R(2, 5), R(5, 7))):
+        same(f"mc3{version}", 1 / (1 + inertia), stated)
+
+    frequency = 2 * sp.pi / 8
+    same("mc4a", 4 / frequency, 16 / sp.pi)
+    same("mc4b", 4 * frequency, sp.pi)
+
+    lost = m * v0**2 / 2 - 2 * m * (v0 / 2) ** 2 / 2
+    same("mc5a", sp.sqrt(2 * lost / k), sp.sqrt(m * v0**2 / (2 * k)))
+    same("mc5b", sp.solve(lost - k * x**2 / 2, v0)[0], sp.sqrt(2 * k * x**2 / m))
+
+    for version, sign in (("a", 1), ("b", -1)):
+        total = -k * x + sign * force
+        stretch = sp.solve(total.subs(x, sp.Symbol("stretch")), sp.Symbol("stretch"))[0]
+        same(f"mc6{version}", stretch, sign * force / k)
+        same(f"mc6{version} frequency", sp.sqrt(-sp.diff(total, x) / m), sp.sqrt(k / m))
+
+    pull = positive("pull")
+    wave = sp.sqrt(pull / (m / L))
+    same("mc7a", wave / (2 * L), sp.sqrt(pull / (m * L)) / 2)
+    same("mc7b", wave / (4 * L), sp.sqrt(pull / (m * L)) / 4)
+
+    spin = positive("spin")
+    energy = M * (spin * radius) ** 2 / 2 + M * radius**2 / 2 * spin**2 / 2 - M * g * H
+    found = sp.solve(energy, spin)[0]
+    same("mc8a", found, sp.sqrt(4 * g * H / (3 * radius**2)))
+    same("mc8b", found * radius, sp.sqrt(4 * g * H / 3))
+
+
+for area in (mechanics, thermal):
+    area()

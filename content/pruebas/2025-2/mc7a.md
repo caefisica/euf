@@ -25,13 +25,23 @@ Un resorte de masa despreciable y constante elástica $k$ está sujeto por un ex
 3. La distancia $b$ entra dos veces: en el estiramiento y en el brazo de la fuerza.
 
 # solución
-Para un giro pequeño $\theta$, el punto de contacto se desplaza $x\approx b\theta$. La fuerza del resorte es $kb\theta$ y su brazo respecto del centro es $b$:
+El disco solo puede girar, así que se usa la segunda ley para la rotación alrededor del centro: $I\ddot\theta$ es igual a la suma de los torques.
+
+**Torques.** El peso y la fuerza de la base actúan en el centro y no producen torque. Solo cuenta el resorte.
+
+**Fuerza del resorte.** Para un giro $\theta$, el punto de contacto se mueve en horizontal $b\sen\theta$. Para ángulos pequeños, $\sen\theta\approx\theta$, y el resorte se deforma $x\approx b\theta$. Su fuerza es $kx=kb\theta$.
+
+**Brazo.** El resorte es horizontal y el punto está a una altura $b\cos\theta\approx b$ sobre el centro. El brazo es $b$. El torque se opone al giro:
 
 $$I\ddot\theta=-(kb\theta)\,b=-kb^2\theta$$
 
-El peso y la fuerza de la base actúan en el centro y no producen torque. Con $I=\frac12MR^2$:
+**Frecuencia.** Con $I=\frac12MR^2$, se divide entre $I$:
 
-$$\ddot\theta=-\frac{2kb^2}{MR^2}\,\theta\quad\Rightarrow\quad\omega_0=\sqrt{\frac{2kb^2}{MR^2}}$$
+$$\ddot\theta=-\frac{2kb^2}{MR^2}\,\theta$$
+
+Es la ecuación del oscilador armónico, $\ddot\theta=-\omega_0^2\theta$:
+
+$$\omega_0=\sqrt{\frac{2kb^2}{MR^2}}$$
 
 **Comprobación.** Si $b\to0$, el resorte tira del centro, no produce torque y $\omega_0\to0$. La energía da lo mismo: $\frac12I\dot\theta^2+\frac12k(b\theta)^2$ es un oscilador con $\omega_0^2=kb^2/I$.
 

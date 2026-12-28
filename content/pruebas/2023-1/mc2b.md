@@ -33,13 +33,25 @@ Si la gota está en reposo en el instante $t=0$, es correcto afirmar que su velo
 3. El coeficiente de la resistencia es $2b$ y aparece en dos lugares: en la velocidad límite y en el tiempo de decaimiento.
 
 # solución
-Separamos variables en $m\dot v=qE-mg-2bv$ e integramos desde el reposo:
+La segunda ley de Newton da una ecuación diferencial para la velocidad:
+
+$$m\frac{\dd v}{\dd t}=qE-mg-2bv$$
+
+**Separación de variables.** Se pasa todo lo que tiene $v$ a un lado y el tiempo al otro. La gota parte del reposo, así que $v$ va de $0$ a $v$ mientras el tiempo va de $0$ a $t$:
 
 $$\int_0^v\frac{\dd v'}{qE-mg-2bv'}=\int_0^t\frac{\dd t'}{m}$$
 
+**Integrales.** Sea $u=qE-mg-2bv'$. Entonces $\dd u=-2b\,\dd v'$, y la integral de la izquierda es $-\frac{1}{2b}\int\dd u/u$, un logaritmo:
+
 $$-\frac{1}{2b}\ln\left(\frac{qE-mg-2bv}{qE-mg}\right)=\frac tm$$
 
-Al despejar $v$ queda
+**Despeje.** Se multiplica por $-2b$ y se aplica la exponencial:
+
+$$\frac{qE-mg-2bv}{qE-mg}=e^{-\frac{2b}mt}$$
+
+El lado izquierdo es $1-2bv/(qE-mg)$, así que
+
+$$\frac{2bv}{qE-mg}=1-e^{-\frac{2b}mt}$$
 
 $$v(t)=\frac{qE-mg}{2b}\left(1-e^{-\frac{2b}mt}\right)$$
 

@@ -29,15 +29,23 @@ donde $a$ es una constante positiva. Determina el trabajo $W$ que hace la fuerza
 3. Tanto $x$ como $y$ van de $0$ a $c$.
 
 # solución
-El trabajo se separa en dos integrales. En la primera, $y=x^2/c$ sobre la trayectoria:
+El trabajo es la integral de la fuerza a lo largo del camino. Con $\dd\mathbf r=\dd x\,\hat x+\dd y\,\hat y$ se separa en dos:
 
-$$\int_0^c4a\,x\,\frac{x^2}{c}\,\dd x=\frac{4a}{c}\,\frac{c^4}{4}=ac^3$$
+$$W=\int\mathbf F\cdot\dd\mathbf r=\int F_x\,\dd x+\int F_y\,\dd y$$
 
-La segunda solo depende de $y$:
+La partícula va de $(0,0)$ a $(c,c)$, así que $x$ y $y$ van de $0$ a $c$.
 
-$$\int_0^c3a\,y^2\,\dd y=ac^3$$
+**Integral en $x$.** $F_x=4axy$ depende también de $y$. Sobre la trayectoria $y=x^2/c$:
 
-La suma es
+$$\int_0^c4a\,x\,\frac{x^2}{c}\,\dd x=\frac{4a}{c}\int_0^cx^3\,\dd x$$
+
+$$=\frac{4a}{c}\cdot\frac{c^4}{4}=ac^3$$
+
+**Integral en $y$.** $F_y=3ay^2$ solo depende de $y$, y no hace falta reemplazar nada:
+
+$$\int_0^c3a\,y^2\,\dd y=3a\cdot\frac{c^3}{3}=ac^3$$
+
+**Suma.**
 
 $$W=ac^3+ac^3=2ac^3$$
 

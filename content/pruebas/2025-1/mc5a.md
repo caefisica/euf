@@ -25,15 +25,25 @@ Considera un péndulo invertido formado por un globo de volumen $V$ inmerso en e
 3. Lo que oscila es la masa del helio, $\rho_HV$. Por eso la frecuencia no es $\sqrt{g/L}$.
 
 # solución
-La fuerza vertical neta, sin contar la tensión, es $(\rho_a-\rho_H)Vg$ hacia arriba. Su componente perpendicular al hilo devuelve el globo a la vertical:
+Es un péndulo al revés: la fuerza que lo devuelve al equilibrio apunta hacia arriba.
+
+**Fuerzas.** Sobre el globo actúan tres:
+
+- El empuje, $\rho_aVg$ hacia arriba: es el peso del aire desplazado.
+- El peso del helio, $\rho_HVg$ hacia abajo.
+- La tensión, a lo largo del hilo.
+
+El empuje y el peso suman $(\rho_a-\rho_H)Vg$ hacia arriba.
+
+**Movimiento.** El globo se mueve en un arco de radio $L$, con aceleración tangencial $L\ddot\theta$. La tensión es perpendicular al arco y no cuenta. La componente de la fuerza neta a lo largo del arco lleva $\sen\theta$, y apunta hacia la vertical. Con la masa del helio, $\rho_HV$,
 
 $$\rho_HV\,L\ddot\theta=-(\rho_a-\rho_H)Vg\sen\theta$$
 
-Para ángulos pequeños $\sen\theta\approx\theta$, y el volumen se cancela:
+**Ángulos pequeños.** Con $\sen\theta\approx\theta$, se divide entre $\rho_HVL$ y el volumen se cancela:
 
 $$\ddot\theta=-\left(\frac{\rho_a}{\rho_H}-1\right)\frac gL\,\theta$$
 
-Es un oscilador armónico, con
+Es la ecuación del oscilador armónico, $\ddot\theta=-\omega_0^2\theta$, con
 
 $$\omega_0=\sqrt{\left(\frac{\rho_a}{\rho_H}-1\right)\frac gL}$$
 

@@ -29,17 +29,25 @@ y que actúa hasta el instante $t=t_f$ en que se anula, $F(t_f)=0$. Aquí $k_1$ 
 3. Integra $F(t)$ entre $0$ y $t_f$, y usa $k_2t_f^2=k_1$ para simplificar.
 
 # solución
-La fuerza se anula cuando $k_2t_f^2=k_1$:
+La segunda ley de Newton, $F=\dd(mv)/\dd t$, dice que el cambio del momento lineal es la integral de la fuerza en el tiempo: el impulso.
 
-$$t_f=\left(\frac{k_1}{k_2}\right)^{1/2}$$
+**Duración.** La fuerza se anula en $t_f$:
 
-El proyectil parte del reposo, así que su momento lineal final es el impulso:
+$$k_1-k_2t_f^2=0\quad\Rightarrow\quad t_f=\left(\frac{k_1}{k_2}\right)^{1/2}$$
 
-$$mv=\int_0^{t_f}\left(k_1-k_2t^2\right)\dd t=k_1t_f-\frac{k_2t_f^3}3$$
+**Impulso.** El proyectil parte del reposo, así que todo su momento final viene del impulso:
 
-Como $k_2t_f^3=(k_2t_f^2)\,t_f=k_1t_f$, queda
+$$mv=\int_0^{t_f}\left(k_1-k_2t^2\right)\dd t$$
+
+La primitiva es $k_1t-k_2t^3/3$, que vale cero en $t=0$:
+
+$$mv=k_1t_f-\frac{k_2t_f^3}3$$
+
+**Simplificación.** De la primera condición, $k_2t_f^2=k_1$. Entonces $k_2t_f^3=(k_2t_f^2)\,t_f=k_1t_f$ y queda
 
 $$mv=k_1t_f\left(1-\frac13\right)=\frac23k_1t_f$$
+
+**Velocidad.** Se divide entre $m$ y se reemplaza $t_f$:
 
 $$v=\frac{2k_1}{3m}\left(\frac{k_1}{k_2}\right)^{1/2}$$
 

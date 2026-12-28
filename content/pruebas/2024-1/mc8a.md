@@ -25,13 +25,21 @@ Un disco homogéneo de masa $M$ y radio $R$ está unido al techo por una cuerda 
 3. La cuerda está quieta, así que el punto del disco que la toca tiene velocidad cero. De ahí sale la relación entre $V$ y $\omega$.
 
 # solución
-La cuerda no desliza y su otro extremo está fijo, de modo que $V=\omega R$. Al bajar una altura $H$, la energía potencial pasa a traslación y rotación:
+Se usa la conservación de la energía, con la condición que une el giro y la bajada.
+
+**Condición de no deslizar.** La cuerda está fija al techo y no se estira, así que su parte recta está quieta. El punto del borde que la toca tampoco se mueve en ese instante. Su velocidad es la del centro, $V$, menos la del giro, $\omega R$:
+
+$$V-\omega R=0\quad\Rightarrow\quad V=\omega R$$
+
+**Energía.** La tensión actúa sobre un punto en reposo y no hace trabajo. Al bajar una altura $H$ desde el reposo, la energía potencial $MgH$ pasa a traslación y rotación:
 
 $$MgH=\frac12MV^2+\frac12I\omega^2$$
 
-Con $V=\omega R$ e $I=\frac12MR^2$:
+**Velocidad angular.** Con $V=\omega R$ e $I=\frac12MR^2$:
 
 $$MgH=\frac12MR^2\omega^2+\frac14MR^2\omega^2=\frac34MR^2\omega^2$$
+
+Se cancela $M$, se multiplica por $4/(3R^2)$ y se saca la raíz:
 
 $$\omega=\sqrt{\frac{4gH}{3R^2}}$$
 

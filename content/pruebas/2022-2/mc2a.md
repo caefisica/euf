@@ -29,19 +29,35 @@ $$\int_{R_0}^{R}\left(\frac1r-\frac1R\right)^{-1/2}\dd r\approx\frac\pi2R^{3/2}$
 3. Integra desde $R$ hasta $R_0$ con la aproximación dada y escribe el resultado en función de $T$.
 
 # solución
-La Tierra parte del reposo en $r=R$. Por conservación de la energía,
+La energía da la velocidad en cada punto de la caída. Con ella se suma el tiempo de cada tramo.
 
-$$\frac12v^2-\frac{GM}{r}=-\frac{GM}{R}$$
+**Velocidad.** Sean $M$ la masa del Sol, $m$ la de la Tierra y $r$ la distancia entre sus centros. La gravedad es conservativa y la Tierra parte del reposo en $r=R$:
+
+$$\frac12mv^2-\frac{GMm}{r}=-\frac{GMm}{R}$$
+
+La masa $m$ se cancela. Se despeja $v^2$ y se saca la raíz:
+
+$$v^2=2GM\left(\frac1r-\frac1R\right)$$
 
 $$v=\sqrt{2GM}\left(\frac1r-\frac1R\right)^{1/2}$$
 
-Como $r$ disminuye, $\dd t=-\dd r/v$. Al integrar desde $R$ hasta $R_0$ queda
+**Tiempo de caída.** Al caer, $r$ disminuye, así que $\dd r/\dd t=-v$ y
+
+$$\dd t=-\frac{\dd r}{v}$$
+
+El choque ocurre en $r\approx R_0$, porque el radio de la Tierra es mucho menor. Se integra desde $R$ hasta $R_0$. El signo menos invierte los límites:
+
+$$\Delta t=-\int_{R}^{R_0}\frac{\dd r}{v}=\int_{R_0}^{R}\frac{\dd r}{v}$$
+
+Se reemplaza $v$:
 
 $$\Delta t=\frac{1}{\sqrt{2GM}}\int_{R_0}^{R}\left(\frac1r-\frac1R\right)^{-1/2}\dd r$$
 
-$$\Delta t\approx\frac{\pi}{2\sqrt2}\sqrt{\frac{R^3}{GM}}$$
+La integral es la de la sugerencia, $\frac\pi2R^{3/2}$:
 
-El año es $T=2\pi\sqrt{R^3/(GM)}$, así que
+$$\Delta t\approx\frac{1}{\sqrt{2GM}}\cdot\frac\pi2R^{3/2}=\frac{\pi}{2\sqrt2}\sqrt{\frac{R^3}{GM}}$$
+
+**Razón.** El año es $T=2\pi\sqrt{R^3/(GM)}$. La raíz se cancela:
 
 $$\frac{\Delta t}{T}=\frac{\pi}{2\sqrt2}\cdot\frac{1}{2\pi}=\frac{1}{4\sqrt2}$$
 

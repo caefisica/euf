@@ -25,15 +25,29 @@ Un juguete consta de un resorte de constante elástica $k$, un carrito de masa $
 3. Conserva la energía entre el resorte comprimido y el punto B, a una altura $2R$.
 
 # solución
-**El punto más alto.** El peso y la normal apuntan hacia el centro: $mg+N=mv_B^2/R$. La pista solo puede empujar, así que $N\ge0$. En el caso límite $N=0$ y
+Primero se halla la velocidad mínima en el punto más alto, que es donde el carrito puede despegarse. Después, la energía dice cuánto hay que comprimir el resorte.
 
-$$v_B^2=gR$$
+**El punto más alto.** En B, el peso $mg$ y la normal $N$ apuntan hacia abajo, hacia el centro del lazo. Juntos dan la fuerza centrípeta:
 
-**La energía.** No hay fricción. La energía del resorte se convierte en energía cinética y potencial en B:
+$$mg+N=\frac{mv_B^2}{R}$$
 
-$$\frac12k\,\Delta x^2=mg(2R)+\frac12mv_B^2=2mgR+\frac12mgR=\frac52mgR$$
+La pista solo puede empujar al carrito, no jalarlo, así que $N\ge0$. Entonces
 
-Entonces
+$$\frac{mv_B^2}{R}\ge mg\quad\Rightarrow\quad v_B^2\ge gR$$
+
+La compresión mínima corresponde al caso límite, $N=0$ y $v_B^2=gR$.
+
+**La energía.** No hay fricción y la normal es perpendicular a la velocidad, así que la energía mecánica se conserva. Al inicio está toda en el resorte. B está a una altura $2R$ sobre la pista:
+
+$$\frac12k\,\Delta x^2=mg(2R)+\frac12mv_B^2$$
+
+Se reemplaza $v_B^2=gR$:
+
+$$\frac12k\,\Delta x^2=2mgR+\frac12mgR=\frac52mgR$$
+
+**Compresión.** Se multiplica por $2/k$ y se saca la raíz:
+
+$$\Delta x^2=\frac{5mgR}{k}$$
 
 $$\Delta x=\sqrt{5\,\frac{mRg}{k}}$$
 

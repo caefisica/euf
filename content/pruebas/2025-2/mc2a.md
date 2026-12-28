@@ -27,19 +27,25 @@ Una partícula de prueba está en reposo sobre la superficie de un astro de dens
 3. En el ecuador la gravedad ya apunta hacia el centro del círculo. La fricción es tangente a la superficie, y solo hace falta para acelerar la partícula muy de a poco.
 
 # solución
-En el ecuador, la gravedad apunta hacia el centro del círculo y la normal $N$ hacia afuera. La segunda ley en la dirección radial da
+La partícula gira con el astro en un círculo de radio $R$. Se busca hasta qué $\omega$ la gravedad alcanza para mantenerla en ese círculo.
+
+**Dirección radial.** En el ecuador, la gravedad apunta hacia el centro del círculo y la normal $N$ hacia afuera. Con $M$ como masa del astro y $m$ como masa de la partícula, la segunda ley da
 
 $$\frac{GMm}{R^2}-N=m\omega^2R$$
 
-Al crecer $\omega$, $N$ disminuye. La partícula sigue apoyada mientras $N\ge0$, así que el límite es $N=0$:
+$$N=\frac{GMm}{R^2}-m\omega^2R$$
+
+**Límite.** Al crecer $\omega$, $N$ disminuye. El suelo solo puede empujar, no jalar: la partícula sigue apoyada mientras $N\ge0$. El límite es $N=0$. Se divide entre $mR$:
 
 $$\omega_{\text{max}}^2=\frac{GM}{R^3}$$
 
-La masa del astro es $M=\frac43\pi R^3\rho$, y entonces
+**Densidad.** La masa del astro es la densidad por el volumen de la esfera, $M=\frac43\pi R^3\rho$. El radio se cancela:
+
+$$\omega_{\text{max}}^2=\frac{G}{R^3}\cdot\frac43\pi R^3\rho=\frac{4\pi\rho G}{3}$$
 
 $$\omega_{\text{max}}=\sqrt{\frac{4\pi\rho G}{3}}$$
 
-La fricción es tangente a la superficie. Como $\omega$ aumenta muy lentamente, la fuerza tangencial necesaria es casi nula y basta cualquier $\mu>0$. Por eso $\mu$ no aparece.
+**Papel de la fricción.** La fricción es tangente a la superficie. Como $\omega$ aumenta muy lentamente, la fuerza tangencial necesaria es casi nula y basta cualquier $\mu>0$. Por eso $\mu$ no aparece.
 
 **Comprobación.** Con $\rho\approx5500\un{kg/m^3}$, la densidad de la Tierra, sale $\omega_{\text{max}}\approx1{,}2\times10^{-3}\un{rad/s}$. Es un período de unos $84$ minutos, el de un satélite rasante.
 

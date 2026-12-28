@@ -53,13 +53,25 @@ Marca la alternativa verdadera.
 # solución
 **I es verdadera.** La posición de un extremo y el ángulo determinan dónde está cada punto de la varilla. Son 3 coordenadas independientes.
 
-**II es falsa.** Los grados de libertad sí son 2, pero el lagrangiano no es ese. Si A es el extremo apoyado, el centro de masa está en $x_{\mathrm A}+\frac L2\cos\theta$, y
+**II es falsa.** Los grados de libertad sí son 2, pero el lagrangiano no es ese. Si A es el extremo apoyado, el centro de masa está en
+
+$$x_{\mathrm{cm}}=x_{\mathrm A}+\frac L2\cos\theta,\qquad y_{\mathrm{cm}}=\frac L2\sen\theta$$
+
+Se deriva en el tiempo:
+
+$$\dot x_{\mathrm{cm}}=\dot x_{\mathrm A}-\frac L2\dot\theta\sen\theta,\qquad\dot y_{\mathrm{cm}}=\frac L2\dot\theta\cos\theta$$
+
+La energía cinética es la del centro de masa más la del giro alrededor de él, con momento de inercia $\frac1{12}mL^2$:
+
+$$T=\frac m2\left(\dot x_{\mathrm{cm}}^2+\dot y_{\mathrm{cm}}^2\right)+\frac{mL^2}{24}\dot\theta^2$$
+
+Al elevar al cuadrado, $\sen^2\theta+\cos^2\theta=1$ deja $\frac{mL^2}8\dot\theta^2$, y $\frac18+\frac1{24}=\frac16$:
 
 $$T=\frac m2\dot x_{\mathrm A}^2-\frac{mL}2\,\dot x_{\mathrm A}\dot\theta\sen\theta+\frac{mL^2}6\dot\theta^2$$
 
 Faltan los dos términos con $\dot x_{\mathrm A}$. Además, la fricción cinética disipa energía y su sentido depende de la velocidad, así que no se puede escribir como un potencial $\mu mgx_{\mathrm A}$. Entra en las ecuaciones de Lagrange como fuerza generalizada.
 
-**III es verdadera.** Con el punto de apoyo fijo solo queda $\theta$. La varilla gira alrededor de su extremo y el centro de masa está a la altura $\frac L2\sen\theta$:
+**III es verdadera.** Con el punto de apoyo fijo solo queda $\theta$. La varilla gira alrededor de su extremo, donde su momento de inercia es $\frac13mL^2$, y el centro de masa está a la altura $\frac L2\sen\theta$:
 
 $$T=\frac12\left(\frac13mL^2\right)\dot\theta^2,\qquad V=\frac12mgL\sen\theta$$
 

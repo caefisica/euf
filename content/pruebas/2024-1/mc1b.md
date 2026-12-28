@@ -39,15 +39,23 @@ III. La fuerza de arrastre es proporcional al radio del casquete.
 3. Escribe el arrastre como $F=C\,g(R)\,f(v)$, sin suponer nada de $f(v)$. ¿Qué debe cumplir $g(R)$ para que $R$ desaparezca del equilibrio?
 
 # solución
-En la figura, los casquetes son abiertos: tómalos como láminas delgadas del mismo material y del mismo espesor. Como son semejantes, su área crece como $R^2$, y su masa también:
+A la velocidad terminal la aceleración es cero, y el arrastre equilibra al peso. Se busca qué debe cumplir el arrastre para que esa velocidad no dependa del tamaño.
+
+**Peso.** En la figura, los casquetes son abiertos: tómalos como láminas delgadas del mismo material y del mismo espesor. La masa es la densidad por el espesor por el área de la lámina. Los casquetes tienen el mismo ángulo, así que todas sus longitudes crecen con el radio $R$ y su área crece como $R^2$. Con una constante $b$ igual para todos,
 
 $$m=bR^2$$
 
-Escribe el arrastre como una función del tamaño por una función de la velocidad. A la velocidad terminal $v_t$ equilibra al peso:
+**Arrastre.** Escríbelo como una constante $C$ por una función del tamaño por una función de la velocidad:
+
+$$F_a=C\,g(R)\,f(v)$$
+
+**Equilibrio.** A la velocidad terminal $v_t$, con $g_0$ como aceleración de la gravedad:
 
 $$C\,g(R)\,f(v_t)=bR^2\,g_0$$
 
-donde $g_0$ es la aceleración de la gravedad. Para que $v_t$ no dependa de $R$, hace falta que $g(R)$ sea proporcional a $R^2$, es decir, al área.
+$$f(v_t)=\frac{b\,g_0}{C}\,\frac{R^2}{g(R)}$$
+
+El arrastre crece con la velocidad, así que casquetes con el mismo $f(v_t)$ tienen el mismo $v_t$. Para que no dependa de $R$, hace falta que $R^2/g(R)$ sea constante: $g(R)$ es proporcional a $R^2$, es decir, al área.
 
 - **I no es necesaria.** Si el arrastre es proporcional al área, $R$ se cancela con cualquier $f(v)$: lineal, cuadrática u otra.
 - **II es necesaria.** Es justo la condición hallada.

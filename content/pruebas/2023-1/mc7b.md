@@ -41,13 +41,15 @@ V. En un movimiento circular uniforme, la fuerza resultante es nula, porque el m
 # solución
 **I es falsa.** Varias fuerzas pueden sumar cero. Un cuerpo en reposo sobre el piso tiene peso y normal.
 
-**II es falsa.** Las dos fuerzas actúan sobre el mismo cuerpo y las ejercen cuerpos distintos: la Tierra y la superficie.
+**II es falsa.** Un par de acción y reacción actúa sobre dos cuerpos. Aquí las dos fuerzas actúan sobre el mismo cuerpo y las ejercen cuerpos distintos: la Tierra y la superficie. La reacción al peso es la fuerza con que el cuerpo atrae a la Tierra.
 
-**III es verdadera.** En un bus que frena, una pelota suelta se acelera hacia adelante sin que nada la empuje. En ese marco no se cumplen ni la primera ley ni la segunda, a menos que se agreguen fuerzas ficticias.
+**III es verdadera.** Un marco inercial es aquel donde un cuerpo libre no acelera. En un bus que frena, una pelota suelta se acelera hacia adelante sin que nada la empuje. En ese marco no se cumplen ni la primera ley ni la segunda, a menos que se agreguen fuerzas ficticias.
 
-**IV es verdadera.** Cada fuerza del par actúa sobre uno de los dos cuerpos que interactúan.
+**IV es verdadera.** Es la tercera ley de Newton: si A empuja a B, B empuja a A. Cada fuerza del par actúa sobre uno de los dos cuerpos que interactúan.
 
-**V es falsa.** La dirección de la velocidad cambia, así que hay aceleración y hay una fuerza resultante hacia el centro.
+**V es falsa.** El módulo de la velocidad es constante, pero su dirección cambia. Hay una aceleración $v^2/R$ hacia el centro, y la produce una fuerza resultante $mv^2/R$.
+
+Las verdaderas son la III y la IV.
 
 **Comprobación.** Si las fuerzas de un par actuaran sobre el mismo cuerpo, siempre se cancelarían y nada podría acelerar.
 

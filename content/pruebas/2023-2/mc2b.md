@@ -24,11 +24,20 @@ Un sistema formado por una masa $m$ unida a cuatro resortes ideales, dos de cons
 2. Los de la izquierda se estiran y los de la derecha se comprimen. Mira hacia dónde apunta la fuerza de cada par.
 
 # solución
-Si la masa se mueve $x$ hacia la derecha, los dos resortes de la izquierda se estiran $x$ y jalan hacia la izquierda. Los dos de la derecha se comprimen $x$ y empujan hacia la izquierda. Las cuatro fuerzas se suman:
+Se desplaza la masa una distancia $x$ desde el equilibrio, se suman las fuerzas de los resortes y se compara con el oscilador armónico.
+
+**Fuerzas.** Sea $x>0$ hacia la derecha. En $x=0$ los resortes están relajados, así que cada uno se deforma justo $x$:
+
+- Los dos de la izquierda, $k_1$ y $k_2$, se estiran $x$ y jalan hacia la izquierda: $-(k_1+k_2)x$.
+- Los dos de la derecha, $k_1$ y $k_2$, se comprimen $x$ y empujan hacia la izquierda: $-(k_1+k_2)x$.
+
+**Segunda ley de Newton.** La superficie no tiene roce. Las cuatro fuerzas tienen el mismo sentido y se suman:
 
 $$m\ddot x=-(k_1+k_2)\,x-(k_1+k_2)\,x=-2(k_1+k_2)\,x$$
 
-Por lo tanto
+**Frecuencia.** Se divide entre $m$ y se compara con la ecuación del oscilador armónico, $\ddot x=-\omega_0^2x$:
+
+$$\omega_0^2=\frac{2(k_1+k_2)}{m}$$
 
 $$\omega_0=\sqrt{\frac{2(k_1+k_2)}{m}}$$
 

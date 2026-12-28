@@ -31,21 +31,29 @@ Una partícula puntual de masa $m$ y carga $q$ está unida a un plano delgado in
 3. Mira los signos de las cargas para saber si el resorte termina estirado o comprimido. Después iguala fuerzas.
 
 # solución
-Las cargas tienen el mismo signo: el plano repele a la partícula, con una fuerza de módulo constante:
+Sobre la partícula actúan dos fuerzas a lo largo de la normal: la eléctrica y la del resorte.
+
+**Fuerza eléctrica.** El campo del plano, $\sigma/(2\epsilon_0)$, no depende de la distancia. La fuerza $F_e=qE$ tiene módulo constante:
 
 $$F_e=\frac{|q\sigma|}{2\epsilon_0}$$
 
-**Deformación.** Sea $x$ la deformación, positiva al alejarse del plano. La ecuación de movimiento es
+Las cargas tienen el mismo signo, así que el plano repele a la partícula.
+
+**Deformación.** Sea $x$ la deformación, positiva al alejarse del plano. El resorte ejerce $-kx$ y la repulsión apunta hacia $x$ positivo:
 
 $$m\ddot x=-kx+\frac{|q\sigma|}{2\epsilon_0}$$
 
-En el equilibrio, $\ddot x=0$ y
+En el equilibrio $\ddot x=0$ y $x=\Delta L$, de modo que $k\,\Delta L=|q\sigma|/(2\epsilon_0)$:
 
 $$\Delta L=\frac{|q\sigma|}{2k\epsilon_0}$$
 
 El resorte queda estirado, así que la deformación es positiva.
 
-**Frecuencia.** Con $u=x-\Delta L$, el término constante desaparece:
+**Frecuencia.** Sea $u=x-\Delta L$ la distancia al equilibrio. Como $\Delta L$ es constante, $\ddot u=\ddot x$. Se reemplaza $x=u+\Delta L$:
+
+$$m\ddot u=-ku-k\,\Delta L+\frac{|q\sigma|}{2\epsilon_0}$$
+
+Los dos últimos términos se cancelan por la condición de equilibrio. Queda un oscilador armónico, $\ddot u=-\omega^2u$:
 
 $$m\ddot u=-ku\quad\Rightarrow\quad\omega=\sqrt{\frac km}$$
 

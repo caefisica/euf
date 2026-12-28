@@ -40,12 +40,14 @@ V. Las fuerzas de un par de acción y reacción actúan siempre sobre partícula
 # solución
 **I es falsa.** Resultante nula quiere decir que las fuerzas se cancelan, no que no existan. Sobre un libro en una mesa actúan el peso y la normal.
 
-**II es verdadera.** Es la primera ley de Newton, en un marco inercial: sin fuerza resultante, el vector velocidad no cambia.
+**II es verdadera.** Es la primera ley de Newton, en un marco inercial. Con $\vec F=m\vec a=0$, el vector velocidad no cambia ni de módulo ni de dirección. Si era cero, la partícula sigue en reposo. Si no lo era, avanza en línea recta con rapidez constante.
 
-**III es falsa.** En el movimiento circular la velocidad cambia de dirección. Hay una aceleración $v^2/R$ hacia el centro, y la fuerza resultante la produce.
+**III es falsa.** En el movimiento circular uniforme el módulo de la velocidad es constante, pero su dirección cambia. Un vector que cambia de dirección tiene derivada: hay una aceleración $v^2/R$ hacia el centro, y la fuerza resultante $mv^2/R$ la produce.
 
-**IV es falsa.** La normal y el peso actúan sobre el mismo cuerpo. La reacción al peso es la fuerza con que el cuerpo atrae a la Tierra.
+**IV es falsa.** La normal y el peso actúan sobre el mismo cuerpo, y un par de acción y reacción actúa sobre dos. La reacción al peso es la fuerza con que el cuerpo atrae a la Tierra. La reacción a la normal es la fuerza con que el cuerpo empuja a la mesa.
 
-**V es verdadera.** Si A empuja a B, B empuja a A: una fuerza actúa en cada cuerpo.
+**V es verdadera.** Es la tercera ley de Newton. Si A empuja a B, B empuja a A: una fuerza actúa en cada cuerpo.
+
+Las verdaderas son la II y la V.
 
 **Comprobación.** En un ascensor que acelera hacia arriba, la normal es mayor que el peso. Un par de acción y reacción siempre tiene el mismo módulo, así que no pueden serlo.

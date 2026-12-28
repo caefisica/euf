@@ -45,21 +45,33 @@ III. La frecuencia de oscilación es $\omega=\sqrt{\dfrac gL+\dfrac{4k}{25M}}$.
 # solución
 **I es falsa.** Se conserva la energía mecánica total. La energía potencial elástica cambia todo el tiempo: es cero en $\theta=0$ y máxima en los extremos.
 
-**II es verdadera.** Medimos la energía potencial desde $\theta=0$. La energía cinética es $\frac12ML^2\dot\theta^2$. La gravitatoria es
+**II es verdadera.** Medimos la energía potencial desde $\theta=0$ y sumamos tres partes.
 
-$$MgL(1-\cos\theta)\approx\frac12MgL\,\theta^2$$
+La barra no tiene masa. La masa $M$ gira a una distancia $L$ del eje, con velocidad $L\dot\theta$:
 
-El resorte se estira $2L/5\cdot\sen\theta\approx(2L/5)\,\theta$, y su energía es
+$$K=\frac12ML^2\dot\theta^2$$
 
-$$\frac12k\left(\frac{2L}{5}\,\theta\right)^2=\frac12ML^2\,\frac{4k}{25M}\,\theta^2$$
+La masa sube $L-L\cos\theta$ respecto del punto más bajo. Con $\cos\theta\approx1-\frac12\theta^2$,
+
+$$U_g=MgL(1-\cos\theta)\approx\frac12MgL\,\theta^2$$
+
+$$U_g=\frac12ML^2\,\frac gL\,\theta^2$$
+
+El punto donde está el resorte se mueve $\frac{2L}5\sen\theta\approx\frac{2L}5\theta$ en horizontal. Eso es lo que se deforma el resorte:
+
+$$U_k=\frac12k\left(\frac{2L}{5}\,\theta\right)^2=\frac12ML^2\,\frac{4k}{25M}\,\theta^2$$
 
 La suma de las tres, con $\frac12ML^2$ como factor común, es la expresión de II.
 
-**III es verdadera.** Como $E$ es constante, $\dot E=0$ da
+**III es verdadera.** Llamemos $\Omega^2$ al paréntesis, $\frac gL+\frac{4k}{25M}$. La energía $E$ es constante, así que su derivada en el tiempo es cero:
+
+$$\dot E=\frac12ML^2\left[2\dot\theta\ddot\theta+2\Omega^2\theta\dot\theta\right]=0$$
+
+Se divide entre $ML^2\dot\theta$:
 
 $$\ddot\theta+\left(\frac gL+\frac{4k}{25M}\right)\theta=0$$
 
-Es un oscilador armónico, y el paréntesis es $\omega^2$.
+Es la ecuación del oscilador armónico, $\ddot\theta=-\omega^2\theta$. El paréntesis es $\omega^2$, y su raíz es la frecuencia de III.
 
 **Comprobación.** Con $k=0$ queda el péndulo simple, $\omega=\sqrt{g/L}$. Con el resorte, la fuerza que devuelve la barra al centro es mayor y la frecuencia sube.
 

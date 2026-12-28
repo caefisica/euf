@@ -25,17 +25,33 @@ Una barra delgada, homogénea y uniforme, de masa $M$ y longitud $l$, está arti
 3. El momento angular respecto a $O$ es $I\omega$ para la barra, con $I=\frac13Ml^2$, y $mvl$ para la partícula.
 
 # solución
-Mientras la barra cae se conserva la energía. Su centro de masa baja $l/2$:
+Hay dos etapas con leyes distintas. En la caída se conserva la energía. En la colisión se pierde energía, pero se conserva el momento angular respecto a $O$.
 
-$$\frac12I\omega^2=Mg\frac l2,\qquad I=\frac13Ml^2\quad\Rightarrow\quad \omega^2=\frac{3g}{l}$$
+**Momento de inercia.** Para una barra uniforme que gira alrededor de un extremo, con $M/l$ de masa por unidad de longitud,
 
-En el golpe se conserva el momento angular respecto a $O$, porque la fuerza del pasador actúa en ese punto y no tiene torque. Como la barra queda en reposo,
+$$I=\int_0^l\frac Ml\,s^2\,\dd s=\frac13Ml^2$$
 
-$$\frac13Ml^2\,\omega=mvl\quad\Rightarrow\quad \frac mM=\frac{l\,\omega}{3v}$$
+**La caída.** No hay fricción y el pasador no hace trabajo. El centro de masa está a $l/2$ de $O$ y baja $l/2$:
 
-Reemplazamos $\omega$:
+$$\frac12\left(\frac13Ml^2\right)\omega^2=Mg\frac l2$$
 
-$$\frac mM=\frac{l}{3v}\sqrt{\frac{3g}{l}}=\sqrt{\frac{gl}{3v^2}}$$
+Se cancela $M$ y se despeja la velocidad angular justo antes del golpe:
+
+$$\omega^2=\frac{3g}{l}$$
+
+**La colisión.** Es muy breve. La fuerza del pasador actúa en $O$ y no tiene torque respecto a ese punto. Los pesos y la normal tampoco: en ese instante la barra está vertical y la partícula está justo debajo de $O$. Entonces el momento angular respecto a $O$ se conserva.
+
+Antes solo gira la barra. Después solo se mueve la partícula, a una distancia $l$ de $O$ y con velocidad perpendicular a la barra:
+
+$$\frac13Ml^2\,\omega=mvl$$
+
+**Razón.** Se divide entre $Mvl$:
+
+$$\frac mM=\frac{l\,\omega}{3v}=\frac{l}{3v}\sqrt{\frac{3g}{l}}$$
+
+El factor $l/(3v)$ entra en la raíz como $l^2/(9v^2)$:
+
+$$\frac mM=\sqrt{\frac{l^2}{9v^2}\cdot\frac{3g}{l}}=\sqrt{\frac{gl}{3v^2}}$$
 
 **Comprobación.** $gl$ y $v^2$ tienen las mismas unidades, así que la razón no tiene unidades. Una partícula más pesada sale más lenta: $m$ es proporcional a $1/v$.
 

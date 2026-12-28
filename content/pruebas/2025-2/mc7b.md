@@ -25,13 +25,21 @@ Un resorte de masa despreciable y constante elástica $k$ está sujeto por un ex
 3. Para un giro pequeño $\theta$, esa distancia da a la vez el estiramiento del resorte y el brazo de la fuerza.
 
 # solución
-El eje pasa por el centro de la barra, así que el resorte tira a una distancia $L/2$. Para un giro pequeño $\theta$, se estira $\frac L2\theta$:
+La barra solo puede girar, así que se usa la segunda ley para la rotación alrededor del centro: $I\ddot\theta$ es igual a la suma de los torques.
+
+**Torques.** El peso y la fuerza de la base actúan en el centro y no producen torque. Solo cuenta el resorte.
+
+**Fuerza del resorte.** El eje pasa por el centro de la barra, y el resorte está en un extremo, a una distancia $L/2$. Para un giro $\theta$, ese extremo se mueve en horizontal $\frac L2\sen\theta$. Para ángulos pequeños, $\sen\theta\approx\theta$, y el resorte se deforma $\frac L2\theta$. Su fuerza es $k\frac L2\theta$.
+
+**Brazo.** El resorte es horizontal y el extremo está a una altura $\frac L2\cos\theta\approx\frac L2$ sobre el centro. El torque se opone al giro:
 
 $$I\ddot\theta=-\left(k\,\frac L2\theta\right)\frac L2=-\frac{kL^2}{4}\,\theta$$
 
-El peso actúa en el centro y no produce torque. Con $I=\frac{1}{12}ML^2$:
+**Frecuencia.** Con $I=\frac{1}{12}ML^2$, se divide entre $I$:
 
 $$\ddot\theta=-\frac{12}{ML^2}\cdot\frac{kL^2}{4}\,\theta=-\frac{3k}{M}\,\theta$$
+
+Es la ecuación del oscilador armónico, $\ddot\theta=-\omega_0^2\theta$:
 
 $$\omega_0=\sqrt{\frac{3k}{M}}$$
 

@@ -27,15 +27,23 @@ Una partícula de prueba está en reposo sobre la superficie de un astro de masa
 3. La fricción es tangente a la superficie, perpendicular a la dirección radial. No ayuda a sostener el giro.
 
 # solución
-En el ecuador, la gravedad apunta hacia el centro del círculo y la normal $N$ hacia afuera:
+La partícula gira con el astro en un círculo de radio $R$. Se busca hasta qué $\omega$ la gravedad alcanza para mantenerla en ese círculo.
+
+**Dirección radial.** En el ecuador, la gravedad apunta hacia el centro del círculo y la normal $N$ hacia afuera. Con $m$ como masa de la partícula, la segunda ley da
 
 $$\frac{GMm}{R^2}-N=m\omega^2R$$
 
-Entonces $N=\dfrac{GMm}{R^2}-m\omega^2R$, que baja cuando $\omega$ crece. La partícula pierde el contacto cuando $N=0$:
+$$N=\frac{GMm}{R^2}-m\omega^2R$$
 
-$$\frac{GM}{R^2}=\omega_{\text{max}}^2R\quad\Rightarrow\quad\omega_{\text{max}}=\sqrt{\frac{GM}{R^3}}$$
+**Límite.** Al crecer $\omega$, $N$ disminuye. El suelo solo puede empujar, no jalar: la partícula pierde el contacto cuando $N=0$. La masa $m$ se cancela:
 
-La fricción solo tiene que acelerar la partícula a lo largo del ecuador. Como $\omega$ aumenta muy lentamente, esa fuerza es casi nula y $\mu$ no aparece.
+$$\frac{GM}{R^2}=\omega_{\text{max}}^2R$$
+
+Se divide entre $R$ y se saca la raíz:
+
+$$\omega_{\text{max}}=\sqrt{\frac{GM}{R^3}}$$
+
+**Papel de la fricción.** La fricción solo tiene que acelerar la partícula a lo largo del ecuador. Como $\omega$ aumenta muy lentamente, esa fuerza es casi nula y $\mu$ no aparece.
 
 **Comprobación.** Es la velocidad angular de una órbita circular de radio $R$, la tercera ley de Kepler. En el límite, la partícula es un satélite rasante que ya no necesita el suelo.
 

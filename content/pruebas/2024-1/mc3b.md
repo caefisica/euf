@@ -21,13 +21,21 @@ Una bola de bolos de masa $M$ y radio $R$ se lanza en una pista perfectamente ho
 3. La fricción actúa en el suelo. Respecto de un punto de la pista, su torque es cero, y el momento angular de la bola se conserva.
 
 # solución
-Toma el momento angular respecto de un punto fijo de la pista, sobre la línea del movimiento. La fricción pasa por esa línea y no hace torque. El peso y la normal se cancelan. El momento angular se conserva:
+La fricción frena la traslación y a la vez hace girar la bola. Hay una cantidad que no cambia: el momento angular respecto de un punto fijo de la pista, sobre la línea del movimiento.
+
+**Por qué se conserva.** La fricción actúa a lo largo de esa línea, así que su brazo es cero. El peso y la normal son opuestos, iguales y actúan sobre la misma vertical: sus torques se cancelan.
+
+**Momento angular.** Tiene dos partes: la del centro de masa, que va a una altura $R$ con velocidad $v$, y la del giro alrededor del centro, $I\omega$. Al inicio la bola no gira:
 
 $$MRv_0=MRv+I\omega$$
 
-Cuando el deslizamiento termina, la bola rueda con $\omega=v/R$. Con $I=\frac{2}{5}MR^2$:
+**Fin del deslizamiento.** El punto de contacto queda en reposo respecto de la pista. Su velocidad es $v-\omega R$, de modo que $\omega=v/R$. Con $I=\frac{2}{5}MR^2$,
+
+$$I\omega=\frac25MR^2\cdot\frac vR=\frac25MRv$$
 
 $$MRv_0=MRv\left(1+\frac{2}{5}\right)=\frac{7}{5}MRv$$
+
+Se divide entre $\frac75MR$:
 
 $$v=\frac{5}{7}v_0$$
 

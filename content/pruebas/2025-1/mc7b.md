@@ -80,16 +80,28 @@ Un disco homogéneo de masa $M$ y radio $R$ se desliza sin rodar sobre una super
 3. Rodar sin resbalar significa $V=R\omega$. ¿Qué pasa con la fricción después de ese instante?
 
 # solución
-Mientras resbala, la fricción es **constante**: $f=\mu_cMg$. Frena el centro y hace girar el disco:
+Se aplica la segunda ley de Newton al centro y al giro, y se busca cuándo $V=R\omega$. El tiempo se cuenta desde que el disco entra en la región rugosa.
 
-$$V(t)=V_0-\mu_cg\,t$$
+**Fricción.** El disco no se mueve en la vertical, así que la normal es $N=Mg$. Mientras resbala, la fricción cinética es **constante**: $f=\mu_cN=\mu_cMg$.
 
-$$\frac12MR^2\,\dot\omega=\mu_cMgR\quad\Rightarrow\quad R\omega(t)=2\mu_cg\,t$$
+**Traslación.** La fricción es la única fuerza horizontal y frena el centro:
 
-Las dos son **líneas rectas**. Se encuentran cuando $V=R\omega$:
+$$M\dot V=-\mu_cMg\quad\Rightarrow\quad V(t)=V_0-\mu_cg\,t$$
 
-$$\Delta t=\frac{V_0}{3\mu_cg},\qquad V=\frac{2V_0}3$$
+**Rotación.** Respecto del centro, la fricción tiene brazo $R$ y su torque hace girar el disco. Con $I=\frac12MR^2$,
 
-Desde ese instante el disco rueda sin resbalar. La fricción desaparece y las dos velocidades siguen **iguales y constantes**.
+$$\frac12MR^2\,\dot\omega=\mu_cMgR$$
+
+Se multiplica por $2/(MR)$. El disco entra sin girar, $\omega(0)=0$:
+
+$$R\dot\omega=2\mu_cg\quad\Rightarrow\quad R\omega(t)=2\mu_cg\,t$$
+
+**Encuentro.** Las dos son **líneas rectas**. Se cruzan cuando $V=R\omega$:
+
+$$V_0-\mu_cg\,\Delta t=2\mu_cg\,\Delta t$$
+
+$$\Delta t=\frac{V_0}{3\mu_cg},\qquad V=2\mu_cg\,\Delta t=\frac{2V_0}3$$
+
+**Después.** Desde ese instante el punto de contacto está en reposo y el disco rueda sin resbalar. La fricción desaparece y las dos velocidades siguen **iguales y constantes**.
 
 El gráfico oficial acierta en la forma, pero no está a escala: el encuentro debería quedar a dos tercios de $V_0$, y el dibujo de la prueba lo pone más abajo.

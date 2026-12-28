@@ -25,15 +25,23 @@ Un juguete consta de un resorte de constante elástica $k$, un carrito de masa $
 3. La energía $\frac12k\,\Delta x^2$ paga dos cosas: subir hasta $2R$ y llegar con la velocidad $v_B$.
 
 # solución
-Con la deformación mínima, la normal se anula en el punto más alto y el peso da toda la fuerza centrípeta:
+Con la deformación mínima el carrito pasa por el punto más alto a punto de despegarse. Esa condición da su velocidad, y la energía la relaciona con $k$.
+
+**El punto más alto.** En B, el peso $mg$ y la normal $N$ apuntan hacia abajo, hacia el centro del lazo. Juntos dan la fuerza centrípeta:
+
+$$mg+N=\frac{mv_B^2}{R}$$
+
+La pista solo puede empujar, así que $N\ge0$ y $v_B^2\ge gR$. En el caso mínimo $N=0$:
 
 $$mg=\frac{mv_B^2}{R}\quad\Rightarrow\quad \frac12mv_B^2=\frac12mgR$$
 
-La energía del resorte llega completa al punto B, a una altura $2R$:
+**La energía.** No hay fricción y la normal es perpendicular a la velocidad, así que la energía mecánica se conserva. Al inicio está toda en el resorte, y B está a una altura $2R$:
+
+$$\frac12k\,\Delta x^2=mg(2R)+\frac12mv_B^2$$
 
 $$\frac12k\,\Delta x^2=2mgR+\frac12mgR=\frac52mgR$$
 
-Despejamos la constante:
+**Constante.** Se multiplica por $2/\Delta x^2$:
 
 $$k=5\,\frac{mRg}{\Delta x^2}$$
 

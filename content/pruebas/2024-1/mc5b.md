@@ -29,17 +29,23 @@ El bloque $B$ lleva sujeto un resorte de constante elástica $k$ y masa despreci
 3. Halla primero la velocidad común de los bloques. La energía cinética que falta está en el resorte.
 
 # solución
-En la compresión máxima, $A$ y $B$ tienen la misma velocidad $v$. Por la conservación del momento lineal:
+Se comparan dos instantes: antes de que $A$ toque el resorte y cuando la compresión es máxima.
 
-$$mv_0=2mv\quad\Rightarrow\quad v=\frac{v_0}{2}$$
+**Condición del máximo.** El resorte se comprime mientras $A$ va más rápido que $B$, y se estira cuando $B$ va más rápido. En la compresión máxima los dos tienen la misma velocidad $v$.
 
-La energía mecánica también se conserva:
+**Momento lineal.** El riel no tiene fricción y la fuerza del resorte es interna, así que el momento lineal se conserva:
 
-$$\frac12mv_0^2=\frac12(2m)\frac{v_0^2}{4}+\frac12k\,\Delta x_\text{max}^2$$
+$$mv_0=mv+mv=2mv\quad\Rightarrow\quad v=\frac{v_0}{2}$$
 
-$$\frac12k\,\Delta x_\text{max}^2=\frac14mv_0^2$$
+**Energía.** No hay pérdidas, y la energía mecánica también se conserva. Lo que falta de energía cinética está en el resorte:
 
-Al despejar queda
+$$\frac12mv_0^2=\frac12(2m)\left(\frac{v_0}{2}\right)^2+\frac12k\,\Delta x_\text{max}^2$$
+
+El primer término de la derecha es $\frac14mv_0^2$. Se pasa al otro lado:
+
+$$\frac12k\,\Delta x_\text{max}^2=\frac12mv_0^2-\frac14mv_0^2=\frac14mv_0^2$$
+
+Se multiplica por $4/m$ y se saca la raíz:
 
 $$v_0=\sqrt{\frac{2k\,\Delta x_\text{max}^2}{m}}$$
 

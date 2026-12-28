@@ -25,15 +25,33 @@ Una barra delgada, homogénea y uniforme, de masa $M$ y longitud $l$, está arti
 3. En la colisión, el pasador ejerce una fuerza. ¿Respecto a qué punto no produce torque?
 
 # solución
-**La caída.** El centro de masa baja $l/2$ y esa energía pasa a la rotación alrededor de $O$:
+Hay dos etapas con leyes distintas. En la caída se conserva la energía. En la colisión se pierde energía, pero se conserva el momento angular respecto a $O$.
 
-$$Mg\frac l2=\frac12\left(\frac13Ml^2\right)\omega^2\quad\Rightarrow\quad \omega=\sqrt{\frac{3g}{l}}$$
+**Momento de inercia.** Para una barra uniforme que gira alrededor de un extremo, con $M/l$ de masa por unidad de longitud,
 
-**La colisión.** La fuerza del pasador no tiene torque respecto a $O$, así que se conserva el momento angular respecto a ese punto. La barra queda quieta y toda su parte pasa a la partícula:
+$$I=\int_0^l\frac Ml\,s^2\,\dd s=\frac13Ml^2$$
+
+**La caída.** No hay fricción y el pasador no hace trabajo. El centro de masa está a $l/2$ de $O$ y baja $l/2$. Esa energía potencial pasa a la rotación:
+
+$$Mg\frac l2=\frac12\left(\frac13Ml^2\right)\omega^2$$
+
+Se cancela $M$ y se despeja la velocidad angular justo antes del golpe:
+
+$$\omega^2=\frac{3g}{l}\quad\Rightarrow\quad \omega=\sqrt{\frac{3g}{l}}$$
+
+**La colisión.** Es muy breve. La fuerza del pasador actúa en $O$ y no tiene torque respecto a ese punto. Los pesos y la normal tampoco: en ese instante la barra está vertical y la partícula está justo debajo de $O$. Entonces el momento angular respecto a $O$ se conserva.
+
+Antes solo gira la barra. Después solo se mueve la partícula, a una distancia $l$ de $O$ y con velocidad perpendicular a la barra:
 
 $$\frac13Ml^2\,\omega=mvl$$
 
-$$v=\frac{Ml}{3m}\sqrt{\frac{3g}{l}}=\frac Mm\sqrt{\frac{gl}{3}}$$
+**Velocidad.** Se despeja $v$ y se reemplaza $\omega$:
+
+$$v=\frac{Ml}{3m}\sqrt{\frac{3g}{l}}$$
+
+Dentro de la raíz, $l/3$ entra como $l^2/9$:
+
+$$v=\frac Mm\sqrt{\frac{l^2}{9}\cdot\frac{3g}{l}}=\frac Mm\sqrt{\frac{gl}{3}}$$
 
 **Comprobación.** La energía final entre la inicial es $\dfrac{mv^2/2}{Mgl/2}=\dfrac{M}{3m}$. En una colisión inelástica tiene que ser menor que 1, así que hace falta $m>M/3$.
 

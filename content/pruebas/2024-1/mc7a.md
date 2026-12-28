@@ -25,17 +25,23 @@ Un bloque de masa $M$ está en reposo sobre un plano inclinado sin fricción, de
 3. Dibuja el modo más grave de una cuerda con los dos extremos fijos. ¿Qué parte de una longitud de onda cabe en $L$?
 
 # solución
-**Tensión.** El bloque está en reposo y el plano no tiene fricción. Como $m\ll M$, el peso de la cuerda no cuenta y la tensión es la misma en toda ella:
+La frecuencia de una onda es $f=v/\lambda$. La tensión da la velocidad $v$, y los extremos de la cuerda dan la mayor longitud de onda $\lambda$ posible.
+
+**Tensión.** El bloque está en reposo y el plano no tiene fricción. A lo largo del plano, la cuerda equilibra sola la componente $Mg\sen\theta$ del peso. Como $m\ll M$, el peso de la cuerda no cuenta y la tensión es la misma en toda ella:
 
 $$F=Mg\sen\theta$$
 
-**Velocidad de la onda.** La densidad lineal es $m/L$:
+**Velocidad de la onda.** En una cuerda, $v=\sqrt{F/\mu}$, donde $\mu$ es la masa por unidad de longitud. Aquí $\mu=m/L$:
 
 $$v=\sqrt{\frac{F}{m/L}}=\sqrt{\frac{MgL\sen\theta}{m}}$$
 
-**Modo más grave.** Los dos extremos son nodos. El modo de menor frecuencia tiene un solo vientre: en $L$ cabe media longitud de onda, es decir, $\lambda=2L$:
+**Modo más grave.** Los dos extremos están fijos y son nodos. Dos nodos vecinos están a $\lambda/2$. La menor frecuencia corresponde a la mayor $\lambda$: solo hay nodos en los extremos, y en $L$ cabe media longitud de onda. Entonces $L=\lambda/2$, es decir, $\lambda=2L$:
 
-$$f_1=\frac{v}{2L}=\frac12\sqrt{\frac{Mg\sen\theta}{mL}}$$
+$$f_1=\frac{v}{2L}=\frac{1}{2L}\sqrt{\frac{MgL\sen\theta}{m}}$$
+
+El factor $1/L$ entra en la raíz como $1/L^2$ y se cancela con una $L$:
+
+$$f_1=\frac12\sqrt{\frac{Mg\sen\theta}{mL}}$$
 
 **Comprobación.** Si $\theta=0$, el bloque no jala la cuerda, no hay tensión y $f_1=0$, como da la fórmula. Con $\cos\theta$ saldría la frecuencia mayor justo cuando la cuerda está floja.
 

@@ -80,11 +80,15 @@ Una persona que sostiene una barra con pesas está sobre el plato de una balanza
 3. Al inicio la barra gana velocidad y al final la pierde. ¿Hacia dónde apunta la aceleración en cada caso?
 
 # solución
-Sobre el sistema formado por la persona y la barra actúan dos fuerzas externas: el peso total $W$ hacia abajo y la normal $N$ hacia arriba. Entonces
+Sobre el sistema formado por la persona y la barra actúan dos fuerzas externas: el peso total $W$ hacia abajo y la normal $N$ hacia arriba. La fuerza de los brazos sobre la barra es interna y no cuenta. La segunda ley de Newton para el sistema es
 
 $$N-W=\frac{\dd p}{\dd t}$$
 
-donde $p$ es el momento lineal vertical del sistema, positivo hacia arriba.
+donde $p$ es el momento lineal vertical del sistema, positivo hacia arriba. La persona casi no se mueve, así que $p$ es casi todo de la barra: $p\approx m_bv_b$, con su masa $m_b$ y su velocidad $v_b$. Entonces
+
+$$N\approx W+m_b\,a_b$$
+
+El peso $W$ no cambia. La normal sigue a la aceleración $a_b$ de la barra:
 
 - **Cerca de $t_0$** la barra pasa del reposo a subir. Acelera hacia arriba, y $N>W$.
 - **En el medio** la barra sube con velocidad casi constante, y $N=W$.

@@ -25,17 +25,23 @@ Un bloque de masa $M$ está en reposo sobre un plano inclinado sin fricción, de
 3. El extremo fijo es un nodo y el extremo libre es un vientre. ¿Qué parte de una longitud de onda hay entre un nodo y el vientre más cercano?
 
 # solución
-**Tensión.** El bloque está en reposo y el plano no tiene fricción. Como $m\ll M$, el peso de la cuerda no cuenta y la tensión es la misma en toda ella:
+La frecuencia de una onda es $f=v/\lambda$. La tensión da la velocidad $v$, y los extremos de la cuerda dan la mayor longitud de onda $\lambda$ posible.
+
+**Tensión.** El bloque está en reposo y el plano no tiene fricción. A lo largo del plano, la cuerda equilibra sola la componente $Mg\sen\theta$ del peso. Como $m\ll M$, el peso de la cuerda no cuenta y la tensión es la misma en toda ella:
 
 $$F=Mg\sen\theta$$
 
-**Velocidad de la onda.** La densidad lineal es $m/L$:
+**Velocidad de la onda.** En una cuerda, $v=\sqrt{F/\mu}$, donde $\mu$ es la masa por unidad de longitud. Aquí $\mu=m/L$:
 
 $$v=\sqrt{\frac{F}{m/L}}=\sqrt{\frac{MgL\sen\theta}{m}}$$
 
-**Modo más grave.** El bloque impone un nodo y el anillo permite un vientre. En el modo de menor frecuencia, en $L$ cabe un cuarto de longitud de onda, es decir, $\lambda=4L$:
+**Modo más grave.** El bloque es mucho más pesado que la cuerda y casi no se mueve: en ese extremo hay un nodo. El anillo desliza libre, sin fuerza transversal, y en ese extremo hay un vientre. Un nodo y el vientre vecino están a $\lambda/4$. La menor frecuencia corresponde a la mayor $\lambda$: en $L$ cabe solo un cuarto de longitud de onda. Entonces $L=\lambda/4$, es decir, $\lambda=4L$:
 
-$$f_1=\frac{v}{4L}=\frac14\sqrt{\frac{Mg\sen\theta}{mL}}$$
+$$f_1=\frac{v}{4L}=\frac{1}{4L}\sqrt{\frac{MgL\sen\theta}{m}}$$
+
+El factor $1/L$ entra en la raíz como $1/L^2$ y se cancela con una $L$:
+
+$$f_1=\frac14\sqrt{\frac{Mg\sen\theta}{mL}}$$
 
 **Comprobación.** Si $\theta=0$, el bloque no jala la cuerda, no hay tensión y $f_1=0$, como da la fórmula. Además, el resultado es la mitad del que daría la misma cuerda fija en los dos extremos: soltar un extremo duplica la longitud de onda.
 

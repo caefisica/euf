@@ -25,20 +25,38 @@ Un bloque de masa $M$ solo puede moverse sobre un riel de aire con fricción des
 3. La energía potencial no depende de las velocidades, así que no aporta al momento canónico.
 
 # solución
-La posición de la partícula es
+Se escribe la velocidad de la partícula respecto al riel, con ella el lagrangiano $\mathcal L=T-U$, y se deriva.
+
+**Posición.** La partícula cuelga del bloque, y $\theta$ se mide desde la vertical:
 
 $$x_m=x+L\sen\theta,\qquad y_m=-L\cos\theta$$
 
-Sus velocidades son
+**Velocidad.** Se deriva en el tiempo:
 
 $$\dot x_m=\dot x+L\dot\theta\cos\theta,\qquad\dot y_m=L\dot\theta\sen\theta$$
 
-Al elevar al cuadrado y sumar, con $\sen^2\theta+\cos^2\theta=1$, el lagrangiano queda
+Se elevan al cuadrado:
+
+$$\dot x_m^2=\dot x^2+2L\dot x\dot\theta\cos\theta+L^2\dot\theta^2\cos^2\theta$$
+
+$$\dot y_m^2=L^2\dot\theta^2\sen^2\theta$$
+
+Al sumar, $\sen^2\theta+\cos^2\theta=1$:
+
+$$v_m^2=\dot x^2+2L\dot x\dot\theta\cos\theta+L^2\dot\theta^2$$
+
+**Energías.** El bloque se mueve con $\dot x$ y no cambia de altura:
+
+$$T=\frac12M\dot x^2+\frac12mv_m^2$$
+
+$$U=mgy_m=-mgL\cos\theta$$
+
+**Lagrangiano.** Se juntan los términos con $\dot x^2$:
 
 $$\mathcal L=\frac12(M+m)\dot x^2+\frac12mL^2\dot\theta^2$$
 $$\qquad+\,mL\dot x\dot\theta\cos\theta+mgL\cos\theta$$
 
-Derivamos respecto a $\dot\theta$:
+**Momento canónico.** Se deriva respecto a $\dot\theta$ con $\theta$ y $\dot x$ fijos. Solo cuentan el término con $\dot\theta^2$ y el que tiene $\dot x\dot\theta$:
 
 $$p_\theta=\frac{\partial\mathcal L}{\partial\dot\theta}=mL^2\dot\theta+mL\dot x\cos\theta$$
 

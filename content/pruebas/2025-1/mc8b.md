@@ -25,11 +25,17 @@ Una esfera homogénea de masa $M$ y radio $R$ se desliza (sin rodar) sobre una s
 3. Para el momento de inercia final, traslada el eje de cada esfera desde su centro hasta el punto de contacto.
 
 # solución
-**Antes del choque.** Respecto del CM, las esferas van en sentidos opuestos con velocidad $V_0/2$, cada una a distancia $R$:
+La superficie no tiene fricción, y las fuerzas entre las esferas son internas. No hay torque externo, y el momento angular respecto del CM se conserva. La energía no, porque las esferas quedan pegadas.
+
+**Antes del choque.** Las masas son iguales, así que el CM está a mitad de camino entre los centros y se mueve con
+
+$$V=\frac{MV_0+0}{2M}=\frac{V_0}2$$
+
+Respecto del CM, la esfera que llega va con $V_0-\frac{V_0}2=\frac{V_0}2$, y la otra con $0-\frac{V_0}2=-\frac{V_0}2$. En el contacto los centros están separados $2R$, y cada esfera va sobre una recta que pasa a distancia $R$ del CM. Las dos giran en el mismo sentido alrededor de él, y sus momentos angulares se suman:
 
 $$L=2\cdot M\frac{V_0}2R=MV_0R$$
 
-**Después del choque.** Las dos giran como un solo cuerpo alrededor del punto de contacto. Por el teorema de los ejes paralelos
+**Después del choque.** Las dos giran como un solo cuerpo alrededor del CM, que es el punto de contacto. El centro de cada esfera está a una distancia $R$ de ese eje. Por el teorema de los ejes paralelos, a cada $I_{CM}$ se le suma $MR^2$:
 
 $$I=2\left(\frac25MR^2+MR^2\right)=\frac{14}5MR^2$$
 

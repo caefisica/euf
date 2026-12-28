@@ -25,15 +25,31 @@ Una barra muy larga y de masa despreciable se mueve en el plano $xy$. La barra e
 3. La fuerza es constante, así que viene de una energía potencial. Usa $F_x=-\dfrac{\partial U}{\partial x}$ y cuida el signo.
 
 # solución
-La barra fija el ángulo: $\theta=\omega t$, si está sobre el eje $x$ en $t=0$. En coordenadas polares la velocidad tiene una parte radial $\dot r$ y una transversal $r\dot\theta=r\omega$:
+El lagrangiano es $L=T-U$. Se escriben las dos energías con la única coordenada libre, $r$.
+
+**Ligadura.** La barra fija el ángulo: $\theta=\omega t$, si está sobre el eje $x$ en $t=0$. La posición de la partícula es
+
+$$x=r\cos(\omega t),\qquad y=r\sen(\omega t)$$
+
+**Energía cinética.** Se derivan las dos en el tiempo:
+
+$$\dot x=\dot r\cos(\omega t)-r\omega\sen(\omega t)$$
+
+$$\dot y=\dot r\sen(\omega t)+r\omega\cos(\omega t)$$
+
+Al sumar los cuadrados, los términos cruzados se cancelan y $\cos^2+\sen^2=1$:
+
+$$\dot x^2+\dot y^2=\dot r^2+r^2\omega^2$$
 
 $$T=\frac12m\left(\dot r^2+r^2\omega^2\right)$$
 
-La fuerza constante $\mathbf F=a\hat x$ viene de la energía potencial
+**Energía potencial.** La fuerza es constante y cumple $F_x=-\partial U/\partial x=a$. Al integrar, con $U=0$ en el origen,
 
 $$U=-ax=-ar\cos(\omega t)$$
 
-El lagrangiano es $L=T-U$:
+La fuerza de la barra es perpendicular a ella. Mantiene la ligadura y no entra en $L$.
+
+**Lagrangiano.**
 
 $$L=\frac12m\left(\dot r^2+r^2\omega^2\right)+ar\cos(\omega t)$$
 

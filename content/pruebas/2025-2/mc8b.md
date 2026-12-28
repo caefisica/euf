@@ -29,15 +29,25 @@ donde $b(t)$ es una función conocida del tiempo. Determina las ecuaciones de mo
 3. La derivada respecto del tiempo es total: en el producto $x\,b(t)$ cambian los dos factores.
 
 # solución
-**Para $x$:**
+Las ecuaciones de movimiento son las de Euler-Lagrange, una por cada coordenada $q$:
+
+$$\frac{\dd}{\dd t}\frac{\partial\mathcal L}{\partial\dot q}-\frac{\partial\mathcal L}{\partial q}=0$$
+
+**Para $x$.** La velocidad $\dot x$ solo está en la energía cinética, y $x$ solo en el último término:
 
 $$\frac{\partial\mathcal L}{\partial\dot x}=m\dot x,\qquad\frac{\partial\mathcal L}{\partial x}=\dot y\,b(t)$$
 
+La derivada en el tiempo de $m\dot x$ es $m\ddot x$:
+
 $$m\ddot x-\dot y\,b(t)=0$$
 
-**Para $y$:** el lagrangiano no depende de $y$, así que
+**Para $y$.** La velocidad $\dot y$ está en los dos términos, y el lagrangiano no depende de $y$:
+
+$$\frac{\partial\mathcal L}{\partial\dot y}=m\dot y+x\,b(t),\qquad\frac{\partial\mathcal L}{\partial y}=0$$
 
 $$\frac{\dd}{\dd t}\left[m\dot y+x\,b(t)\right]=0$$
+
+Tanto $x$ como $b$ cambian en el tiempo, así que se usa la regla del producto:
 
 $$m\ddot y+\dot x\,b(t)+x\,\frac{\dd b}{\dd t}=0$$
 

@@ -25,17 +25,25 @@ Un vagón de masa $M$ puede moverse sin fricción a lo largo de rieles horizonta
 3. Escribe la ecuación de movimiento de cada cuerpo y réstalas. Aparece $\dfrac1m+\dfrac1M$, el inverso de la masa reducida.
 
 # solución
-Sean $x$ y $X$ los desplazamientos del bloque y del vagón desde el equilibrio, y $u=x-X$ lo que se deforma el resorte. Las fuerzas sobre los dos cuerpos son opuestas:
+Se mueven los dos cuerpos, el bloque y el vagón. Se escribe la segunda ley para cada uno y se busca una ecuación para la distancia entre ellos.
+
+**Coordenadas.** Sean $x$ y $X$ los desplazamientos del bloque y del vagón desde el equilibrio. El resorte se deforma $u=x-X$.
+
+**Fuerzas.** El resorte ejerce $-ku$ sobre el bloque. Por la tercera ley de Newton, sobre la pared del vagón actúa la fuerza opuesta. No hay fricción, así que
 
 $$m\ddot x=-ku,\qquad M\ddot X=+ku$$
 
-Dividimos cada ecuación por su masa y las restamos:
+**Movimiento relativo.** Se divide cada ecuación entre su masa y se restan. Como $\ddot u=\ddot x-\ddot X$,
 
-$$\ddot u=-k\left(\frac1m+\frac1M\right)u$$
+$$\ddot u=-\frac km\,u-\frac kM\,u=-k\left(\frac1m+\frac1M\right)u$$
 
-Es un oscilador armónico con
+**Frecuencia.** Es un oscilador armónico, $\ddot u=-\omega^2u$:
 
-$$\omega=\sqrt{k\left(\frac1m+\frac1M\right)}=\sqrt{\left(1+\frac mM\right)\frac km}$$
+$$\omega=\sqrt{k\left(\frac1m+\frac1M\right)}$$
+
+Se saca $1/m$ como factor común, $\frac1m+\frac1M=\frac1m\left(1+\frac mM\right)$:
+
+$$\omega=\sqrt{\left(1+\frac mM\right)\frac km}$$
 
 **Comprobación.** Si $M\to\infty$, el vagón no se mueve y queda $\sqrt{k/m}$. Si $M=m$, queda $\sqrt{2k/m}$: el centro de masa está fijo y cada cuerpo oscila con medio resorte, que es el doble de rígido.
 

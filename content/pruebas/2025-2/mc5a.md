@@ -25,17 +25,23 @@ Un bloque de masa $M$ se suelta del reposo en el punto $A$, en lo alto de una pl
 3. El tiempo de caída desde $B$ depende solo de la altura $h$.
 
 # solución
-De $A$ a $B$ se conserva la energía:
+El movimiento tiene dos etapas: el deslizamiento de $A$ a $B$ da la velocidad, y la caída de $B$ a $C$ da el tiempo.
+
+**De $A$ a $B$.** No hay fricción, y la normal es perpendicular al movimiento y no hace trabajo. Se conserva la energía mecánica. El bloque parte del reposo y baja $H-h$:
 
 $$\frac12Mv^2=Mg(H-h)\quad\Rightarrow\quad v=\sqrt{2g(H-h)}$$
 
-Desde $B$ el bloque sale con velocidad horizontal y cae una altura $h$:
+**De $B$ a $C$.** Solo actúa el peso. La velocidad en $B$ es horizontal, así que la caída vertical empieza desde el reposo y recorre $h$:
 
 $$h=\frac12gt^2\quad\Rightarrow\quad t=\sqrt{\frac{2h}{g}}$$
 
-La distancia horizontal es
+**Distancia.** En la horizontal no hay fuerza, y el bloque avanza con $v$ constante durante ese tiempo:
 
-$$d=vt=\sqrt{2g(H-h)}\cdot\sqrt{\frac{2h}{g}}=2\sqrt{(H-h)h}$$
+$$d=vt=\sqrt{2g(H-h)}\cdot\sqrt{\frac{2h}{g}}$$
+
+Se juntan las raíces. La $g$ se cancela y $\sqrt{2\cdot2}=2$:
+
+$$d=\sqrt{4(H-h)h}=2\sqrt{(H-h)h}$$
 
 **Comprobación.** Con $h=H$ el bloque no baja nada antes de $B$, no gana velocidad y $d=0$. Con $h=0$ sale a ras del suelo y también $d=0$. La gravedad se cancela: $d$ solo depende de longitudes.
 

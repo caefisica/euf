@@ -25,11 +25,19 @@ Un bloque de masa $M$ se suelta del reposo en el punto $A$, en lo alto de una pl
 3. Mira qué pasa con el ángulo cuando $h$ es casi cero y cuando $h$ es casi $H$. Eso descarta casi todas las opciones.
 
 # solución
-La velocidad horizontal viene de bajar $H-h$, y la vertical de caer $h$:
+El ángulo de la velocidad en $C$ sale de sus dos componentes. Cada una se gana en una etapa distinta.
 
-$$v_x^2=2g(H-h),\qquad v_y^2=2gh$$
+**Componente horizontal.** De $A$ a $B$ no hay fricción y se conserva la energía mecánica. El bloque parte del reposo, baja $H-h$ y sale de $B$ en horizontal:
 
-El cociente de los cuadrados es
+$$\frac12Mv_x^2=Mg(H-h)\quad\Rightarrow\quad v_x^2=2g(H-h)$$
+
+Desde $B$ solo actúa el peso, que es vertical, y $v_x$ no cambia hasta $C$.
+
+**Componente vertical.** En $B$ es cero. El bloque cae una altura $h$ con aceleración $g$:
+
+$$v_y^2=2gh$$
+
+**Cociente.** Se dividen los cuadrados, y $2g$ se cancela:
 
 $$\frac{v_y^2}{v_x^2}=\frac{h}{H-h}$$
 

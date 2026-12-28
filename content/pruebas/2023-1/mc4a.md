@@ -34,15 +34,29 @@ donde $b$ es una constante. Sobre esta fuerza, es correcto afirmar que:
 2. Si la fuerza es conservativa, $F_x=-\dfrac{\partial U}{\partial x}$ y $F_y=-\dfrac{\partial U}{\partial y}$. Prueba cada potencial derivándolo.
 
 # solución
-La única componente del rotacional que puede no ser cero es la $z$:
+Una fuerza definida en todo el plano es conservativa si su rotacional es cero. En ese caso existe $U$ con $\vec F=-\nabla U$.
 
-$$\frac{\partial F_y}{\partial x}-\frac{\partial F_x}{\partial y}=-40bx^3y-(-40bx^3y)=0$$
+**Rotacional.** La fuerza no tiene componente $z$ ni depende de $z$, así que solo la componente $z$ del rotacional puede no ser cero. Sus dos derivadas son
 
-La fuerza está definida en todo el plano y su rotacional es cero, así que es conservativa. El potencial sale de integrar $F_x$ en $x$:
+$$\frac{\partial F_y}{\partial x}=-10b\,(4x^3)\,y=-40bx^3y$$
 
-$$U=-\int F_x\,\dd x=5bx^4y^2+g(y)$$
+$$\frac{\partial F_x}{\partial y}=-20bx^3\,(2y)=-40bx^3y$$
 
-De $-\dfrac{\partial U}{\partial y}=-10bx^4y-g'(y)$ y $F_y=-10bx^4y$ se obtiene $g'(y)=0$. Entonces $g$ es una constante:
+$$(\nabla\times\vec F)_z=\frac{\partial F_y}{\partial x}-\frac{\partial F_x}{\partial y}=0$$
+
+La fuerza es conservativa.
+
+**Integración en $x$.** De $F_x=-\partial U/\partial x$ sale
+
+$$U=-\int F_x\,\dd x=20by^2\int x^3\,\dd x=5bx^4y^2+g(y)$$
+
+La «constante» de integración $g$ puede depender de $y$, porque la derivada en $x$ no la ve.
+
+**Función $g(y)$.** La otra componente la fija. Se deriva el $U$ hallado:
+
+$$-\frac{\partial U}{\partial y}=-10bx^4y-g'(y)$$
+
+Debe ser igual a $F_y=-10bx^4y$, así que $g'(y)=0$ y $g$ es una constante $K$:
 
 $$U(x,y)=5bx^4y^2+K$$
 

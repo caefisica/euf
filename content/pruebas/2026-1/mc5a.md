@@ -25,9 +25,22 @@ En una demostración de conservación del momento angular en clase, una alumna e
 3. La rueda está a una distancia $b$ del eje del banco. Cuando la alumna gira, su centro de masa describe un círculo y aporta $Mb^2$ al momento de inercia.
 
 # solución
-Al inicio solo gira la rueda: $L_z=I_{\mathrm r}\omega_0$. Al final, el giro propio de la rueda aporta $-I_{\mathrm r}\omega_0$. La alumna, el banquito y el centro de masa de la rueda giran con $\omega'$ alrededor del eje del banco, con momento de inercia $I_{\mathrm{ab}}+Mb^2$. El momento angular se conserva:
+El banquito gira libremente y no hay torque externo sobre el eje vertical. La fuerza con que la alumna voltea la rueda es interna. Por eso se conserva la componente $z$ del momento angular del conjunto “alumna + banquito + rueda”.
+
+**Al inicio.** Solo gira la rueda alrededor de su eje:
+
+$$L_z=I_{\mathrm r}\omega_0$$
+
+**Al final.** Hay dos partes:
+
+- El giro propio de la rueda, ahora invertido, aporta $-I_{\mathrm r}\omega_0$.
+- La alumna y el banquito giran con $\omega'$ y aportan $I_{\mathrm{ab}}\omega'$. La rueda va con ellos: su centro de masa recorre un círculo de radio $b$ y aporta $Mb^2\omega'$.
+
+**Conservación.** Se igualan los dos valores:
 
 $$I_{\mathrm r}\omega_0=-I_{\mathrm r}\omega_0+(I_{\mathrm{ab}}+Mb^2)\,\omega'$$
+
+Se suma $I_{\mathrm r}\omega_0$ y se divide entre el paréntesis:
 
 $$\omega'=\frac{2I_{\mathrm r}\omega_0}{I_{\mathrm{ab}}+Mb^2}$$
 

@@ -25,11 +25,28 @@ En una demostración de conservación del momento angular en clase, una alumna e
 3. El giro propio de la rueda pasa de $+I_{\mathrm r}\omega_0$ a $-I_{\mathrm r}\omega_0$. ¿Cuánto debe ganar el resto del sistema?
 
 # solución
-El giro propio de la rueda cambia de $+I_{\mathrm r}\omega_0$ a $-I_{\mathrm r}\omega_0$. Como el momento angular total se conserva, el conjunto que gira alrededor del eje del banco gana $2I_{\mathrm r}\omega_0$. Ese conjunto incluye el centro de masa de la rueda, a una distancia $b$:
+El banquito gira libremente y no hay torque externo sobre el eje vertical. La fuerza con que la alumna voltea la rueda es interna. Por eso se conserva la componente $z$ del momento angular del conjunto “alumna + banquito + rueda”.
+
+**Al inicio.** Solo gira la rueda alrededor de su eje:
+
+$$L_z=I_{\mathrm r}\omega_0$$
+
+**Al final.** Hay dos partes:
+
+- El giro propio de la rueda, ahora invertido, aporta $-I_{\mathrm r}\omega_0$.
+- La alumna y el banquito giran con $\omega'$ y aportan $I_{\mathrm{ab}}\omega'$. La rueda va con ellos: su centro de masa recorre un círculo de radio $b$ y aporta $Mb^2\omega'$.
+
+**Conservación.** Se igualan los dos valores:
+
+$$I_{\mathrm r}\omega_0=-I_{\mathrm r}\omega_0+(I_{\mathrm{ab}}+Mb^2)\,\omega'$$
 
 $$(I_{\mathrm{ab}}+Mb^2)\,\omega'=2I_{\mathrm r}\omega_0$$
 
-Despejamos la masa:
+**Masa.** Se divide entre $\omega'$ y se resta $I_{\mathrm{ab}}$:
+
+$$Mb^2=\frac{2I_{\mathrm r}\omega_0}{\omega'}-I_{\mathrm{ab}}$$
+
+Se divide entre $b^2$:
 
 $$M=\frac{2I_{\mathrm r}\omega_0}{b^2\omega'}-\frac{I_{\mathrm{ab}}}{b^2}$$
 

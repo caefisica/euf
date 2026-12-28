@@ -34,15 +34,27 @@ donde $a$ es una constante. Sobre esta fuerza, es correcto afirmar que:
 2. Un potencial es correcto solo si $-\nabla U$ da las dos componentes de la fuerza, con sus coeficientes.
 
 # solución
-Las dos derivadas cruzadas son iguales:
+Una fuerza definida en todo el plano es conservativa si su rotacional es cero. En ese caso existe $U$ con $\vec F=-\nabla U$.
+
+**Rotacional.** La fuerza no tiene componente $z$ ni depende de $z$, así que solo la componente $z$ del rotacional puede no ser cero. Sus dos derivadas son iguales:
 
 $$\frac{\partial F_y}{\partial x}=-3ax^2,\qquad \frac{\partial F_x}{\partial y}=-3ax^2$$
 
-El rotacional es cero en todo el plano y la fuerza es conservativa. Buscamos $U$ a partir de $F_y=-\dfrac{\partial U}{\partial y}$:
+$$(\nabla\times\vec F)_z=\frac{\partial F_y}{\partial x}-\frac{\partial F_x}{\partial y}=0$$
 
-$$U=\int ax^3\,\dd y=ax^3y+h(x)$$
+La fuerza es conservativa.
 
-Con $F_x=-\dfrac{\partial U}{\partial x}=-3ax^2y-h'(x)$, la función $h$ tiene que ser constante. Queda
+**Integración en $y$.** Es la más corta, porque $F_y$ no depende de $y$. De $F_y=-\partial U/\partial y$ sale
+
+$$U=-\int F_y\,\dd y=\int ax^3\,\dd y=ax^3y+h(x)$$
+
+La «constante» de integración $h$ puede depender de $x$, porque la derivada en $y$ no la ve.
+
+**Función $h(x)$.** La otra componente la fija. Se deriva el $U$ hallado:
+
+$$-\frac{\partial U}{\partial x}=-3ax^2y-h'(x)$$
+
+Debe ser igual a $F_x=-3ax^2y$, así que $h'(x)=0$ y $h$ es una constante $K$:
 
 $$U(x,y)=ax^3y+K$$
 

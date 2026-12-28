@@ -33,17 +33,31 @@ Si la gota está en reposo en el instante $t=0$, es correcto afirmar que su velo
 3. Llama $v_L$ a la velocidad límite. La ecuación queda $\dfrac{\dd v}{\dd t}=-\dfrac bm\,(v-v_L)$.
 
 # solución
-La segunda ley de Newton da $m\dot v=qE-mg-bv$. La gota deja de acelerar cuando la fuerza resultante es cero, a la velocidad límite
+La segunda ley de Newton da una ecuación diferencial para la velocidad:
 
-$$v_L=\frac{qE-mg}{b}$$
+$$m\frac{\dd v}{\dd t}=qE-mg-bv$$
 
-Con $v_L$, la ecuación se escribe
+**Velocidad límite.** La gota deja de acelerar cuando la fuerza resultante es cero:
 
-$$\frac{\dd}{\dd t}(v-v_L)=-\frac bm\,(v-v_L)$$
+$$qE-mg-bv_L=0\quad\Rightarrow\quad v_L=\frac{qE-mg}{b}$$
 
-La diferencia $v-v_L$ decae como una exponencial. Al inicio vale $-v_L$, porque la gota parte del reposo:
+**Cambio de variable.** Se reemplaza $qE-mg=bv_L$ y se divide entre $m$:
 
-$$v-v_L=-v_L\,e^{-\frac bmt}\quad\Rightarrow\quad v(t)=\frac{qE-mg}{b}\left(1-e^{-\frac bmt}\right)$$
+$$\frac{\dd v}{\dd t}=\frac{bv_L-bv}{m}=-\frac bm\,(v-v_L)$$
+
+Sea $u=v-v_L$. Como $v_L$ es constante, $\dd u/\dd t=\dd v/\dd t$ y queda
+
+$$\frac{\dd u}{\dd t}=-\frac bm\,u$$
+
+La función cuya derivada es ella misma por $-b/m$ es la exponencial:
+
+$$u(t)=u(0)\,e^{-\frac bmt}$$
+
+**Condición inicial.** La gota parte del reposo, $v(0)=0$, así que $u(0)=-v_L$:
+
+$$v-v_L=-v_L\,e^{-\frac bmt}$$
+
+$$v(t)=v_L\left(1-e^{-\frac bmt}\right)=\frac{qE-mg}{b}\left(1-e^{-\frac bmt}\right)$$
 
 **Comprobación.** Para $t$ pequeño, $1-e^{-bt/m}\approx bt/m$ y queda $v\approx\dfrac{qE-mg}{m}\,t$. Es un movimiento con aceleración constante, el que da la fuerza $qE-mg$ sola, porque al inicio aún no hay resistencia.
 

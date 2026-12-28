@@ -59,4 +59,41 @@ def thermal():
     same("fe4b", m * g * height, k * t)
 
 
-thermal()
+def mechanics():
+    a, g, G, H, k, L, m, M, radius, t, v0 = positive("a g G H k L m M radius t v0")
+
+    corners = [sp.Matrix([0, 0]), sp.Matrix([a, 0]), sp.Matrix([a / 2, sp.sqrt(3) * a / 2])]
+    center = sum(corners, sp.zeros(2, 1)) / 3
+    pull = sum((G * M**2 * (corner - corners[0]) / a**3 for corner in corners[1:]), sp.zeros(2, 1))
+    square = sp.simplify(pull.norm() / (M * (center - corners[0]).norm()))
+    same("mc1", square, 3 * G * M / a**3)
+
+    same("mc2a", 5 - R(5, 5), 4)
+    same("mc2b", 6 - R(6, 3), 4)
+
+    theta = sp.symbols("theta", real=True)
+    for version, arm, stated in (("a", R(1, 3), k / (9 * M)), ("b", R(2, 5), 4 * k / (25 * M))):
+        potential = M * g * L * (1 - sp.cos(theta)) + k * (arm * L * sp.sin(theta)) ** 2 / 2
+        stiffness = sp.diff(potential, theta, 2).subs(theta, 0)
+        same(f"mc4{version}", stiffness / (M * L**2), g / L + stated)
+
+    for version, mass, stated in (("a", 2, R(4, 9)), ("b", 3, R(9, 16))):
+        after = mass * sp.sqrt(2 * g * H) / (mass + 1)
+        same(f"mc5{version}", after**2 / (2 * g), stated * H)
+
+    same("mc6a", m * v0 * radius / (M * radius**2 / 2), 2 * m * v0 / (M * radius))
+    same("mc6b", m * v0 * L / 4 / (M * L**2 / 12), 3 * m * v0 / (M * L))
+
+    for version, inertia, stated in (("a", R(1, 2), R(2, 3)), ("b", R(2, 5), R(5, 7))):
+        same(f"mc7{version}", k / (M * (1 + inertia)), stated * k / M)
+
+    block, angle = sp.Function("block")(t), sp.Function("angle")(t)
+    place = [block + L * sp.sin(angle), -L * sp.cos(angle)]
+    kinetic = M * sp.diff(block, t) ** 2 / 2 + m * sum(sp.diff(coordinate, t) ** 2 for coordinate in place) / 2
+    slide, turn = sp.diff(block, t), sp.diff(angle, t)
+    same("mc8a", sp.diff(kinetic, slide), (m + M) * slide + m * L * turn * sp.cos(angle))
+    same("mc8b", sp.diff(kinetic, turn), m * L**2 * turn + m * L * slide * sp.cos(angle))
+
+
+for area in (mechanics, thermal):
+    area()

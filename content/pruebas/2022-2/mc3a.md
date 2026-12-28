@@ -21,19 +21,31 @@ Una esfera maciza homogénea de masa $m$ y radio $R$ se lanza sobre una superfic
 3. Rodar sin resbalar significa $v=R\omega$. Iguala las dos expresiones y despeja $t$.
 
 # solución
-Mientras la esfera resbala, la fricción vale $\mu mg$ y es constante. Frena el centro de masa:
+La fricción hace dos cosas a la vez: frena la traslación y acelera la rotación. La esfera deja de resbalar cuando las dos velocidades encajan.
+
+**Fricción.** La superficie es horizontal, así que la normal vale $mg$. Mientras la esfera resbala, la fricción es cinética y constante:
+
+$$f=\mu mg$$
+
+**Traslación.** La fricción apunta en contra de la velocidad. La segunda ley de Newton para el centro de masa da
+
+$$m\dot v=-\mu mg\quad\Rightarrow\quad\dot v=-\mu g$$
 
 $$v(t)=v_0-\mu gt$$
 
-El torque de la fricción respecto del centro es $\mu mgR$ y hace girar la esfera desde el reposo:
+**Rotación.** El peso y la normal pasan por el centro y no hacen torque. La fricción actúa en el punto de contacto, con brazo $R$:
 
 $$I\dot\omega=\mu mgR$$
 
-$$R\,\omega(t)=\frac{\mu mgR^2}{I}\,t=\frac52\,\mu gt$$
+La esfera parte sin girar, así que $\omega(t)=\mu mgR\,t/I$. Se multiplica por $R$ y se reemplaza $I=\frac25mR^2$:
 
-La esfera rueda sin resbalar cuando $v=R\omega$:
+$$R\,\omega(t)=\frac{\mu mgR^2}{\frac25mR^2}\,t=\frac52\,\mu gt$$
+
+**Condición de rodadura.** El punto de contacto tiene velocidad $v-R\omega$. No resbala cuando vale cero, $v=R\omega$:
 
 $$v_0-\mu gt=\frac52\,\mu gt$$
+
+$$v_0=\left(1+\frac52\right)\mu gt=\frac72\,\mu gt$$
 
 $$t=\frac{2v_0}{7\,\mu g}$$
 
