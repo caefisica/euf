@@ -44,6 +44,8 @@ const savedAttempts = (page: Page): Promise<Attempt[]> =>
 const heading = (page: Page, number: number) =>
   page.getByRole("heading", { name: `Pregunta ${number}`, exact: true });
 
+const optionsOf = (page: Page) => page.getByRole("group", { name: "Opciones" }).locator("label");
+
 const handIn = async (page: Page) => {
   await page.getByRole("button", { name: "Entregar" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Entregar" }).click();
@@ -53,14 +55,14 @@ test("an answer and the order of the options are still there after a reload", as
   const page = await openMock();
   await page.getByRole("button", { name: "Empezar" }).click();
   await heading(page, 1).waitFor({ state: "attached" });
-  await page.locator(".option").nth(2).click();
-  const options = await page.locator(".options").innerText();
+  await optionsOf(page).nth(2).click();
+  const options = await optionsOf(page).allInnerTexts();
 
   await page.reload();
   await heading(page, 1).waitFor({ state: "attached" });
 
-  expect(await page.locator(".options").innerText()).toBe(options);
-  expect(await page.locator(".option input").nth(2).isChecked()).toBe(true);
+  expect(await optionsOf(page).allInnerTexts()).toEqual(options);
+  expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
   expect(await page.getByRole("button", { name: "Pista" }).count()).toBe(0);
 });
 
@@ -118,7 +120,7 @@ test("the formula sheet opens at the question's area, and the question can still
   await open.waitFor();
   expect(await open.innerText()).toBe("Mecánica clásica");
 
-  const option = page.locator(".option").first();
+  const option = optionsOf(page).first();
   await option.click({ position: { x: 20, y: 20 } });
   expect(await option.getByRole("radio").isChecked()).toBe(true);
   expect(await sheet.isVisible()).toBe(true);

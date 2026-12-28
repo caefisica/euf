@@ -1,11 +1,15 @@
-// Devices that share a practice, each a browser context, against the Worker in
+// Devices that share an account, each a browser context, against the Worker in
 // Cloudflare's runtime.
 import { chromium, type Browser, type Page } from "playwright";
 import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { createTestHarness } from "wrangler";
 
-const api = createTestHarness({ workers: [{ configPath: "wrangler.toml" }] });
+import { startProviders } from "./providers.ts";
+
+const providers = await startProviders();
+const { vars, secrets } = providers;
+const api = createTestHarness({ workers: [{ configPath: "wrangler.toml", vars, secrets }] });
 let site: ViteDevServer;
 let browser: Browser;
 
@@ -23,6 +27,7 @@ afterAll(async () => {
   await browser.close();
   await site.close();
   await api.close();
+  providers.close();
 });
 
 const openDevice = async (path: string) => {
@@ -34,9 +39,36 @@ const openDevice = async (path: string) => {
   return page;
 };
 
+/** Plays the provider's page, which sends the person back with this in the address. */
+const providerSends = (page: Page, sent: Record<string, string>) =>
+  page.route(/^https:\/\/(accounts\.google|github)\.com\//, (route) => {
+    const asked = new URL(route.request().url()).searchParams;
+    const back = new URL(asked.get("redirect_uri")!);
+    back.search = new URLSearchParams({ ...sent, state: asked.get("state")! }).toString();
+    return route.fulfill({ status: 302, headers: { Location: back.href } });
+  });
+
+const signInButton = (page: Page) => page.getByRole("button", { name: "Entrar con GitHub" });
+
+const signIn = async (page: Page, email: string) => {
+  await providerSends(page, { code: email });
+  await page.getByRole("link", { name: "Entrar", exact: true }).click();
+  await signInButton(page).click();
+  await page.getByText(email).waitFor();
+  await inSync(page);
+};
+
+/** Presses the button that asks, and then the one that does it. */
+const confirm = async (page: Page, name: string) => {
+  await page.getByRole("button", { name }).click();
+  await page.getByRole("dialog").getByRole("button", { name }).click();
+  await signInButton(page).waitFor();
+};
+
 const answer = async (page: Page) => {
   await page
-    .locator(".option")
+    .getByRole("group", { name: "Opciones" })
+    .locator("label")
     .first()
     .click({ position: { x: 20, y: 20 } });
   await page.getByRole("button", { name: "Comprobar" }).click();
@@ -55,33 +87,19 @@ const inSync = (page: Page) =>
     .getByText(/^Al día/)
     .waitFor();
 
-const join = async (page: Page, code: string) => {
-  await page.getByRole("textbox").fill(code);
-  await page.getByRole("button", { name: "Unir" }).click();
-};
-
 test("devices that answer apart end with the same progress", async () => {
   const phone = await openDevice("/pruebas/2025-1/mc1a");
   const laptop = await openDevice("/pruebas/2025-1/em1a");
   await answer(phone);
   await answer(laptop);
 
-  await phone.getByRole("link", { name: "Sincronizar" }).click();
-  await phone.getByRole("button", { name: "Crear un código" }).click();
-  await inSync(phone);
-  const code = (await phone.locator("main h1").textContent())!.trim();
-
-  await laptop.getByRole("link", { name: "Sincronizar" }).click();
-  await join(laptop, "7K3M");
-  await laptop.getByText("El código tiene 12 letras y números").waitFor();
-  await join(laptop, "0000-0000-0000");
-  await laptop.getByText("Ningún dispositivo usa este código").waitFor();
-  await join(laptop, code.toLowerCase().replaceAll("-", " "));
-  await inSync(laptop);
+  await signIn(phone, "ana@example.com");
+  expect(new URL(phone.url()).search).toBe("");
+  await signIn(laptop, "ana@example.com");
   await expect.poll(() => answered(laptop)).toEqual(["2025-1/em1a", "2025-1/mc1a"]);
 
   await laptop.goto("/pruebas/2025-1/te1a");
-  await laptop.locator(".option").first().waitFor();
+  await laptop.getByRole("group", { name: "Opciones" }).waitFor();
   await laptop.context().setOffline(true);
   await answer(laptop);
   await laptop.context().setOffline(false);
@@ -91,23 +109,36 @@ test("devices that answer apart end with the same progress", async () => {
     await inSync(phone);
     return answered(phone);
   };
-  await expect
-    .poll(reopened, { timeout: 15_000 })
-    .toEqual(["2025-1/em1a", "2025-1/mc1a", "2025-1/te1a"]);
+  const all = ["2025-1/em1a", "2025-1/mc1a", "2025-1/te1a"];
+  await expect.poll(reopened, { timeout: 15_000 }).toEqual(all);
 
-  await phone.getByRole("button", { name: "Dejar de sincronizar" }).click();
-  await phone.getByRole("button", { name: "Crear un código" }).waitFor();
-  expect(await answered(phone)).toHaveLength(3);
+  // Someone else may use the device next, and the account still has it all.
+  await confirm(phone, "Salir");
+  expect(await answered(phone)).toEqual([]);
+  await signIn(phone, "ana@example.com");
+  await expect.poll(() => answered(phone)).toEqual(all);
+
+  await confirm(phone, "Borrar la cuenta");
+  expect(await answered(phone)).toEqual(all);
+  await laptop.goto("/cuenta");
+  await laptop.getByText("Tu sesión terminó").waitFor();
+  expect(await answered(laptop)).toEqual(all);
 }, 60_000);
 
-test("a link from another device fills in its code", async () => {
-  const phone = await openDevice("/sincronizar");
-  await phone.getByRole("button", { name: "Crear un código" }).click();
-  await inSync(phone);
-  const code = (await phone.locator("main h1").textContent())!.trim();
+test("someone who says no to the provider can try again", async () => {
+  const phone = await openDevice("/cuenta");
+  await providerSends(phone, { error: "access_denied" });
+  const enter = signInButton(phone);
+  const back = phone.waitForEvent("load");
+  await enter.click();
+  await back;
+  await expect.poll(() => enter.isEnabled()).toBe(true);
+  expect(new URL(phone.url()).search).toBe("");
+}, 60_000);
 
-  const tablet = await openDevice(`/sincronizar#${code}`);
-  await tablet.getByRole("button", { name: "Unir" }).click();
-  await tablet.getByRole("heading", { name: code }).waitFor();
-  await inSync(tablet);
+test("an address that the provider did not verify is refused", async () => {
+  const phone = await openDevice("/cuenta");
+  await providerSends(phone, { code: "unverified@example.com" });
+  await signInButton(phone).click();
+  await phone.getByRole("alert").getByText("No se pudo confirmar tu correo").waitFor();
 }, 60_000);

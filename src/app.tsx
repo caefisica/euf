@@ -4,6 +4,7 @@ import { Errored, Loading } from "solid-js";
 import { Footer } from "./parts/footer.tsx";
 import { Broken } from "./parts/broken.tsx";
 import { paths, Router } from "./router.ts";
+import { accountEmail } from "./store/sync.ts";
 
 export function App() {
   return (
@@ -16,8 +17,8 @@ export function App() {
                 EUF
               </a>
               <div class="site-actions">
-                <a class="site-link" href={paths.sincronizar()}>
-                  Sincronizar
+                <a class="site-link" href={paths.cuenta()}>
+                  {accountEmail() ? "Cuenta" : "Entrar"}
                 </a>
                 <SchemeToggle />
               </div>

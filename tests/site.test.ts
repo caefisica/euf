@@ -1,5 +1,5 @@
 // Drives the built site in a browser: `bun run build` comes first.
-import { chromium, type Browser } from "playwright";
+import { chromium, type Browser, type Page } from "playwright";
 import { preview, type PreviewServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 
@@ -23,9 +23,11 @@ const open = async (path: string) => {
   return page;
 };
 
+const optionsOf = (page: Page) => page.getByRole("group", { name: "Opciones" }).locator("label");
+
 test("an answer is checked, explained, saved and followed by another question", async () => {
   const page = await open("/pruebas/2025-1/mc1a?serie=practica");
-  await page.locator(".option", { hasText: "Apenas a afirmação II é correta" }).click();
+  await optionsOf(page).filter({ hasText: "Apenas a afirmação II é correta" }).click();
   await page.getByRole("button", { name: "Comprobar" }).click();
 
   await page.getByRole("status").getByText("Correcto").waitFor();
@@ -42,7 +44,7 @@ test("an answer is checked, explained, saved and followed by another question", 
 test("the working on the sheet is there when the question is opened again", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
   const clear = page.getByRole("button", { name: "Borrar todo" });
-  const sheet = (await page.locator(".question-sheet canvas").boundingBox())!;
+  const sheet = (await page.getByRole("img", { name: "Hoja para resolver" }).boundingBox())!;
   expect(await clear.isEnabled()).toBe(false);
 
   await page.mouse.move(sheet.x + 40, sheet.y + 40);
@@ -61,8 +63,7 @@ test("the theory opens beside a question, which can still be answered", async ()
   await page.getByRole("button", { name: "Leyes de Newton" }).click();
   await theory.getByRole("heading", { name: "Ideas" }).waitFor();
 
-  await page
-    .locator(".option")
+  await optionsOf(page)
     .first()
     .click({ position: { x: 20, y: 20 } });
   expect(await page.getByRole("button", { name: "Comprobar" }).isEnabled()).toBe(true);
@@ -79,5 +80,5 @@ test("after one visit every question opens with no connection", async () => {
 
   await page.context().setOffline(true);
   await page.goto("/pruebas/2025-1/mc2b");
-  await page.locator(".option").first().waitFor();
+  await optionsOf(page).first().waitFor();
 });

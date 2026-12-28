@@ -41,7 +41,7 @@ async function photograph({ size, viewport, colorScheme, path }: (typeof shots)[
 /** A path that ends in `!` is photographed after one hint and an answer. */
 async function answer(page: Page) {
   await page.getByRole("button", { name: "Pista" }).click();
-  await page.locator(".option").nth(1).click();
+  await page.getByRole("group", { name: "Opciones" }).locator("label").nth(1).click();
   await page.getByRole("button", { name: "Comprobar" }).click();
 }
 

@@ -4,7 +4,6 @@ import { afterAll, beforeAll, expect, test } from "vitest";
 import { createTestHarness } from "wrangler";
 
 import type { Attempt } from "../src/practice/progress.ts";
-import { randomCode } from "../src/sync/code.ts";
 import {
   MAX_ATTEMPTS,
   MAX_BATCH,
@@ -12,37 +11,80 @@ import {
   type SyncAnswer,
   type SyncRequest,
 } from "../src/sync/protocol.ts";
+import type { Provider, SignInAnswer } from "../src/sync/sign-in.ts";
+import { startProviders } from "./providers.ts";
+
+type Harness = ReturnType<typeof createTestHarness>;
 
 const NOW = Date.UTC(2027, 0, 10, 12);
 
-const server = createTestHarness({ workers: [{ configPath: "wrangler.toml" }] });
-let origin: string;
+const providers = await startProviders();
+const { vars, secrets } = providers;
+const server = createTestHarness({ workers: [{ configPath: "wrangler.toml", vars, secrets }] });
 
 beforeAll(async () => {
-  origin = (await server.listen()).url.origin;
+  await server.listen();
 });
 
-afterAll(() => server.close());
+afterAll(async () => {
+  await server.close();
+  providers.close();
+});
 
-/** Each test asks from its own network, so that it has its own allowance. */
-let network = 0;
-const newNetwork = () => `198.51.100.${++network}`;
+type PostOptions = { cookie?: string; headers?: Record<string, string>; to?: Harness };
 
-const post = (body: string, headers: Record<string, string> = {}) =>
-  server.fetch("/api/sync", {
+async function post(
+  path: string,
+  body: unknown,
+  { cookie = "", headers, to = server }: PostOptions = {},
+) {
+  const { url } = await to.listen();
+  return to.fetch(path, {
     method: "POST",
-    body,
-    headers: { Origin: origin, "CF-Connecting-IP": "203.0.113.1", ...headers },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+    headers: {
+      Origin: url.origin,
+      "CF-Connecting-IP": "203.0.113.1",
+      Cookie: cookie,
+      ...headers,
+    },
   });
+}
 
-const send = (request: Partial<SyncRequest>, from?: string) =>
-  post(
-    JSON.stringify({ create: false, after: 0, attempts: [], ...request }),
-    from ? { "CF-Connecting-IP": from } : {},
-  );
+type Cookies = { headers: { getSetCookie(): string[] } };
 
-const sync = async (request: Partial<SyncRequest>) => {
-  const response = await send(request);
+/** What a browser would send back of the cookies in an answer. */
+const cookiesOf = (response: Cookies) =>
+  response.headers
+    .getSetCookie()
+    .map((cookie) => cookie.split(";")[0]!)
+    .filter((cookie) => !cookie.endsWith("="))
+    .join("; ");
+
+async function startSignIn(provider: Provider, to?: Harness) {
+  const response = await post("/api/sign-in", { provider }, { to });
+  expect(response.status).toBe(200);
+  const { url } = (await response.json()) as SignInAnswer;
+  return { cookie: cookiesOf(response), page: new URL(url).searchParams };
+}
+
+/** Signs someone in. Returns the cookie of the session. */
+async function signIn(email: string, provider: Provider = "google", to?: Harness) {
+  const { cookie, page } = await startSignIn(provider, to);
+  const wanted = { code: email, state: page.get("state") };
+  const response = await post("/api/sign-in/finish", wanted, { cookie, to });
+  expect(response.status).toBe(200);
+  return cookiesOf(response);
+}
+
+let people = 0;
+const newPerson = () => `person${++people}@example.com`;
+
+const send = (cookie: string, request: Partial<SyncRequest> = {}, to?: Harness) =>
+  post("/api/sync", { after: 0, attempts: [], ...request }, { cookie, to });
+
+const sync = async (cookie: string, request?: Partial<SyncRequest>) => {
+  const response = await send(cookie, request);
   expect(response.status).toBe(200);
   return (await response.json()) as SyncAnswer;
 };
@@ -56,105 +98,142 @@ const attempt = (code: string, minute: number, right = true): Attempt => ({
 const batch = (size: number) => Array.from({ length: size }, (_, i) => attempt("mc1a", i));
 
 test("two devices end with the attempts of both, and a repeat changes nothing", async () => {
-  const code = randomCode();
+  const email = newPerson();
   const [mine, other] = [attempt("mc1a", 1), attempt("em2b", 0, false)];
 
-  const phone = await sync({ code, create: true, attempts: [mine] });
-  expect(phone.attempts).toEqual([]);
+  const phone = await signIn(email, "google");
+  const first = await sync(phone, { attempts: [mine] });
+  expect(first.attempts).toEqual([]);
 
-  const laptop = await sync({ code, attempts: [other] });
-  expect(laptop.attempts).toEqual([mine]);
+  const laptop = await signIn(email.toUpperCase(), "github");
+  const second = await sync(laptop, { attempts: [other] });
+  expect(second.attempts).toEqual([mine]);
 
-  const { epoch, after } = phone;
-  const caughtUp = await sync({ code, epoch, after, attempts: [mine] });
-  expect(caughtUp).toEqual({ epoch, after: laptop.after, more: false, attempts: [other] });
+  const { epoch, after } = first;
+  const caughtUp = await sync(phone, { epoch, after, attempts: [mine] });
+  expect(caughtUp).toEqual({ epoch, after: second.after, more: false, attempts: [other] });
 
-  const all = await sync({ code });
-  expect(all.attempts).toEqual([mine, other]);
+  expect((await sync(laptop)).attempts).toEqual([mine, other]);
+  expect((await sync(await signIn(newPerson()))).attempts).toEqual([]);
 });
 
-test("a practice stored before hints and time were kept takes them from then on", async () => {
-  const code = randomCode();
-  const old = attempt("mc1a", 0);
-  await sync({ code, create: true, attempts: [old] });
-  const storage = await practiceStorage(code);
-  await storage.exec("ALTER TABLE attempts DROP COLUMN hints");
-  await storage.exec("ALTER TABLE attempts DROP COLUMN seconds");
+test.each(["google", "github"] as const)(
+  "%s gets the page to return to, and only vouches for an address it verified",
+  async (provider) => {
+    const { cookie, page } = await startSignIn(provider);
+    const { url } = await server.listen();
+    expect(page.get("redirect_uri")).toBe(`${url.origin}/cuenta`);
+    expect(page.get("client_id")).toBe(`${provider}-client`);
 
-  const timed = { ...attempt("em1a", 1), hints: 0, seconds: 95 };
-  await sync({ code, attempts: [timed] });
-  expect((await sync({ code })).attempts).toEqual([old, timed]);
+    const wanted = { code: "unverified@example.com", state: page.get("state") };
+    const refused = await post("/api/sign-in/finish", wanted, { cookie });
+    expect(refused.status).toBe(401);
+    expect(refused.headers.getSetCookie()).toEqual([]);
+  },
+);
+
+const finish = (wanted: object, cookie: string) =>
+  post("/api/sign-in/finish", { code: newPerson(), ...wanted }, { cookie });
+
+test("a sign-in only ends in the browser that started it", async () => {
+  const { cookie, page } = await startSignIn("google");
+  const state = page.get("state");
+
+  expect((await finish({ state }, "")).status).toBe(401);
+  expect((await finish({ state: "another" }, cookie)).status).toBe(401);
+  expect((await finish({ state }, cookie)).status).toBe(200);
+});
+
+test("scripts cannot read the session, and nobody can write one", async () => {
+  const { cookie, page } = await startSignIn("google");
+  const wanted = { code: newPerson(), state: page.get("state") };
+  const response = await post("/api/sign-in/finish", wanted, { cookie });
+  expect(response.headers.getSetCookie()[0]).toMatch(/HttpOnly; Secure; SameSite=Strict/);
+
+  const session = cookiesOf(response);
+  const [name, value] = session.split("=") as [string, string];
+  const [payload, signature] = value.split(".") as [string, string];
+  const content = JSON.parse(Buffer.from(payload, "base64url").toString());
+  content.value.email = newPerson();
+  const forged = Buffer.from(JSON.stringify(content)).toString("base64url");
+
+  expect((await send(session)).status).toBe(200);
+  expect((await send(`${name}=${forged}.${signature}`)).status).toBe(401);
+  expect((await send(cookie.replace("handshake", "session"))).status).toBe(401);
+  expect((await send("")).status).toBe(401);
+});
+
+test("deleting the account deletes its attempts and ends its other sessions", async () => {
+  const email = newPerson();
+  const phone = await signIn(email);
+  const laptop = await signIn(email);
+  await sync(phone, { attempts: batch(1) });
+
+  const deleted = await post("/api/delete-account", {}, { cookie: laptop });
+  expect(deleted.status).toBe(200);
+  expect(deleted.headers.getSetCookie()[0]).toContain("Max-Age=0");
+  expect((await send(phone, { attempts: batch(1) })).status).toBe(401);
+
+  expect((await sync(await signIn(email))).attempts).toEqual([]);
+  expect((await send(phone)).status).toBe(401);
+});
+
+test("signing out removes the session from the browser", async () => {
+  const response = await post("/api/sign-out", {}, { cookie: await signIn(newPerson()) });
+  expect(response.status).toBe(200);
+  expect(response.headers.getSetCookie()[0]).toMatch(/session=;.*Max-Age=0/);
 });
 
 test("a long practice comes in pages, and what is sent meanwhile is not skipped", async () => {
-  const code = randomCode();
+  const session = await signIn(newPerson());
   const attempts = batch(MAX_PAGE + 1);
-  await sync({ code, create: true, attempts: attempts.slice(0, MAX_BATCH) });
-  await sync({ code, attempts: attempts.slice(MAX_BATCH, 2 * MAX_BATCH) });
+  await sync(session, { attempts: attempts.slice(0, MAX_BATCH) });
+  await sync(session, { attempts: attempts.slice(MAX_BATCH, 2 * MAX_BATCH) });
 
-  const first = await sync({ code, attempts: attempts.slice(2 * MAX_BATCH) });
+  const first = await sync(session, { attempts: attempts.slice(2 * MAX_BATCH) });
   expect(first).toMatchObject({ more: true, attempts: attempts.slice(0, MAX_PAGE) });
 
   const { epoch, after } = first;
-  const second = await sync({ code, epoch, after });
+  const second = await sync(session, { epoch, after });
   expect(second).toMatchObject({ more: false, attempts: attempts.slice(MAX_PAGE) });
 });
 
-test("a code that nobody created is unknown, and asking for it stores nothing", async () => {
-  const code = randomCode();
-  const response = await send({ code, attempts: batch(1) });
-  expect(response.status).toBe(404);
-  expect(await response.json()).toEqual({ error: "unknown" });
-
-  const storage = await practiceStorage(code);
-  // The local runtime keeps the object's name in a table of its own.
-  expect(await storage.exec("SELECT name FROM sqlite_master")).toEqual([
-    { name: "__miniflare_do_name" },
-  ]);
-});
-
 test("a full practice refuses new attempts and still answers with its own", async () => {
-  const code = randomCode();
-  const { epoch } = await sync({ code, create: true, attempts: batch(1) });
-  const storage = await practiceStorage(code);
+  const email = newPerson();
+  const session = await signIn(email);
+  const { epoch } = await sync(session, { attempts: batch(1) });
+  const storage = await practiceStorage(email);
   await storage.exec("UPDATE attempts SET seq = ?", MAX_ATTEMPTS);
 
-  expect((await send({ code, attempts: [attempt("em1a", 1)] })).status).toBe(409);
-  expect((await sync({ code, epoch, attempts: batch(1) })).attempts).toEqual(batch(1));
+  expect((await send(session, { attempts: [attempt("em1a", 1)] })).status).toBe(409);
+  expect((await sync(session, { epoch, attempts: batch(1) })).attempts).toEqual(batch(1));
 });
 
-test("a practice that expired is unknown until a device starts it again", async () => {
+test("a practice that nobody uses expires, and with it the session", async () => {
   // About a second, instead of a year.
-  const config = { configPath: "wrangler.toml", vars: { KEEP_DAYS: 1 / 86_400 } };
+  const config = {
+    configPath: "wrangler.toml",
+    vars: { ...vars, KEEP_DAYS: 1 / 86_400 },
+    secrets,
+  };
   const brief = createTestHarness({ workers: [config] });
-  const { url } = await brief.listen();
-  const ask = (request: object) =>
-    brief.fetch("/api/sync", {
-      method: "POST",
-      body: JSON.stringify({ after: 0, attempts: [], ...request }),
-      headers: { Origin: url.origin },
-    });
-
   try {
-    const code = randomCode();
-    const first = (await (await ask({ code, create: true })).json()) as SyncAnswer;
-    await expect
-      .poll(async () => (await ask({ code, create: false })).status, { timeout: 15_000 })
-      .toBe(404);
+    const email = newPerson();
+    const session = await signIn(email, "google", brief);
+    const status = async () => (await send(session, {}, brief)).status;
+    await expect.poll(status, { interval: 2000, timeout: 15_000 }).toBe(401);
 
-    const { epoch, after } = first;
-    const again = await ask({ code, create: true, epoch, after, attempts: batch(1) });
-    expect(((await again.json()) as SyncAnswer).epoch).not.toBe(epoch);
+    const again = await signIn(email, "google", brief);
+    expect((await send(again, {}, brief)).status).toBe(200);
   } finally {
     await brief.close();
   }
 }, 30_000);
 
-const valid = { code: "ABCDEFGHJKMN", create: true, after: 0, attempts: batch(1) };
+const valid = { after: 0, attempts: batch(1) };
 
 test.each([
   ["no JSON", "{"],
-  ["a code with a letter that no code has", { ...valid, code: "ABCDEFGHJKMU" }],
   ["a place that is not a count", { ...valid, after: -1 }],
   ["an epoch that is not one", { ...valid, epoch: "mine" }],
   ["a question that is not an id", { ...valid, attempts: [{ ...batch(1)[0], question: "Ana" }] }],
@@ -164,8 +243,14 @@ test.each([
   ["a batch that is too long", { ...valid, attempts: batch(MAX_BATCH + 1) }],
   ["a body that is too long", { ...valid, padding: " ".repeat(80 * 1024) }],
 ])("refuses %s", async (_, body) => {
-  const response = await post(typeof body === "string" ? body : JSON.stringify(body));
-  expect(response.status).toBe(400);
+  expect((await post("/api/sync", body)).status).toBe(400);
+});
+
+test.each([
+  ["a provider that we do not have", "/api/sign-in", { provider: "other" }],
+  ["a return without a code", "/api/sign-in/finish", { state: "some" }],
+])("refuses %s", async (_, path, body) => {
+  expect((await post(path, body)).status).toBe(400);
 });
 
 test("a full batch of the longest attempts fits in a body", async () => {
@@ -177,27 +262,26 @@ test("a full batch of the longest attempts fits in a body", async () => {
     hints: 9,
     seconds: 24 * 60 * 60,
   }));
-  await sync({ code: randomCode(), create: true, attempts });
+  await sync(await signIn(newPerson()), { attempts });
 });
 
 test("another site cannot use the API", async () => {
-  const body = JSON.stringify(valid);
-  expect((await post(body, { Origin: "https://example.com" })).status).toBe(403);
+  const headers = { Origin: "https://example.com" };
+  expect((await post("/api/sync", valid, { headers })).status).toBe(403);
 });
 
-test("one network can only start so many practices a minute", async () => {
-  const from = newNetwork();
-  const allowance = 30;
+const askFrom = async (network: string) => {
+  const headers = { "CF-Connecting-IP": network };
+  return (await post("/api/sign-out", {}, { headers })).status;
+};
+
+test("one network can only ask so many times a minute", async () => {
+  const allowance = 300;
   // The count restarts with each clock minute, so a run can meet two allowances.
-  const statuses = [];
-  for (let i = 0; i <= 2 * allowance; i++) {
-    // oxlint-disable-next-line no-await-in-loop -- the order decides which one is refused.
-    statuses.push((await send({ code: randomCode(), create: true }, from)).status);
-  }
-  expect(new Set(statuses.slice(0, allowance))).toEqual(new Set([200]));
-  expect(statuses).toContain(429);
-  expect((await send({ code: randomCode(), create: true }, newNetwork())).status).toBe(200);
-});
+  const requests = Array.from({ length: 2 * allowance + 1 }, () => askFrom("198.51.100.1"));
+  expect(await Promise.all(requests)).toContain(429);
+  expect(await askFrom("198.51.100.2")).toBe(200);
+}, 60_000);
 
 test.each([
   ["a browser that says so", { "Sec-Fetch-Mode": "navigate" }],
@@ -225,8 +309,8 @@ test("a browser keeps the files of the site", async () => {
   expect(file.headers.get("Cache-Control")).toContain("immutable");
 });
 
-async function practiceStorage(code: string) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
-  const name = Buffer.from(digest).toString("hex");
+async function practiceStorage(email: string) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`email:${email}`));
+  const name = Buffer.from(digest).toString("base64url");
   return server.getWorker("euf").getDurableObjectStorage("Practice", { name });
 }

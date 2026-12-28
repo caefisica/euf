@@ -1,9 +1,0 @@
-.qr-code {
-  flex: none;
-  width: min(100%, 16rem);
-  aspect-ratio: 1;
-  padding: var(--space-5);
-  border: 1px solid var(--border);
-  background: #fff;
-  fill: #000;
-}
