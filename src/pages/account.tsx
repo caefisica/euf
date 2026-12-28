@@ -69,9 +69,6 @@ export default function AccountPage() {
           fallback={
             <>
               <div class="account-buttons">
-                <Button size="lg" disabled={busy()} onClick={() => enter("google")}>
-                  Entrar con Google
-                </Button>
                 <Button size="lg" disabled={busy()} onClick={() => enter("github")}>
                   Entrar con GitHub
                 </Button>

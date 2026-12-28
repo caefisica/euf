@@ -6,7 +6,7 @@ trae pistas, una solución paso a paso en español y la teoría de su tema.
 
 El sitio está en <https://euf.caefisica.workers.dev>. Funciona sin conexión
 después de la primera visita. Tu progreso y tus hojas se guardan en tu
-dispositivo. Si entras con Google o GitHub, el progreso pasa a los demás.
+dispositivo. Si entras a una cuenta, el progreso pasa a los demás.
 
 ## Correrlo
 
