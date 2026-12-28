@@ -45,17 +45,25 @@ III. Para ciertos valores de la energía total $E$, la partícula puede tener ó
 # solución
 **I es verdadera.** La fuerza es central, así que el torque respecto del centro es cero y $\vec L$ es constante. Además viene de un potencial que no depende del tiempo, así que $E$ es constante.
 
-**II es verdadera.** El potencial efectivo es
+**II es verdadera.** Con $\vec L$ constante, el movimiento queda en un plano. La energía cinética tiene una parte radial y otra angular, $\frac12mr^2\dot\theta^2$. Como $L=mr^2\dot\theta$, la parte angular vale $L^2/(2mr^2)$ y
+
+$$E=\frac12m\dot r^2+\frac{L^2}{2mr^2}+U(r)$$
+
+El radio se mueve como una partícula en una dimensión con el potencial efectivo
 
 $$U_{\text{ef}}(r)=\frac13kr^3+\frac{L^2}{2mr^2}$$
 
-En la órbita circular su derivada es cero:
+En la órbita circular $r=a$ no cambia, así que la fuerza efectiva es cero ahí:
 
-$$ka^2-\frac{L^2}{ma^3}=0\quad\Rightarrow\quad L^2=mka^5$$
+$$U_{\text{ef}}'(a)=ka^2-\frac{L^2}{ma^3}=0$$
 
-La segunda derivada en ese punto es positiva, así que la órbita es estable:
+$$L^2=mka^5$$
 
-$$U_{\text{ef}}''(a)=2ka+\frac{3L^2}{ma^4}=5ka>0$$
+La órbita es estable si ese punto es un mínimo. Se deriva otra vez y se reemplaza $L^2$:
+
+$$U_{\text{ef}}''(a)=2ka+\frac{3L^2}{ma^4}$$
+
+$$=2ka+3ka=5ka>0$$
 
 **III es falsa.** Cuando $r\to\infty$, $U(r)\to\infty$. Con una energía finita la partícula siempre encuentra un radio máximo donde $U_{\text{ef}}=E$ y vuelve. Todas las órbitas son acotadas.
 

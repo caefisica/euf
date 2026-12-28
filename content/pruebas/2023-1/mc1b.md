@@ -28,15 +28,27 @@ que describe el movimiento unidimensional de una partícula de masa $m$, donde $
 2. La derivada total en el tiempo actúa sobre $\dot q$ y también sobre la exponencial.
 
 # solución
-Las dos derivadas del lagrangiano son
+La ecuación de movimiento sale de la ecuación de Euler-Lagrange, que vale también si $L$ depende del tiempo:
 
-$$\frac{\partial L}{\partial\dot q}=m\dot q\,e^{3\gamma t},\qquad \frac{\partial L}{\partial q}=-m\omega^2q\,e^{3\gamma t}$$
+$$\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}$$
 
-La derivada en el tiempo de la primera es
+**Derivadas parciales.** Al derivar respecto de $\dot q$ se dejan fijos $q$ y $t$. Al derivar respecto de $q$ se dejan fijos $\dot q$ y $t$. En los dos casos la exponencial es un factor constante:
 
-$$\frac{\dd}{\dd t}\left(m\dot q\,e^{3\gamma t}\right)=m\left(\ddot q+3\gamma\dot q\right)e^{3\gamma t}$$
+$$\frac{\partial L}{\partial\dot q}=m\dot q\,e^{3\gamma t}$$
 
-La exponencial aparece en los dos lados de la ecuación de Euler-Lagrange y se cancela junto con $m$:
+$$\frac{\partial L}{\partial q}=-m\omega^2q\,e^{3\gamma t}$$
+
+**Derivada en el tiempo.** Ahora cambian $\dot q$ y la exponencial, así que se usa la regla del producto:
+
+$$\frac{\dd}{\dd t}\left(m\dot q\,e^{3\gamma t}\right)=m\ddot q\,e^{3\gamma t}+m\dot q\,(3\gamma)e^{3\gamma t}$$
+
+$$=m\left(\ddot q+3\gamma\dot q\right)e^{3\gamma t}$$
+
+**Ecuación de movimiento.** Se igualan los dos lados:
+
+$$m\left(\ddot q+3\gamma\dot q\right)e^{3\gamma t}=-m\omega^2q\,e^{3\gamma t}$$
+
+La exponencial nunca es cero, así que se cancela junto con $m$:
 
 $$\ddot q+3\gamma\dot q+\omega^2q=0$$
 

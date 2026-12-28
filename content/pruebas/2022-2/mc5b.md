@@ -21,15 +21,23 @@ El módulo de la aceleración $a$ de un objeto se puede obtener midiendo la masa
 3. La derivada respecto de $m$ es negativa. ¿Importa el signo después de elevarla al cuadrado?
 
 # solución
-Para medidas no correlacionadas se suman las varianzas, cada una con el cuadrado de su derivada:
+**Propagación de errores.** Un error pequeño $\delta F$ en la fuerza y otro $\delta m$ en la masa cambian la aceleración en
+
+$$\delta a=\frac{\partial a}{\partial F}\,\delta F+\frac{\partial a}{\partial m}\,\delta m$$
+
+La varianza $\sigma_a^2$ es el promedio de $\delta a^2$. Al elevar al cuadrado aparece un término cruzado con $\delta F\,\delta m$. Las medidas no están correlacionadas, así que su promedio es cero y quedan los dos cuadrados:
 
 $$\sigma_a^2=\left(\frac{\partial a}{\partial F}\right)^2\sigma_F^2+\left(\frac{\partial a}{\partial m}\right)^2\sigma_m^2$$
 
-Con $a=F/m$,
+**Derivadas.** Con $a=F/m$,
 
 $$\frac{\partial a}{\partial F}=\frac1m=\frac aF,\qquad\frac{\partial a}{\partial m}=-\frac{F}{m^2}=-\frac am$$
 
-El signo desaparece al elevar al cuadrado. Dividimos entre $a^2$ y sacamos la raíz:
+El signo menos desaparece al elevar al cuadrado:
+
+$$\sigma_a^2=\frac{a^2}{F^2}\,\sigma_F^2+\frac{a^2}{m^2}\,\sigma_m^2$$
+
+**Error relativo.** Se divide entre $a^2$ y se saca la raíz:
 
 $$\frac{\sigma_a}{a}=\sqrt{\left(\frac{\sigma_m}{m}\right)^2+\left(\frac{\sigma_F}{F}\right)^2}$$
 

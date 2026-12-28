@@ -24,11 +24,20 @@ Un sistema formado por una masa $m$ unida a tres resortes ideales de constantes 
 2. Mira hacia dónde empuja o jala cada resorte. ¿Alguno ayuda a alejar la masa del equilibrio?
 
 # solución
-Si la masa se mueve $x$ hacia la derecha, el resorte $k_1$ se estira $x$ y jala hacia la izquierda. Los resortes $k_2$ y $k_3$ se comprimen $x$ y empujan también hacia la izquierda. Las tres fuerzas se suman:
+Se desplaza la masa una distancia $x$ desde el equilibrio, se suman las fuerzas de los resortes y se compara con el oscilador armónico.
+
+**Fuerzas.** Sea $x>0$ hacia la derecha. En $x=0$ los resortes están relajados, así que cada uno se deforma justo $x$:
+
+- El resorte $k_1$, a la izquierda, se estira $x$ y jala hacia la izquierda: $-k_1x$.
+- Los resortes $k_2$ y $k_3$, a la derecha, se comprimen $x$ y empujan hacia la izquierda: $-k_2x$ y $-k_3x$.
+
+**Segunda ley de Newton.** La superficie no tiene roce. Las tres fuerzas tienen el mismo sentido y se suman:
 
 $$m\ddot x=-k_1x-k_2x-k_3x=-(k_1+k_2+k_3)\,x$$
 
-Es un oscilador armónico con constante efectiva $k_1+k_2+k_3$:
+**Frecuencia.** Se divide entre $m$ y se compara con la ecuación del oscilador armónico, $\ddot x=-\omega_0^2x$:
+
+$$\omega_0^2=\frac{k_1+k_2+k_3}{m}$$
 
 $$\omega_0=\sqrt{\frac{k_1+k_2+k_3}{m}}$$
 

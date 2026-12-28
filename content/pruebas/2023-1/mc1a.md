@@ -28,15 +28,27 @@ que describe el movimiento unidimensional de una partícula de masa $m$, donde $
 2. El momento canónico $p=\dfrac{\partial L}{\partial\dot q}$ también lleva la exponencial. Al derivarlo respecto del tiempo hay que usar la regla del producto.
 
 # solución
-El momento canónico y la otra derivada son
+La ecuación de movimiento sale de la ecuación de Euler-Lagrange, que vale también si $L$ depende del tiempo:
 
-$$\frac{\partial L}{\partial\dot q}=m\dot q\,e^{2\gamma t},\qquad \frac{\partial L}{\partial q}=-m\omega^2q\,e^{2\gamma t}$$
+$$\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}$$
 
-Al derivar el primero en el tiempo aparecen dos términos:
+**Derivadas parciales.** Al derivar respecto de $\dot q$ se dejan fijos $q$ y $t$. Al derivar respecto de $q$ se dejan fijos $\dot q$ y $t$. En los dos casos la exponencial es un factor constante:
 
-$$\frac{\dd}{\dd t}\left(m\dot q\,e^{2\gamma t}\right)=m\left(\ddot q+2\gamma\dot q\right)e^{2\gamma t}$$
+$$\frac{\partial L}{\partial\dot q}=m\dot q\,e^{2\gamma t}$$
 
-Igualamos las dos expresiones. La exponencial nunca es cero, así que se cancela junto con $m$:
+$$\frac{\partial L}{\partial q}=-m\omega^2q\,e^{2\gamma t}$$
+
+**Derivada en el tiempo.** Ahora cambian $\dot q$ y la exponencial, así que se usa la regla del producto:
+
+$$\frac{\dd}{\dd t}\left(m\dot q\,e^{2\gamma t}\right)=m\ddot q\,e^{2\gamma t}+m\dot q\,(2\gamma)e^{2\gamma t}$$
+
+$$=m\left(\ddot q+2\gamma\dot q\right)e^{2\gamma t}$$
+
+**Ecuación de movimiento.** Se igualan los dos lados:
+
+$$m\left(\ddot q+2\gamma\dot q\right)e^{2\gamma t}=-m\omega^2q\,e^{2\gamma t}$$
+
+La exponencial nunca es cero, así que se cancela junto con $m$:
 
 $$\ddot q+2\gamma\dot q+\omega^2q=0$$
 

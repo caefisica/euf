@@ -33,13 +33,25 @@ En estas condiciones, es correcto decir que $F_{\max}$ es:
 3. Iguala ese cambio de momento con el área bajo $F(t)$.
 
 # solución
-**El corte del hilo.** El sistema parte del reposo, y su momento total sigue siendo cero. El cuerpo de masa $2m$ sale con velocidad $u$ tal que
+Hay dos etapas. La conservación del momento lineal da el momento con que sale el cuerpo de masa $2m$. El impulso de la pared lo detiene.
 
-$$2mu=3mv\quad\Rightarrow\quad u=\frac32v$$
+**El corte del hilo.** La mesa no tiene fricción y las fuerzas del resorte son internas, así que el momento lineal total se conserva. Antes era cero. Si $u$ es la velocidad del cuerpo de masa $2m$, en sentido contrario a $v$,
 
-**El choque.** El cuerpo queda en reposo y pierde todo su momento, $2mu=3mv$. El impulso de la pared es el área de un triángulo de base $2\tau$ y altura $F_{\max}$, es decir, $F_{\max}\,\tau$. Entonces
+$$3mv-2mu=0\quad\Rightarrow\quad u=\frac32v$$
 
-$$F_{\max}=\frac{3mv}{\tau}$$
+Su momento tiene módulo $2mu=3mv$. No hay fricción en el camino, y llega a la pared con ese mismo momento.
+
+**El choque.** Es totalmente inelástico contra una pared inmóvil: el cuerpo queda en reposo. La pared le quita todo el momento, y el impulso vale
+
+$$\int_0^{2\tau}F\,\dd t=3mv$$
+
+**El impulso como área.** La fuerza sube en línea recta de $0$ a $F_{\max}$ en un tiempo $\tau$ y baja a $0$ en otro $\tau$. La integral es el área de un triángulo de base $2\tau$ y altura $F_{\max}$:
+
+$$\int_0^{2\tau}F\,\dd t=\frac12\,(2\tau)\,F_{\max}=F_{\max}\,\tau$$
+
+**Fuerza máxima.** Se igualan las dos expresiones del impulso:
+
+$$F_{\max}\,\tau=3mv\quad\Rightarrow\quad F_{\max}=\frac{3mv}{\tau}$$
 
 **Comprobación.** No hizo falta $u$: los dos cuerpos salen con el mismo módulo de momento, y ese es el del cuerpo de masa $3m$. La masa $2m$ no influye en el resultado.
 

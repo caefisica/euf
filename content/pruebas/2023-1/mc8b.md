@@ -24,15 +24,23 @@ Un conjunto de cuatro masas acopladas por resortes ideales está sobre un plano 
 2. Imagina que $m_3$ se mueve un poco a la derecha y las demás quedan fijas. Las dos fuerzas deben apuntar a la izquierda.
 
 # solución
-La masa $m_3$ está entre los resortes $k_3$ y $k_4$. Con cada $x_i$ medido desde el equilibrio, la energía potencial de esos dos resortes es
+La fuerza sobre $m_3$ sale de derivar la energía potencial de los resortes respecto de $x_3$. El plano no tiene fricción, y no hay más fuerzas horizontales.
+
+**Energía potencial.** La masa $m_3$ está entre los resortes $k_3$ y $k_4$. Medimos cada $x_i$ desde el equilibrio, con el sentido positivo hacia la derecha. El resorte $k_3$ se alarga $x_3-x_2$ y el $k_4$ se alarga $x_4-x_3$:
 
 $$U=\frac12k_3(x_3-x_2)^2+\frac12k_4(x_4-x_3)^2$$
 
-Los otros resortes no dependen de $x_3$. La fuerza sobre $m_3$ es $-\partial U/\partial x_3$:
+Los otros resortes no dependen de $x_3$. Si ya están estirados en el equilibrio, eso solo agrega términos que se cancelan entre sí, porque ahí la fuerza total es cero.
+
+**Fuerza.** Se deriva cada término con la regla de la cadena. La derivada de $x_3-x_2$ respecto de $x_3$ es $1$, y la de $x_4-x_3$ es $-1$:
+
+$$\frac{\partial U}{\partial x_3}=k_3(x_3-x_2)-k_4(x_4-x_3)$$
+
+**Segunda ley.** La fuerza es $-\partial U/\partial x_3$:
 
 $$m_3\ddot x_3=-k_3(x_3-x_2)+k_4(x_4-x_3)$$
 
-Pasamos todo a un lado y dividimos entre $m_3$:
+Pasamos todo a un lado y dividimos entre $m_3$. Al cambiar de lado, $-k_4(x_4-x_3)$ se escribe $k_4(x_3-x_4)$:
 
 $$\ddot x_3+\frac{k_3}{m_3}(x_3-x_2)+\frac{k_4}{m_3}(x_3-x_4)=0$$
 

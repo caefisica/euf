@@ -25,12 +25,21 @@ Un conjunto de cuatro masas acopladas por resortes ideales está sobre un plano 
 3. Si $m_2$ se mueve a la derecha y las otras quedan quietas, los dos resortes la empujan de vuelta. Usa eso para revisar los signos.
 
 # solución
-Solo dos resortes tocan a $m_2$: $k_2$, que la une a $m_1$, y $k_3$, que la une a $m_3$. Medimos cada $x_i$ desde la posición de equilibrio.
+Se suman las fuerzas de los resortes que tocan a $m_2$ y se aplica la segunda ley de Newton. Son dos: $k_2$, que la une a $m_1$, y $k_3$, que la une a $m_3$. El plano no tiene fricción, y no hay más fuerzas horizontales.
 
-- El resorte $k_2$ se estira $x_2-x_1$ y jala a $m_2$ hacia la izquierda: $-k_2(x_2-x_1)$.
-- El resorte $k_3$ se estira $x_3-x_2$ y la jala hacia la derecha: $k_3(x_3-x_2)$.
+Medimos cada $x_i$ desde la posición de equilibrio, con el sentido positivo hacia la derecha. En el equilibrio las fuerzas ya se cancelan, así que solo cuenta lo que cambia la longitud de cada resorte.
 
-La segunda ley de Newton da
+**Resorte $k_2$.** Va de $m_1$ a $m_2$ y se alarga $x_2-x_1$. Un resorte estirado se encoge, así que jala a $m_2$ hacia la izquierda:
+
+$$F_2=-k_2(x_2-x_1)$$
+
+**Resorte $k_3$.** Va de $m_2$ a $m_3$ y se alarga $x_3-x_2$. Estirado, jala a $m_2$ hacia la derecha:
+
+$$F_3=k_3(x_3-x_2)=-k_3(x_2-x_3)$$
+
+Si una de esas diferencias es negativa, el resorte está comprimido y la fuerza cambia de sentido sola.
+
+**Segunda ley.**
 
 $$m_2\ddot x_2=-k_2(x_2-x_1)-k_3(x_2-x_3)$$
 

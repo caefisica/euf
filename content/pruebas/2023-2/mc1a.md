@@ -21,17 +21,29 @@ Un satélite de masa $m$ se mueve en una órbita circular de radio $r$, medido d
 3. La energía total es $\frac12mv^2-\dfrac{GMm}{r}$. Escribe el primer término en función de $r$.
 
 # solución
-La gravedad da la aceleración centrípeta:
+La condición de órbita circular fija la velocidad $v$. Con ella se calculan $L$ y $E$.
 
-$$\frac{GMm}{r^2}=\frac{mv^2}{r}\quad\Rightarrow\quad v^2=\frac{GM}{r}$$
+**Velocidad.** La única fuerza es la gravedad, $GMm/r^2$, hacia el centro. En un movimiento circular la aceleración hacia el centro es $v^2/r$. Por la segunda ley de Newton,
 
-El momento angular es
+$$\frac{GMm}{r^2}=\frac{mv^2}{r}$$
 
-$$L=mvr=m\sqrt{GMr}=\sqrt{GMm^2r}$$
+Se multiplica por $r/m$:
 
-La energía total suma la cinética y la potencial:
+$$v^2=\frac{GM}{r}$$
 
-$$E=\frac12mv^2-\frac{GMm}{r}=\frac{GMm}{2r}-\frac{GMm}{r}=-\frac12\frac{GMm}{r}$$
+**Momento angular.** En una órbita circular la velocidad es perpendicular al radio, así que $L=|\vec r\times m\vec v|=mvr$:
+
+$$L=mr\sqrt{\frac{GM}{r}}=m\sqrt{GMr}$$
+
+Al meter $m$ en la raíz entra como $m^2$:
+
+$$L=\sqrt{GMm^2r}$$
+
+**Energía.** Con el cero en el infinito, la energía potencial es $-GMm/r$. La Tierra es mucho más pesada y se toma quieta, así que la energía cinética es solo la del satélite:
+
+$$K=\frac12mv^2=\frac{GMm}{2r}$$
+
+$$E=\frac{GMm}{2r}-\frac{GMm}{r}=-\frac12\frac{GMm}{r}$$
 
 **Comprobación.** La energía es negativa, como debe ser en una órbita ligada. Además, $E=-K$, que es lo que da el teorema del virial para una fuerza $1/r^2$.
 

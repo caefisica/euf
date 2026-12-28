@@ -21,19 +21,25 @@ Una partícula de masa $m$ está cerca de la superficie de la Tierra. Está obli
 3. Elimina $x$ y $\dot x$, para que quede todo en función de $z$ y $\dot z$.
 
 # solución
-La energía potencial es $V=mgz$, porque $z$ apunta hacia arriba. La cinética tiene dos componentes:
+El lagrangiano es $L=T-V$, la energía cinética menos la potencial. La partícula se mueve sobre una curva, así que basta una coordenada. Las opciones usan $z$, y hay que eliminar $x$.
+
+**Energías.** En el plano $y=0$ la velocidad tiene componentes $\dot x$ y $\dot z$. Como $z$ apunta hacia arriba, $V=mgz$:
 
 $$L=\frac m2\left(\dot x^2+\dot z^2\right)-mgz$$
 
-La curva relaciona las dos velocidades:
+**Ligadura.** Se deriva $z=ax^2$ respecto del tiempo con la regla de la cadena:
 
-$$\dot z=2ax\,\dot x\quad\Rightarrow\quad\dot x^2=\frac{\dot z^2}{4a^2x^2}$$
+$$\dot z=2ax\,\dot x$$
 
-De la curva sale $x^2=z/a$, y entonces
+Se despeja $\dot x$ y se eleva al cuadrado:
+
+$$\dot x^2=\frac{\dot z^2}{4a^2x^2}$$
+
+De la curva sale $x^2=z/a$. Entonces $4a^2x^2=4a^2\cdot z/a=4az$ y
 
 $$\dot x^2=\frac{\dot z^2}{4az}$$
 
-Al reemplazar en $L=T-V$ queda
+**Reemplazo.** Se pone en $L$ y se saca $\dot z^2$ como factor común:
 
 $$L=\frac{m\dot z^2}{2}\left(1+\frac{1}{4az}\right)-mgz$$
 

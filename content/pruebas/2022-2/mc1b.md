@@ -25,17 +25,32 @@ La figura muestra un pistón que se mueve dentro de un cilindro, ajustado a sus 
 3. De $\mathbf F$ solo cuenta la componente perpendicular a $\overline{AB}$, que aquí es la vertical.
 
 # solución
-La reacción de la articulación pasa por $B$, así que no hace torque respecto de ese punto. Quedan dos torques.
+La pieza solo puede girar alrededor de $B$. Está en equilibrio si los torques respecto de $B$ se anulan entre sí. La reacción de la articulación pasa por $B$ y no hace torque, así que quedan dos.
 
-**En $C$.** El pistón empuja hacia la derecha con $F_p=p\,\pi r^2$, perpendicular a $\overline{BC}$. Su torque es antihorario:
+**Fuerza del pistón.** La presión resultante $p$ actúa sobre un disco de área $\pi r^2$. La barra horizontal lleva esa fuerza hasta $C$, hacia la derecha:
+
+$$F_p=p\,\pi r^2$$
+
+**Torque en $C$.** El torque es la fuerza por la distancia de $B$ a su línea de acción. El tramo $\overline{BC}$ es vertical y la fuerza es horizontal, así que esa distancia es todo el largo $x$:
 
 $$\tau_C=p\,\pi r^2\,x$$
 
-**En $A$.** El brazo $\overline{AB}$ es horizontal, así que solo gira la pieza la componente vertical de $\mathbf F$, $F\cos\alpha$. Apunta hacia abajo y su torque es horario:
+$C$ está debajo de $B$ y se empuja hacia la derecha: el giro es antihorario.
+
+**Torque en $A$.** Se descompone $\mathbf F$, que forma un ángulo $\alpha$ con la vertical:
+
+- la componente horizontal, $F\sen\alpha$, va a lo largo de $\overline{AB}$. Su línea pasa por $B$ y no hace torque;
+- la componente vertical, $F\cos\alpha$, es perpendicular a $\overline{AB}$, con brazo $y$.
 
 $$\tau_A=F\cos\alpha\;y$$
 
-En equilibrio los dos son iguales:
+$A$ está a la derecha de $B$ y se empuja hacia abajo: el giro es horario.
+
+**Equilibrio.** Los dos torques son opuestos y deben tener el mismo valor:
+
+$$F\cos\alpha\;y=p\,\pi r^2\,x$$
+
+Se divide entre $y\cos\alpha$:
 
 $$F=\frac{p\pi r^2x}{y\cos\alpha}$$
 

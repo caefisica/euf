@@ -27,15 +27,27 @@ Una partícula de masa $m$ se mueve en una dimensión en la región $x>0$ bajo l
 3. La frecuencia angular de las oscilaciones es $\sqrt{k/m}$, que no tiene por qué ser la $\omega$ del enunciado.
 
 # solución
-**Equilibrio.** $F=0$ pide $x=a^3/x^2$, es decir $x^3=a^3$. En la región $x>0$, la solución es $x_0=a$.
+**Equilibrio.** Es el punto donde la fuerza vale cero:
 
-**Oscilaciones.** La constante del resorte equivalente es menos la derivada de la fuerza en $x_0$:
+$$x-\frac{a^3}{x^2}=0\quad\Rightarrow\quad x^3=a^3$$
 
-$$k=-F'(x)=m\omega^2\left(1+\frac{2a^3}{x^3}\right)$$
+La única solución real es $x_0=a$.
 
-$$k=-F'(a)=3m\omega^2$$
+**Fuerza cerca del equilibrio.** Sea $\xi=x-a$ la distancia al equilibrio. Para $\xi$ pequeño se desarrolla $F$ a primer orden:
 
-Es positiva, así que el equilibrio es estable. Entonces
+$$F(a+\xi)\approx F(a)+F'(a)\,\xi$$
+
+Como $F(a)=0$, queda $F\approx F'(a)\,\xi$. Es la fuerza de un resorte, $-k\xi$, con $k=-F'(a)$.
+
+**Derivada.** La derivada de $a^3x^{-2}$ es $-2a^3x^{-3}$, así que
+
+$$F'(x)=-m\omega^2\left(1+\frac{2a^3}{x^3}\right)$$
+
+$$k=-F'(a)=m\omega^2(1+2)=3m\omega^2$$
+
+Es positiva: la fuerza devuelve la partícula a $x_0$ y el equilibrio es estable.
+
+**Frecuencia.** La ecuación $m\ddot\xi=-k\xi$ es la de un oscilador armónico con frecuencia angular
 
 $$\Omega=\sqrt{\frac{k}{m}}=\sqrt3\,\omega$$
 

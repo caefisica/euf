@@ -61,13 +61,29 @@ labels: [{at: [1, 0.1], text: "*r*_0", anchor: "start"}]
 3. $U''$ tiene dos términos, uno por cada potencia de $r$, y llevan signos opuestos.
 
 # solución
-Derivamos y buscamos el cero:
+El equilibrio está donde la fuerza $-U'(r)$ es cero. La constante de resorte sale de aproximar $U$ por una parábola en ese punto.
 
-$$U'(r)=D\left[-\frac{a^{12}}{r^{13}}+\frac{a^6}{r^7}\right]=0\quad\Rightarrow\quad r_0^6=a^6$$
+**Equilibrio.** Se deriva cada término: $a^{12}r^{-12}$ da $-12a^{12}r^{-13}$, y $-2a^6r^{-6}$ da $12a^6r^{-7}$. El factor $12$ se cancela con el denominador de $D/12$:
 
-Entonces $r_0=a$. La constante de resorte es la segunda derivada en ese punto:
+$$U'(r)=D\left[-\frac{a^{12}}{r^{13}}+\frac{a^6}{r^7}\right]$$
+
+Se iguala a cero y se multiplica por $r_0^{13}/a^6$:
+
+$$\frac{a^6}{r_0^7}=\frac{a^{12}}{r_0^{13}}\quad\Rightarrow\quad r_0^6=a^6$$
+
+$$r_0=a$$
+
+**Aproximación armónica.** Cerca de $r_0$ se desarrolla $U$ en serie de Taylor. El término lineal es cero, porque $U'(r_0)=0$:
+
+$$U(r)\approx U(r_0)+\frac12U''(r_0)(r-r_0)^2$$
+
+Se compara con la energía de un resorte, $\frac12k(r-r_0)^2$, y queda $k=U''(r_0)$.
+
+**Segunda derivada.** Se deriva $U'$:
 
 $$U''(r)=D\left[\frac{13a^{12}}{r^{14}}-\frac{7a^6}{r^8}\right]$$
+
+En $r=a$ las dos fracciones quedan $13/a^2$ y $7/a^2$:
 
 $$k=U''(a)=\frac{D}{a^2}(13-7)=\frac{6D}{a^2}$$
 

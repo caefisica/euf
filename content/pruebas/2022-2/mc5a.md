@@ -20,15 +20,25 @@ El módulo de la fuerza $F$ que actúa sobre un objeto se puede obtener midiendo
 2. La propagación de incertidumbres dice $\sigma_F^2=\left(\dfrac{\partial F}{\partial m}\right)^2\sigma_m^2+\left(\dfrac{\partial F}{\partial a}\right)^2\sigma_a^2$.
 
 # solución
-Para medidas no correlacionadas se suman las varianzas, cada una con el cuadrado de su derivada:
+**Propagación de errores.** Un error pequeño $\delta m$ en la masa y otro $\delta a$ en la aceleración cambian la fuerza en
+
+$$\delta F=\frac{\partial F}{\partial m}\,\delta m+\frac{\partial F}{\partial a}\,\delta a$$
+
+La varianza $\sigma_F^2$ es el promedio de $\delta F^2$. Al elevar al cuadrado aparece un término cruzado con $\delta m\,\delta a$. Las medidas no están correlacionadas, así que su promedio es cero y quedan los dos cuadrados:
 
 $$\sigma_F^2=\left(\frac{\partial F}{\partial m}\right)^2\sigma_m^2+\left(\frac{\partial F}{\partial a}\right)^2\sigma_a^2$$
 
-Con $F=ma$ las derivadas son $a$ y $m$:
+**Derivadas.** Con $F=ma$,
+
+$$\frac{\partial F}{\partial m}=a,\qquad\frac{\partial F}{\partial a}=m$$
 
 $$\sigma_F^2=a^2\sigma_m^2+m^2\sigma_a^2$$
 
-Dividimos entre $F^2=m^2a^2$ y sacamos la raíz:
+**Error relativo.** Se divide entre $F^2=m^2a^2$. En el primer término se cancela $a^2$ y en el segundo $m^2$:
+
+$$\frac{\sigma_F^2}{F^2}=\frac{\sigma_m^2}{m^2}+\frac{\sigma_a^2}{a^2}$$
+
+Se saca la raíz:
 
 $$\frac{\sigma_F}{F}=\sqrt{\left(\frac{\sigma_m}{m}\right)^2+\left(\frac{\sigma_a}{a}\right)^2}$$
 

@@ -21,17 +21,27 @@ Un satélite de masa $m$ se mueve en una órbita circular de radio $r$, medido d
 3. Con $v$ conocida, $L=mvr$. Mete $m$ y $r$ dentro de la raíz.
 
 # solución
-La gravedad da la aceleración centrípeta:
+La condición de órbita circular fija la velocidad $v$. Con ella se calculan $K$ y $L$.
 
-$$\frac{GMm}{r^2}=\frac{mv^2}{r}\quad\Rightarrow\quad v^2=\frac{GM}{r}$$
+**Velocidad.** La única fuerza es la gravedad, $GMm/r^2$, hacia el centro. En un movimiento circular la aceleración hacia el centro es $v^2/r$. Por la segunda ley de Newton,
 
-La energía cinética es
+$$\frac{GMm}{r^2}=\frac{mv^2}{r}$$
+
+Se multiplica por $r/m$:
+
+$$v^2=\frac{GM}{r}$$
+
+**Energía cinética.**
 
 $$K=\frac12mv^2=\frac12\frac{GMm}{r}$$
 
-y el momento angular es
+**Momento angular.** En una órbita circular la velocidad es perpendicular al radio, así que $L=|\vec r\times m\vec v|=mvr$:
 
-$$L=mvr=m\sqrt{GMr}=\sqrt{GMm^2r}$$
+$$L=mr\sqrt{\frac{GM}{r}}=m\sqrt{GMr}$$
+
+Al meter $m$ en la raíz entra como $m^2$:
+
+$$L=\sqrt{GMm^2r}$$
 
 **Comprobación.** Las dos magnitudes se relacionan por $K=\dfrac{L^2}{2mr^2}$. Con $L^2=GMm^2r$ queda $\dfrac{GMm}{2r}$, el mismo valor.
 

@@ -33,17 +33,23 @@ En estas condiciones, es correcto decir que $F_{\max}$ es:
 3. El impulso es el área bajo $F(t)$, y esa gráfica es un triángulo.
 
 # solución
-**El corte del hilo.** El momento lineal total sigue siendo cero, así que los dos cuerpos salen con momentos opuestos y del mismo módulo. El del cuerpo de masa $m$ vale
+Hay dos etapas. La conservación del momento lineal da la velocidad con que sale el cuerpo de masa $m$. El impulso de la pared lo detiene.
 
-$$p=4mv$$
+**El corte del hilo.** La mesa no tiene fricción y las fuerzas del resorte son internas, así que el momento lineal total se conserva. Antes era cero. Si $u$ es la velocidad del cuerpo de masa $m$, en sentido contrario a $v$,
 
-y su velocidad es $4v$.
+$$4mv-mu=0\quad\Rightarrow\quad u=4v$$
 
-**El choque.** El cuerpo se detiene, así que la pared le quita todo ese momento. El impulso es el área del triángulo de base $2\tau$ y altura $F_{\max}$:
+Su momento tiene módulo $p=mu=4mv$. No hay fricción en el camino, y llega a la pared con ese mismo momento.
+
+**El choque.** Es totalmente inelástico contra una pared inmóvil: el cuerpo queda en reposo. La pared le quita todo el momento, y el impulso vale
+
+$$\int_0^{2\tau}F\,\dd t=4mv$$
+
+**El impulso como área.** La fuerza sube en línea recta de $0$ a $F_{\max}$ en un tiempo $\tau$ y baja a $0$ en otro $\tau$. La integral es el área de un triángulo de base $2\tau$ y altura $F_{\max}$:
 
 $$\int_0^{2\tau}F\,\dd t=\frac12\,(2\tau)\,F_{\max}=F_{\max}\,\tau$$
 
-Entonces
+**Fuerza máxima.** Se igualan las dos expresiones del impulso:
 
 $$F_{\max}\,\tau=4mv\quad\Rightarrow\quad F_{\max}=4\,\frac{mv}{\tau}$$
 

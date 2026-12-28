@@ -61,15 +61,29 @@ labels: [{at: [1, 0.1], text: "*r*_0", anchor: "start"}]
 3. Antes de reemplazar $r_0$ en $U''$, escribe $C$ como una potencia de $r_0$.
 
 # solución
-En el equilibrio la derivada es cero:
+El equilibrio está donde la fuerza $-U'(r)$ es cero. La constante de resorte sale de aproximar $U$ por una parábola en ese punto.
 
-$$U'(r)=\alpha e^2\left[-\frac{C}{r^8}+\frac{1}{r^2}\right]=0\quad\Rightarrow\quad r_0^6=C$$
+**Equilibrio.** Se deriva cada término: $\frac{C}{7}r^{-7}$ da $-Cr^{-8}$, y $-r^{-1}$ da $r^{-2}$:
 
-Entonces $r_0=C^{1/6}$. La constante de resorte es la segunda derivada en ese punto:
+$$U'(r)=\alpha e^2\left[-\frac{C}{r^8}+\frac{1}{r^2}\right]$$
 
-$$k=U''(r_0)=\alpha e^2\left[\frac{8C}{r_0^9}-\frac{2}{r_0^3}\right]$$
+Se iguala a cero y se multiplica por $r_0^8$:
 
-Con $C=r_0^6$ los dos términos tienen el mismo denominador. Como $r_0^3=\sqrt C$,
+$$\frac{1}{r_0^2}=\frac{C}{r_0^8}\quad\Rightarrow\quad r_0^6=C$$
+
+$$r_0=C^{1/6}$$
+
+**Aproximación armónica.** Cerca de $r_0$ se desarrolla $U$ en serie de Taylor. El término lineal es cero, porque $U'(r_0)=0$:
+
+$$U(r)\approx U(r_0)+\frac12U''(r_0)(r-r_0)^2$$
+
+Se compara con la energía de un resorte, $\frac12k(r-r_0)^2$, y queda $k=U''(r_0)$.
+
+**Segunda derivada.** Se deriva $U'$:
+
+$$U''(r)=\alpha e^2\left[\frac{8C}{r^9}-\frac{2}{r^3}\right]$$
+
+En $r_0$ se reemplaza $C=r_0^6$. El primer término queda $8r_0^6/r_0^9=8/r_0^3$, con el mismo denominador que el segundo. Como $r_0^3=\sqrt C$,
 
 $$k=\alpha e^2\,\frac{8-2}{r_0^3}=\frac{6\alpha e^2}{\sqrt C}$$
 

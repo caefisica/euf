@@ -31,13 +31,23 @@ Un disco uniforme de momento de inercia $I_1=I$ está montado sobre un eje verti
 3. Al final los dos giran juntos, con momento de inercia $I_1+I_2$.
 
 # solución
-Ningún torque externo actúa a lo largo del eje, así que el momento angular se conserva:
+Es una colisión inelástica de rotación. El momento angular da $\omega_f$, y con ella se compara la energía antes y después.
 
-$$I\omega_0=\left(I+\frac I2\right)\omega_f\quad\Rightarrow\quad\omega_f=\frac23\omega_0$$
+**Momento angular.** El roce entre los discos es interno: el torque que frena a uno acelera al otro. El eje no tiene roce y los pesos son paralelos a él, así que no hay torque externo a lo largo del eje. El momento angular se conserva.
 
-La energía cinética pasa de $K_0=\frac12I\omega_0^2$ a
+Al inicio solo gira el primer disco. Al final los dos giran juntos, y sus momentos de inercia se suman:
 
-$$K_f=\frac12\cdot\frac{3I}{2}\cdot\frac49\omega_0^2=\frac13I\omega_0^2=\frac23K_0$$
+$$I\omega_0=\left(I+\frac I2\right)\omega_f=\frac{3I}{2}\,\omega_f$$
+
+Se multiplica por $2/(3I)$:
+
+$$\omega_f=\frac23\omega_0$$
+
+**Energía cinética.** Antes era $K_0=\frac12I\omega_0^2$. Después,
+
+$$K_f=\frac12\cdot\frac{3I}{2}\cdot\omega_f^2=\frac12\cdot\frac{3I}{2}\cdot\frac49\omega_0^2$$
+
+$$K_f=\frac13I\omega_0^2=\frac23K_0$$
 
 No se conserva. El roce convierte en calor un tercio de la energía mientras los discos resbalan.
 

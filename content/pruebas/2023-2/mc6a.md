@@ -28,11 +28,19 @@ donde $k$ es una constante positiva. Determina la fuerza $F(x)$ en función de l
 2. Usa la regla de la cadena: $\dfrac{\dd v}{\dd t}=\dfrac{\dd v}{\dd x}\dfrac{\dd x}{\dd t}=v\,\dfrac{\dd v}{\dd x}$.
 
 # solución
-Por la regla de la cadena,
+La segunda ley de Newton pide la derivada de $v$ en el tiempo, pero aquí se conoce $v$ en función de $x$.
+
+**Regla de la cadena.** La velocidad cambia en el tiempo porque la posición cambia, y $\dd x/\dd t=v$:
+
+$$\frac{\dd v}{\dd t}=\frac{\dd v}{\dd x}\,\frac{\dd x}{\dd t}=v\,\frac{\dd v}{\dd x}$$
 
 $$F=m\frac{\dd v}{\dd t}=m\,v\,\frac{\dd v}{\dd x}$$
 
-Con $v=k/x$ y $\dfrac{\dd v}{\dd x}=-\dfrac{k}{x^2}$:
+**Derivada.** Con $v=kx^{-1}$,
+
+$$\frac{\dd v}{\dd x}=-kx^{-2}=-\frac{k}{x^2}$$
+
+**Fuerza.** Se reemplazan $v$ y su derivada:
 
 $$F(x)=m\cdot\frac kx\cdot\left(-\frac{k}{x^2}\right)=-\frac{mk^2}{x^3}$$
 
