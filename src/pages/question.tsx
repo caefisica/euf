@@ -15,6 +15,7 @@ import { ReadingLinks } from "../parts/reading-links.tsx";
 import { ReportLink } from "../parts/report-link.tsx";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
+import { VideoLinks } from "../parts/video-links.tsx";
 import { nextHref, seriesNamed } from "../practice/links.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
@@ -115,6 +116,7 @@ function Practice(props: { question: QuestionSummary }) {
       <Show when={outcome()}>
         <QuestionHelp title="Solución">
           <Content html={body().solution} />
+          <VideoLinks videos={body().videos} />
           <ReportLink question={props.question} />
         </QuestionHelp>
       </Show>

@@ -132,7 +132,34 @@ test("the next question opens from its top", async () => {
   await heading(page, 1).waitFor({ state: "attached" });
   await page.mouse.wheel(0, 400);
 
-  await page.getByRole("link", { name: "Siguiente" }).click();
+  await page.getByRole("link", { name: "Saltar" }).click();
   await heading(page, 2).waitFor({ state: "attached" });
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("the second round goes only through what was skipped or marked", async () => {
+  const page = await openMock();
+  const follow = (name: string) => page.getByRole("link", { name, exact: true }).click();
+  const isAt = (number: number) => heading(page, number).waitFor({ state: "attached" });
+
+  await page.getByRole("button", { name: "Empezar" }).click();
+  await isAt(1);
+  await follow("Saltar");
+  await isAt(2);
+  await optionsOf(page).first().click();
+  await follow("Siguiente");
+  await isAt(3);
+  await optionsOf(page).first().click();
+  await page.getByRole("button", { name: "Volver después" }).click();
+
+  await follow("3 de 40");
+  await page.getByRole("link", { name: "Pregunta 3, respondida, marcada" }).waitFor();
+  await follow("Volver a las 2 pendientes");
+  await isAt(1);
+  await follow("Saltar");
+  await isAt(3);
+
+  await follow("Revisar");
+  await follow("Seguir");
+  await isAt(4);
 });

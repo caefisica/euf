@@ -1,0 +1,113 @@
+[
+  {
+    "channel": "Uai Física",
+    "id": "HHCqlOJO7Xc",
+    "starts": {
+      "mc1": 59,
+      "mc2": 242,
+      "mc3": 399,
+      "mc4": 655,
+      "mc5": 820,
+      "mc6": 1047,
+      "mc7": 1126,
+      "mc8": 1275
+    },
+    "subjects": ["mc"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "36K5LdPH5D4",
+    "starts": {
+      "em1": 159,
+      "em2": 373,
+      "em3": 409,
+      "em4": 743,
+      "em5": 939,
+      "em6": 967,
+      "em7": 1074,
+      "em8": 1289
+    },
+    "subjects": ["em"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "UnXot2hOFv8",
+    "starts": {
+      "te1": 76,
+      "te2": 185,
+      "te3": 320,
+      "te4": 553
+    },
+    "subjects": ["te"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "F6jm1BXk5x8",
+    "subjects": ["fe"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "hJMLSJvbN0U",
+    "starts": {
+      "fm1": 64,
+      "fm2": 228,
+      "fm3": 374,
+      "fm4": 661,
+      "fm5": 828,
+      "fm6": 1034,
+      "fm7": 1517,
+      "fm8": 2107
+    },
+    "subjects": ["fm"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "EA7CB0Lfvvk",
+    "starts": {
+      "mq1": 114,
+      "mq2": 254,
+      "mq3": 1180,
+      "mq4": 1392,
+      "mq5": 1425,
+      "mq6": 1445,
+      "mq7": 1628,
+      "mq8": 1990
+    },
+    "subjects": ["mq"]
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "sRhZ1rRo6vg",
+    "starts": {
+      "em1": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "ukuPD6ykGXk",
+    "starts": {
+      "em2": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "LU54ZmGb-_A",
+    "starts": {
+      "em3": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "4qmtSGpgRxc",
+    "starts": {
+      "em4": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "rSlJucMjjjA",
+    "starts": {
+      "em5": 0
+    }
+  }
+]

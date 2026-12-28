@@ -24,7 +24,14 @@ export type Paper = {
   title: string;
   source: string;
   questions: QuestionSummary[];
+  videos: AreaVideo[];
 };
+
+/** A solution on YouTube, and what tells it apart from the channel's others. */
+export type VideoLink = { channel: string; detail: string; href: string };
+
+/** A video that goes through an area of a paper. */
+export type AreaVideo = VideoLink & { area: AreaId };
 
 /** The text of a question as HTML. Option 0 is the official answer. */
 export type QuestionText = { statement: string; options: string[] };
@@ -33,6 +40,7 @@ export type QuestionBody = {
   text: Record<Language, QuestionText>;
   hints: string[];
   solution: string;
+  videos: VideoLink[];
 };
 
 /** The bodies of one paper, by question code. */

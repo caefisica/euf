@@ -1,5 +1,4 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
-import { Show } from "solid-js";
 
 import { PAPERS, QUESTIONS } from "../content/papers.ts";
 import { Actions } from "../parts/actions.tsx";
@@ -48,9 +47,6 @@ function Progress() {
       }
       rest={started() ? "bien respondidas" : undefined}
     >
-      <Show when={!started()}>
-        <p>Cada línea oscura es algo que te falta. Toca una, responde bien y se llena de luz.</p>
-      </Show>
       <Actions size="display">
         <LinkButton variant="primary" href={practiceHref("practica")}>
           Practicar

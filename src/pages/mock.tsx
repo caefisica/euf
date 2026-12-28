@@ -12,12 +12,14 @@ import { MockIndex } from "../parts/mock-index.tsx";
 import { MockQuestion } from "../parts/mock-question.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
 import { SpectrumRow } from "../parts/spectrum.tsx";
-import { mockHref } from "../practice/links.ts";
+import { mockHref, roundNamed } from "../practice/links.ts";
 import {
   deadline,
   formatMinutes,
   isAnswered,
   isExpired,
+  isPending,
+  isSeen,
   markOf,
   mockQuestions,
   type MockRun,
@@ -90,6 +92,7 @@ function Mock(props: { paper: Paper }) {
               questions={questions()}
               run={current()}
               timeLeft={timeLeft(current(), now())}
+              round={roundNamed(search["ronda"])}
             />
           )}
         </Show>
@@ -119,9 +122,12 @@ function Start(props: { paper: Paper }) {
     >
       <Lead title={`Simulacro ${props.paper.id}`}>
         <p>
-          40 preguntas en 4 horas, sin pistas ni teoría. En la prueba no se permite calculadora.
+          40 preguntas en 4 horas, unos 6 minutos por pregunta. Sin pistas, teoría ni calculadora.
         </p>
-        <p>El reloj no se detiene si cierras la página. Al volver, sigues donde estabas.</p>
+        <p>
+          Salta las que te tomen mucho tiempo y vuelve a ellas al final. El reloj sigue aunque
+          cierres la página.
+        </p>
       </Lead>
       <Actions class="page">
         <Button
@@ -143,7 +149,9 @@ type RunProps = { paper: Paper; questions: QuestionSummary[]; run: MockRun };
 /** The time left, what is still blank, and the ways to go on or to end it. */
 function Progress(props: RunProps & { now: number }) {
   const blank = () => props.questions.filter((question) => !isAnswered(question, props.run));
-  const firstBlank = () => props.questions.indexOf(blank()[0]!) + 1;
+  const unseen = () => props.questions.filter((question) => !isSeen(question, props.run));
+  const pending = () => props.questions.filter((question) => isPending(question, props.run));
+  const numberOf = (question: QuestionSummary) => props.questions.indexOf(question) + 1;
   return (
     <>
       <Lead title={timeLeft(props.run, props.now)} rest="por delante">
@@ -153,14 +161,28 @@ function Progress(props: RunProps & { now: number }) {
         </p>
       </Lead>
       <Actions class="page">
-        <Show when={blank().length}>
-          <LinkButton variant="primary" href={mockHref(props.paper.id, firstBlank())}>
-            Seguir
-          </LinkButton>
+        <Show when={unseen()[0]}>
+          {(next) => (
+            <LinkButton variant="primary" href={mockHref(props.paper.id, numberOf(next()))}>
+              Seguir
+            </LinkButton>
+          )}
+        </Show>
+        <Show when={pending()[0]}>
+          {(first) => (
+            <LinkButton
+              variant={unseen().length ? "secondary" : "primary"}
+              href={mockHref(props.paper.id, numberOf(first()), "pending")}
+            >
+              {pending().length === 1
+                ? "Volver a la pendiente"
+                : `Volver a las ${pending().length} pendientes`}
+            </LinkButton>
+          )}
         </Show>
         <ConfirmDialog
           trigger="Entregar"
-          variant={blank().length ? "secondary" : "primary"}
+          variant={unseen().length || pending().length ? "secondary" : "primary"}
           title="¿Entregar el simulacro?"
           description={`${blankText(blank().length)} Después ya no podrás cambiar tus respuestas.`}
           confirm="Entregar"

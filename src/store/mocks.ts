@@ -17,6 +17,14 @@ export const startMock = (paper: string) =>
 export const answerMock = (paper: string, question: string, option: number) =>
   updateOpen(paper, (run) => ({ ...run, answers: { ...run.answers, [question]: option } }));
 
+/** Marks a question to come back to, or takes its mark off. */
+export const toggleMockMark = (paper: string, question: string) =>
+  updateOpen(paper, (run) => {
+    const marked = run.marked ?? [];
+    const others = marked.filter((id) => id !== question);
+    return { ...run, marked: others.length < marked.length ? others : [...marked, question] };
+  });
+
 export const addMockSeconds = (paper: string, question: string, seconds: number) =>
   updateOpen(paper, (run) => ({
     ...run,

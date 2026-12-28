@@ -1,0 +1,212 @@
+[
+  {
+    "channel": "Uai Física",
+    "id": "VBeKcY66HbI",
+    "starts": {
+      "mc1": 0
+    },
+    "subjects": ["mc"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "BXkmzMqgL3Q",
+    "starts": {
+      "em1": 165,
+      "em3": 384,
+      "em4": 789,
+      "em6": 1147,
+      "em7": 1396,
+      "em8": 1857
+    },
+    "subjects": ["em"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "qYGZ47JUXFU",
+    "starts": {
+      "te1": 18,
+      "te2": 125,
+      "te3": 256,
+      "te4": 415
+    },
+    "subjects": ["te"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "pET9IDdDWgc",
+    "starts": {
+      "fe1": 97,
+      "fe3": 255,
+      "fe4": 419
+    },
+    "subjects": ["fe"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "mhD3qX5t-30",
+    "starts": {
+      "fm1": 19,
+      "fm2": 366,
+      "fm3": 584,
+      "fm4": 922,
+      "fm5": 1018,
+      "fm6": 1189,
+      "fm7": 1459,
+      "fm8": 1702
+    },
+    "subjects": ["fm"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "weS_ZJbYZxQ",
+    "starts": {
+      "mq1": 98,
+      "mq3": 394,
+      "mq4": 806,
+      "mq5": 1315,
+      "mq6": 1517,
+      "mq7": 1759
+    },
+    "subjects": ["mq"]
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "R45ss1s5yuE",
+    "starts": {
+      "mc1": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "75oY38LsicI",
+    "starts": {
+      "mc2": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "0YQv2Z2AiPA",
+    "starts": {
+      "mc3": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "EYOfny41zsw",
+    "starts": {
+      "mc4": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "W4ykndQW6XM",
+    "starts": {
+      "mc5": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "sDN0eDca4Y8",
+    "starts": {
+      "mc6": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "qkFd1IXsUBI",
+    "starts": {
+      "mc7": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "roD-ZHJ1vZs",
+    "starts": {
+      "mc8": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "qVeNZvteZ4o",
+    "starts": {
+      "mq1": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "N3EI0P2O9Sc",
+    "starts": {
+      "mq2": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "dxcPP6d8Ms8",
+    "starts": {
+      "mq3": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "Y0ZjFSmKviA",
+    "starts": {
+      "mq4": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "-so8NlAokns",
+    "starts": {
+      "mq5": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "Wj1q4wjZ33Y",
+    "starts": {
+      "mq6": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "rUjh_eFoMkY",
+    "starts": {
+      "mq7": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "A_XhPIF8P-E",
+    "starts": {
+      "mq8": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "IL5AItb0rl4",
+    "starts": {
+      "em1": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "2gWJ9_4Ifbk",
+    "starts": {
+      "em2": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "hEjM4iIECsQ",
+    "starts": {
+      "em3": 0
+    }
+  },
+  {
+    "channel": "Emanuel Pinheiro",
+    "id": "HzNYUgcNHrs",
+    "starts": {
+      "em4": 0
+    }
+  }
+]

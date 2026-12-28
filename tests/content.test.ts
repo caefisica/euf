@@ -81,6 +81,26 @@ test("a formula stays on the line of the punctuation or suffix after it", () => 
   expect(statement).toMatch(/<\/math>-ésimo<\/span> piso\./);
 });
 
+const compileWithVideo = (starts: Record<string, number>) => {
+  const video = { id: "abcdefghijk", channel: "Canal", subjects: ["mc"], starts };
+  writeFileSync(join(root, "p", "videos.json"), JSON.stringify([video]));
+  return compile(QUESTION);
+};
+
+test("a question links to its solution on YouTube, and an unknown question is refused", () => {
+  const { paper, bodies } = compileWithVideo({ mc1: 253 });
+
+  expect(paper.videos).toMatchObject([{ area: "mecanica", channel: "Canal" }]);
+  expect(bodies["mc1a"]!.videos).toEqual([
+    {
+      channel: "Canal",
+      detail: "desde 4:13",
+      href: "https://www.youtube.com/watch?v=abcdefghijk&t=253s",
+    },
+  ]);
+  expect(() => compileWithVideo({ mc9: 1 })).toThrow("the paper has no question mc9");
+});
+
 test("a drawing is lettered and its ids belong to it", () => {
   const drawing =
     '<svg viewBox="0 0 90 40"><defs><marker id="tip"/></defs><path marker-end="url(#tip)"/><text x="1">*F*_1</text></svg>';

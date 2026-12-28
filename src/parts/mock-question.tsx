@@ -3,14 +3,15 @@ import { createMemo, onSettled, Show, untrack } from "solid-js";
 
 import { loadBody } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
-import { mockHref } from "../practice/links.ts";
-import { earnsMark, isAnswered, type MockRun } from "../practice/mock.ts";
+import { mockHref, type Round } from "../practice/links.ts";
+import { earnsMark, isAnswered, isPending, type MockRun } from "../practice/mock.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
 import { addMockSeconds, answerMock } from "../store/mocks.ts";
 import { language } from "../store/preferences.ts";
 import { Content } from "./content.tsx";
 import { FormulasDrawer } from "./formulas.tsx";
+import { MockMark } from "./mock-mark.tsx";
 import { MockStrip } from "./mock-strip.tsx";
 import { Options } from "./options.tsx";
 import { QuestionDesk } from "./question-desk.tsx";
@@ -18,12 +19,14 @@ import { QuestionHelp } from "./question-help.tsx";
 import { QuestionPlace } from "./question-place.tsx";
 import { ReadingLinks } from "./reading-links.tsx";
 import { ReportLink } from "./report-link.tsx";
+import { VideoLinks } from "./video-links.tsx";
 
 type MockQuestionProps = {
   question: QuestionSummary;
   questions: QuestionSummary[];
   run: MockRun;
   timeLeft: string;
+  round: Round;
 };
 
 /** A question as the exam shows it. Once the mock is handed in, its solution too. */
@@ -32,6 +35,14 @@ export function MockQuestion(props: MockQuestionProps) {
   const text = () => body().text[language()];
   const number = () => props.questions.indexOf(props.question) + 1;
   const finished = () => props.run.finishedAt !== undefined;
+
+  const isInRound = (question: QuestionSummary) =>
+    props.round === "all" || isPending(question, props.run);
+  const hrefOf = (question: QuestionSummary) =>
+    mockHref(question.paper, props.questions.indexOf(question) + 1, props.round);
+  const previous = () => props.questions.slice(0, number() - 1).findLast(isInRound);
+  const next = () => props.questions.slice(number()).find(isInRound);
+  const skips = () => !finished() && !isAnswered(props.question, props.run);
 
   // A run keeps its order of options and its sheets, and another run gets new ones.
   const sitting = untrack(() => `${props.question.id}#mock${props.run.startedAt}`);
@@ -45,24 +56,32 @@ export function MockQuestion(props: MockQuestionProps) {
       light={<MockStrip questions={props.questions} run={props.run} current={props.question} />}
       sheet={sitting}
       start={
-        <Show when={number() > 1}>
-          <LinkButton variant="ghost" size="lg" href={mockHref(paper, number() - 1)}>
-            Anterior
-          </LinkButton>
+        <Show when={previous()}>
+          {(question) => (
+            <LinkButton variant="ghost" size="lg" href={hrefOf(question())}>
+              Anterior
+            </LinkButton>
+          )}
         </Show>
       }
       main={
         <Show
-          when={number() < props.questions.length}
+          when={next()}
           fallback={
             <LinkButton variant="primary" size="lg" href={mockHref(paper)}>
               {finished() ? "Resultado" : "Revisar"}
             </LinkButton>
           }
         >
-          <LinkButton variant="primary" size="lg" href={mockHref(paper, number() + 1)}>
-            Siguiente
-          </LinkButton>
+          {(question) => (
+            <LinkButton
+              variant={skips() ? "secondary" : "primary"}
+              size="lg"
+              href={hrefOf(question())}
+            >
+              {skips() ? "Saltar" : "Siguiente"}
+            </LinkButton>
+          )}
         </Show>
       }
     >
@@ -84,11 +103,15 @@ export function MockQuestion(props: MockQuestionProps) {
       <Show when={finished()}>
         <QuestionHelp title="Solución">
           <Content html={body().solution} />
+          <VideoLinks videos={body().videos} />
           <ReportLink question={props.question} />
         </QuestionHelp>
       </Show>
       <ReadingLinks>
         <FormulasDrawer area={props.question.area} />
+        <Show when={!finished()}>
+          <MockMark question={props.question} run={props.run} />
+        </Show>
       </ReadingLinks>
     </QuestionDesk>
   );

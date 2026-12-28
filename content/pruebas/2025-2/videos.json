@@ -1,0 +1,43 @@
+[
+  {
+    "channel": "Uai Física",
+    "id": "habeJ9uM30Y",
+    "starts": {
+      "mc1": 117,
+      "mc2": 422,
+      "mc3": 452,
+      "mc4": 478,
+      "mc5": 497,
+      "mc6": 530,
+      "mc7": 611,
+      "mc8": 831
+    },
+    "subjects": ["mc"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "hme4ZTf5clk",
+    "subjects": ["em"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "5MgMGpQWpxY",
+    "subjects": ["te"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "6_hEefkaecI",
+    "subjects": ["fe"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "evA5reBnZhU",
+    "incomplete": true,
+    "subjects": ["fm"]
+  },
+  {
+    "channel": "Uai Física",
+    "id": "G3vVfbsBB5k",
+    "subjects": ["mq"]
+  }
+]
