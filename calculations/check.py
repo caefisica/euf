@@ -10,6 +10,12 @@ def same(question, recalculated, stated):
     record(question, sp.simplify(recalculated - stated) == 0, recalculated, stated)
 
 
+def same_matrix(question, recalculated, stated):
+    """The two vectors or matrices are equal entry by entry."""
+    difference = (recalculated - stated).applyfunc(sp.simplify)
+    record(question, difference.is_zero_matrix, recalculated, stated)
+
+
 def near(question, recalculated, stated, tolerance=0.01):
     """The stated number is the recalculated one, rounded."""
     value = float(recalculated)
