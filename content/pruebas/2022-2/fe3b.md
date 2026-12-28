@@ -21,13 +21,27 @@ Un sistema formado por $N$ iones magnéticos localizados está en contacto con u
 3. ¿Cuánto vale la diferencia de energía entre $S_i=-1$ y $S_i=1$?
 
 # solución
-Con $x=\beta\mu_0h$, los pesos de $S_i=1$ y $S_i=-1$ son $\ee^{x}$ y $\ee^{-x}$. La función de partición se cancela en la razón:
+Los iones están localizados y no interactúan, así que cada uno sigue la distribución de Boltzmann por separado.
+
+**Probabilidad de cada estado.** Con $\epsilon=-\mu_0hS_i$ y la abreviatura $x=\beta\mu_0h$,
+
+$$p(S_i)=\frac{\ee^{-\beta\epsilon}}{Z_1}=\frac{\ee^{xS_i}}{Z_1}$$
+
+donde $Z_1=\ee^x+1+\ee^{-x}$ es la función de partición de un ion. Para los dos estados que se comparan,
+
+$$p(1)=\frac{\ee^{x}}{Z_1},\qquad p(-1)=\frac{\ee^{-x}}{Z_1}$$
+
+**Condición del enunciado.** Se pide $p(1)=2\,p(-1)$. En la razón, $Z_1$ se cancela:
 
 $$\frac{p(1)}{p(-1)}=\frac{\ee^x}{\ee^{-x}}=\ee^{2x}=2$$
 
-Entonces
+**Despeje.** Se toma el logaritmo de los dos lados:
 
-$$x=\beta\mu_0h=\frac{\ln2}{2}=\ln\sqrt2$$
+$$2x=\ln2\quad\Rightarrow\quad x=\frac12\ln2$$
+
+Como $\tfrac12\ln2=\ln2^{1/2}$,
+
+$$\beta\mu_0h=\ln\sqrt2$$
 
 **Comprobación.** Con $x=\ln\sqrt2$ los pesos de $S_i=1,0,-1$ son $1{,}414$, $1$ y $0{,}707$. El primero es el doble del último.
 

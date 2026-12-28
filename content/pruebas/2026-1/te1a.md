@@ -36,19 +36,37 @@ donde $R$ es la constante de los gases ideales y $a$, $b$ y $c$ son constantes p
 3. Al integrar el primer término de $p$ aparece $\ln(v-b)$, no $\ln v$.
 
 # solución
-**Trabajo.** Con $T$ constante,
+El trabajo se calcula integrando la presión, y $\Delta u$ sale directo de la ecuación de estado para $u$.
+
+**Trabajo por mol.** Si la expansión es reversible, la presión del gas está definida en todo momento y $W=\int p\dd v$:
 
 $$W=\int_{v_0}^{v_f}\left(\frac{RT}{v-b}-\frac{a}{v^2}\right)\dd v$$
 
-$$W=RT\ln\frac{v_f-b}{v_0-b}+a\left(\frac1{v_f}-\frac1{v_0}\right)$$
+**Las dos integrales.** Como $T$ es constante, $RT$ sale de la primera:
 
-Con $v_0=2b$ y $v_f=6b$,
+$$\int_{v_0}^{v_f}\frac{RT}{v-b}\dd v=RT\ln\frac{v_f-b}{v_0-b}$$
 
-$$W=RT\ln 5+\frac ab\left(\frac{1}{6}-\frac12\right)=RT\ln 5-\frac{a}{3b}$$
+Una primitiva de $-1/v^2$ es $1/v$:
 
-**Energía interna.** El término $RcT$ no cambia:
+$$\int_{v_0}^{v_f}\left(-\frac a{v^2}\right)\dd v=a\left(\frac1{v_f}-\frac1{v_0}\right)$$
 
-$$\Delta u=-\frac{a}{v_f}+\frac{a}{v_0}=\frac ab\left(\frac12-\frac{1}{6}\right)=\frac{a}{3b}>0$$
+**Volúmenes.** Con $v_0=2b$ y $v_f=6b$, el logaritmo tiene
+
+$$\frac{v_f-b}{v_0-b}=\frac{5b}{b}=5$$
+
+y el segundo término es
+
+$$\frac ab\left(\frac16-\frac12\right)=-\frac a{3b}$$
+
+Entonces
+
+$$W=RT\ln 5-\frac{a}{3b}$$
+
+**Energía interna.** El término $RcT$ es igual al inicio y al final, y se cancela en la resta:
+
+$$\Delta u=-\frac{a}{v_f}+\frac{a}{v_0}=\frac ab\left(\frac12-\frac{1}{6}\right)=\frac{a}{3b}$$
+
+Como $a$ y $b$ son positivas, $\Delta u>0$.
 
 **Comprobación.** El calor recibido es $Q=W+\Delta u=RT\ln 5$. Los términos con $a$ se cancelan. Tiene sentido: la atracción entre moléculas guarda como energía interna justo lo que le resta al trabajo.
 

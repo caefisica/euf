@@ -21,14 +21,20 @@ Considera un sistema formado por 5 partículas localizadas que no interactúan, 
 3. ¿De cuántas maneras se consigue cada una de esas energías?
 
 # solución
-Cada partícula aporta un factor $1+\ee^{-\beta\epsilon}$, y las cinco dan
+El sistema sigue la distribución canónica: un estado de energía $E$ tiene probabilidad $\ee^{-\beta E}/Z$. La probabilidad pedida es la suma sobre todos los estados con $E\ge4\epsilon$.
 
-$$Z=(1+\ee^{-\beta\epsilon})^5$$
+**Función de partición.** La energía es una suma de términos, uno por partícula. La exponencial de la suma es un producto, y $Z$ se separa en cinco factores iguales. Los estados de una partícula son $n=0$, de energía 0, y $n=1$, de energía $\epsilon$:
 
-La energía es al menos $4\epsilon$ en dos casos:
+$$z=\ee^{0}+\ee^{-\beta\epsilon}=1+\ee^{-\beta\epsilon}$$
 
-- $E=4\epsilon$: una sola partícula tiene $n_i=0$. Hay 5 maneras de elegirla.
-- $E=5\epsilon$: todas tienen $n_i=1$. Hay 1 manera.
+$$Z=z^5=(1+\ee^{-\beta\epsilon})^5$$
+
+**Estados con $E\ge4\epsilon$.** La energía es $\epsilon$ por el número de partículas con $n_i=1$, y ese número va de 0 a 5. Solo sirven 4 y 5:
+
+- $E=4\epsilon$: una sola partícula tiene $n_i=0$. Hay 5 maneras de elegirla, y cada estado pesa $\ee^{-4\beta\epsilon}$.
+- $E=5\epsilon$: todas tienen $n_i=1$. Hay un estado, que pesa $\ee^{-5\beta\epsilon}$.
+
+**Probabilidad.** Se suman los seis pesos y se divide entre $Z$:
 
 $$P(E\ge4\epsilon)=\frac{5\ee^{-4\beta\epsilon}+\ee^{-5\beta\epsilon}}{(1+\ee^{-\beta\epsilon})^5}$$
 

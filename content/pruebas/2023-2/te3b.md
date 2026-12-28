@@ -21,19 +21,29 @@ Una cantidad de agua de masa $2{,}0\ \mathrm{kg}$ a $0\,^\circ\mathrm C$ se cali
 3. El calor que gana el agua es el que pierde el reservorio.
 
 # solución
-El calor específico es por gramo y por kelvin, y la masa es $2000\ \mathrm g$. La capacidad térmica del agua es $mc=2000\cdot4=8000\ \mathrm{J/K}$.
+La entropía es función de estado. El proceso real es irreversible, pero $\Delta S$ de cada cuerpo se puede calcular por un camino reversible con los mismos estados inicial y final, con $\dd S=\delta Q/T$.
 
-**Agua.** Su temperatura sube de 273 K a 373 K:
+**Capacidad térmica del agua.** El calor específico es por gramo y por kelvin, y la masa es $m=2000\ \mathrm g$:
 
-$$\Delta S_a=\int_{273}^{373}\frac{mc\,\dd T}{T}=mc\ln\frac{373}{273}$$
+$$mc=2000\cdot4=8000\ \mathrm{J/K}$$
 
-$$\Delta S_a\approx8000\cdot\frac{3}{10}=2400\ \mathrm{J/K}$$
+**Agua.** Se la calienta poco a poco desde $T_i=273\ \mathrm K$ hasta $T_f=373\ \mathrm K$, poniéndola en contacto con cuerpos cada vez un poco más calientes. Para subir $\dd T$ recibe $\delta Q=mc\dd T$:
 
-**Reservorio.** Cede el calor $Q=mc\cdot100\ \mathrm K$ a temperatura constante de 373 K:
+$$\Delta S_a=\int_{273}^{373}\frac{mc\dd T}{T}=mc\left(\ln373-\ln273\right)$$
 
-$$\Delta S_r=-\frac{mc\cdot100}{373}\approx-8000\cdot\frac14=-2000\ \mathrm{J/K}$$
+$$\Delta S_a=mc\ln\frac{373}{273}\approx8000\cdot\frac{3}{10}=2400\ \mathrm{J/K}$$
 
-**Universo.** Es la suma:
+**Reservorio.** Entrega el calor que el agua recibe:
+
+$$Q=mc\,(T_f-T_i)=8000\cdot100=8{,}0\times10^5\ \mathrm J$$
+
+Su temperatura no cambia, así que $T=373\ \mathrm K$ sale de la integral. El signo es negativo porque pierde calor:
+
+$$\Delta S_r=-\frac{Q}{373}=-8000\cdot\frac{100}{373}$$
+
+$$\Delta S_r\approx-8000\cdot\frac14=-2000\ \mathrm{J/K}$$
+
+**Universo.** Solo cambian el agua y el reservorio, y la entropía se suma:
 
 $$\Delta S_u=2400-2000=400\ \mathrm{J/K}$$
 

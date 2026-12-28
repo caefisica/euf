@@ -21,11 +21,26 @@ Un sistema está formado por $N$ iones magnéticos localizados que no interactú
 3. El cociente de exponenciales que sale es una función hiperbólica de $\beta\mu_0h$.
 
 # solución
-Sea $x=\beta\mu_0h$. Los factores de Boltzmann de $S_i=+1$ y $S_i=-1$ son $\ee^{x}$ y $\ee^{-x}$. El promedio es
+Los iones no interactúan, así que cada uno sigue la distribución de Boltzmann por separado. Basta hallar el promedio $\mean{S_i}$ de uno.
 
-$$\mean{S_i}=\frac{\ee^{x}-\ee^{-x}}{\ee^{x}+\ee^{-x}}=\tanh x$$
+**Pesos.** El peso de un estado es $\ee^{-\beta\epsilon}=\ee^{\beta\mu_0hS_i}$. Con la abreviatura $x=\beta\mu_0h$,
 
-Todos los iones son iguales, así que la magnetización por ion, en unidades de $\mu_0$, es $\tanh x$:
+- $S_i=+1$ pesa $\ee^{x}$;
+- $S_i=-1$ pesa $\ee^{-x}$.
+
+**Promedio.** Cada valor de $S_i$ se multiplica por su peso, y se divide entre la suma de los pesos:
+
+$$\mean{S_i}=\frac{(+1)\,\ee^{x}+(-1)\,\ee^{-x}}{\ee^{x}+\ee^{-x}}$$
+
+Arriba queda $2\sinh x$ y abajo $2\cosh x$:
+
+$$\mean{S_i}=\frac{2\sinh x}{2\cosh x}=\tanh x$$
+
+**Magnetización por ion.** El momento de cada ion es $\mu_0S_i$. Los $N$ promedios son iguales, y al sumar y dividir entre $N$ queda uno solo:
+
+$$m=\mu_0\tanh(\beta\mu_0h)$$
+
+**Campo pedido.** Con $m=0{,}8\mu_0$, el factor $\mu_0$ se cancela. La tangente hiperbólica es creciente, así que hay una sola solución:
 
 $$\tanh(\beta\mu_0h)=0{,}8\quad\Rightarrow\quad\beta\mu_0h=\tanh^{-1}(0{,}8)$$
 

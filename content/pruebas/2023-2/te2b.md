@@ -20,11 +20,15 @@ Una casa está a una temperatura absoluta de equilibrio $T$. La calienta una bom
 2. $\eta$ es calor entregado entre trabajo consumido. También vale como cociente de potencias.
 
 # solución
-La casa mantiene su temperatura si la bomba entrega calor al mismo ritmo al que se pierde:
+La casa mantiene su temperatura cuando el calor que entra por segundo es igual al que sale por segundo.
+
+**Calor que sale.** El enunciado da la tasa de pérdida, $\alpha(T-T_0)$.
+
+**Calor que entra.** Todo viene de la bomba. Si $\dd Q/\dd t$ es el calor que entrega por segundo, el equilibrio exige
 
 $$\frac{\dd Q}{\dd t}=\alpha(T-T_0)$$
 
-El coeficiente de desempeño es el calor entregado entre el trabajo consumido. Por unidad de tiempo:
+**Coeficiente de desempeño.** Es el calor $Q$ entregado entre el trabajo $W$ consumido en cada ciclo. La bomba repite el ciclo sin parar, así que el mismo cociente vale por unidad de tiempo. El trabajo consumido por segundo es $\dd W/\dd t=\lambda$:
 
 $$\eta=\frac{\dd Q/\dd t}{\dd W/\dd t}=\frac{\alpha(T-T_0)}{\lambda}$$
 

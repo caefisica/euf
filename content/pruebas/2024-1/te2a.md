@@ -20,11 +20,27 @@ Una bola de hierro cae desde una altura $h$, a partir del reposo, sobre una supe
 2. La energía perdida calienta la bola: $\Delta E=mc_F\,\Delta T$. ¿Importa la masa?
 
 # solución
-Al inicio y en el punto más alto del rebote la bola está en reposo, así que solo cuenta la energía potencial. Lo que se pierde es
+La energía total se conserva: la mecánica que se pierde en el choque aparece como energía interna de la bola. Sea $m$ la masa de la bola, y midamos la altura desde el piso.
 
-$$\Delta E=mgh-mg\frac{h}{2}=\frac{mgh}{2}$$
+**Energía mecánica antes del choque.** La bola parte del reposo en la altura $h$, así que no tiene energía cinética:
 
-Esa energía calienta la bola, $\Delta E=mc_F\,\Delta T$, y la masa se cancela:
+$$E_1=mgh$$
+
+Durante la caída esa energía no cambia, solo pasa de potencial a cinética.
+
+**Energía mecánica después del choque.** En el punto más alto del rebote la bola se detiene un instante, y toda su energía es potencial:
+
+$$E_2=mg\frac h2$$
+
+**Energía perdida.**
+
+$$\Delta E=E_1-E_2=mgh-mg\frac{h}{2}=\frac{mgh}{2}$$
+
+**Calentamiento.** Según el enunciado, toda esa energía queda en la bola. Para subir su temperatura en $\Delta T$ hace falta la energía $mc_F\,\Delta T$:
+
+$$mc_F\,\Delta T=\frac{mgh}{2}$$
+
+Se divide entre $mc_F$, y la masa se cancela:
 
 $$\Delta T=\frac{gh}{2c_F}$$
 

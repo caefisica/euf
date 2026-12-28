@@ -25,17 +25,31 @@ Considera un mol de un gas ideal monoatómico $(C_V=\tfrac{3R}{2})$ que realiza 
 3. En la isobárica el gas se comprime de $2V_0$ a $V_0$: ese trabajo es negativo.
 
 # solución
-**A-B.** El volumen no cambia: $W_{AB}=0$.
+El proceso es cuasiestático, así que el trabajo que hace el gas en cada etapa es $W=\int P\dd V$. El del ciclo es la suma de las tres etapas.
 
-**B-C.** En la isoterma, $PV=2P_0V_0$:
+**A-B, isocórica.** El volumen no cambia, $\dd V=0$:
 
-$$W_{BC}=\int_{V_0}^{2V_0}\frac{2P_0V_0}{V}\dd V=2P_0V_0\ln2=P_0V_0\ln4$$
+$$W_{AB}=0$$
 
-**C-A.** A presión $P_0$, el gas se comprime:
+**B-C, isotérmica.** Con $T$ constante, $PV=RT$ no cambia. Vale lo mismo que en B, donde $P=2P_0$ y $V=V_0$:
+
+$$PV=2P_0V_0\quad\Rightarrow\quad P=\frac{2P_0V_0}V$$
+
+El volumen va de $V_0$ a $2V_0$:
+
+$$W_{BC}=\int_{V_0}^{2V_0}\frac{2P_0V_0}{V}\dd V=2P_0V_0\ln\frac{2V_0}{V_0}$$
+
+$$W_{BC}=2P_0V_0\ln2=P_0V_0\ln4$$
+
+En el último paso, $2\ln2=\ln2^2=\ln4$.
+
+**C-A, isobárica.** La presión es $P_0$ y sale de la integral. El volumen va de $2V_0$ a $V_0$:
 
 $$W_{CA}=P_0(V_0-2V_0)=-P_0V_0$$
 
-La suma es
+Es negativo porque el gas se comprime.
+
+**Ciclo.** Se suman las tres etapas:
 
 $$W_{ciclo}=P_0V_0(\ln4-1)$$
 

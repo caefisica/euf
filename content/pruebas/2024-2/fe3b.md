@@ -21,13 +21,17 @@ Considera un sistema de 2 átomos. Cada átomo puede estar en uno de dos estados
 3. Haz la lista de los estados posibles del par y anota la energía total de cada uno.
 
 # solución
-Los bosones pueden compartir estado, y al ser idénticos solo importa cuántos hay en cada uno. Hay tres opciones:
+La función de partición canónica es la suma de $\ee^{-E/\kB T}$ sobre los estados del sistema completo, no sobre los de un átomo. Primero hay que contar esos estados.
 
-- los dos en $0$: energía $0$
-- uno en $0$ y otro en $\varepsilon$: energía $\varepsilon$
-- los dos en $\varepsilon$: energía $2\varepsilon$
+**Reglas de conteo.** Los átomos son idénticos: no se puede decir cuál está en cada estado, y solo importa cuántos hay en cada uno. Además son bosones, así que los dos pueden compartir el mismo estado.
 
-La función de partición suma un factor de Boltzmann por cada una:
+**Estados del sistema.** En el estado $\varepsilon$ puede haber 0, 1 o 2 átomos, y los demás están en el estado $0$. Son tres opciones:
+
+- los dos en $0$: $E=0+0=0$
+- uno en $0$ y otro en $\varepsilon$: $E=0+\varepsilon=\varepsilon$
+- los dos en $\varepsilon$: $E=\varepsilon+\varepsilon=2\varepsilon$
+
+**Suma.** Un factor de Boltzmann por cada opción. El de $E=0$ es $\ee^0=1$:
 
 $$Z=1+\ee^{-\varepsilon/\kB T}+\ee^{-2\varepsilon/\kB T}$$
 

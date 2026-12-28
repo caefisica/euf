@@ -35,15 +35,23 @@ El sentido del ciclo que permite que el sistema funcione como máquina térmica 
 3. A volumen constante, $Q=c_V\,\Delta T=\frac32V\,\Delta P$. A presión constante, $c_P=\frac52R$ y $Q=\frac52P\,\Delta V$.
 
 # solución
-**Sentido.** El trabajo neto es positivo si el gas se expande a la presión alta y se comprime a la presión baja. Eso es recorrer A-B-C-D-A, en sentido horario.
+**Sentido.** Una máquina térmica entrega trabajo neto positivo. En el plano $P$-$V$, el trabajo de cada etapa es el área bajo su curva, positiva en una expansión y negativa en una compresión. El neto es positivo si el gas se expande a la presión alta (B-C) y se comprime a la presión baja (D-A). Eso es recorrer A-B-C-D-A, en sentido horario.
 
-**Calor recibido.** El gas se calienta en A-B y en B-C. Con $RT=PV$ para un mol:
+**Dónde entra calor.** Para un mol, $RT=PV$, así que la temperatura sube cuando sube el producto $PV$:
+
+- En A-B sube la presión con $V$ fijo: el gas se calienta.
+- En B-C sube el volumen con $P$ fija: el gas se calienta.
+- En C-D y D-A el producto $PV$ baja: el gas se enfría y entrega calor.
+
+**Etapa A-B, isocórica.** No hay trabajo y $Q=c_V\Delta T$ con $c_V=3R/2$. Como $V=V_0$, $R\Delta T=V_0\Delta P$:
 
 $$Q_{AB}=\frac32V_0\,(3P_0-P_0)=3P_0V_0$$
 
+**Etapa B-C, isobárica.** El calor es $Q=c_P\Delta T$, con $c_P=c_V+R=5R/2$ para un gas ideal. Como $P=3P_0$, $R\Delta T=3P_0\Delta V$:
+
 $$Q_{BC}=\frac52\,(3P_0)(3V_0-V_0)=15P_0V_0$$
 
-En C-D y D-A el gas se enfría y entrega calor. El calor recibido es
+**Calor recibido.** Es la suma de las dos etapas en que entra calor:
 
 $$Q=Q_{AB}+Q_{BC}=18P_0V_0$$
 

@@ -35,17 +35,25 @@ donde $U_i$ y $N_i$ son la energía interna y el número de moles del subsistema
 3. Falta una condición: $U_1+U_2$ es la energía total.
 
 # solución
-En el equilibrio las dos partes tienen la misma temperatura $T$:
+Dos condiciones fijan el estado final: las temperaturas se igualan y la energía total se conserva.
 
-$$U_1=\frac{3R}{2}(2)T=3RT,\qquad U_2=\frac{5R}{2}(3)T=\frac{15}{2}RT$$
+**Temperatura común.** Las dos partes intercambian calor hasta que $T_1=T_2=T$. Las ecuaciones de estado valen también en el estado final. Con $N_1=2\un{mol}$ y $N_2=3\un{mol}$,
 
-La energía total se conserva:
+$$U_1=\frac{3R}{2}(2)T=3RT$$
 
-$$3RT+\frac{15}{2}RT=\frac{21}{2}RT=2100\un{J}\quad\Rightarrow\quad RT=200\un{J/mol}$$
+$$U_2=\frac{5R}{2}(3)T=\frac{15}{2}RT$$
 
-Entonces
+**Energía total.** El sistema está aislado y la pared es fija, así que no entra calor ni se hace trabajo. La suma sigue siendo $2100\un{J}$:
 
-$$U_1=3(200)=600\un{J},\qquad U_2=\frac{15}{2}(200)=1500\un{J}$$
+$$3RT+\frac{15}{2}RT=\frac{21}{2}RT=2100\un{J}$$
+
+$$RT=\frac{2\cdot2100}{21}=200\un{J/mol}$$
+
+**Energía de cada parte.** Se reemplaza $RT$. No hace falta el valor de $R$:
+
+$$U_1=3\,(200)=600\un{J}$$
+
+$$U_2=\frac{15}{2}\,(200)=1500\un{J}$$
 
 **Comprobación.** $600+1500=2100$, y $T=200/8{,}31\approx24\un{K}$ es la misma en las dos partes.
 

@@ -24,11 +24,25 @@ Se quiere calentar un líquido de masa $m$ hasta que su temperatura suba $\Delta
 2. La tensión en el resistor es $\varepsilon$. Escribe la potencia en función de $\varepsilon$ y $R$.
 
 # solución
-La tensión en el resistor es $\varepsilon$, porque la pila no tiene resistencia interna. El calor que genera en el tiempo $\Delta t$ es
+La energía se conserva: el calor que genera el resistor en el tiempo $\Delta t$ es el que recibe el líquido.
 
-$$Q=\frac{\varepsilon^2}{R}\,\Delta t$$
+**Potencia del resistor.** La pila no tiene resistencia interna, así que la tensión en el resistor es toda la fuerza electromotriz $\varepsilon$. Por la ley de Ohm la corriente es $i=\varepsilon/R$, y la potencia disipada es
 
-Todo ese calor pasa al líquido, $Q=mc\,\Delta T$. Entonces
+$$P=\varepsilon i=\frac{\varepsilon^2}{R}$$
+
+**Calor generado.** La potencia es constante, porque $\varepsilon$ y $R$ no cambian:
+
+$$Q=P\,\Delta t=\frac{\varepsilon^2}{R}\,\Delta t$$
+
+**Calor recibido por el líquido.** No llega a la ebullición, así que todo el calor sube su temperatura. Por la definición de calor específico,
+
+$$Q=mc\,\Delta T$$
+
+**Igualdad.** Según el enunciado, todo el calor pasa al líquido:
+
+$$mc\,\Delta T=\frac{\varepsilon^2}{R}\,\Delta t$$
+
+Se divide entre $m\,\Delta T$:
 
 $$c=\frac{\varepsilon^2\,\Delta t}{mR\,\Delta T}$$
 

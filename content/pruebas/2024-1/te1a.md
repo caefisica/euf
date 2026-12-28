@@ -29,14 +29,32 @@ En el estado estacionario se sabe que, en este caso, la tasa de transferencia de
 3. Mira en la figura desde qué reservorio se mide $x$.
 
 # solución
-Con un mol de gas ideal, $T=pV/R$. Los extremos de la barra tienen las temperaturas de los reservorios:
+Primero se hallan las temperaturas de los extremos con la ecuación del gas ideal. Después, la ley de Fourier dice cómo varía la temperatura entre ellos.
+
+**Extremos.** De $pV=nRT$ con $n=1$ sale $T=pV/R$. Cada extremo de la barra tiene la temperatura del gas que toca:
 
 - en $x=0$, a la izquierda: $T_2=\dfrac{(2p_0)(3V_0)}{R}=6\,\dfrac{p_0V_0}{R}$;
 - en $x=L$, a la derecha: $T_1=\dfrac{p_0V_0}{R}$.
 
-Como $\dfrac{\dd Q}{\dd t}=-\kappa A\dfrac{\dd T}{\dd x}$ no depende de $x$, la pendiente es constante:
+**Forma de $T(x)$.** Por la ley de Fourier, el calor que cruza la sección $A$ por segundo es
 
-$$T(x)=T_2+\frac{T_1-T_2}{L}x=\frac{p_0V_0}{R}\left(-\frac{5}{L}x+6\right)$$
+$$\frac{\dd Q}{\dd t}=-\kappa A\frac{\dd T}{\dd x}$$
+
+La conductividad $\kappa$ y el área $A$ son iguales en toda la barra. Si $\dd Q/\dd t$ no depende de $x$, entonces $\dd T/\dd x$ tampoco, y $T(x)$ es una recta:
+
+$$T(x)=a+bx$$
+
+**Constantes.** En $x=0$ la recta vale $T_2$, así que $a=T_2$. En $x=L$ vale $T_1$:
+
+$$T_2+bL=T_1\quad\Rightarrow\quad b=\frac{T_1-T_2}{L}$$
+
+La diferencia es $T_1-T_2=(1-6)\,p_0V_0/R$, y entonces
+
+$$b=-\frac5L\,\frac{p_0V_0}{R}$$
+
+**Resultado.** Con $p_0V_0/R$ como factor común,
+
+$$T(x)=\frac{p_0V_0}{R}\left(-\frac{5}{L}x+6\right)$$
 
 **Comprobación.** En $x=L$ el paréntesis vale $-5+6=1$, que es $T_1$. La pendiente es negativa: el calor fluye hacia la derecha, del reservorio caliente al frío.
 

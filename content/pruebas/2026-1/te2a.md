@@ -29,19 +29,35 @@ donde $T$, $p$, $U$, $V$ y $N$ son, respectivamente, la temperatura, la presión
 3. Integra $1/T$ respecto de $U$. Luego deriva respecto de $V$ para ver si cumple la otra ecuación.
 
 # solución
-Con $N$ constante, $\dd S=\dfrac1T\,\dd U+\dfrac pT\,\dd V$. La primera ecuación de estado da
+Las ecuaciones de estado dan las derivadas de la entropía. Se integra una y se usa la otra para fijar lo que falta.
 
-$$\frac{\partial S}{\partial U}=\frac1T=A\,(VN)^{1/3}\,U^{-2/3}$$
+**Derivadas de $S$.** La primera ley con $N$ constante es $\dd U=T\dd S-p\dd V$. Se despeja $\dd S$:
 
-Integramos en $U$:
+$$\dd S=\frac1T\dd U+\frac pT\dd V$$
+
+Entonces $\partial S/\partial U=1/T$ con $V$ y $N$ fijos, y $\partial S/\partial V=p/T$ con $U$ y $N$ fijos.
+
+**Primera ecuación.** Se invierte la expresión de $T$:
+
+$$\frac{\partial S}{\partial U}=\frac1T=A\left(\frac{VN}{U^2}\right)^{1/3}=A\,(VN)^{1/3}\,U^{-2/3}$$
+
+**Integral en $U$.** Con $V$ y $N$ fijos, y como $\int U^{-2/3}\dd U=3U^{1/3}$,
 
 $$S=3A\,(UVN)^{1/3}+f(V,N)$$
 
-La segunda ecuación de estado pide
+La función $f$ es la «constante» de integración: puede depender de lo que se dejó fijo.
+
+**Segunda ecuación.** Se divide $p$ entre $T$:
 
 $$\frac{\partial S}{\partial V}=\frac pT=A\,(UN)^{1/3}\,V^{-2/3}$$
 
-El primer término de $S$ ya da justo eso, así que $f$ no depende de $V$. Las ecuaciones dadas no fijan lo que quede de $f$. Se toma cero, para que $S=0$ cuando $T=0$:
+Al derivar en $V$ la $S$ hallada, con $\frac{\dd}{\dd V}V^{1/3}=\frac13V^{-2/3}$, sale
+
+$$\frac{\partial S}{\partial V}=A\,(UN)^{1/3}\,V^{-2/3}+\frac{\partial f}{\partial V}$$
+
+Las dos expresiones coinciden solo si $\partial f/\partial V=0$.
+
+**Lo que queda de $f$.** Las ecuaciones dadas no fijan lo que quede de $f$. Se toma cero, para que $S=0$ cuando $T=0$:
 
 $$S(U,V,N)=3A\,(UVN)^{1/3}$$
 

@@ -21,15 +21,27 @@ Considera un sistema aislado formado por dos cuerpos idénticos, con la misma ca
 3. Suma las dos variaciones. Una es positiva y la otra negativa.
 
 # solución
-**Temperatura final.** El calor que cede uno lo recibe el otro, y las capacidades son iguales:
+Primero se halla la temperatura final con la conservación de la energía. Después se suma el cambio de entropía de cada cuerpo.
 
-$$T_f=\frac{T_0+2T_0}{2}=\frac32T_0$$
+**Temperatura final.** El sistema está aislado y los volúmenes no cambian, así que no hay trabajo. El calor que cede el cuerpo caliente lo recibe el frío:
 
-**Entropía.** Para cada cuerpo $\Delta S=C_v\ln(T_f/T_i)$:
+$$C_v(T_f-T_0)=C_v(2T_0-T_f)$$
 
-$$\Delta S_{\text{frío}}=C_v\ln\frac32,\qquad \Delta S_{\text{caliente}}=C_v\ln\frac34$$
+El factor $C_v$ se cancela y queda $2T_f=3T_0$:
 
-La suma es
+$$T_f=\frac32T_0$$
+
+**Entropía de un cuerpo.** El proceso es irreversible, pero la entropía es función de estado. Se calcula con un calentamiento reversible a volumen constante, en el que $\delta Q=C_v\dd T$:
+
+$$\Delta S_i=\int_{T_i}^{T_f}\frac{C_v\dd T}T=C_v\ln\frac{T_f}{T_i}$$
+
+**Cada cuerpo.** El frío parte de $T_0$ y el caliente de $2T_0$:
+
+$$\Delta S_{\text{frío}}=C_v\ln\frac{3T_0/2}{T_0}=C_v\ln\frac32$$
+
+$$\Delta S_{\text{caliente}}=C_v\ln\frac{3T_0/2}{2T_0}=C_v\ln\frac34$$
+
+**Total.** La suma de logaritmos es el logaritmo del producto:
 
 $$\Delta S=C_v\ln\left(\frac32\cdot\frac34\right)=C_v\ln\left(\frac98\right)$$
 

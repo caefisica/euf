@@ -33,17 +33,27 @@ Datos:
 3. Pon las dos temperaturas en kelvin antes de restarlas.
 
 # solución
-**Masa de helio.** Como $240$ litros son $0{,}24\un{m^3}$,
+La energía se conserva: el calor que absorbe el helio al evaporarse es el que cede la bobina al enfriarse. El helio ya está en su temperatura de ebullición, así que todo el calor que recibe lo convierte en vapor sin calentarlo.
 
-$$m_{\mathrm{He}}=125\cdot0{,}24=30\un{kg}$$
+**Masa de helio.** Como $1\un{m^3}$ son $1000$ litros, $240$ litros son $0{,}24\un{m^3}$. La masa es la densidad por el volumen:
 
-**Calor absorbido al evaporarse.**
+$$m_{\mathrm{He}}=\rho V=(125\un{kg/m^3})(0{,}24\un{m^3})=30\un{kg}$$
 
-$$Q=m_{\mathrm{He}}L=30\cdot2{,}00\times10^4=6{,}0\times10^5\un{J}$$
+**Calor absorbido al evaporarse.** El calor latente $L$ es el calor que evapora un kilogramo:
 
-**Bobina.** Baja de $31\,{}^\circ\mathrm C=304\un{K}$ a $4\un{K}$, es decir, $\Delta T=300\un{K}$. Entonces
+$$Q=m_{\mathrm{He}}L=(30\un{kg})(2{,}00\times10^4\un{J/kg})$$
 
-$$m=\frac{Q}{c\,\Delta T}=\frac{6{,}0\times10^5}{400\cdot300}=5{,}0\un{kg}$$
+$$Q=6{,}0\times10^5\un{J}$$
+
+**Enfriamiento de la bobina.** En kelvin, la temperatura inicial es $31+273=304\un{K}$. La bobina baja
+
+$$\Delta T=304\un{K}-4\un{K}=300\un{K}$$
+
+Con el calor específico $c$ constante, cede $Q=mc\,\Delta T$. Se despeja la masa:
+
+$$m=\frac{Q}{c\,\Delta T}=\frac{6{,}0\times10^5}{(400)(300)}\un{kg}$$
+
+$$m=\frac{6{,}0\times10^5}{1{,}2\times10^5}\un{kg}=5{,}0\un{kg}$$
 
 **Comprobación.** Enfriar $1\un{kg}$ de la aleación requiere quitarle $400\cdot300=1{,}2\times10^5\un{J}$, o sea, evaporar $6\un{kg}$ de helio. Con $30\un{kg}$ de helio alcanza para $5\un{kg}$.
 

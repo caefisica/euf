@@ -33,19 +33,27 @@ Datos:
 3. La densidad da el volumen en metros cúbicos. Un metro cúbico son 1000 litros.
 
 # solución
-**Temperaturas.** $31\,{}^\circ\mathrm C$ son $304\un{K}$, así que la bobina baja $\Delta T=304-4=300\un{K}$.
+La energía se conserva: el calor que cede la bobina al enfriarse es el que absorbe el helio al evaporarse. El helio ya está en su temperatura de ebullición, así que todo el calor que recibe lo convierte en vapor sin calentarlo. Se desprecia el frío que aún puede aprovecharse del vapor.
 
-**Calor que cede la bobina.**
+**Temperaturas.** En kelvin, la temperatura inicial es $31+273=304\un{K}$. La bobina baja
 
-$$Q=mc\,\Delta T=5{,}0\cdot400\cdot300=6{,}0\times10^5\un{J}$$
+$$\Delta T=304\un{K}-4\un{K}=300\un{K}$$
 
-**Helio evaporado.** Ese calor vaporiza una masa
+Una diferencia de $1\,{}^\circ\mathrm C$ es igual a una de $1\un{K}$, y por eso el calor específico $c$ se usa tal como está.
 
-$$m_{\mathrm{He}}=\frac QL=\frac{6{,}0\times10^5}{2{,}00\times10^4}=30\un{kg}$$
+**Calor que cede la bobina.** Con $m=5{,}0\un{kg}$ y $c$ constante,
 
-y su volumen es
+$$Q=mc\,\Delta T=(5{,}0)(400)(300)\un{J}=6{,}0\times10^5\un{J}$$
 
-$$V=\frac{30}{125}=0{,}24\un{m^3}=240\text{ litros}$$
+**Masa de helio evaporada.** El calor latente $L$ es el calor que evapora un kilogramo. De $Q=m_{\mathrm{He}}L$,
+
+$$m_{\mathrm{He}}=\frac QL=\frac{6{,}0\times10^5\un{J}}{2{,}00\times10^4\un{J/kg}}=30\un{kg}$$
+
+**Volumen.** La densidad es $\rho=m_{\mathrm{He}}/V$. Se despeja $V$ y se usa que $1\un{m^3}$ son $1000$ litros:
+
+$$V=\frac{m_{\mathrm{He}}}{\rho}=\frac{30\un{kg}}{125\un{kg/m^3}}=0{,}24\un{m^3}$$
+
+$$V=240\text{ litros}$$
 
 **Comprobación.** Un litro de helio pesa solo $0{,}125\un{kg}$ y absorbe $2500\un{J}$ al evaporarse. Con $240$ litros son $6{,}0\times10^5\un{J}$, el calor de la bobina.
 

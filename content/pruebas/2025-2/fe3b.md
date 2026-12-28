@@ -21,17 +21,27 @@ El desplazamiento de un oscilador armónico simple clásico es $x(t)=A\cos(\omeg
 3. No olvides la raíz cuadrada al final.
 
 # solución
-La densidad de probabilidad de la fase es $1/(2\pi)$. En un instante fijo, $\theta=\omega t+\phi$ recorre una vuelta completa, así que $t$ no influye.
+El promedio es sobre los osciladores del conjunto, en un instante fijo. Lo único que cambia de uno a otro es la fase $\phi$.
 
-**Promedio de la posición:**
+**Densidad de probabilidad.** La fase es uniforme en un intervalo de largo $2\pi$, y la probabilidad total es 1. Entonces la densidad es $1/(2\pi)$, y el promedio de cualquier función de $\phi$ es
 
-$$\mean{x}=\frac{A}{2\pi}\int_0^{2\pi}\cos\theta\,\dd\theta=0$$
+$$\mean{g}=\frac1{2\pi}\int_0^{2\pi}g(\phi)\dd\phi$$
 
-**Promedio del cuadrado:**
+**Cambio de variable.** Con $t$ fijo se usa $\theta=\omega t+\phi$, y $\dd\theta=\dd\phi$. Cuando $\phi$ va de 0 a $2\pi$, $\theta$ recorre también una vuelta completa. El coseno tiene período $2\pi$, así que la integral no depende de dónde empieza la vuelta, y $t$ no influye.
 
-$$\mean{x^2}=\frac{A^2}{2\pi}\int_0^{2\pi}\cos^2\theta\,\dd\theta=\frac{A^2}{2}$$
+**Promedio de la posición.**
 
-La desviación estándar es
+$$\mean{x}=\frac{A}{2\pi}\int_0^{2\pi}\cos\theta\dd\theta=\frac A{2\pi}\Big[\sen\theta\Big]_0^{2\pi}=0$$
+
+**Promedio del cuadrado.** Se usa $\cos^2\theta=\frac12(1+\cos2\theta)$:
+
+$$\mean{x^2}=\frac{A^2}{2\pi}\int_0^{2\pi}\frac{1+\cos2\theta}2\dd\theta$$
+
+El término con $\cos2\theta$ recorre dos períodos completos y se anula. El término constante da $\frac12\cdot2\pi=\pi$:
+
+$$\mean{x^2}=\frac{A^2}{2\pi}\cdot\pi=\frac{A^2}{2}$$
+
+**Desviación estándar.** Como $\mean x=0$, solo queda el promedio del cuadrado:
 
 $$\sqrt{\mean{x^2}-\mean{x}^2}=\sqrt{\frac{A^2}{2}}=\frac{A}{\sqrt2}$$
 

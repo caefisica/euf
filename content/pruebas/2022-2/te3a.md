@@ -21,13 +21,31 @@ Una barra maciza de cierta aleación metálica tiene una longitud de $1{,}00\un{
 3. Pasa el área a metros cuadrados: $1\un{cm^2}=10^{-4}\un{m^2}$.
 
 # solución
-En el régimen estacionario la temperatura cae de forma lineal a lo largo de la barra, y la ley de Fourier da
+**Ley de Fourier.** La corriente de calor $\dot Q$ que cruza una sección de área $A$ es proporcional a lo rápido que cae la temperatura a lo largo de la barra. La constante $k$ es la conductividad térmica:
+
+$$\dot Q=-kA\,\frac{\dd T}{\dd x}$$
+
+El signo menos indica que el calor va de lo caliente a lo frío.
+
+**Régimen estacionario.** Los cuerpos de los extremos tienen capacidad térmica infinita, así que sus temperaturas no cambian. Después de mucho tiempo, la temperatura de cada punto de la barra tampoco cambia. En el vacío no hay aire que se lleve calor por los costados, y se desprecia la radiación. Entonces la misma $\dot Q$ cruza todas las secciones, y $\dd T/\dd x$ es constante:
+
+$$\frac{\dd T}{\dd x}=\frac{T_f-T_q}{L}=-\frac{\Delta T}{L}$$
+
+Aquí $T_q$ y $T_f$ son las temperaturas de los extremos caliente y frío, y $\Delta T=T_q-T_f$. Se reemplaza y se despeja $k$:
 
 $$\dot Q=kA\,\frac{\Delta T}{L}\quad\Rightarrow\quad k=\frac{\dot Q\,L}{A\,\Delta T}$$
 
-Los datos son $A=10{,}0\un{cm^2}=1{,}00\times10^{-3}\un{m^2}$ y $\Delta T=500\un{K}-300\un{K}=200\un{K}$. Entonces
+**Datos en unidades del SI.** Como $1\un{cm^2}=10^{-4}\un{m^2}$,
 
-$$k=\frac{50{,}0\cdot1{,}00}{1{,}00\times10^{-3}\cdot200}=250\un{W/(m\cdot K)}$$
+$$A=10{,}0\un{cm^2}=1{,}00\times10^{-3}\un{m^2}$$
+
+$$\Delta T=500\un{K}-300\un{K}=200\un{K}$$
+
+**Resultado.**
+
+$$k=\frac{(50{,}0\un{W})(1{,}00\un{m})}{(1{,}00\times10^{-3}\un{m^2})(200\un{K})}$$
+
+$$k=\frac{50{,}0}{0{,}200}\un{W/(m\cdot K)}=250\un{W/(m\cdot K)}$$
 
 **Comprobación.** Las unidades salen bien: $\un{W\cdot m/(m^2\cdot K)}=\un{W/(m\cdot K)}$. El valor es propio de un buen conductor metálico: el del cobre está cerca de $400$.
 

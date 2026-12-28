@@ -43,19 +43,33 @@ En términos de la primera ley de la termodinámica, es correcto afirmar que, a 
 3. En cada tramo pregunta dos cosas: ¿sube o baja $PV$? ¿Aumenta o disminuye el volumen?
 
 # solución
-Con $W$ como el trabajo que hace el gas, $Q=\Delta U+W$. La temperatura sigue al producto $PV$.
+Hay que hallar el signo del calor $Q$ en cada proceso. $Q>0$ es calor que el gas absorbe, y $Q<0$ es calor que cede.
 
-- **Isocórico:** $W=0$ y la presión baja, así que $T$ baja a $T_0/3$. Entonces $Q=\Delta U<0$: el gas cede calor.
-- **Isobárico:** el gas se expande y se calienta de $T_0/3$ a $T_0$. Los dos términos son positivos, $Q>0$: absorbe calor.
-- **Isotérmico:** $\Delta U=0$ y el gas se comprime, $W<0$. Entonces $Q=W<0$: cede calor.
+**Primera ley.** Si $W$ es el trabajo que hace el gas y $U$ su energía interna,
 
-El gas entrega calor en los procesos isotérmico e isocórico.
+$$Q=\Delta U+W$$
 
-**Comprobación.** En unidades de $P_0V_0$ los calores son
+$W$ es positivo si el volumen crece y negativo si baja. En un gas ideal monoatómico $U=\frac32nRT$, así que $\Delta U$ tiene el signo de $\Delta T$.
+
+**Temperaturas.** De $PV=nRT$, la temperatura es proporcional al producto $PV$:
+
+- Inicio: $P_0V_0$, con temperatura $T_0$.
+- Tras el proceso isocórico: $\frac{P_0}3V_0$, con temperatura $T_0/3$.
+- Tras el isobárico: $\frac{P_0}3\,(3V_0)=P_0V_0$, otra vez $T_0$.
+
+**Signo del calor en cada proceso.**
+
+- **Isocórico:** el volumen no cambia y $W=0$. La temperatura baja de $T_0$ a $T_0/3$. Entonces $Q=\Delta U<0$: el gas cede calor.
+- **Isobárico:** el gas se expande, $W>0$, y se calienta de $T_0/3$ a $T_0$, $\Delta U>0$. Los dos términos son positivos, $Q>0$: absorbe calor.
+- **Isotérmico:** la temperatura no cambia y $\Delta U=0$. El gas se comprime, $W<0$. Entonces $Q=W<0$: cede calor.
+
+**Quién es quién.** El refrigerador toma calor del interior frío y lo entrega al ambiente, que es el reservorio caliente. El calor que el gas cede va al ambiente, y eso ocurre en los procesos isotérmico e isocórico.
+
+**Comprobación.** Con $C_V=\frac32nR$ en el isocórico y $C_P=\frac52nR$ en el isobárico, los calores en unidades de $P_0V_0$ son
 
 $$Q_V=\frac32\left(\frac13-1\right)=-1$$
 
-$$Q_P=\frac52\cdot\frac13\,(3-1)=\frac53$$
+$$Q_P=\frac52\left(1-\frac13\right)=\frac53$$
 
 $$Q_T=-\ln3\approx-1{,}10$$
 

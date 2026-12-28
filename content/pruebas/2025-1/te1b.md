@@ -41,12 +41,31 @@ Solo son *correctas* las afirmaciones:
 3. Para cada proceso, escribe la primera ley, $U=Q-W$, y mira qué término es cero.
 
 # solución
-Con $W$ como el trabajo que hace el gas, la primera ley es $U_{a\to b}=Q_{a\to b}-W_{a\to b}$.
+Con $W$ como el trabajo que hace el gas, la primera ley es
 
-- **Isotérmica:** $T$ no cambia, así que $U=0$. El gas hace trabajo, $W>0$, y por eso absorbe calor: $Q=W>0$.
-- **Adiabática:** $Q=0$. El gas hace trabajo a costa de su energía interna: $U=-W<0$.
-- **Libre:** el gas se expande en el vacío, aislado. Entonces $W=0$, $Q=0$ y también $U=0$.
+$$U_{a\to b}=Q_{a\to b}-W_{a\to b}$$
 
-La afirmación I es falsa, porque el gas absorbe calor en la isotérmica. La III es falsa, porque el gas se enfría en la adiabática. La II y la IV son correctas.
+Se usa además que la energía interna de un gas ideal depende solo de la temperatura: si $T$ no cambia, $U_{a\to b}=0$. Con eso se analiza cada expansión.
+
+**Isotérmica.** La temperatura es constante, así que $U_{a\to b}=0$. El gas empuja el pistón mientras crece su volumen:
+
+$$W_{a\to b}=\int_{V_a}^{V_b}P\dd V>0$$
+
+La primera ley da $0=Q-W$, y entonces $Q_{a\to b}=W_{a\to b}>0$: el gas absorbe calor.
+
+**Adiabática.** Por definición, $Q_{a\to b}=0$. El gas también empuja el pistón, $W_{a\to b}>0$, y la primera ley da
+
+$$U_{a\to b}=-W_{a\to b}<0$$
+
+El gas hace trabajo a costa de su energía interna y se enfría.
+
+**Libre.** El gas pasa a un espacio vacío. No empuja nada, así que $W_{a\to b}=0$. El recipiente está aislado, así que $Q_{a\to b}=0$. La primera ley da $U_{a\to b}=0$.
+
+**Afirmaciones.**
+
+- I es falsa: en la isotérmica $Q>0$.
+- II es correcta: $U=0$ en la isotérmica y en la libre.
+- III es falsa: en la adiabática $U<0$.
+- IV es correcta: en la libre $W=0$.
 
 **Un detalle del enunciado.** Los tres procesos no pueden acabar en el mismo estado $b$. La isotérmica y la libre conservan la temperatura, pero la adiabática termina más fría. Eso no cambia la respuesta.

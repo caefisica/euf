@@ -21,13 +21,23 @@ Una mezcla de gases contiene masas totales iguales de helio (masa molar $4{,}0\u
 3. Si las masas son iguales, ¿qué gas tiene más moles: el de masa molar grande o el de masa molar chica?
 
 # solución
-Los dos gases comparten $V$ y $T$, así que cada presión parcial es proporcional a su número de moles:
+**Ley de Dalton.** En una mezcla de gases ideales, las moléculas de un gas no afectan a las del otro. Cada gas ejerce la presión que tendría si ocupara solo el recipiente. Esa es su presión parcial, y cumple la ecuación de estado con su propio número de moles $n_i$:
 
-$$P_i=\frac{n_iRT}{V},\qquad n_i=\frac{m}{M_i}$$
+$$P_iV=n_iRT\quad\Rightarrow\quad P_i=n_i\,\frac{RT}{V}$$
 
-La masa total $m$ es la misma para los dos gases y se cancela:
+**Razón de presiones.** Los dos gases comparten el recipiente y están en equilibrio, así que tienen el mismo $V$ y la misma $T$. El factor $RT/V$ se cancela:
 
-$$\frac{P_{\text{He}}}{P_{\text{Ne}}}=\frac{n_{\text{He}}}{n_{\text{Ne}}}=\frac{M_{\text{Ne}}}{M_{\text{He}}}=\frac{20}{4{,}0}=5{,}0$$
+$$\frac{P_{\text{He}}}{P_{\text{Ne}}}=\frac{n_{\text{He}}}{n_{\text{Ne}}}$$
+
+**Número de moles.** Es la masa del gas entre su masa molar. La masa $m$ es la misma para los dos:
+
+$$n_{\text{He}}=\frac{m}{M_{\text{He}}},\qquad n_{\text{Ne}}=\frac{m}{M_{\text{Ne}}}$$
+
+Al dividir, $m$ se cancela y las masas molares quedan invertidas:
+
+$$\frac{P_{\text{He}}}{P_{\text{Ne}}}=\frac{m/M_{\text{He}}}{m/M_{\text{Ne}}}=\frac{M_{\text{Ne}}}{M_{\text{He}}}$$
+
+$$\frac{P_{\text{He}}}{P_{\text{Ne}}}=\frac{20\un{g/mol}}{4{,}0\un{g/mol}}=5{,}0$$
 
 **Comprobación.** En $20\un{g}$ de cada gas hay $1\un{mol}$ de neón y $5\un{mol}$ de helio.
 

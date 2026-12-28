@@ -34,12 +34,30 @@ El volumen $V_c$ y el calor intercambiado a lo largo de la etapa C-A valen, resp
 2. A presión constante, el calor es $C_p\,\Delta T$. Usa $PV=RT$ para no necesitar las temperaturas.
 
 # solución
-**Volumen.** En la adiabática B-C se conserva $PV^{\gamma}$ con $\gamma=5/3$:
+El volumen $V_c$ sale de la etapa adiabática, que une B con C. El calor sale de la etapa isobárica, que une C con A.
 
-$$rP_0V_0^{5/3}=P_0V_c^{5/3}\quad\Rightarrow\quad V_c=V_0r^{3/5}$$
+**Exponente adiabático.** Es el cociente de las capacidades térmicas:
 
-**Calor.** La etapa C-A ocurre a presión $P_0$. Para un mol, $R\,\Delta T=P_0\,\Delta V$, así que
+$$\gamma=\frac{C_p}{C_v}=\frac{5R/2}{3R/2}=\frac53$$
 
-$$Q_{CA}=C_p(T_A-T_C)=\frac52P_0(V_0-V_c)=\frac52P_0V_0\left(1-r^{3/5}\right)$$
+**Volumen.** En una adiabática cuasiestática de un gas ideal, $PV^\gamma$ es constante. En B la presión es $rP_0$ y el volumen $V_0$; en C son $P_0$ y $V_c$:
+
+$$rP_0V_0^{5/3}=P_0V_c^{5/3}$$
+
+Se cancela $P_0$ y se eleva todo a $3/5$, para dejar $V_c$ solo:
+
+$$V_c^{5/3}=r\,V_0^{5/3}\quad\Rightarrow\quad V_c=V_0r^{3/5}$$
+
+**Temperaturas.** Para un mol, $T=PV/R$. En A y en C la presión es $P_0$:
+
+$$T_A=\frac{P_0V_0}R\qquad T_C=\frac{P_0V_c}R$$
+
+**Calor.** A presión constante, el calor de un mol es $C_p\,\Delta T$. La etapa va de C a A:
+
+$$Q_{CA}=C_p(T_A-T_C)=\frac{5R}2\cdot\frac{P_0(V_0-V_c)}{R}$$
+
+La constante $R$ se cancela. Se reemplaza $V_c$ y se saca $V_0$ como factor:
+
+$$Q_{CA}=\frac52P_0(V_0-V_c)=\frac52P_0V_0\left(1-r^{3/5}\right)$$
 
 **Comprobación.** Como $r>1$, el calor es negativo: el gas se enfría al volver a A y entrega calor. El que recibe lo toma en la etapa A-B.

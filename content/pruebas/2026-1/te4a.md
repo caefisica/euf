@@ -34,18 +34,30 @@ donde $R$ es una constante y $U_i$, $n_i$, $p_i$ y $T_i$ son, respectivamente, l
 2. En el equilibrio final hay equilibrio térmico y mecánico. Escribe las dos condiciones y usa $p_i=n_iRT_i/V_i$.
 
 # solución
-La entropía total es máxima en el equilibrio. Cada intercambio permitido da una condición:
+El sistema está aislado, así que en el equilibrio la entropía total $S=S_1+S_2$ es máxima. Cada intercambio que permite la pared da una condición.
 
-- La pared deja pasar calor, así que las temperaturas se igualan: $T_1=T_2$.
-- La pared se mueve, así que las presiones se igualan: $p_1=p_2$.
+**Cambio de la entropía.** En cada parte, con $n_i$ fijo,
 
-Con la ecuación de estado, la igualdad de presiones es
+$$\dd S_i=\frac1{T_i}\dd U_i+\frac{p_i}{T_i}\dd V_i$$
+
+La energía y el volumen totales no cambian: $\dd U_2=-\dd U_1$ y $\dd V_2=-\dd V_1$. Entonces
+
+$$\dd S=\left(\frac1{T_1}-\frac1{T_2}\right)\dd U_1+\left(\frac{p_1}{T_1}-\frac{p_2}{T_2}\right)\dd V_1$$
+
+**Condiciones de equilibrio.** En el máximo, $\dd S=0$ para cualquier intercambio pequeño, así que cada paréntesis vale cero:
+
+- La pared deja pasar calor, $\dd U_1$ es libre y $T_1=T_2$.
+- La pared se mueve, $\dd V_1$ es libre y $p_1/T_1=p_2/T_2$. Con las temperaturas iguales, $p_1=p_2$.
+
+**Volúmenes.** Con la ecuación de estado, la igualdad de presiones es
 
 $$\frac{n_1RT_1}{V_1}=\frac{n_2RT_2}{V_2}$$
 
-Como $T_1=T_2$,
+El factor $RT_1=RT_2$ se cancela. La pared es impermeable, así que $n_1=2n_2$ sigue valiendo:
 
-$$\frac{V_1}{V_2}=\frac{n_1}{n_2}=2\quad\Rightarrow\quad V_1=2V_2$$
+$$\frac{V_1}{V_2}=\frac{n_1}{n_2}=2$$
+
+$$V_1=2V_2$$
 
 **Comprobación.** Con la misma temperatura y presión, cada mol ocupa el mismo volumen. El lado con el doble de moles ocupa el doble de volumen.
 

@@ -21,11 +21,19 @@ Considera un gas ideal de $N$ partículas clásicas e indistinguibles en contact
 3. Es una distribución binomial.
 
 # solución
-Las moléculas no interactúan, así que cada una está en $V/3$ con probabilidad $p=1/3$ y en el resto con probabilidad $1-p=2/3$. La temperatura no influye.
+**Una molécula.** En un gas ideal la energía no depende de la posición, así que cada molécula está en cualquier punto del recipiente con la misma probabilidad. La de estar en una región es el volumen de la región entre el total:
 
-Son $N$ ensayos independientes, y queremos $n=N/3$ éxitos:
+$$p=\frac{V/3}{V}=\frac13\qquad 1-p=\frac23$$
+
+La temperatura solo afecta las velocidades, y no influye.
+
+**Las $N$ moléculas.** No interactúan, así que sus posiciones son independientes. La probabilidad de que $n$ moléculas elegidas estén en $V/3$ y las otras $N-n$ en el resto es el producto $p^n(1-p)^{N-n}$.
+
+**Cuántas elecciones hay.** No importa cuáles son las $n$ moléculas. Hay $\binom Nn=\frac{N!}{n!\,(N-n)!}$ maneras de elegirlas, y todas tienen la misma probabilidad:
 
 $$P=\binom{N}{n}p^n(1-p)^{N-n}$$
+
+**Reemplazo.** Con $n=\frac N3$ quedan $N-n=\frac{2N}3$ en el resto:
 
 $$P=\frac{N!}{\left(\frac N3\right)!\left(\frac{2N}3\right)!}\left(\frac13\right)^{N/3}\left(\frac{2}{3}\right)^{2N/3}$$
 

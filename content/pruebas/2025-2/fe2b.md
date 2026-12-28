@@ -27,15 +27,19 @@ Dos sistemas aislados, A y B, tienen $\Omega_A=10^2$ y $\Omega_B=10^5$ microesta
 3. Si hay $\Omega$ microestados igual de probables, ¿qué probabilidad tiene cada uno?
 
 # solución
-Cada microestado de A se combina con cualquiera de B. Los números de microestados se multiplican:
+Se cuentan los microestados del sistema combinado. De ese número salen la entropía y la probabilidad.
+
+**Conteo.** Un microestado de $A+B$ dice en qué microestado está A y en cuál está B. No hay interacción, así que el estado de A no limita al de B: cada uno de los $\Omega_A$ se combina con cualquiera de los $\Omega_B$. Los números se multiplican, y los exponentes se suman:
 
 $$\Omega_{A+B}=\Omega_A\,\Omega_B=10^2\cdot10^5=10^7$$
 
-La entropía es la de Boltzmann:
+**Entropía.** Con microestados igual de probables, la entropía es la de Boltzmann, $S=\kB\ln\Omega$. El exponente baja como factor:
 
 $$S_{A+B}=\kB\ln10^7=7\kB\ln10$$
 
-Todos los microestados son igual de probables, así que
+**Probabilidad.** Las probabilidades de los $\Omega_{A+B}$ microestados son iguales y suman 1:
+
+$$\Omega_{A+B}\,p_j=1$$
 
 $$p_j=\frac1{\Omega_{A+B}}=10^{-7}$$
 

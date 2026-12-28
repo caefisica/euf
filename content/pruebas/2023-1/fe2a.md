@@ -29,11 +29,23 @@ donde $\theta>0$ es una constante. La expresión para la energía media $u(\beta
 3. La energía media es la del primer nivel más la separación por la probabilidad de estar en el segundo.
 
 # solución
-Los dos primeros niveles son $E_1=\theta$ y $E_2=4\theta$. La separación es $3\theta$. Con $\beta\theta\gg1$ los demás niveles casi no se ocupan:
+**Energía media.** La probabilidad del nivel $n$ es proporcional a $e^{-\beta E_n}$. El promedio es
 
-$$u\approx\frac{\theta e^{-\beta\theta}+4\theta e^{-4\beta\theta}}{e^{-\beta\theta}+e^{-4\beta\theta}}=\theta\,\frac{1+4e^{-3\beta\theta}}{1+e^{-3\beta\theta}}$$
+$$u=\frac{\sum_nE_n\,e^{-\beta E_n}}{\sum_ne^{-\beta E_n}}$$
 
-Como $e^{-3\beta\theta}$ es muy pequeño, $\dfrac{1}{1+e^{-3\beta\theta}}\approx1-e^{-3\beta\theta}$, y a primer orden
+**Baja temperatura.** Los primeros niveles son $E_1=\theta$, $E_2=4\theta$ y $E_3=9\theta$. Respecto del fundamental, sus pesos son $1$, $e^{-3\beta\theta}$ y $e^{-8\beta\theta}$. Con $\beta\theta\gg1$ el tercero es mucho menor que el segundo, así que bastan los dos primeros niveles:
+
+$$u\approx\frac{\theta e^{-\beta\theta}+4\theta e^{-4\beta\theta}}{e^{-\beta\theta}+e^{-4\beta\theta}}$$
+
+Se divide arriba y abajo entre $e^{-\beta\theta}$. Con la abreviatura $\delta=e^{-3\beta\theta}$,
+
+$$u\approx\theta\,\frac{1+4\delta}{1+\delta}$$
+
+**Primer orden.** Como $\delta\ll1$, se usa $1/(1+\delta)\approx1-\delta$:
+
+$$u\approx\theta(1+4\delta)(1-\delta)=\theta\left(1+3\delta-4\delta^2\right)$$
+
+El término en $\delta^2$ se desprecia:
 
 $$u\approx\theta\left(1+3e^{-3\beta\theta}\right)$$
 

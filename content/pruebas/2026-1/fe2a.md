@@ -29,7 +29,9 @@ donde $n_i^{(a)}\in\{0,1\}$ indica la ocupación del sitio $i$ por una molécula
 3. El peso de cada estado es $e^{-\beta\mathcal H_i}$, con $\beta=1/\kB T$. ¿Qué fracción del total corresponde al tipo 1?
 
 # solución
-Un sitio tiene tres estados:
+Los sitios son independientes, así que basta estudiar uno y multiplicar por $M$. El hamiltoniano efectivo ya incluye los potenciales químicos, y por eso el peso de cada estado es $e^{-\beta\mathcal H_i}$, con $\beta=1/\kB T$.
+
+**Estados de un sitio.** La condición $n_i^{(1)}+n_i^{(2)}\le1$ deja solo tres. Para el tipo 1 se pone $n_i^{(1)}=1$ y $n_i^{(2)}=0$ en $\mathcal H_i$, y para el tipo 2, al revés:
 
 | Estado | $\mathcal H_i$ | Peso $e^{-\beta\mathcal H_i}$ |
 |---|---|---|
@@ -37,11 +39,15 @@ Un sitio tiene tres estados:
 | tipo 1 | $-(\mu_1+\varepsilon_1)$ | $e^{\beta(\mu_1+\varepsilon_1)}$ |
 | tipo 2 | $-(\mu_2+\varepsilon_2)$ | $e^{\beta(\mu_2+\varepsilon_2)}$ |
 
-La suma de los pesos es la función de partición de un sitio:
+**Función de partición de un sitio.** Es la suma de los pesos:
 
 $$\xi=1+e^{\beta(\mu_1+\varepsilon_1)}+e^{\beta(\mu_2+\varepsilon_2)}$$
 
-La probabilidad de que el sitio tenga una molécula del tipo 1 es su peso entre $\xi$. Con $M$ sitios independientes,
+**Promedio en un sitio.** La probabilidad de que el sitio tenga una molécula del tipo 1 es su peso entre $\xi$. Como $n_i^{(1)}$ solo vale 0 o 1, su promedio es esa misma probabilidad:
+
+$$\langle n_i^{(1)}\rangle=0\cdot(1-p_1)+1\cdot p_1=\frac{e^{\beta(\mu_1+\varepsilon_1)}}\xi$$
+
+**Toda la superficie.** Los $M$ sitios son iguales, y el promedio de la suma es la suma de los promedios:
 
 $$\langle N_1\rangle=\frac{M\,e^{\beta(\mu_1+\varepsilon_1)}}{1+e^{\beta(\mu_1+\varepsilon_1)}+e^{\beta(\mu_2+\varepsilon_2)}}$$
 

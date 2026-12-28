@@ -24,15 +24,27 @@ Se quiere calentar un líquido de masa $m$ y calor específico $c$ hasta que su 
 2. Como la pila no tiene resistencia interna, toda la fuerza electromotriz cae en $R$. ¿Qué potencia disipa el resistor?
 
 # solución
-La pila no tiene resistencia interna, así que la tensión en el resistor es $\varepsilon$ y la potencia disipada es
+La energía se conserva: el calor que genera el resistor en el tiempo $\Delta t$ es el que recibe el líquido.
 
-$$P=\frac{\varepsilon^2}{R}$$
+**Potencia del resistor.** La pila no tiene resistencia interna, así que la tensión en el resistor es toda la fuerza electromotriz $\varepsilon$. Por la ley de Ohm la corriente es $i=\varepsilon/R$, y la potencia disipada es
 
-En el tiempo $\Delta t$ todo ese calor pasa al líquido:
+$$P=\varepsilon i=\frac{\varepsilon^2}{R}$$
+
+**Calor generado.** La potencia es constante, porque $\varepsilon$ y $R$ no cambian:
+
+$$Q=P\,\Delta t=\frac{\varepsilon^2}{R}\,\Delta t$$
+
+**Calor recibido por el líquido.** No llega a la ebullición, así que todo el calor sube su temperatura:
+
+$$Q=mc\,\Delta T$$
+
+**Igualdad.** Según el enunciado, todo el calor pasa al líquido:
 
 $$\frac{\varepsilon^2}{R}\,\Delta t=mc\,\Delta T$$
 
-Despejamos:
+Se multiplica por $R$ y se divide entre $\Delta t$:
+
+$$\varepsilon^2=\frac{R\,m\,c\,\Delta T}{\Delta t}$$
 
 $$\varepsilon=\sqrt{\frac{R\,m\,c\,\Delta T}{\Delta t}}$$
 

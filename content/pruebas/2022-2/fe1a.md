@@ -21,11 +21,21 @@ Considera un sistema formado por partículas localizadas que no interactúan. Ca
 3. ¿A qué tiende $\ee^{-\epsilon/k_BT}$ cuando $k_BT\gg\epsilon$?
 
 # solución
-La probabilidad de un nivel es su degeneración por el factor de Boltzmann. El nivel excitado tiene 2 estados y el fundamental, uno:
+**Distribución de Boltzmann.** Las partículas no interactúan, así que basta mirar una. A temperatura $T$, la probabilidad de cada **estado** de energía $E$ es
 
-$$\frac{p_\epsilon}{p_0}=\frac{2\,\ee^{-\epsilon/k_BT}}{1}$$
+$$p_{\text{estado}}=\frac{\ee^{-E/k_BT}}{Z}$$
 
-Si $k_BT\gg\epsilon$, la exponencial tiende a 1:
+donde $Z$ es la función de partición, la suma de $\ee^{-E/k_BT}$ sobre todos los estados.
+
+**De estados a niveles.** Un nivel con degeneración $g$ reúne $g$ estados de la misma energía. Su probabilidad es la suma de las de esos estados, $g\,\ee^{-E/k_BT}/Z$. El fundamental tiene $g=1$ y $E=0$. El excitado tiene $g=2$ y $E=\epsilon$:
+
+$$p_0=\frac{1\cdot\ee^{0}}{Z}=\frac1Z,\qquad p_\epsilon=\frac{2\,\ee^{-\epsilon/k_BT}}{Z}$$
+
+**Razón.** Al dividir, $Z$ se cancela:
+
+$$\frac{p_\epsilon}{p_0}=2\,\ee^{-\epsilon/k_BT}$$
+
+**Alta temperatura.** Si $k_BT\gg\epsilon$, el exponente $\epsilon/k_BT$ tiende a 0 y la exponencial tiende a $\ee^0=1$:
 
 $$\frac{p_\epsilon}{p_0}\to2$$
 

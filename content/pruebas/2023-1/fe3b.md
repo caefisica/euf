@@ -29,11 +29,23 @@ con $\omega_i=\omega_A$ u $\omega_i=\omega_B$ para los osciladores $A$ o $B$, re
 3. Multiplica la energía de un oscilador por el número total de osciladores.
 
 # solución
-Cada término cuadrático aporta $\frac12\kB T$, sin importar su coeficiente. Un oscilador en tres dimensiones tiene seis: tres de momento y tres de posición.
+**Principio de equipartición.** En un sistema clásico en equilibrio a temperatura $T$, cada término cuadrático del hamiltoniano aporta $\frac12\kB T$ a la energía media, sin importar su coeficiente.
 
-$$\mean{\mathcal H}=6\cdot\frac12\kB T=3\kB T$$
+**Un oscilador.** En tres dimensiones tiene tres términos de momento y tres de posición:
 
-El resultado no depende de $\omega_A$ ni de $\omega_B$. Los osciladores no interactúan y sus energías se suman:
+$$\mean{\frac{p_x^2+p_y^2+p_z^2}{2m}}=3\cdot\frac12\kB T=\frac32\kB T$$
+
+$$\mean{\frac{m\omega_i^2}{2}(x^2+y^2+z^2)}=3\cdot\frac12\kB T=\frac32\kB T$$
+
+La suma es la energía media de un oscilador:
+
+$$\mean{\mathcal H}=\frac32\kB T+\frac32\kB T=3\kB T$$
+
+**Los dos tipos.** La frecuencia $\omega_i$ solo aparece en el coeficiente de la posición, y el coeficiente no cuenta. Un oscilador $A$ y uno $B$ tienen la misma energía media.
+
+**Todo el sistema.** Los osciladores no interactúan y sus energías se suman:
+
+$$U=N_A\,(3\kB T)+N_B\,(3\kB T)$$
 
 $$U=3(N_A+N_B)\kB T$$
 

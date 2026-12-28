@@ -37,13 +37,25 @@ $$\int_0^\infty e^{-ax}\dd x=\frac1a,\qquad\int_0^\infty xe^{-ax}\dd x=\frac1{a^
 3. Usa las dos integrales del enunciado. Después, relaciona $\mean U$ con $\mean z$.
 
 # solución
-A temperatura $T$, la distribución de alturas es $P(z)\propto\ee^{-mgz/\kB T}$. Con $a=mg/\kB T$,
+El gas está en equilibrio a temperatura $T$, así que cada partícula sigue la distribución de Boltzmann. Se halla la altura media con ella, y después la energía.
 
-$$\mean z=\frac{\displaystyle\int_0^\infty z\,\ee^{-az}\dd z}{\displaystyle\int_0^\infty\ee^{-az}\dd z}=\frac{1/a^2}{1/a}=\frac1a$$
+**Distribución de alturas.** La energía de una partícula es la cinética más $mgz$. La cinética no depende de $z$: su factor es el mismo a cualquier altura y se cancela al normalizar. Queda
+
+$$P(z)=C\,\ee^{-mgz/\kB T}=C\,\ee^{-az},\qquad a=\frac{mg}{\kB T}$$
+
+La altura va de $z=0$, el suelo, hasta infinito.
+
+**Normalización.** La probabilidad total es 1. Con la primera integral útil,
+
+$$C\int_0^\infty\ee^{-az}\dd z=\frac Ca=1\quad\Rightarrow\quad C=a$$
+
+**Altura media.** Con la segunda integral útil,
+
+$$\mean z=\int_0^\infty z\,P(z)\dd z=a\int_0^\infty z\,\ee^{-az}\dd z=a\cdot\frac1{a^2}=\frac1a$$
 
 $$\mean z=\frac{\kB T}{mg}$$
 
-La energía potencial media es
+**Energía potencial media.** El factor $mg$ es constante y sale del promedio:
 
 $$\mean U=mg\mean z=\kB T$$
 

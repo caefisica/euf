@@ -21,13 +21,23 @@ Una mezcla de gases contiene masas totales iguales de argón (masa molar $40\un{
 3. Si las masas son iguales, ¿qué gas tiene más moles: el de masa molar grande o el de masa molar chica?
 
 # solución
-Los dos gases comparten $V$ y $T$, así que cada presión parcial es proporcional a su número de moles:
+**Ley de Dalton.** En una mezcla de gases ideales, las moléculas de un gas no afectan a las del otro. Cada gas ejerce la presión que tendría si ocupara solo el recipiente. Esa es su presión parcial, y cumple la ecuación de estado con su propio número de moles $n_i$:
 
-$$P_i=\frac{n_iRT}{V},\qquad n_i=\frac{m}{M_i}$$
+$$P_iV=n_iRT\quad\Rightarrow\quad P_i=n_i\,\frac{RT}{V}$$
 
-La masa total $m$ es la misma para los dos gases y se cancela:
+**Razón de presiones.** Los dos gases comparten el recipiente y están en equilibrio, así que tienen el mismo $V$ y la misma $T$. El factor $RT/V$ se cancela:
 
-$$\frac{P_{\text{Ne}}}{P_{\text{Ar}}}=\frac{n_{\text{Ne}}}{n_{\text{Ar}}}=\frac{M_{\text{Ar}}}{M_{\text{Ne}}}=\frac{40}{20}=2{,}0$$
+$$\frac{P_{\text{Ne}}}{P_{\text{Ar}}}=\frac{n_{\text{Ne}}}{n_{\text{Ar}}}$$
+
+**Número de moles.** Es la masa del gas entre su masa molar. La masa $m$ es la misma para los dos:
+
+$$n_{\text{Ne}}=\frac{m}{M_{\text{Ne}}},\qquad n_{\text{Ar}}=\frac{m}{M_{\text{Ar}}}$$
+
+Al dividir, $m$ se cancela y las masas molares quedan invertidas:
+
+$$\frac{P_{\text{Ne}}}{P_{\text{Ar}}}=\frac{m/M_{\text{Ne}}}{m/M_{\text{Ar}}}=\frac{M_{\text{Ar}}}{M_{\text{Ne}}}$$
+
+$$\frac{P_{\text{Ne}}}{P_{\text{Ar}}}=\frac{40\un{g/mol}}{20\un{g/mol}}=2{,}0$$
 
 **Comprobación.** En $40\un{g}$ de cada gas hay $1\un{mol}$ de argón y $2\un{mol}$ de neón.
 

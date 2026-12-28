@@ -33,14 +33,22 @@ Ayuda: como los osciladores no interactúan, la probabilidad de observar el sist
 3. Si tu cuenta no coincide del todo con ninguna opción, puede que esté bien: la prueba oficial tiene un error aquí. Busca la opción que más se le parece.
 
 # solución
-Con $n_1+n_2+n_3=k$, cada configuración tiene probabilidad $(1-x)^3x^k$. Falta contar cuántas hay para cada total.
+La energía total es $\hbar\omega(n_1+n_2+n_3)$. Que sea menor que $3\hbar\omega$ significa $n_1+n_2+n_3\le2$. Se suman las probabilidades de todas las configuraciones con total 0, 1 o 2.
+
+**Probabilidad de una configuración.** Se reemplaza $E_n=\hbar\omega n$ en la fórmula de la ayuda y se usa $1/\zeta=1-x$. Si $k=n_1+n_2+n_3$ es el total,
+
+$$P_{n_1,n_2,n_3}=\frac{x^{n_1+n_2+n_3}}{\zeta^3}=(1-x)^3x^k$$
+
+Solo depende del total, así que falta contar cuántas configuraciones hay con cada $k$.
+
+**Número de configuraciones.** Los osciladores están localizados y se distinguen:
 
 - **Total 0:** solo $(0,0,0)$. Hay 1.
 - **Total 1:** $(1,0,0)$, $(0,1,0)$ y $(0,0,1)$. Hay 3.
 - **Total 2, un oscilador con 2:** $(2,0,0)$, $(0,2,0)$ y $(0,0,2)$. Hay 3.
 - **Total 2, dos osciladores con 1:** $(1,1,0)$, $(1,0,1)$ y $(0,1,1)$. Hay 3 más.
 
-La probabilidad correcta es
+Los aportes son $1$, $3x$ y $(3+3)x^2=6x^2$, todos con el factor $(1-x)^3$. La probabilidad correcta es
 
 $$P=(1-x)^3(1+3x+6x^2)$$
 
