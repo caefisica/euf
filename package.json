@@ -21,7 +21,7 @@
     "@fontsource-variable/stix-two-text": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.0",
     "@fontsource/stix-two-math": "^6.0.0",
-    "@risinghq/ui": "0.0.32",
+    "@risinghq/ui": "0.0.41",
     "@solidjs/router": "^2",
     "@solidjs/web": "^2",
     "@ui-sdk/core": "^0.1.0-beta.26",

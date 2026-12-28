@@ -10,6 +10,7 @@ import { Content } from "../parts/content.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
 import { LanguageToggle } from "../parts/language-toggle.tsx";
 import { Options } from "../parts/options.tsx";
+import { ReportLink } from "../parts/report-link.tsx";
 import { Sheet, SheetToggle } from "../parts/sheet.tsx";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
@@ -102,6 +103,7 @@ function Practice(props: { question: QuestionSummary }) {
           <section class="question-help">
             <h2>Solución</h2>
             <Content html={body().solution} />
+            <ReportLink question={props.question} />
           </section>
         </Show>
         <div class="question-theory">
