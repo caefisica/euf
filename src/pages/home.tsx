@@ -2,6 +2,7 @@ import { LinkButton } from "@risinghq/ui/solid/button";
 import { Show } from "solid-js";
 
 import { PAPERS, QUESTIONS } from "../content/papers.ts";
+import { HOME_TITLE } from "../content/titles.ts";
 import { Actions } from "../parts/actions.tsx";
 import { AreaBands } from "../parts/area-bands.tsx";
 import { Lead } from "../parts/lead.tsx";
@@ -18,7 +19,7 @@ import styles from "./home.module.css";
 export default function Home() {
   return (
     <div class={styles.home}>
-      <PageTitle>EUF: preguntas para practicar</PageTitle>
+      <PageTitle>{HOME_TITLE}</PageTitle>
       <div class={styles.start}>
         <Progress />
         <AreaBands class={styles.areas} />

@@ -4,6 +4,7 @@ import { Broken } from "./parts/broken.tsx";
 import { Footer } from "./parts/footer.tsx";
 import { SiteHeader } from "./parts/site-header.tsx";
 import { SkipLink } from "./parts/skip-link.tsx";
+import { StaticPage } from "./parts/static-page.tsx";
 import { Router } from "./router.ts";
 
 export function App() {
@@ -15,7 +16,7 @@ export function App() {
             <SkipLink to="main" />
             <SiteHeader />
             <main id="main" tabindex="-1">
-              <Loading>{props.children}</Loading>
+              <Loading fallback={<StaticPage />}>{props.children}</Loading>
             </main>
             <Footer />
           </>

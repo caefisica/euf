@@ -6,6 +6,8 @@ import { defineConfig } from "vite";
 
 import { offline } from "./build/offline.ts";
 import { content } from "./build/plugin.ts";
+import { searchPages } from "./build/search.ts";
+import { IS_LISTED } from "./build/site.ts";
 
 const CONTENT = resolve(import.meta.dirname, "content");
 
@@ -24,6 +26,7 @@ export default defineConfig({
     content(CONTENT),
     solid(),
     ui({ theme: "ledger", prefs: true, content: ["content/**/*.md"] }),
+    searchPages({ content: CONTENT, isListed: IS_LISTED }),
     offline(),
   ],
 });

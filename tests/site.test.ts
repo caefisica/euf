@@ -207,8 +207,8 @@ const serveWithUpdate = async () => {
     name: "older-version",
     configurePreviewServer({ middlewares }) {
       middlewares.use((request, response, next) => {
-        const path = request.url === "/sw.js" ? "sw.js" : "index.html";
-        if (isPublished || !["/", "/sw.js"].includes(request.url!)) return next();
+        const path = { "/": "index.html", "/app": "app.html", "/sw.js": "sw.js" }[request.url!];
+        if (isPublished || !path) return next();
 
         const newer = readFileSync(`dist/${path}`, "utf8");
         const older = newer

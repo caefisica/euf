@@ -7,7 +7,12 @@ import { join } from "node:path";
 
 import type { Plugin } from "vite";
 
+import { APP_FILE } from "./search.ts";
+
 const WORKER = "sw.js";
+
+/** The host serves a document without its extension, and redirects its full name. */
+const APP_PATH = `/${APP_FILE.replace(".html", "")}`;
 
 export function offline(): Plugin {
   let publicDir = "";
@@ -37,7 +42,7 @@ export function offline(): Plugin {
       const version = createHash("sha256");
       for (const file of files) version.update(file.name).update(file.content);
 
-      const urls = files.map((file) => (file.name === "index.html" ? "/" : `/${file.name}`));
+      const urls = files.map(({ name }) => (name === APP_FILE ? APP_PATH : `/${name}`));
       const source = workerSource(version.digest("hex").slice(0, 12), urls);
       this.emitFile({ type: "asset", fileName: WORKER, source });
     },
@@ -47,9 +52,14 @@ export function offline(): Plugin {
 /** `_headers` configures the host. */
 const isServed = (name: string) => !name.startsWith("_");
 
-/** Spanish and Portuguese fit in the Latin faces. */
+/**
+ * What the app needs on the device. What is written for search engines and shared
+ * links stays out. Spanish and Portuguese fit in the Latin faces.
+ */
 const isNeeded = (name: string) =>
   !name.endsWith(".map") &&
+  (!name.endsWith(".html") || name === APP_FILE) &&
+  !/^(og\/|robots\.txt$|sitemap\.xml$)/.test(name) &&
   (!/\.woff2?$/.test(name) || /-(latin|math)-(?!ext)[^/]*\.woff2$/.test(name));
 
 // A server may answer with `Vary: Origin`, which would hide a saved script from
@@ -86,7 +96,7 @@ addEventListener("activate", (event) => {
 addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== location.origin) return;
-  const wanted = request.mode === "navigate" ? "/" : request;
+  const wanted = request.mode === "navigate" ? "${APP_PATH}" : request;
   event.respondWith(findSaved(wanted).then((saved) => saved ?? fetch(request)));
 });
 `;
