@@ -20,6 +20,13 @@ Un planeta cuya temperatura media es $T$ describe una órbita circular de radio 
 2. A la distancia $R$, la potencia $P$ de la estrella se reparte sobre una esfera de área $4\pi R^2$.
 3. El planeta, de radio $r$, intercepta la luz con su sección $\pi r^2$, pero emite por toda su superficie, $4\pi r^2$.
 
+# errores
+
+1. Usa $\kB T$, que es una energía, y el resultado no tiene unidades de potencia. La radiación de un cuerpo negro depende de $\sigma T^4$.
+2. Usa el área correcta de la esfera, $4\pi R^2$, pero la multiplica por $\kB T$, que no es una potencia por área.
+3. También usa $\kB T$ en lugar de $\sigma T^4$, y no tiene unidades de potencia.
+4. Pierde el 16. Falta un 4 de la esfera $4\pi R^2$ en que se reparte $P$, y otro porque el planeta absorbe en $\pi r^2$ y emite en $4\pi r^2$.
+
 # solución
 En equilibrio térmico la temperatura no cambia, así que el planeta emite tanta potencia como absorbe. Sean $P$ la potencia de la estrella, que buscamos, y $r$ el radio del planeta, que no conocemos.
 

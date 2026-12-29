@@ -20,6 +20,13 @@ Considera un gas ideal de $N$ partículas clásicas e indistinguibles en contact
 2. ¿De cuántas maneras puedes elegir qué moléculas están ahí?
 3. Es una distribución binomial.
 
+# errores
+
+1. Multiplica $\frac13\cdot\frac23$, como si hubiera una sola molécula en cada parte. El resultado tiene que depender de $N$.
+2. Es la probabilidad de que un grupo concreto de $N/3$ moléculas esté en $V/3$. Falta contar todas las maneras de elegir ese grupo.
+3. Olvida las otras $2N/3$ moléculas: falta su probabilidad, $(2/3)^{2N/3}$, y el factorial que evita contar sus órdenes.
+4. Solo exige que un grupo concreto de $N/3$ moléculas esté en $V/3$. No pide que las demás estén fuera ni cuenta las maneras de elegirlo.
+
 # solución
 **Una molécula.** En un gas ideal la energía no depende de la posición, así que cada molécula está en cualquier punto del recipiente con la misma probabilidad. La de estar en una región es el volumen de la región entre el total:
 

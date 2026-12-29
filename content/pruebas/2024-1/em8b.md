@@ -20,6 +20,13 @@ En un circuito RC hay una fuente con fuerza electromotriz $\mathcal E$, un resis
 2. En todo instante, las tensiones del capacitor y del resistor suman $\mathcal E$.
 3. Si las dos son iguales y suman $\mathcal E$, ¿qué fracción de $\mathcal E$ tiene cada una?
 
+# errores
+
+1. Pierde el signo del exponente. El logaritmo es negativo, y daría un tiempo anterior al cierre del circuito.
+2. El logaritmo es negativo, y daría un tiempo anterior al cierre del circuito. Sin el signo, $\ln(3/2)$ es cuando $V_C$ es la mitad de $V_R$.
+3. En $t=RC$, el capacitor ya tiene cerca de $0{,}63\,\mathcal E$ y el resistor, $0{,}37\,\mathcal E$. Las tensiones se igualaron antes.
+4. El logaritmo es negativo, y daría un tiempo anterior al cierre del circuito. Sin el signo, $\ln4$ es cuando $V_C=3V_R$.
+
 # solución
 Primero hallamos cuánto vale la tensión del capacitor en ese instante, y después el tiempo que tarda en llegar a ese valor.
 

@@ -45,6 +45,13 @@ $$\begin{aligned}&\int\cos(x)\cos(x/3)\,dx\\&\quad=3\sen(2x/3)/4+3\sen(4x/3)/8\e
 2. Para escribir el fundamental nuevo, cambia $a$ por $3a$ en $\psi_0$, también en la constante de normalización.
 3. La función de onda vale cero fuera de $|x|<a/2$. Eso fija los límites de la integral.
 
+# errores
+
+1. Sale, con la misma normalización que la respuesta oficial, si se usa solo el segundo término de la integral dada y se olvida el primero.
+2. Los estados de un mismo pozo son ortogonales, pero estos son de pozos distintos. Las dos funciones son positivas en $|x|<a/2$, y su integral no se anula.
+3. La función de onda no cambia, pero ya no es el estado fundamental: el del pozo nuevo es más ancho.
+4. Vale cerca de $0{,}01$. Las dos funciones son positivas y tienen su máximo en el centro, así que se parecen mucho más que eso.
+
 # solución
 La probabilidad de encontrar un estado es el cuadrado de la proyección de la función de onda sobre él. La función de onda sigue siendo $\psi_0$, y el estado que buscamos es el fundamental del pozo nuevo.
 

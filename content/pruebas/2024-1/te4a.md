@@ -20,6 +20,13 @@ Considera dos porciones del mismo líquido con la misma masa $m$, pero con tempe
 2. Para cada porción, $\dd S=\dfrac{mc\,\dd T'}{T'}$. Integra desde su temperatura inicial hasta la final.
 3. Una porción gana entropía y la otra pierde. Suma los dos logaritmos.
 
+# errores
+
+1. Que el sistema esté aislado no basta: la entropía solo se conserva si el proceso es reversible. Mezclar un líquido frío con uno caliente no lo es.
+2. Es el resultado si las temperaturas iniciales son $T$ y $3T$.
+3. Exige una temperatura final de $1{,}58\,T$. Con masas iguales es la media, $1{,}5\,T$.
+4. Exige que toda la mezcla termine a $2T$, la temperatura de la porción caliente. Con masas iguales termina a $1{,}5\,T$.
+
 # solución
 Primero se halla la temperatura final con la conservación de la energía. Después se suma el cambio de entropía de cada porción.
 

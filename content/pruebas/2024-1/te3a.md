@@ -20,6 +20,13 @@ El motor de un refrigerador entrega una potencia de 100 watts. Recuerda que el c
 2. Para un ciclo reversible, $\dfrac{Q_c}{T_c}=\dfrac{Q_h}{T_h}$, y además $W=Q_h-Q_c$.
 3. El trabajo del motor es potencia por tiempo, con el tiempo en segundos.
 
+# errores
+
+1. Exige un coeficiente de desempeño de más de 400. El ideal entre estas dos temperaturas es 9.
+2. Corresponde a un coeficiente de desempeño de 2,7. Con el ideal, que es 9, se puede extraer más.
+3. Es la mitad del máximo: el calor que se extrae en 5 minutos, no en 10.
+4. Exige un coeficiente de desempeño de casi 90. El ideal entre estas dos temperaturas es 9.
+
 # solución
 En un ciclo, el refrigerador saca un calor $Q_c$ del congelador, a $T_c=270\un{K}$, recibe un trabajo $W$ del motor y entrega un calor $Q_h$ al ambiente, a $T_h=300\un{K}$.
 

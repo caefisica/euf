@@ -20,6 +20,13 @@ En un experimento de efecto fotoeléctrico, una superficie metálica se ilumina 
 2. La energía del fotón se reparte así: $\dfrac{hc}{\lambda}=W+eV_0$.
 3. Usa $hc\approx1240\un{eV\,nm}$. La luz verde te da $W$.
 
+# errores
+
+1. Es la función trabajo del metal, $2{,}00\un{eV}$, no la energía que le queda al electrón.
+2. Supera la energía del propio fotón naranja, que es de $2{,}07\un{eV}$.
+3. Supone que el potencial es proporcional a $1/\lambda$: $0{,}48\cdot500/600=0{,}4$. Lo que es proporcional a $1/\lambda$ es la energía del fotón, antes de restar la función trabajo.
+4. El fotón naranja trae $0{,}41\un{eV}$ menos que el verde. El potencial baja esos $0{,}41\un{V}$, no $0{,}28\un{V}$.
+
 # solución
 En el efecto fotoeléctrico, cada electrón absorbe un fotón de energía $hc/\lambda$. Gasta al menos la función trabajo $W$ en salir del metal y le queda, como máximo, el resto. El potencial de frenado $V$ es el que quita justo esa energía máxima:
 

@@ -52,6 +52,13 @@ curves: [{smooth: true, points: [[0, 3.3], [0.41, 2.42], [0.82, 1.29], [1.23, 0.
 2. El gráfico es de la velocidad, no de la posición. Deriva $x(t)$ para ver cuánto vale la velocidad máxima.
 3. La velocidad máxima es $\omega A$, y se lee en el eje vertical.
 
+# errores
+
+1. Toma como período el tiempo de un mínimo a un máximo, $4\ \mathrm s$. Eso es medio período.
+2. Corresponde a un período de $16\ \mathrm s$, el doble del que muestra la figura.
+3. Corresponde a un período de $0{,}5\ \mathrm s$. En la figura, la velocidad tarda $8\ \mathrm s$ en repetirse.
+4. Corresponde a un período de $1\ \mathrm s$. En la figura, la velocidad tarda $8\ \mathrm s$ en repetirse.
+
 # solución
 Del gráfico se leen dos datos: el período y la velocidad máxima. El período da $\omega$, y la velocidad máxima da $A$.
 

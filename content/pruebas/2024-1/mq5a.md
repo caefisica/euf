@@ -19,6 +19,13 @@ El estado de espín de los electrones de un haz se puede determinar con aparatos
 1. ¿En qué estado queda el espín después de la segunda medida? ¿Importa todavía la primera?
 2. Escribe ese estado en la base de $S_z$ y proyéctalo sobre el autoestado de $S_x$ que buscas.
 
+# errores
+
+1. Solo sería cero si el espín apuntara en $-\hat x$. Después de la segunda medida apunta en $-\hat y$, perpendicular a $\hat x$.
+2. Multiplica por la probabilidad de la segunda medida, $1/2$. Esa medida ya ocurrió y su resultado se conoce.
+3. Exige que el espín forme $60°$ con $\hat x$, porque $\cos^2(30°)=3/4$. Aquí forma $90°$.
+4. Solo sería segura si el espín apuntara en $+\hat x$. Después de la segunda medida apunta en $-\hat y$.
+
 # solución
 Después de la segunda medida, el electrón queda en el autoestado de $S_y$ con autovalor $-\hbar/2$. El resultado de la primera ya no cuenta. En la base de $S_z$, ese estado y el que buscamos son
 

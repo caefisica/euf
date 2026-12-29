@@ -20,6 +20,13 @@ Un electrón de masa $m_e$ se lanza con una velocidad inicial de módulo $v_0$ h
 2. Muy lejos, la energía potencial es cero. A la distancia $r$ es negativa, porque las cargas se atraen: $U=-\dfrac{e^2}{4\pi\epsilon_0r}$.
 3. La energía cinética va con el cuadrado de la velocidad. ¿Por cuánto se multiplica si la velocidad se multiplica por 5?
 
+# errores
+
+1. Toma la energía cinética final como 5 veces la inicial. Con una velocidad 5 veces mayor, es 25 veces la inicial.
+2. Pone $m_e$ en el numerador, y el resultado no tiene unidades de longitud.
+3. Tiene el 48 correcto, pero pone $m_e$ en el numerador, y el resultado no tiene unidades de longitud.
+4. A esa distancia, la energía cinética es solo el triple de la inicial, y la velocidad es $\sqrt3\,v_0$.
+
 # solución
 La fuerza eléctrica es conservativa y el protón está fijo, así que la energía mecánica del electrón se conserva.
 

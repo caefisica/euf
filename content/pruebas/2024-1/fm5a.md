@@ -20,6 +20,13 @@ En un experimento de efecto fotoeléctrico, una superficie metálica se ilumina 
 2. La energía del fotón se reparte así: $\dfrac{hc}{\lambda}=W+eV_0$.
 3. Usa $hc\approx1240\un{eV\,nm}$. La luz verde te da $W$.
 
+# errores
+
+1. Es la función trabajo del metal, $2{,}00\un{eV}$, no la energía que le queda al electrón.
+2. Es la energía del fotón violeta, $3{,}10\un{eV}$, sin restar la función trabajo.
+3. Es el potencial de la luz verde. Con luz violeta, cada fotón trae más energía, y el potencial tiene que subir.
+4. Es solo lo que aumenta la energía del fotón, $3{,}10-2{,}48=0{,}62\un{eV}$. Falta sumar los $0{,}48\un{eV}$ que ya tenía el electrón.
+
 # solución
 En el efecto fotoeléctrico, cada electrón absorbe un fotón de energía $hc/\lambda$. Gasta al menos la función trabajo $W$ en salir del metal y le queda, como máximo, el resto. El potencial de frenado $V$ es el que quita justo esa energía máxima:
 

@@ -30,6 +30,13 @@ Una partícula puntual de masa $m$ y carga $q$ está unida a un plano delgado in
 2. Una fuerza constante corre el punto de equilibrio. Piensa en una masa que cuelga de un resorte.
 3. Mira los signos de las cargas para saber si el resorte termina estirado o comprimido. Después iguala fuerzas.
 
+# errores
+
+1. Tiene el signo de un resorte comprimido. Las cargas son de igual signo, se repelen, y el resorte se estira.
+2. Suma la fuerza eléctrica a la frecuencia. Esa fuerza es constante: mueve el punto de equilibrio y no cambia $\omega$. Además, las unidades no coinciden con las de $k/m$.
+3. Comprime el resorte, cuando la repulsión lo estira. También suma a $k/m$ un término que tiene unidades de longitud.
+4. Usa un campo $\sigma/\epsilon_0$, el doble del de un plano. También hace que $\omega$ dependa de una fuerza constante, que solo mueve el equilibrio.
+
 # solución
 Sobre la partícula actúan dos fuerzas a lo largo de la normal: la eléctrica y la del resorte.
 

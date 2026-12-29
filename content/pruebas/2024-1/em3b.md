@@ -20,6 +20,13 @@ En una región dentro de un cilindro de radio $R$ y altura $h$ hay un campo magn
 2. La normal de la tapa es $\hat z$. Solo cuenta la componente $z$ de $\mathbf S$.
 3. Entre $\hat\rho$, $\hat\varphi$ y $\hat z$, ¿qué producto vectorial apunta a lo largo de $z$?
 
+# errores
+
+1. Multiplica $\alpha$ y $\gamma$, las dos componentes radiales. Son paralelas, y su producto vectorial es cero.
+2. El producto $\beta\gamma$ viene de $\hat\rho\times\hat z$, que apunta en $\hat\varphi$. Esa energía gira alrededor del eje y no atraviesa la tapa.
+3. También usa $\alpha\gamma$, el producto de dos componentes paralelas, que no transportan energía.
+4. El producto $\beta\delta$ viene de $\hat\varphi\times\hat z$, que es radial. Esa energía atraviesa la pared lateral, no la tapa.
+
 # solución
 El vector de Poynting $\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B$ da la energía que cruza una superficie por unidad de área y de tiempo. La normal de la tapa es $\hat z$, así que solo cuenta la componente $S_z$.
 

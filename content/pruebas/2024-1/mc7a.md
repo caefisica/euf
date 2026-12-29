@@ -24,6 +24,13 @@ Un bloque de masa $M$ está en reposo sobre un plano inclinado sin fricción, de
 2. La tensión sale del equilibrio del bloque en la dirección del plano.
 3. Dibuja el modo más grave de una cuerda con los dos extremos fijos. ¿Qué parte de una longitud de onda cabe en $L$?
 
+# errores
+
+1. Usa $\lambda=L$, que es el segundo modo, con un nodo en el medio. El más grave tiene $\lambda=2L$.
+2. Usa $\lambda=L/2$, que es el cuarto modo. El más grave tiene $\lambda=2L$.
+3. Toma como tensión $Mg\cos\theta$, que es la fuerza normal. La cuerda sostiene la componente a lo largo del plano, $Mg\sen\theta$.
+4. Toma como tensión la fuerza normal, $Mg\cos\theta$, y además usa $\lambda=L$, el segundo modo.
+
 # solución
 La frecuencia de una onda es $f=v/\lambda$. La tensión da la velocidad $v$, y los extremos de la cuerda dan la mayor longitud de onda $\lambda$ posible.
 

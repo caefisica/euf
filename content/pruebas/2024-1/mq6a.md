@@ -44,6 +44,13 @@ $$\int\cos(x)\cos(x/2)\,dx=\sen(x/2)+\sen(3x/2)/3$$
 2. Para escribir el fundamental nuevo, cambia $a$ por $2a$ en $\psi_0$, también en la constante de normalización.
 3. La función de onda vale cero fuera de $|x|<a/2$. Eso fija los límites de la integral.
 
+# errores
+
+1. Usa $\sqrt{1/a}$ para las dos funciones. Es la constante del pozo nuevo; la del pozo original es $\sqrt{2/a}$.
+2. Los estados de un mismo pozo son ortogonales, pero estos son de pozos distintos. Las dos funciones son positivas en $|x|<a/2$, y su integral no se anula.
+3. La función de onda no cambia, pero ya no es el estado fundamental: el del pozo nuevo es más ancho.
+4. Integra solo la mitad del intervalo, de $0$ a $a/2$. La amplitud queda en la mitad y la probabilidad, en la cuarta parte.
+
 # solución
 La probabilidad de encontrar un estado es el cuadrado de la proyección de la función de onda sobre él. La función de onda sigue siendo $\psi_0$, y el estado que buscamos es el fundamental del pozo nuevo.
 

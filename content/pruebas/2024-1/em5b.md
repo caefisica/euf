@@ -20,6 +20,13 @@ Un electrón de masa $m_e$ se lanza con una velocidad inicial de módulo $v_0$ h
 2. Muy lejos, la energía potencial es cero. A la distancia $r$ es negativa, porque las cargas se atraen: $U=-\dfrac{e^2}{4\pi\epsilon_0r}$.
 3. El dato es sobre la energía cinética, no sobre la velocidad. ¿Cuánta energía cinética ganó el electrón?
 
+# errores
+
+1. A esa distancia, la energía cinética ya es 5 veces la inicial, no 3.
+2. Pone $m_e$ en el numerador, y el resultado no tiene unidades de longitud.
+3. Pone $m_e$ en el numerador, y el resultado no tiene unidades de longitud. Tampoco el 48 corresponde a esta energía.
+4. A esa distancia, la velocidad es 5 veces la inicial, y la energía cinética es 25 veces la inicial.
+
 # solución
 La fuerza eléctrica es conservativa y el protón está fijo, así que la energía mecánica del electrón se conserva.
 

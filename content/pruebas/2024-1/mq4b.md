@@ -19,6 +19,13 @@ El operador hamiltoniano de un oscilador armónico cuántico es $H=\hbar\omega(a
 1. ¿Qué energía tiene $\ket{2}$? ¿Y $\ket{3}$?
 2. La probabilidad de cada energía es el módulo al cuadrado de su coeficiente.
 
+# errores
+
+1. Tiene el número correcto, pero $\hbar\omega^2$ no tiene unidades de energía.
+2. Es la energía del nivel $n=0$, que no forma parte de este estado.
+3. $\hbar\omega^2$ no tiene unidades de energía. Además, $0{,}5$ corresponde al nivel $n=0$, que no forma parte de este estado.
+4. Queda por debajo de los dos niveles que forman el estado, $2{,}5\,\hbar\omega$ y $3{,}5\,\hbar\omega$.
+
 # solución
 Las energías son $E_n=\hbar\omega(n+\frac12)$: $E_2=2{,}5\,\hbar\omega$ y $E_3=3{,}5\,\hbar\omega$. Sus probabilidades son los coeficientes al cuadrado, $0{,}3$ y $0{,}7$. El valor esperado es la suma de cada energía por su probabilidad:
 

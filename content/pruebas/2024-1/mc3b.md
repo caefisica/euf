@@ -20,6 +20,13 @@ Una bola de bolos de masa $M$ y radio $R$ se lanza en una pista perfectamente ho
 2. La energía mecánica no se conserva, porque hay fricción cinética. Busca otra cantidad que sí se conserve.
 3. La fricción actúa en el suelo. Respecto de un punto de la pista, su torque es cero, y el momento angular de la bola se conserva.
 
+# errores
+
+1. La fricción cinética desaparece cuando la bola empieza a rodar, antes de detenerla. El momento angular respecto a un punto de la pista se conserva y no es cero.
+2. Conserva la energía cinética. Mientras la bola desliza, la fricción disipa energía.
+3. Depende de $\mu$. El coeficiente decide cuánto dura el deslizamiento, no la velocidad final.
+4. Depende de $\mu$, y solo coincide con el valor correcto si $\mu=1$. El coeficiente decide cuánto dura el deslizamiento, no la velocidad final.
+
 # solución
 La fricción frena la traslación y a la vez hace girar la bola. Hay una cantidad que no cambia: el momento angular respecto de un punto fijo de la pista, sobre la línea del movimiento.
 

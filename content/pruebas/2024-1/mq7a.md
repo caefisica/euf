@@ -23,6 +23,13 @@ El gráfico representa la autofunción de energía $\psi(x)$, en función de la 
 1. El estado fundamental no tiene nodos. ¿Cuántos se agregan con cada nivel?
 2. Cuenta los cruces con el eje, sin las colas. La energía es $E_n=\hbar\omega\left(n+\frac12\right)$.
 
+# errores
+
+1. Es la energía del estado fundamental, $n=0$, que no cruza el eje ninguna vez.
+2. Es la energía de $n=1$, que cruza el eje una sola vez. Esta curva lo cruza tres veces.
+3. Es la energía de $n=2$, que cruza el eje dos veces y es par. Esta curva es impar.
+4. Cuenta los cuatro extremos en lugar de los tres nodos, y toma $n=4$.
+
 # solución
 En una dimensión, la autofunción del nivel $n$ del oscilador tiene $n$ nodos. El gráfico cruza el eje tres veces: una a la izquierda, una en el origen y una a la derecha. Las colas solo se acercan a cero, y no cuentan. Entonces $n=3$ y
 

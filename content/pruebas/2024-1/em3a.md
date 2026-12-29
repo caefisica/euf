@@ -20,6 +20,13 @@ En una región dentro de un cilindro de radio $R$ y altura $h$ hay un campo elé
 2. La normal de la tapa es $\hat z$. Solo cuenta la componente $z$ de $\mathbf S$.
 3. Entre $\hat\rho$, $\hat\varphi$ y $\hat z$, ¿qué producto vectorial apunta a lo largo de $z$?
 
+# errores
+
+1. Multiplica $\beta$ y $\delta$, las dos componentes en $\hat z$. Son paralelas, y su producto vectorial es cero.
+2. El producto $\alpha\delta$ viene de $\hat\rho\times\hat z$, que apunta en $\hat\varphi$ y no atraviesa la tapa. Además, dividir entre $\gamma\beta$ estropea las unidades.
+3. Pone los campos en el denominador. Con campos más intensos pasaría menos energía, y ocurre lo contrario.
+4. Pone los campos en el denominador y, además, usa $\beta$ y $\delta$, que son paralelas y no transportan energía.
+
 # solución
 El vector de Poynting $\mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B$ da la energía que cruza una superficie por unidad de área y de tiempo. La normal de la tapa es $\hat z$, así que solo cuenta la componente $S_z$.
 

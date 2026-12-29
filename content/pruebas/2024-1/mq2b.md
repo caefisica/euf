@@ -34,6 +34,13 @@ La secuencia es:
 2. Los fermiones tienen función de onda antisimétrica, y los bosones, simétrica.
 3. ¿Qué pasa con una función antisimétrica si dos partículas ocupan el mismo estado?
 
+# errores
+
+1. Da por falsa la cuarta. La simetría de la función de onda permite que muchos bosones ocupen el mismo estado, y de ahí sale la condensación.
+2. Da por falsa la segunda. Las partículas idénticas son indistinguibles: no se puede decir qué coordenadas son de cada una.
+3. Da por verdadera la primera, que dice que son distinguibles y contradice a la segunda. También da por falsa la cuarta.
+4. Intercambia las dos últimas. El principio de Pauli es de fermiones, con función de onda antisimétrica. La simetría de los bosones lleva a la condensación.
+
 # solución
 Al permutar dos partículas idénticas nada medible puede cambiar. La función de onda queda igual (bosones) o cambia de signo (fermiones).
 

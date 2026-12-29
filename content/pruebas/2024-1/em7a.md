@@ -20,6 +20,13 @@ Considera un conjunto de dos capacitores en serie, con capacitancias $C_1=C$ y $
 2. Con la misma carga, la tensión de cada uno es $Q/C_i$. ¿Cuál de los dos llega primero a $V_0$?
 3. Con las dos tensiones en el caso límite, suma las energías $\frac12C_iV_i^2$.
 
+# errores
+
+1. Usa la capacitancia equivalente, $\frac23C$, con una tensión total de $2V_0$. Con esa tensión, el capacitor $C$ tendría $\frac43V_0$ y se rompería.
+2. Para guardar esa energía, el capacitor $C$ necesitaría unas $1{,}05\,V_0$, y se rompería.
+3. Cuenta solo la energía del capacitor $C$. Falta la del capacitor $2C$, que es $\frac14CV_0^2$.
+4. Para guardar esa energía, el capacitor $C$ necesitaría unas $1{,}26\,V_0$, y se rompería.
+
 # solución
 La energía crece con la tensión, así que hay que subir la tensión del conjunto hasta que uno de los dos capacitores llegue a $V_0$.
 
