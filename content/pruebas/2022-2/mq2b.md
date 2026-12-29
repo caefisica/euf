@@ -7,7 +7,7 @@ paper: false
 Seja a dinâmica quântica unidimensional de uma partícula de massa $m$ sujeita a um potencial harmônico $V(x)=m\omega^2x^2/2$. Sendo $\psi(x,t)$ a função de onda da partícula em função do tempo $t$, analise as três afirmações abaixo sobre esse sistema e escolha a alternativa correta.
 
 I. A densidade de probabilidade tem a propriedade $|\psi(x,t)|^2=|\psi(x,t+2\pi/\omega)|^2$ qualquer que seja $\psi(x,t)$.
-II. O valor médio da energia cinética da partícula, $\mean{T}(t)=\int_{-\infty}^{\infty}\psi^*(x,t)\left(\frac{-\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\right)\psi(x,t)\,\dd x$, não varia no tempo qualquer que seja a condição inicial $\psi(x,0)$.
+II. O valor médio da energia cinética da partícula, $\mean{T}(t)=\allowbreak\int_{-\infty}^{\infty}\psi^*(x,t)\left(\frac{-\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\right)\psi(x,t)\,\dd x$, não varia no tempo qualquer que seja a condição inicial $\psi(x,0)$.
 III. O valor médio do momentum linear da partícula, $\mean{p}(t)=\int_{-\infty}^{\infty}\psi^*(x,t)\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\right)\psi(x,t)\,\dd x$, é sempre $\mean{p}(t)=0$, qualquer que seja $\psi(x,t)$, devido à simetria do potencial harmônico.
 
 - [x] Apenas a afirmação I está correta
@@ -20,7 +20,7 @@ III. O valor médio do momentum linear da partícula, $\mean{p}(t)=\int_{-\infty
 Considera la dinámica cuántica unidimensional de una partícula de masa $m$ sometida a un potencial armónico $V(x)=m\omega^2x^2/2$. Si $\psi(x,t)$ es la función de onda de la partícula en función del tiempo $t$, analiza las tres afirmaciones siguientes sobre ese sistema y elige la alternativa correcta.
 
 I. La densidad de probabilidad cumple $|\psi(x,t)|^2=|\psi(x,t+2\pi/\omega)|^2$ sea cual sea $\psi(x,t)$.
-II. El valor medio de la energía cinética de la partícula, $\mean{T}(t)=\int_{-\infty}^{\infty}\psi^*(x,t)\left(\frac{-\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\right)\psi(x,t)\,\dd x$, no varía en el tiempo sea cual sea la condición inicial $\psi(x,0)$.
+II. El valor medio de la energía cinética de la partícula, $\mean{T}(t)=\allowbreak\int_{-\infty}^{\infty}\psi^*(x,t)\left(\frac{-\hbar^2}{2m}\frac{\partial^2}{\partial x^2}\right)\psi(x,t)\,\dd x$, no varía en el tiempo sea cual sea la condición inicial $\psi(x,0)$.
 III. El valor medio del momento lineal de la partícula, $\mean{p}(t)=\int_{-\infty}^{\infty}\psi^*(x,t)\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\right)\psi(x,t)\,\dd x$, es siempre $\mean{p}(t)=0$, sea cual sea $\psi(x,t)$, por la simetría del potencial armónico.
 
 - [x] Solo la afirmación I es correcta

@@ -1,4 +1,4 @@
-import { family, num, times, twoFigures } from "../../build/values.ts";
+import { family, num, ratio, times, twoFigures } from "../../build/values.ts";
 
 const tex = String.raw;
 
@@ -410,4 +410,136 @@ $$W=${work(alongX)}+${work(alongY)}=${work(alongX + alongY)}$$
       };
     },
   }),
+
+  // The gravity on the surface against that inside the Earth, at r = top R / under.
+  family({
+    question: "2022-1/mc2a",
+    printed: { top: 1, under: 2 },
+    others: [
+      { top: 1, under: 3 },
+      { top: 2, under: 3 },
+      { top: 3, under: 4 },
+    ],
+    write({ top, under }) {
+      const place = `${top === 1 ? "" : top}R/${under}`;
+      const option = (power: number) => `$${ratio(under ** power, top ** power)}$`;
+      const answer = ratio(under, top);
+      return {
+        pt: [`$${place}$`, `${place})$`],
+        answer: option(1),
+        mistakes: [
+          [
+            option(2),
+            "compara solo las áreas de las dos esferas. La masa que atrae también cambia.",
+          ],
+          [
+            option(3),
+            "compara solo las masas que atraen. Falta la distancia al centro, que también cambia.",
+          ],
+          [
+            `$${ratio(top, under)}$`,
+            "es el cociente al revés. En la superficie la fuerza es mayor que adentro.",
+          ],
+          [
+            `$${ratio(top ** 2, under ** 2)}$`,
+            "usa la ley de afuera, con toda la masa. Las capas que quedan por encima de la partícula no la atraen.",
+          ],
+        ],
+        solution: tex`
+Llamamos $M$ a la masa de la Tierra, $m$ a la de la partícula y $G$ a la constante de gravitación. El punto $r=${place}$ está dentro de la Tierra. Por el teorema de las cáscaras de Newton, las capas que quedan por fuera de la partícula no ejercen fuerza sobre ella, y las de adentro atraen como si su masa estuviera en el centro.
+
+**Masa que atrae.** Solo cuenta la masa $M(r)$ de la esfera de radio $r$. La densidad es uniforme, así que la masa va con el volumen:
+
+$$M(r)=\frac{M}{\frac43\pi R^3}\cdot\frac43\pi r^3=M\,\frac{r^3}{R^3}$$
+
+**Fuerza en el interior.** Se reemplaza en la ley de gravitación:
+
+$$F(r)=\frac{G\,M(r)\,m}{r^2}=\frac{GMm}{R^3}\,r$$
+
+Dentro de la Tierra la fuerza es proporcional a $r$.
+
+**El cociente.** La fórmula vale hasta la superficie, $r=R$. El factor $GMm/R^3$ se cancela:
+
+$$\frac{F(R)}{F(${place})}=\frac{R}{${place}}=${answer}$$
+
+**Comprobación.** En el centro la fórmula da $F=0$, como pide la simetría. En $r=R$ da $GMm/R^2$, igual que la fórmula de afuera.`,
+      };
+    },
+  }),
+
+  // The escape speed of a planet, from the gravity on Earth.
+  family({
+    question: "2021-3/mc4a",
+    printed: { radius: 2, mass: 1 },
+    others: [
+      { radius: 2, mass: 9 },
+      { radius: 8, mass: 2 },
+      { radius: 3, mass: 24 },
+    ],
+    write({ radius, mass }) {
+      const option = (top: number, bottom: number) => `$${rootOf(top, bottom, "R_0g_0")}$`;
+      const massText = `${mass === 1 ? "" : mass}M_0`;
+      const gravity = ratio(mass, radius ** 2);
+      return {
+        pt: [`$R=${radius}R_0$`, `$M=${massText}$`],
+        answer: option(2 * mass, radius),
+        mistakes: [
+          [option(2, 1), "es la velocidad de escape de la Tierra, no la de este planeta."],
+          [
+            option(mass, radius),
+            "es la velocidad de una órbita circular junto a la superficie. Para escapar hace falta el doble de energía.",
+          ],
+          [
+            option(2 * radius, 1),
+            tex`usa $\sqrt{2gR}$ con la gravedad de la Tierra. La de este planeta es $${gravity}\,g_0$.`,
+          ],
+          [
+            option(2 * radius, mass),
+            "pone la razón entre el radio y la masa al revés. Con más masa es más difícil escapar.",
+          ],
+        ],
+        solution: tex`
+Después del lanzamiento solo actúa la gravedad, que es conservativa. La energía mecánica se conserva.
+
+**La condición de escape.** Con la velocidad mínima, la partícula llega al infinito justo sin velocidad. Allí la energía potencial $-GMm/r$ también es cero, así que la energía total es cero. En la superficie, $r=R$:
+
+$$\frac12mv^2-\frac{GMm}{R}=0\quad\Rightarrow\quad v=\sqrt{\frac{2GM}{R}}$$
+
+**Los datos de este planeta.** Con $M=${massText}$ y $R=${radius}R_0$,
+
+$$v=\sqrt{\frac{2G(${massText})}{${radius}R_0}}=\sqrt{${ratio(2 * mass, radius)}\cdot\frac{GM_0}{R_0}}$$
+
+**En términos de $g_0$.** En la superficie de la Tierra, el peso de un cuerpo es la atracción gravitatoria:
+
+$$mg_0=\frac{GM_0m}{R_0^2}\quad\Rightarrow\quad\frac{GM_0}{R_0}=R_0g_0$$
+
+Al reemplazar,
+
+$$v=\sqrt{${ratio(2 * mass, radius)}\,R_0g_0}${rootOf(2 * mass, radius, "R_0g_0").startsWith(tex`\sqrt{\dfrac`) ? "" : `=${rootOf(2 * mass, radius, "R_0g_0")}`}$$
+
+**Comprobación.** La velocidad de escape de la Tierra es $\sqrt{2R_0g_0}$. La de este planeta es $\sqrt{M/R}=\sqrt{${ratio(mass, radius)}}$ veces esa, con $M$ y $R$ medidos en los de la Tierra.`,
+      };
+    },
+  }),
 ];
+
+/** The square root of a ratio of something, with the squares outside: `2\sqrt{2x}`. */
+function rootOf(top: number, bottom: number, unit: string): string {
+  const [whole, under = "1"] = ratio(top, bottom).split("/") as [string, string?];
+  const [above, inside] = withoutSquares(Number(whole));
+  const [below, left] = withoutSquares(Number(under));
+  if (left !== 1) return tex`\sqrt{\dfrac{${whole}}{${under}}${unit}}`;
+  return tex`${times(above, below, "")}\sqrt{${times(inside, 1, unit)}}`;
+}
+
+/** What comes out of the square root of a whole number, and what stays: 12 is [2, 3]. */
+function withoutSquares(value: number): [outside: number, inside: number] {
+  let [outside, inside] = [1, value];
+  for (let factor = 2; factor ** 2 <= inside; factor++) {
+    while (inside % factor ** 2 === 0) {
+      inside /= factor ** 2;
+      outside *= factor;
+    }
+  }
+  return [outside, inside];
+}

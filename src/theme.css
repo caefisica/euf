@@ -29,6 +29,11 @@
   }
 }
 
+/* It takes the focus only as the place to read on from. */
+main:focus {
+  outline: none;
+}
+
 h2 {
   letter-spacing: -0.015em;
 }

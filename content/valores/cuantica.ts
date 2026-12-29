@@ -1,4 +1,4 @@
-import { family, ratio, times } from "../../build/values.ts";
+import { family, num, ratio, times } from "../../build/values.ts";
 
 const tex = String.raw;
 
@@ -265,6 +265,71 @@ $$\frac{(e_3-e_1)\,t'}{\hbar}=\pi\quad\Rightarrow\quad t'=\frac{\pi\hbar}{e_3-e_
 **El valor.** La diferencia de energías es $e_3-e_1=${gap}\hbar\Delta$, así que
 
 $$t'=${instant(1, gap)}$$`,
+      };
+    },
+  }),
+
+  // The mean of L² in a mix of the states 100, 211 and 322 of hydrogen.
+  family({
+    question: "2021-1/mq5b",
+    printed: { first: 1, second: 3 },
+    others: [
+      { first: 2, second: 1 },
+      { first: 1, second: 1, third: 2 },
+      { first: 3, second: 1, third: 2 },
+    ],
+    write({ first, second, third = 1 }: { first: number; second: number; third?: number }) {
+      const total = first ** 2 + second ** 2 + third ** 2;
+      const [p, d] = [2 * second ** 2, 6 * third ** 2] as [number, number];
+      const mean = (top: number, bottom = total) => times(top, bottom, tex`\hbar^2`);
+      const signed = d - p;
+      const negative = signed < 0 ? "-" : "";
+      const state = tex`${coefficient(first)}\psi_{100}-${coefficient(second)}\psi_{211}+${coefficient(third)}\psi_{322}`;
+      return {
+        pt: [tex`\frac{1}{\sqrt{${total}}}\left(${state}\right)`],
+        answer: `$${mean(p + d)}$`,
+        mistakes: [
+          [
+            `$${negative}${mean(Math.abs(signed))}$`,
+            tex`usa el coeficiente de $\psi_{211}$ con su signo. Una probabilidad es un módulo al cuadrado y nunca es negativa.`,
+          ],
+          [
+            `$${mean(p / 2 + d / 3)}$`,
+            tex`usa $\hbar^2l$ como autovalor. El de $L^2$ es $\hbar^2l(l+1)$.`,
+          ],
+          [
+            `$${mean(p / 2 + (d * 2) / 3)}$`,
+            tex`usa $\hbar^2l^2$ como autovalor. El de $L^2$ es $\hbar^2l(l+1)$.`,
+          ],
+          [
+            `$${mean(p + d, 1)}$`,
+            tex`olvida el factor $1/\sqrt{${total}}$ del estado, que al cuadrado es $1/${total}$.`,
+          ],
+        ],
+        solution: tex`
+**Las probabilidades.** Las autofunciones $\psi_{nlm}$ son ortonormales. La probabilidad de cada una es el módulo al cuadrado de su coeficiente:
+
+$$P_{100}=\frac{${first ** 2}}{${total}},\qquad P_{211}=\frac{(-${second})^2}{${total}}=\frac{${second ** 2}}{${total}},\qquad P_{322}=\frac{${third ** 2}}{${total}}$$
+
+Suman 1, así que el estado está normalizado.
+
+**Los valores de $L^2$.** El segundo índice de $\psi_{nlm}$ es $l$, y cada autofunción cumple $L^2\psi_{nlm}=\hbar^2l(l+1)\psi_{nlm}$:
+
+$$l=0:\ 0,\qquad l=1:\ 2\hbar^2,\qquad l=2:\ 6\hbar^2$$
+
+**El promedio.** Se suma cada valor por su probabilidad:
+
+$$\langle L^2\rangle=\frac1{${total}}\left(${first ** 2}\cdot0+${second ** 2}\cdot2\hbar^2+${third ** 2}\cdot6\hbar^2\right)=\frac{${p + d}}{${total}}\hbar^2$$
+
+${
+  ratio(p + d, total) === `${p + d}/${total}`
+    ? ""
+    : tex`Se simplifica:
+
+$$\langle L^2\rangle=${mean(p + d)}$$
+
+`
+}**Comprobación.** El resultado es unas $${num((p + d) / total, 1)}\,\hbar^2$. Está entre $0$ y $6\hbar^2$, el menor y el mayor de los valores posibles.`,
       };
     },
   }),

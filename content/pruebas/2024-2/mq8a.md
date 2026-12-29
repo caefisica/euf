@@ -14,11 +14,11 @@ $$\ket{\psi(0)}=\frac1{\sqrt3}\ket a+\frac1{\sqrt3}\ket b+\frac1{\sqrt3}\ket c.$
 
 O estado do sistema em um tempo $t>0$ será
 
-- [x] $\ket{\psi(t)}=\left(\ee^{-i\omega t}\ket a+\ee^{i\omega t}\ket b+\ee^{-2i\omega t}\ket c\right)/\sqrt3$.
-- [ ] $\ket{\psi(t)}=\left(\ee^{i\omega t}\ket a+\ee^{-i\omega t}\ket b+\ee^{2i\omega t}\ket c\right)/\sqrt3$.
-- [ ] $\ket{\psi(t)}=\left(\ee^{-i\omega t}\ket a-\ee^{i\omega t}\ket b+\ee^{-2i\omega t}\ket c\right)/\sqrt3$.
-- [ ] $\ket{\psi(t)}=\left(\ee^{i\omega t}\ket a-\ee^{-i\omega t}\ket b+\ee^{2i\omega t}\ket c\right)/\sqrt3$.
-- [ ] $\ket{\psi(t)}=\left(\ee^{i\omega t}\ket a-\ee^{i\omega t}\ket b+\ee^{2i\omega t}\ket c\right)/\sqrt3$.
+- [x] $\ket{\psi(t)}=(\ee^{-i\omega t}\ket a+\ee^{i\omega t}\ket b\allowbreak+\ee^{-2i\omega t}\ket c)/\sqrt3$.
+- [ ] $\ket{\psi(t)}=(\ee^{i\omega t}\ket a+\ee^{-i\omega t}\ket b\allowbreak+\ee^{2i\omega t}\ket c)/\sqrt3$.
+- [ ] $\ket{\psi(t)}=(\ee^{-i\omega t}\ket a-\ee^{i\omega t}\ket b\allowbreak+\ee^{-2i\omega t}\ket c)/\sqrt3$.
+- [ ] $\ket{\psi(t)}=(\ee^{i\omega t}\ket a-\ee^{-i\omega t}\ket b\allowbreak+\ee^{2i\omega t}\ket c)/\sqrt3$.
+- [ ] $\ket{\psi(t)}=(\ee^{i\omega t}\ket a-\ee^{i\omega t}\ket b\allowbreak+\ee^{2i\omega t}\ket c)/\sqrt3$.
 
 # es
 Considera un sistema cuántico cuyo espacio de estados es tridimensional. Sea $\{\ket a,\ket b,\ket c\}$ una base ortonormal de ese espacio. El hamiltoniano del sistema es

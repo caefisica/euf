@@ -42,7 +42,7 @@ export function withOtherValues(sections: Sections, { printed, others }: Family)
   }
 
   return others.map((written) => {
-    const list = optionList(written);
+    const spanish = inSpanish(written);
     const pt = replaceEach(statement(sections["pt"]!), printed.pt, written.pt);
     const es = replaceEach(
       statement(sections["es"]!),
@@ -50,13 +50,22 @@ export function withOtherValues(sections: Sections, { printed, others }: Family)
       written.es ?? written.pt,
     );
     return {
-      pt: `${pt}\n\n${list}`,
-      es: `${es}\n\n${list}`,
+      pt: `${pt}\n\n${optionList(written)}`,
+      es: `${es}\n\n${optionList(spanish)}`,
       pistas: replaceEach(sections["pistas"]!, printed.hints ?? [], written.hints ?? []),
-      solución: `${written.solution.trim()}\n\n${reasons(written)}`,
+      solución: `${written.solution.trim()}\n\n${reasons(spanish)}`,
     };
   });
 }
+
+/** Options are written in Portuguese. The only word they hold joins two values. */
+const spanishOption = (option: string) => option.replace("$ e $", "$ y $");
+
+const inSpanish = (written: Written): Written => ({
+  ...written,
+  answer: spanishOption(written.answer),
+  mistakes: written.mistakes.map(([option, reason]) => [spanishOption(option), reason]),
+});
 
 const OPTION = /^- \[[ x]\] /m;
 

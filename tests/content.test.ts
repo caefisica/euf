@@ -74,14 +74,22 @@ test.each([
   expect(() => compile(QUESTION.replace(from!, to!))).toThrow(message);
 });
 
-test("a formula stays on the line of the bracket, punctuation or suffix that touches it", () => {
-  const sentence = "cae de $h$, en el $i$-ésimo piso ($i>1$).";
+test("a formula stays on the line of the word, bracket or punctuation that touches it", () => {
+  const sentence = "cae de $h$, con iones Na$^+$ en el $i$-ésimo piso ($i>1$).";
   const { bodies } = compile(QUESTION.replace("cae de $h$.", sentence));
   const { statement } = bodies["mc1a"]![0]!.text.es;
 
   expect(statement).toMatch(/piso <span class="tied">\(<math.*?<\/math>\)\.<\/span>/s);
-  expect(statement).toMatch(/<span class="tied"><math.*?<\/math>,<\/span> en el/s);
+  expect(statement).toMatch(/<span class="tied"><math.*?<\/math>,<\/span> con/s);
+  expect(statement).toMatch(/iones <span class="tied">Na<math.*?<\/math><\/span> en el/s);
   expect(statement).toMatch(/<\/math>-ésimo<\/span> piso/);
+});
+
+test("a long formula in a sentence can break where it says, but not before its comma", () => {
+  const { bodies } = compile(QUESTION.replace("cae de $h$.", "cae de $a\\allowbreak+b$, y para."));
+  const { statement } = bodies["mc1a"]![0]!.text.es;
+
+  expect(statement).toMatch(/<\/math><\/span><wbr><span class="tied"><math.*?<\/math>,<\/span> y/s);
 });
 
 const compileWithVideo = (starts: Record<string, number>) => {

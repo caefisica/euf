@@ -3,6 +3,7 @@ import { Errored, Loading } from "solid-js";
 import { Broken } from "./parts/broken.tsx";
 import { Footer } from "./parts/footer.tsx";
 import { SiteHeader } from "./parts/site-header.tsx";
+import { SkipLink } from "./parts/skip-link.tsx";
 import { Router } from "./router.ts";
 
 export function App() {
@@ -11,8 +12,9 @@ export function App() {
       <Router>
         {(props) => (
           <>
+            <SkipLink to="main" />
             <SiteHeader />
-            <main>
+            <main id="main" tabindex="-1">
               <Loading>{props.children}</Loading>
             </main>
             <Footer />

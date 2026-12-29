@@ -6,11 +6,11 @@ paper: false
 # pt
 Um sistema é formado por $N$ íons magnéticos localizados e independentes, em contato com um reservatório à temperatura $T$ $[\beta=(k_BT)^{-1}]$. Cada íon tem energia dada por $\epsilon=-\mu_0hS_i+DS_i^2$, onde $\mu_0,h,D$ e $S_i$ denotam, respectivamente, o magneton de Bohr, a intensidade do campo magnético externo, o campo cristalino e a variável de spin, respectivamente, esta última podendo assumir os valores $S_i=-3,-1,1,3$. A expressão para a magnetização média por íon $m=\sum_{i=1}^N\langle S_i\rangle/N$ é dada por
 
-- [x] $m=\dfrac{3\mu_0e^{-9\beta D}\sinh(3\beta\mu_0h)+\mu_0e^{-\beta D}\sinh(\beta\mu_0h)}{e^{-9\beta D}\cosh(3\beta\mu_0h)+e^{-\beta D}\cosh(\beta\mu_0h)}$
-- [ ] $m=\dfrac{3\mu_0e^{9\beta D}\sinh(3\beta\mu_0h)+\mu_0e^{\beta D}\sinh(\beta\mu_0h)}{e^{9\beta D}\cosh(3\beta\mu_0h)+e^{\beta D}\cosh(\beta\mu_0h)}$
+- [x] $m=\frac{3\mu_0e^{-9\beta D}\sinh(3\beta\mu_0h)+\mu_0e^{-\beta D}\sinh(\beta\mu_0h)}{e^{-9\beta D}\cosh(3\beta\mu_0h)+e^{-\beta D}\cosh(\beta\mu_0h)}$
+- [ ] $m=\frac{3\mu_0e^{9\beta D}\sinh(3\beta\mu_0h)+\mu_0e^{\beta D}\sinh(\beta\mu_0h)}{e^{9\beta D}\cosh(3\beta\mu_0h)+e^{\beta D}\cosh(\beta\mu_0h)}$
 - [ ] $m=2\mu_0\tanh(\beta\mu_0h)$ $\bigl(e^{-9\beta D}\cosh(3\beta\mu_0h)$ $+\,e^{-\beta D}\cosh(\beta\mu_0h)\bigr)$
 - [ ] $m=2\mu_0\tanh(\beta\mu_0h)$
-- [ ] $m=\dfrac{\mu_0e^{\beta D}}{e^{-9\beta D}\cosh(3\beta\mu_0h)+e^{-\beta D}\cosh(\beta\mu_0h)}$
+- [ ] $m=\frac{\mu_0e^{\beta D}}{e^{-9\beta D}\cosh(3\beta\mu_0h)+e^{-\beta D}\cosh(\beta\mu_0h)}$
 
 # es
 Un sistema está formado por $N$ iones magnéticos localizados e independientes, en contacto con un reservorio a temperatura $T$ $[\beta=(k_BT)^{-1}]$. Cada ion tiene energía $\epsilon=-\mu_0hS_i+DS_i^2$, donde $\mu_0$, $h$, $D$ y $S_i$ son, respectivamente, el magnetón de Bohr, la intensidad del campo magnético externo, el campo cristalino y la variable de espín, que puede tomar los valores $S_i=-3,-1,1,3$. La expresión de la magnetización media por ion, $m=\sum_{i=1}^N\langle S_i\rangle/N$, es

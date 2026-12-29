@@ -88,6 +88,15 @@
   padding-inline: 0.1em;
 }
 
+/* Chrome already leaves a gap inside a stretched bracket. */
+.content mo[form="prefix" i][stretchy="true" i] + mfrac {
+  padding-inline-start: 0;
+}
+
+.content mfrac:has(+ mo[form="postfix" i][stretchy="true" i]) {
+  padding-inline-end: 0;
+}
+
 .content msqrt > mrow {
   padding-block-start: 0.12em;
 }
