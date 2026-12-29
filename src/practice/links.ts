@@ -3,14 +3,15 @@ import type { QuestionSummary } from "../content/types.ts";
 import { paths } from "../router.ts";
 import { attempts, latest } from "../store/attempts.ts";
 import { MOCK_PAPERS } from "./mocks.ts";
-import { countDue, pickNext, type Practice } from "./picker.ts";
+import { countDue, firstDueAt, pickDue, pickNext, type Practice } from "./picker.ts";
 import { missesIn } from "./progress.ts";
 
-const SERIES = ["practica", "sin-papel", "otros-valores", "malas"] as const;
+const SERIES = ["practica", "repaso", "sin-papel", "otros-valores", "malas"] as const;
 
 /**
- * A run of questions: all of them, those that need no paper or those that have
- * other values, in the order the app chooses, or the ones missed in one paper.
+ * A run of questions: all of them, the reviews that are due, those that need no
+ * paper or those that have other values, in the order the app chooses, or the
+ * ones missed in one paper. Only the reviews and the misses come to an end.
  */
 export type Series = (typeof SERIES)[number];
 
@@ -74,9 +75,12 @@ const WITH_OTHER_VALUES = QUESTIONS.filter(({ otherValues }) => otherValues);
 
 export const dueReviews = () => countDue(practiceNow());
 
+export const firstReviewAt = () => firstDueAt(practiceNow());
+
 /** Where a series goes on from here. */
 export function practiceHref(series: PickedSeries, current?: string): string | undefined {
-  const next = pickNext({
+  const pick = series === "repaso" ? pickDue : pickNext;
+  const next = pick({
     ...practiceNow(),
     ...(series === "otros-valores" && { questions: WITH_OTHER_VALUES }),
     current,
@@ -88,7 +92,10 @@ export function practiceHref(series: PickedSeries, current?: string): string | u
 /** The next question of the series, or of the paper when there is no series. */
 export function nextHref(question: QuestionSummary, series: Series | undefined): string {
   if (series === "malas") return nextMissHref(question);
-  if (series) return practiceHref(series, question.id) ?? String(paths());
+  if (series) {
+    const end = series === "repaso" ? paths.repaso() : paths();
+    return practiceHref(series, question.id) ?? String(end);
+  }
   const next = followingQuestion(question);
   return next ? questionHref(next) : String(paths.pruebas(question.paper));
 }

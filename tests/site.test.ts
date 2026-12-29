@@ -27,6 +27,22 @@ const open = async (path: string) => {
 
 const optionsOf = (page: Page) => page.getByRole("group", { name: "Opciones" }).locator("label");
 
+const savedDrawings = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const opening = indexedDB.open("euf");
+        opening.addEventListener("success", () => {
+          const database = opening.result;
+          const counting = database.transaction("sheets").objectStore("sheets").count();
+          counting.addEventListener("success", () => {
+            database.close();
+            resolve(counting.result);
+          });
+        });
+      }),
+  );
+
 test("an answer is checked, explained, saved and followed by another question", async () => {
   const page = await open("/pruebas/2025-1/mc1a?serie=practica");
   await optionsOf(page).filter({ hasText: "Apenas a afirmação II é correta" }).click();
@@ -43,6 +59,34 @@ test("an answer is checked, explained, saved and followed by another question", 
   await page.getByRole("heading", { name: /^1 de \d+ bien respondidas/ }).waitFor();
 });
 
+test("the reviews that are due count down to an end", async () => {
+  const page = await open("/");
+  const twoDaysAgo = Date.now() - 48 * 60 * 60 * 1000;
+  const misses = ["2025-1/mc1a", "2025-1/em1a"].map((question) => ({
+    question,
+    right: false,
+    at: twoDaysAgo,
+  }));
+  await page.evaluate(
+    (saved) => localStorage.setItem("euf:attempts", saved),
+    JSON.stringify(misses),
+  );
+  await page.reload();
+
+  const review = async (left: string) => {
+    await page.getByText(left, { exact: true }).waitFor();
+    await page.getByRole("button", { name: "No sé" }).click();
+    await page.getByRole("link", { name: "Siguiente" }).click();
+  };
+  await page.getByRole("link", { name: "Hacer 2 repasos" }).click();
+  await review("Quedan 2");
+  await review("Queda 1");
+
+  await page.getByRole("heading", { name: "Estás al día" }).waitFor();
+  await page.getByRole("link", { name: "Seguir practicando" }).click();
+  await page.getByRole("button", { name: "No sé" }).waitFor();
+});
+
 test("the working on the sheet is there when the question is opened again", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
   const clear = page.getByRole("button", { name: "Borrar todo" });
@@ -54,6 +98,8 @@ test("the working on the sheet is there when the question is opened again", asyn
   await page.mouse.move(sheet.x + 160, sheet.y + 120, { steps: 5 });
   await page.mouse.up();
   await expect.poll(() => clear.isEnabled()).toBe(true);
+  // The save runs on after the line shows, and a reload can cut it short.
+  await expect.poll(() => savedDrawings(page)).toBe(1);
 
   await page.reload();
   await expect.poll(() => clear.isEnabled()).toBe(true);

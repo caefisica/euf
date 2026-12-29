@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import type { AreaId, QuestionSummary } from "../src/content/types.ts";
-import { countDue, pickNext, type Practice } from "../src/practice/picker.ts";
+import { countDue, firstDueAt, pickDue, pickNext, type Practice } from "../src/practice/picker.ts";
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24;
@@ -71,6 +71,21 @@ test("the due count takes a pair once, by its last try", () => {
   const missed = [attempt("mc1a", false, 60), attempt("mc1b", false, 50)];
   expect(countDue({ ...PRACTICE, attempts: missed })).toBe(1);
   expect(countDue({ ...PRACTICE, attempts: [...missed, attempt("mc1a", true, 1)] })).toBe(0);
+});
+
+test("a review session goes through what is due, and says when to come back", () => {
+  const due = (attempts: Practice["attempts"]) => pickDue({ ...PRACTICE, attempts })?.id;
+  const helped = attempt("em1a", true, 10, 1);
+  const misses = [attempt("mc1a", false, 60), attempt("mc2a", false, 50), helped];
+  expect(due(misses)).toBe("p/mc1b");
+
+  const reviewed = [...misses, attempt("mc1b", true, 0)];
+  expect(due(reviewed)).toBe("p/mc2b");
+
+  const finished = [...reviewed, attempt("mc2b", true, 0)];
+  expect(due(finished)).toBeUndefined();
+  expect(firstDueAt({ ...PRACTICE, attempts: finished })).toBe(helped.at + (3 * DAY - 4) * HOUR);
+  expect(firstDueAt(PRACTICE)).toBeUndefined();
 });
 
 test("reviews and new questions take turns while there are both", () => {
