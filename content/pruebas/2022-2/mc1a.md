@@ -24,6 +24,13 @@ La figura muestra un pistón que se mueve dentro de un cilindro, ajustado a sus 
 2. La fuerza del pistón es la presión resultante por el área del disco. Actúa en $C$, perpendicular a $\overline{BC}$.
 3. De $\mathbf F$ solo cuenta la componente perpendicular a $\overline{AB}$, que aquí es la vertical.
 
+# errores
+
+1. Invierte los brazos de palanca: $y$ es el del pistón y $x$ el de $\mathbf F$. Además, el $4$ sale de tomar $r$ como diámetro del pistón.
+2. Iguala las fuerzas en vez de sus torques, así que no aparecen los brazos $x$ e $y$. El $4$ sale de tomar $r$ como diámetro.
+3. Eleva al cuadrado los brazos de palanca. En el torque, cada fuerza se multiplica por su brazo una sola vez.
+4. Crece cuando se alarga $x$, el brazo de $\mathbf F$. Con un brazo más largo hace falta menos fuerza, no más.
+
 # solución
 La pieza solo puede girar alrededor de $B$. Está en equilibrio si los torques respecto de $B$ se anulan entre sí. La reacción de la articulación pasa por $B$ y no hace torque, así que quedan dos.
 

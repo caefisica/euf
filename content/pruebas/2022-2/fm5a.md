@@ -20,6 +20,13 @@ Una de las líneas del espectro emitido por una estrella que se mueve respecto d
 2. Para una fuente que se aleja, $\dfrac{\lambda}{\lambda_0}=\sqrt{\dfrac{1+\beta}{1-\beta}}$, con $\beta=v/c$.
 3. Eleva al cuadrado la razón entre las dos longitudes de onda y despeja $\beta$.
 
+# errores
+
+1. Con $0{,}60c$ la longitud de onda se duplica y llega a $1000\un{nm}$. Aquí se triplica.
+2. Con $0{,}125c$ la línea solo llegaría a unos $570\un{nm}$.
+3. Es $500/1500$, la razón de las longitudes de onda. Con $0{,}33c$ la línea solo llegaría a unos $710\un{nm}$.
+4. Ninguna estrella puede alcanzar $c$. El corrimiento sería infinito.
+
 # solución
 La longitud de onda observada $\lambda=1500\un{nm}$ es mayor que la emitida $\lambda_0=500\un{nm}$, así que la estrella se aleja. Suponemos que lo hace en la línea de visión, con velocidad $v=\beta c$.
 

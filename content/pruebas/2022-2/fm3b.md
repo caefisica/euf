@@ -26,6 +26,13 @@ Una nave espacial se aleja de la Tierra con velocidad constante $v=0{,}80c$ resp
 2. Una punta huye de la luz y la otra va a su encuentro. ¿Cuál es cuál?
 3. En el sistema de la Tierra la nave mide $L/\gamma$, y la lámpara está a $L/(2\gamma)$ de cada punta.
 
+# errores
+
+1. El tiempo es correcto, pero el orden no. El fondo avanza hacia la luz y el frente se aleja de ella.
+2. El orden es correcto, pero pone la lámpara a una distancia $L$ de cada punta. Está en el centro, a $L/2$.
+3. Pone la lámpara a una distancia $L$ de cada punta, y son $L/2$. Además, invierte el orden: el fondo avanza hacia la luz.
+4. Es lo que ve el astronauta. Para la Tierra la luz también va a $c$ en los dos sentidos, pero las puntas de la nave se mueven.
+
 # solución
 Para el observador en la Tierra la luz viaja a $c$ en los dos sentidos, aunque la nave se mueva. Lo que cambia es el camino, porque las puntas de la nave se mueven mientras la luz avanza.
 

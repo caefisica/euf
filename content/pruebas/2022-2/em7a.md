@@ -30,6 +30,13 @@ Un haz de luz no polarizada incide de manera normal y consecutiva sobre tres pol
 2. Aplica la ley de Malus, $I=I_0\cos^2\phi$, dos veces. El ángulo entre el segundo y el tercero no es $\theta$.
 3. Para hallar el máximo de $\cos\alpha\cos(\theta-\alpha)$, usa $2\cos A\cos B=\cos(A+B)+\cos(A-B)$.
 
+# errores
+
+1. Con $\alpha=0$ o $\alpha=\theta$ el segundo polarizador no ayuda, y sale $\frac{I_0}2\cos^2\theta$. Con $\alpha=\frac12\theta$ sale más: $\frac{I_0}2\cos^4\frac\theta2$.
+2. Es al revés. Con $\alpha=\frac12\theta$, $\cos(2\alpha-\theta)$ vale 1, su máximo.
+3. Solo vale si $\alpha$ se queda entre $0$ y $\theta$, como en el dibujo. El enunciado no pone ese límite, y con $\alpha=\frac\pi2$ no pasa nada de luz.
+4. Olvida el segundo polarizador. Con $\theta=\frac\pi2$ y $\alpha=\frac\pi4$ pasa $I_0/8$.
+
 # solución
 La luz no polarizada pierde la mitad de su intensidad en el primer polarizador: $I_1=I_0/2$. Sale con polarización lineal a lo largo del primer eje.
 

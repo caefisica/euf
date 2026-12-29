@@ -20,6 +20,13 @@ Una barra maciza de cierta aleación metálica tiene una longitud de $2{,}00\un{
 2. La ley de Fourier para una barra uniforme es $\dot Q=kA\,\dfrac{\Delta T}{L}$.
 3. Pasa el área a metros cuadrados: $1\un{cm^2}=10^{-4}\un{m^2}$.
 
+# errores
+
+1. Con esa conductividad pasarían $100\un{J/s}$, el doble de lo observado.
+2. Con esa conductividad pasarían $150\un{J/s}$, el triple de lo observado.
+3. Suma las temperaturas, $700+300=1000\un{K}$, en lugar de restarlas. La diferencia es de $400\un{K}$.
+4. Con esa conductividad pasarían solo $30\un{J/s}$, menos de lo observado.
+
 # solución
 **Ley de Fourier.** La corriente de calor $\dot Q$ que cruza una sección de área $A$ es proporcional a lo rápido que cae la temperatura a lo largo de la barra. La constante $k$ es la conductividad térmica:
 

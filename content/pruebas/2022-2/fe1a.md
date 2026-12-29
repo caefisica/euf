@@ -20,6 +20,13 @@ Considera un sistema formado por partículas localizadas que no interactúan. Ca
 2. Escribe la razón $p_\epsilon/p_0$ con la degeneración delante de la exponencial.
 3. ¿A qué tiende $\ee^{-\epsilon/k_BT}$ cuando $k_BT\gg\epsilon$?
 
+# errores
+
+1. Cuenta los tres estados del sistema. Con energía $\epsilon$ solo hay dos; el tercero es el fundamental.
+2. Iguala los dos niveles. A alta temperatura se igualan los estados, y el nivel excitado tiene dos.
+3. Es la razón invertida, $p_0/p_\epsilon$.
+4. Es la probabilidad $p_0$: un estado de los tres. La pregunta pide $p_\epsilon/p_0=\frac{2/3}{1/3}$.
+
 # solución
 **Distribución de Boltzmann.** Las partículas no interactúan, así que basta mirar una. A temperatura $T$, la probabilidad de cada **estado** de energía $E$ es
 

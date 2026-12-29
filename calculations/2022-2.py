@@ -201,5 +201,60 @@ def quantum():
             same(f"mq8{version}", weight / sum(weights), after)
 
 
-for area in (mechanics, electromagnetism, thermal, modern, quantum):
+def wrong_options():
+    x, z, u = positive("x z u")
+
+    orbital_time = 1 / (2 * sp.pi)
+    same("mc2a circular speed", orbital_time * sp.integrate(sp.sqrt(u), (u, 0, 1)), 1 / (3 * sp.pi))
+    near("mc2a constant pull", orbital_time * sp.sqrt(2), 0.23, 0.03)
+    for version, inertia, sliding, spinning in (
+        ("a", R(2, 5), R(6, 7), R(5, 14)),
+        ("b", R(2, 3), R(4, 5), R(3, 10)),
+    ):
+        half_time = 1 / (1 + 1 / inertia) / 2
+        same(f"mc3{version} half time, speed", 1 - half_time, sliding)
+        same(f"mc3{version} half time, spin", half_time / inertia, spinning)
+
+    angle, turn = sp.pi / 2, sp.pi / 4
+    same("em7 crossed", (sp.cos(turn) * sp.cos(angle - turn)) ** 2 / 2, R(1, 8))
+
+    for volts, stated in ((0.6, 1.6), (10_000, 0.012)):
+        near(f"fm1 nm at {volts} V", 1240 / sp.sqrt(2 * 511_000 * volts), stated, 0.03)
+    for wavelength, stated in ((6.2e-4, 2.0), (3.1e-4, 4.0)):
+        near("fm1 pc in MeV", 1240 / wavelength / 1e6, stated)
+    near("fm2a squared energy and charge", (13.6 * 2) ** 2, 740)
+    near("fm2 squared energy, doubled", 2 * 13.6**2, 370)
+    near("fm2b squared energy", 13.6**2, 185)
+    for energy, stated in ((4.8, 160), (0.48, 360), (1.6, 270), (0.64, 340)):
+        near(f"fm4 wavelength for {energy} eV", 1240 / (energy + 3), stated, 0.02)
+    for beta, stated in ((0.125, 570), (0.33, 710), (0.6, 1000), (0.8, 1500)):
+        near(f"fm5 wavelength at {beta}c", 500 * sp.sqrt((1 + beta) / (1 - beta)), stated)
+    for wavelength, stated in ((0.05, 31.0), (0.0248, 62.5), (0.248, 6.25)):
+        near(f"fm8 both photons, {wavelength} nm", 1.24 / wavelength * 1.25, stated)
+
+    neon, argon = R(1, 20), R(1, 40)
+    same("te1a total over neon", (neon + argon) / neon, R(3, 2))
+    near("te1a neon over total", neon / (neon + argon), 0.67)
+    near("te3a hot end", 50 * 1 / (1e-3 * 500), 100)
+    near("te3b added temperatures", 50 * 2 / (2e-3 * (700 + 300)), 50)
+    for guess, stated in ((500, 100), (750, 150), (150, 30)):
+        near(f"te3a heat with {guess}", guess * 1e-3 * 200 / 1, stated)
+    for guess, stated in ((250, 100), (375, 150), (75, 30)):
+        near(f"te3b heat with {guess}", guess * 2e-3 * 400 / 2, stated)
+    near("te4a efficiency in Celsius", 1 - 27 / 327, 0.92)
+    near("te4a second option", 550 / (550 + 500), 0.52)
+    near("te4b efficiency in Celsius", 1 - 27 / 227, 0.88)
+    near("te4b third option", 700 / (700 + 500), 0.58)
+
+    extra_state = 2 * sp.sinh(x) / (2 + 2 * sp.cosh(x))
+    same("fe3a zero counted twice", extra_state, sp.sinh(x) / (1 + sp.cosh(x)))
+    for value, stated in ((sp.log(2), 4), (sp.log(4), 16), (sp.log(sp.sqrt(8)), 8)):
+        same("fe3b ratio", sp.exp(2 * value), stated)
+
+    psi, phi = sp.Matrix([1, sp.I]), sp.Matrix([2, -sp.I])
+    same("mq5a without conjugating", (psi * phi.T).trace(), 3)
+    same("mq5a product without conjugating", (phi.T * sp.Matrix([1, -2 * sp.I]))[0], 0)
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum, wrong_options):
     area()

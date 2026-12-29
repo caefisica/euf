@@ -20,6 +20,13 @@ La diferencia entre el comportamiento de un gas de moléculas diatómicas y el d
 2. ¿Qué energía y cuántos estados tiene $\ell=1$? Con eso escribe $Z$ con dos términos.
 3. Usa $s=k_B(\ln Z+\beta u)$ y quédate con el término mayor cuando $\beta J\gg1$.
 
+# errores
+
+1. Olvida la degeneración: el nivel $\ell=1$ tiene $2\ell+1=3$ estados, y eso triplica el resultado.
+2. Toma $J$ como energía del primer nivel excitado y olvida su degeneración. Con $\ell=1$ la energía es $2J$ y hay tres estados.
+3. A temperatura baja casi todas las moléculas están en $\ell=0$, que es un solo estado, así que la entropía tiende a cero.
+4. Es una constante, y la entropía de rotación tiende a cero a temperatura baja. $\frac32k_B$ es el calor específico de traslación.
+
 # solución
 El camino es: función de partición $Z$, energía media $u$ y entropía $s_{\text{rot}}$.
 

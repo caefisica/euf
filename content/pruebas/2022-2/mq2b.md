@@ -34,6 +34,13 @@ III. El valor medio del momento lineal de la partícula, $\mean{p}(t)=\int_{-\in
 2. Los niveles están igualmente espaciados. ¿Qué fase gana cada autoestado en un tiempo $2\pi/\omega$?
 3. Imagina un paquete que oscila de un lado a otro, como la partícula clásica. ¿Qué magnitudes cambian y cuáles se conservan?
 
+# errores
+
+1. La II es falsa. Lo que no varía es la energía total: si el estado mezcla niveles, la cinética y la potencial se intercambian.
+2. La II solo vale en estados como los de energía definida, no en todos. Además, falta la I.
+3. La III es falsa: con una mezcla de $\ket0$ y $\ket1$, $\mean{p}$ oscila como $\sen\omega t$. Además, falta la I.
+4. La III es falsa. La simetría es del potencial, no del estado: un paquete desplazado oscila y su momento también.
+
 # solución
 **I es verdadera.** Cualquier estado es una suma de autoestados $\phi_n$, con $E_n=\hbar\omega\left(n+\tfrac12\right)$:
 

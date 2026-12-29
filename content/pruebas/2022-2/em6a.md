@@ -74,6 +74,13 @@ curves: [{dashed: true, points: [[0, 0], [500, 6]]}, {smooth: true, points: [[0,
 2. Traza en el gráfico una recta horizontal en $I=3{,}0\ \mathrm{mA}$. ¿En cuántos puntos corta a cada curva?
 3. Para cada voltaje posible del componente 2, suma el del resistor.
 
+# errores
+
+1. Es solo el voltaje del resistor con $3{,}0\ \mathrm{mA}$. Falta sumar el del componente 2, que está en serie.
+2. Cuenta uno solo de los tres casos. La línea 2 pasa por $3{,}0\ \mathrm{mA}$ en tres voltajes: $50$, $250$ y $425\ \mathrm{mV}$.
+3. Son solo los voltajes del componente 2. Falta sumar los $250\ \mathrm{mV}$ del resistor, que está en serie.
+4. Las tres sumas, $300$, $500$ y $675\ \mathrm{mV}$, sí aparecen juntas en otra alternativa.
+
 # solución
 Los dos componentes están en serie: por ambos pasan $3{,}0\ \mathrm{mA}$ y sus voltajes se suman, $V=V_1+V_2$. Leemos cada voltaje donde la curva cruza la horizontal $I=3{,}0\ \mathrm{mA}$.
 

@@ -20,6 +20,13 @@ El módulo de la aceleración $a$ de un objeto se puede obtener midiendo la masa
 2. La propagación de incertidumbres dice $\sigma_a^2=\left(\dfrac{\partial a}{\partial F}\right)^2\sigma_F^2+\left(\dfrac{\partial a}{\partial m}\right)^2\sigma_m^2$.
 3. La derivada respecto de $m$ es negativa. ¿Importa el signo después de elevarla al cuadrado?
 
+# errores
+
+1. Suma los errores relativos, como si siempre se reforzaran. Si no están correlacionados, se suman sus cuadrados.
+2. Es $(\sigma_a/a)^2$. Falta sacar la raíz.
+3. Saca la raíz sin haber elevado los errores al cuadrado. Si $\sigma_m=0$, daría $\sqrt{\sigma_F/F}$ en vez de $\sigma_F/F$.
+4. Divide los errores relativos, igual que se dividen $F$ y $m$. Con una masa casi exacta, el error de $a$ sería enorme.
+
 # solución
 **Propagación de errores.** Un error pequeño $\delta F$ en la fuerza y otro $\delta m$ en la masa cambian la aceleración en
 

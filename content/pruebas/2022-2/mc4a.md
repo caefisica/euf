@@ -28,6 +28,13 @@ y que actúa hasta el instante $t=t_f$ en que se anula, $F(t_f)=0$. Aquí $k_1$ 
 2. Primero halla $t_f$ con la condición $F(t_f)=0$.
 3. Integra $F(t)$ entre $0$ y $t_f$, y usa $k_2t_f^2=k_1$ para simplificar.
 
+# errores
+
+1. No tiene unidades de velocidad. Como $k_1/k_2$ es un tiempo al cuadrado, $t_f$ es su raíz cuadrada, no su raíz cúbica.
+2. Supone que la fuerza conserva su valor inicial $k_1$ hasta $t_f$. La fuerza baja hasta cero, y hay que restar la integral de $k_2t^2$.
+3. Equivale a una fuerza media de $k_1/4$. La fuerza baja despacio al principio y su media queda por encima de $k_1/2$.
+4. Equivale a una fuerza media de $3k_1$, pero la fuerza nunca pasa de $k_1$.
+
 # solución
 La segunda ley de Newton, $F=\dd(mv)/\dd t$, dice que el cambio del momento lineal es la integral de la fuerza en el tiempo: el impulso.
 

@@ -26,6 +26,13 @@ Una partícula de masa $m$ se mueve en una dimensión en la región $x>0$ bajo l
 2. Cerca del equilibrio la fuerza se parece a la de un resorte: $F\approx-k(x-x_0)$, con $k=-F'(x_0)$.
 3. La frecuencia angular de las oscilaciones es $\sqrt{k/m}$, que no tiene por qué ser la $\omega$ del enunciado.
 
+# errores
+
+1. En $x=a/2$ la fuerza no se anula, porque $a^3/x^2$ vale $4a$. La frecuencia $\omega$ sale de mirar solo el término $-m\omega^2x$.
+2. Divide entre $\sqrt3$ en vez de multiplicar. La segunda parte de la fuerza también empuja hacia $a$, así que la frecuencia sube.
+3. La frecuencia es correcta, pero en $x=2a$ la fuerza no se anula: $a^3/x^2$ vale solo $a/4$.
+4. Mira solo el término $-m\omega^2x$. La otra parte de la fuerza también cambia con $x$ y hace el resorte tres veces más duro.
+
 # solución
 **Equilibrio.** Es el punto donde la fuerza vale cero:
 

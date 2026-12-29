@@ -73,6 +73,13 @@ curves: [{dashed: true, points: [[0, 0], [500, 3]]}, {smooth: true, points: [[0,
 1. ¿Cómo están conectados el componente 2 y la fuente? ¿Qué voltaje tiene entonces el componente?
 2. Traza en el gráfico una recta horizontal en $I=1{,}5\ \mathrm{mA}$. ¿En cuántos puntos corta a la curva 2?
 
+# errores
+
+1. Cuenta uno solo de los tres casos. La línea 2 pasa por $1{,}5\ \mathrm{mA}$ en tres voltajes: $50$, $250$ y $425\ \mathrm{mV}$.
+2. Suma $250+250$, como si los componentes estuvieran en serie. Están en paralelo, y cada uno tiene el voltaje de la fuente.
+3. Suma los $250\ \mathrm{mV}$ del resistor. Eso valdría si estuviera en serie con el componente 2, y está en paralelo.
+4. Los tres voltajes de la línea 2, $50$, $250$ y $425\ \mathrm{mV}$, sí aparecen juntos en otra alternativa.
+
 # solución
 El componente 2 está en paralelo con la fuente ideal, así que su voltaje es directamente $V$. El resistor también tiene voltaje $V$, pero no cambia el del componente.
 

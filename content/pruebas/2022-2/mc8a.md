@@ -20,6 +20,13 @@ Una partícula de masa $m=0{,}20\ \mathrm{kg}$ está obligada a moverse en un c�
 2. El módulo de la fricción es $\mu mg$. Multiplícalo por la distancia recorrida, $2\pi R$.
 3. La fuerza que mantiene a la partícula en el círculo es perpendicular a la velocidad y no hace trabajo. Usa $W=\Delta K$.
 
+# errores
+
+1. Es el trabajo de dos vueltas, o de una con el diámetro en lugar del radio. Una vuelta mide $2\pi R\approx5\ \mathrm m$.
+2. Con una fricción de $0{,}04\ \mathrm N$, ese trabajo pide un recorrido de $7{,}5\ \mathrm m$. Una vuelta mide $2\pi R\approx5\ \mathrm m$.
+3. El trabajo es correcto, pero lo resta en vez de sumarlo. La fricción quita energía, y $K$ no puede pasar de los $10\ \mathrm J$ iniciales.
+4. Los dos valores no concuerdan: si la fricción quita $0{,}40\ \mathrm J$, quedan $9{,}60\ \mathrm J$, no $9{,}80\ \mathrm J$.
+
 # solución
 Se halla el trabajo de la fricción en una vuelta. El teorema del trabajo y la energía dice cuánta energía cinética queda.
 

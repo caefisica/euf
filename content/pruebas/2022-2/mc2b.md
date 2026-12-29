@@ -28,6 +28,13 @@ $$\int_{R_0}^{R}\left(\frac1r-\frac1R\right)^{-1/2}\dd r\approx\frac\pi2R^{3/2}$
 2. Con $v=-\dfrac{\dd r}{\dd t}$, separa las variables: $\dd t=-\dfrac{\dd r}{v(r)}$.
 3. Integra desde $R$ hasta $R_0$ con la aproximación dada y escribe el resultado en función de $T$.
 
+# errores
+
+1. Supone que la caída dura media órbita circular. En realidad es media órbita muy aplastada, con semieje $R/2$, y dura menos.
+2. Da una caída de $0{,}71\,T$, demasiado larga. Aun si la atracción se quedara en su valor inicial $GM/R^2$, duraría $0{,}23\,T$, y en realidad la atracción crece.
+3. Supone que la Tierra cae con una rapidez media igual a la mitad de la orbital. La rapidez media se obtiene de la conservación de la energía, y es mayor.
+4. Pierde el $\pi$ de la integral sugerida. Ese $\pi$ se cancela con el de $T=2\pi\sqrt{R^3/GM}$.
+
 # solución
 La energía da la velocidad en cada punto de la caída. Con ella se suma el tiempo de cada tramo.
 

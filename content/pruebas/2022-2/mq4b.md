@@ -42,6 +42,13 @@ III. Cada intervalo de tiempo $\tau=2\pi/\Delta$ el vector de estado de la part�
 2. Un valor medio no cambia si su operador conmuta con $H$. ¿Depende eso del estado inicial?
 3. Para el retorno, mira el factor $\ee^{\mp i\Delta\tau/2}$ y fíjate en el 2 del denominador.
 
+# errores
+
+1. La I falla por el «solo si». $\hat\sigma_z$ conmuta con $H$, así que $\mean{S_z}$ no varía con ningún estado inicial.
+2. La II es falsa. Si el espín empieza en la dirección $x$, $\mean{S_y}=\frac\hbar2\sen\Delta t$.
+3. La III es falsa. En ese tiempo el vector queda multiplicado por $\ee^{\mp i\pi}=-1$. El estado físico es el mismo, pero el vector no.
+4. Ninguna lo es. $\mean{S_z}$ nunca varía, $\mean{S_y}$ puede oscilar y el vector de estado vuelve con el signo cambiado.
+
 # solución
 Los autoestados de $\hat\sigma_z$, $\ket{\mathord{+}}$ y $\ket{\mathord{-}}$, lo son también de $H$, con energías $\pm\hbar\Delta/2$. Cada uno gana la fase $\ee^{-iEt/\hbar}$. Un estado inicial $a\ket{\mathord{+}}+b\ket{\mathord{-}}$ evoluciona así:
 

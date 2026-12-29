@@ -26,6 +26,13 @@ Una máquina térmica puede operar como motor o como refrigerador, y está conec
 2. Como motor, $\eta=\dfrac{W}{Q_q}\le1-\dfrac{T_f}{T_q}$. Como refrigerador, $K=\dfrac{Q_f}{W}\le\dfrac{T_f}{T_q-T_f}$.
 3. Cuando una alternativa da calores, usa $Q_q=Q_f+W$ para hallar lo que falta y compáralo con el límite.
 
+# errores
+
+1. El límite es el de Carnot, $1-\frac{300}{500}=40\%$, así que la eficiencia sí puede pasar de 35%.
+2. Sería una eficiencia de 45%, y el máximo es 40%. Con las temperaturas en °C saldría 88% y parecería posible.
+3. Recibiría $1200\un{J}$, y la eficiencia sería de 58%. El máximo es 40%.
+4. Gastaría $200\un{J}$ de trabajo, y su coeficiente sería $\frac{800}{200}=4$. El máximo entre estas temperaturas es $1{,}5$.
+
 # solución
 La segunda ley fija el mejor desempeño posible entre dos temperaturas. Lo alcanza la máquina reversible, la de Carnot. Una afirmación es posible si no pasa de ese límite.
 

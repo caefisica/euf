@@ -19,6 +19,13 @@ Un capacitor de placas paralelas está formado por dos discos de radio $R$ separ
 1. La corriente de desplazamiento es $i_d=\epsilon_0\dfrac{\dd\Phi_E}{\dd t}$.
 2. Entre las placas el campo es uniforme, $E=\dfrac{q}{\epsilon_0\pi R^2}$. Multiplícalo por el área y mira qué se cancela.
 
+# errores
+
+1. Cambia el exponente. Derivar $e^{-t/\tau}$ baja el factor $1/\tau$, pero la exponencial queda igual.
+2. Le sobra el $2$. De $e^{-t/\tau}$ baja solo el factor $1/\tau$.
+3. Es la derivada de una carga con $e^{-2t/\tau}$. Aquí el exponente es $-t/\tau$.
+4. Cambia el exponente y divide entre $2$. En $t=0$ la corriente es $q_0/\tau$, no la mitad.
+
 # solución
 La corriente de desplazamiento es el término que Maxwell agregó a la ley de Ampère. Depende del flujo eléctrico $\Phi_E$ que cambia en el tiempo:
 

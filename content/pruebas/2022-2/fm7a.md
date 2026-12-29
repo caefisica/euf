@@ -38,6 +38,13 @@ Solo son correctas las siguientes afirmaciones
 2. La velocidad $v$ que obtienes para el otro sistema tiene que ser menor que $c$.
 3. Para que un evento cause otro, algo tiene que viajar entre los dos. ¿Con qué rapidez, como máximo?
 
+# errores
+
+1. Falta la I. Los eventos son simultáneos para quien se mueve con $v=c^2\Delta t/\Delta x$, que es menor que $c$.
+2. Faltan la I y la III. Con $\Delta x/\Delta t>c$ hay un sistema donde son simultáneos, y con $\Delta x/\Delta t<c$ una señal puede unirlos.
+3. Faltan la I y la II. En la II basta un sistema que se mueva con $v=\Delta x/\Delta t$, que es menor que $c$.
+4. Falta la III. Si $\Delta x/\Delta t<c$, una señal más lenta que la luz puede ir de un evento al otro.
+
 # solución
 Las transformaciones de Lorentz dan las separaciones en un sistema que se mueve con velocidad $v$ respecto del primero:
 

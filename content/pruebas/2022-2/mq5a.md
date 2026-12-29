@@ -34,6 +34,13 @@ III. La acción del operador $\hat O$ sobre el estado $\ket\chi=\ket1-2i\ket2$ e
 2. Escribe la matriz de $\hat O$ en la base $\{\ket1,\ket2\}$. En ella se leen la traza y la hermiticidad.
 3. Para la acción sobre $\ket\chi$, calcula antes el número $\langle\Phi|\chi\rangle$.
 
+# errores
+
+1. Falta la III. $\langle\Phi|\chi\rangle=2+i(-2i)=4$, así que $\hat O\ket\chi=4\ket\Psi$. Sin conjugar $\ket\Phi$ saldría 0.
+2. Falta la II. La traza es $2-1=1$. Sin conjugar los coeficientes de $\ket\Phi$ saldría 3.
+3. La I es falsa: fuera de la diagonal están $i$ y $2i$, y uno debería ser el conjugado del otro. Además, falta la III.
+4. La I es falsa. Fuera de la diagonal están $i$ y $2i$, y para que $\hat O$ fuera hermítico uno debería ser el conjugado del otro.
+
 # solución
 Al pasar de ket a bra se conjugan los coeficientes:
 

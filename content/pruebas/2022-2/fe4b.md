@@ -20,6 +20,13 @@ Considera un sistema unidimensional formado por $N$ partículas clásicas en con
 2. ¿Cuántos términos cuadráticos hay por partícula?
 3. Suma los aportes para tener $U$ y deriva respecto de $T$. ¿Dependen de $A_i$ y $B_i$?
 
+# errores
+
+1. Cuenta un solo término cuadrático por partícula. Hay dos, $A_ip_{xi}^2$ y $B_ix_i^2$, y cada uno aporta $\frac12k_B$.
+2. Es el calor específico de un gas ideal monoatómico en tres dimensiones, con tres términos cuadráticos por partícula. Aquí hay dos.
+3. Cada término cuadrático aporta $\frac12k_B$, sea cual sea su constante. Además, $A_i$ y $B_i$ tienen unidades distintas y no se pueden sumar.
+4. Cada término cuadrático aporta $\frac12k_B$, sea cual sea su constante. Además, $A_iB_i$ tiene unidades, y el resultado no sería un calor específico.
+
 # solución
 Primero se halla la energía media $U$ y después se deriva respecto de $T$.
 

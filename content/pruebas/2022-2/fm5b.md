@@ -20,6 +20,13 @@ Una de las líneas del espectro emitido por una estrella que se mueve respecto d
 2. Para una fuente que se aleja, $\dfrac{\lambda}{\lambda_0}=\sqrt{\dfrac{1+\beta}{1-\beta}}$, con $\beta=v/c$.
 3. Eleva al cuadrado la razón entre las dos longitudes de onda y despeja $\beta$.
 
+# errores
+
+1. Con $0{,}80c$ la longitud de onda se triplica y llega a $1500\un{nm}$. Aquí se duplica.
+2. Con $0{,}125c$ la línea solo llegaría a unos $570\un{nm}$.
+3. Olvida la raíz: usa $\frac{1+\beta}{1-\beta}=2$. Esa fracción es el cuadrado de la razón, $4$.
+4. Usa la fórmula clásica $\Delta\lambda/\lambda=v/c$, que solo vale para $v\ll c$. Una estrella no puede alcanzar $c$.
+
 # solución
 La longitud de onda crece, así que la estrella se aleja. Usamos el efecto Doppler relativista, y lo deducimos para no confundir los signos.
 

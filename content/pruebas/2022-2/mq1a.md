@@ -34,6 +34,13 @@ III. Sea $\psi(x,t)$ la solución de la ecuación de Schrödinger dependiente de
 2. La energía es $\mean{T}+\mean{V}$. ¿Puede ser $\mean{T}=0$ en un estado normalizado?
 3. Con $V$ constante, ¿qué pasa si sumas dos soluciones de la ecuación de Schrödinger?
 
+# errores
+
+1. La II es falsa: la energía cinética media es siempre mayor que cero, así que la energía no puede ser igual a $V_{\min}$. Además, falta la I.
+2. La II es falsa. Con energía $V_{\min}$ la partícula estaría quieta en el mínimo, y el principio de incertidumbre lo impide.
+3. La III es falsa: con $V$ constante también hay paquetes de onda, que son sumas de ondas planas. Además, falta la I.
+4. La II y la III son falsas. La energía siempre supera a $V_{\min}$, y con $V$ constante también hay paquetes de onda.
+
 # solución
 **I es verdadera.** En un estado estacionario el tiempo solo aparece en una fase:
 

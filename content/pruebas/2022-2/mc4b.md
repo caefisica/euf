@@ -28,6 +28,13 @@ y que actúa hasta el instante $t=t_f$ en que se anula, $F(t_f)=0$. Aquí $k_1$ 
 2. Primero halla $t_f$ con la condición $F(t_f)=0$.
 3. Integra $F(t)$ entre $0$ y $t_f$, y usa $k_2t_f^3=k_1$ para simplificar.
 
+# errores
+
+1. No tiene unidades de velocidad. Como $k_1/k_2$ es un tiempo al cubo, $t_f$ es su raíz cúbica, no su raíz cuadrada.
+2. Invierte el factor $\frac34$. Equivale a una fuerza media mayor que $k_1$, el valor máximo de la fuerza.
+3. Equivale a una fuerza media de $3k_1$, pero la fuerza nunca pasa de $k_1$. Falta dividir entre $4$.
+4. No tiene unidades de velocidad: $(k_1/k_2)^{2/3}$ es $t_f^2$, y el impulso lleva un solo factor $t_f$.
+
 # solución
 La segunda ley de Newton, $F=\dd(mv)/\dd t$, dice que el cambio del momento lineal es la integral de la fuerza en el tiempo: el impulso.
 

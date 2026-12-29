@@ -130,6 +130,13 @@ La figura muestra un imán ancho y corto que cae por la gravedad dentro de un tu
 2. Piensa en el flujo por la espira mientras el imán se acerca, cuando está en su plano y mientras se aleja.
 3. El imán es corto. ¿Cuánto tiempo se queda quieto el valor del flujo cuando es máximo?
 
+# errores
+
+1. Solo muestra la entrada del imán. Al salir, el flujo baja y el voltaje cambia de signo.
+2. Los dos picos tienen el mismo signo. El flujo sube cuando el imán entra y baja cuando sale, así que los signos son opuestos.
+3. El voltaje no cambia de signo ni pasa por cero. Cuando el imán está en el centro de la espira, el flujo es máximo y el voltaje es cero.
+4. Se parece al flujo, que sube y luego baja. El voltaje es proporcional a su derivada, que cambia de signo.
+
 # solución
 El imán que cae cambia el flujo magnético $\Phi$ por la espira. Por la ley de Faraday aparece una fem $\varepsilon=-\dfrac{\dd\Phi}{\dd t}$. El hilo no tiene resistencia apreciable, así que toda la fem aparece en la resistencia $R$:
 

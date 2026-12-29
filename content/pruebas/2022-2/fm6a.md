@@ -20,6 +20,13 @@ Una nave espacial se mueve a lo largo de un eje $x$ fijo a la Tierra con velocid
 2. Aunque la distancia sea la misma, el tiempo no lo es. En la nave, la pelota no se mueve a lo largo de $x'$.
 3. Halla $\gamma$ para la velocidad de la nave y compara $\Delta t$ con $\Delta t'$.
 
+# errores
+
+1. Multiplica por $v/c=0{,}60$. El factor es $1/\gamma=\sqrt{1-0{,}60^2}=0{,}80$.
+2. Supone que la componente perpendicular no cambia. La distancia en $y$ es la misma, pero en la Tierra pasa más tiempo.
+3. $0{,}80$ es el valor de $1/\gamma$, y multiplica a los $15\un{m/s}$ de la pelota, no a $c$.
+4. Es la componente $x$ de la velocidad de la pelota, la que le da la nave. Se pide la componente $y$.
+
 # solución
 Una velocidad es una distancia entre un tiempo. Miramos cómo pasa cada una de la nave a la Tierra con las transformaciones de Lorentz, con $\gamma=1/\sqrt{1-v^2/c^2}$.
 

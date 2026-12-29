@@ -20,6 +20,13 @@ Un sistema formado por $N$ iones magnéticos localizados está en contacto con u
 2. Escribe la función de partición de un ion: una suma de tres exponenciales.
 3. El promedio es la suma de cada valor de $S$ por su probabilidad. Junta las exponenciales en funciones hiperbólicas.
 
+# errores
+
+1. Equivale a contar dos veces el estado $S_i=0$: la función de partición sería $2+2\cosh(\beta\mu_0h)$ en lugar de $1+2\cosh(\beta\mu_0h)$.
+2. Olvida el estado $S_i=0$. Es el resultado de un ion con solo dos estados, $S_i=\pm1$.
+3. Crece sin límite con el campo, y la magnetización por ion no puede pasar de $\mu_0$. Falta dividir entre la función de partición.
+4. Solo vale sin campo. Con $h\neq0$, el estado alineado con el campo tiene menos energía y es más probable que el opuesto.
+
 # solución
 Los iones están localizados y no interactúan: la energía total es la suma de las de cada uno. Por eso cada ion se trata por separado con la distribución de Boltzmann, y todos tienen el mismo $\mean S$.
 

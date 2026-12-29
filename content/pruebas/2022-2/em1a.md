@@ -20,6 +20,13 @@ Se coloca una carga puntual $q$ en el centro de una de las caras de un cubo de a
 2. ¿Qué dirección tiene el campo de la carga en los puntos de la cara que la contiene? ¿Cuánto flujo la atraviesa?
 3. El plano de esa cara divide el espacio en dos mitades iguales.
 
+# errores
+
+1. Reparte el flujo entre las 5 caras y además le sobra un $\pi$. La pregunta pide el flujo por las cinco juntas.
+2. Usa la constante de Coulomb, $1/(4\pi\epsilon_0)$. En la ley de Gauss el flujo total es $q/\epsilon_0$, sin $\pi$.
+3. Toma bien la mitad del flujo, pero le sobra un $\pi$. El flujo total es $q/\epsilon_0$.
+4. Divide $q/\epsilon_0$ entre las 5 caras. La pregunta pide el flujo por las cinco juntas, y solo la mitad del campo entra en el cubo.
+
 # solución
 La ley de Gauss dice que el flujo del campo eléctrico por una superficie cerrada es la carga encerrada entre $\epsilon_0$. Aquí la carga está sobre la superficie del cubo, no adentro, así que primero buscamos una superficie que sí la encierre.
 

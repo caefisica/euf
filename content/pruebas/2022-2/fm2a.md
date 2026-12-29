@@ -20,6 +20,13 @@ Un ion $\mathrm{He^+}$ ($Z=2$) está en un estado de energía elevada, $n\gg1$, 
 2. La energía del fotón es la diferencia entre dos niveles vecinos.
 3. Como $n\gg1$, la diferencia se aproxima con una derivada: $\left|\dfrac{\dd E_n}{\dd n}\right|$.
 
+# errores
+
+1. Olvida el factor 2 de la diferencia: $\frac1{(n-1)^2}-\frac1{n^2}\approx\frac2{n^3}$.
+2. Usa $Z=1$, como si fuera hidrógeno, y olvida el factor 2 de la diferencia.
+3. Eleva al cuadrado $13{,}6\,Z$. Solo $Z$ va al cuadrado, y falta el factor 2 de la diferencia.
+4. Eleva al cuadrado los $13{,}6\un{eV}$ y no el $Z$. El factor correcto es $2\cdot13{,}6\,Z^2$.
+
 # solución
 El fotón se lleva la diferencia de energía entre los dos niveles. El $\mathrm{He^+}$ tiene un solo electrón, así que sus niveles son los del hidrógeno multiplicados por $Z^2$:
 

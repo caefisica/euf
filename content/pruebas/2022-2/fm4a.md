@@ -26,6 +26,13 @@ Una superficie de litio se irradia con radiación monocromática de longitud de 
 2. Usa $hc\approx1240\un{eV\,nm}$.
 3. La función trabajo es lo mínimo que cuesta sacar al electrón del metal. ¿Qué hace el electrón con el resto?
 
+# errores
+
+1. Es la energía del fotón, $12{,}4\un{eV}$. Falta restar la función trabajo.
+2. Sería cero si el fotón tuviera justo los $3{,}0\un{eV}$ de la función trabajo, y tiene $12{,}4\un{eV}$.
+3. Con esa energía el fotón tendría $7{,}8\un{eV}$, que es una longitud de onda de unos $160\un{nm}$, no de $100\un{nm}$.
+4. Con esa energía el fotón tendría unos $3{,}5\un{eV}$, que es una longitud de onda de unos $360\un{nm}$, no de $100\un{nm}$.
+
 # solución
 En el efecto fotoeléctrico, un electrón absorbe un solo fotón y se queda con toda su energía. Una parte la gasta en salir del metal, y el resto es energía cinética.
 

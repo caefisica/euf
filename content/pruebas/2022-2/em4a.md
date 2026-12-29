@@ -20,6 +20,13 @@ Un conductor cilíndrico largo, de radio interno $a$, radio externo $b$ y permea
 2. La corriente que encierra es solo la que pasa entre $a$ y $r$.
 3. Con densidad uniforme, la corriente encerrada es proporcional al área del anillo que atraviesa.
 
+# errores
+
+1. Pone $4\pi r$ en lugar de $2\pi r$, el largo de la circunferencia. En $r=b$ daría la mitad del campo de toda la corriente.
+2. Suma las áreas en vez de restarlas. La sección del conductor es $\pi(b^2-a^2)$, porque el centro está hueco.
+3. Pone $4\pi r$ en lugar de $2\pi r$ y suma las áreas. La sección del conductor es $\pi(b^2-a^2)$.
+4. No se anula en $r=a$, y el hueco no encierra corriente. El área encerrada es $\pi(r^2-a^2)$.
+
 # solución
 La corriente tiene simetría cilíndrica, así que $\mathbf B$ da vueltas alrededor del eje y su módulo depende solo de $r$. La ley de Ampère en una circunferencia de radio $r$ lo relaciona con la corriente que esa circunferencia encierra.
 

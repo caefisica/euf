@@ -46,6 +46,13 @@ $$\Psi(\mathbf r)=\begin{aligned}&\frac{1}{\sqrt2}R_{1,1}(r)Y_{1,-1}(\theta,\var
 2. La energía depende de $n$, $L_z$ vale $m\hbar$ y $L^2$ vale $l(l+1)\hbar^2$.
 3. Después de medir quedan solo los términos compatibles con el resultado. Hay que volver a normalizar.
 
+# errores
+
+1. Falta la II. Solo el primer término tiene $m=-1$, y su probabilidad es $\left(\frac1{\sqrt2}\right)^2=\frac12$.
+2. Falta la I. Dos términos tienen $n=2$, y sus probabilidades suman $\frac14+\frac14=\frac12$.
+3. La III es falsa: la medida conserva la proporción entre los términos que quedan, y sus probabilidades son $\frac23$ y $\frac13$. Además, falta la II.
+4. La III es falsa. Da el mismo peso a los dos términos que quedan, pero el primero sigue siendo el doble de probable.
+
 # solución
 Los tres términos son autofunciones distintas. La probabilidad de cada uno es el cuadrado de su coeficiente:
 

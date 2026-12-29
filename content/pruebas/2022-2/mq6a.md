@@ -42,6 +42,13 @@ III. El estado $\ket\psi$ es un autovector del observable $A$ correspondiente al
 2. ¿Qué valores puede dar una medida de un observable?
 3. Para saber si $\ket\psi$ es un autovector, multiplica la matriz por él y compara.
 
+# errores
+
+1. La I es falsa: los autovalores son $a$, $2a$ y $-2a$, todos distintos. Leerlos en la diagonal solo vale si la matriz es diagonal. Además, falta la II.
+2. La I es falsa. El segundo $a$ de la diagonal no es un autovalor, porque esa fila tiene también $\sqrt3$. Los autovalores son $a$, $2a$ y $-2a$.
+3. La III es falsa por el signo: $\ket\psi$ es un autovector, pero su autovalor es $-2a$.
+4. La I y la III son falsas. El autovalor $a$ no se repite, y el de $\ket\psi$ es $-2a$. Además, falta la II.
+
 # solución
 La matriz tiene un elemento suelto, que da el autovalor $a$, y un bloque $2\times2$. En el bloque, sin el factor $a$, los autovalores $\lambda$ anulan el determinante:
 

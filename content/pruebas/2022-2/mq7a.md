@@ -36,6 +36,13 @@ En el instante inicial $t=0$, el vector de estado del sistema es $\ket{\psi(0)}=
 2. El coeficiente de cada autoestado es $\langle\phi_n|\psi(0)\rangle$.
 3. Multiplica cada término por $\ee^{-iE_nt_1/\hbar}$ con su propia energía.
 
+# errores
+
+1. Es el estado en $t=0$. En $t_1$ la fase de $\ket{\phi_1}$ es $\ee^{-i\pi}=-1$ y la de $\ket{\phi_2}$ es $\ee^{-i2\pi}=1$.
+2. Intercambia las amplitudes y olvida las fases. $\ket{\alpha_1}$ tiene amplitud $\frac12$ en $\ket{\phi_1}$ y $\frac{\sqrt3}2$ en $\ket{\phi_2}$.
+3. El cambio de signo es correcto, pero intercambia las amplitudes: $\frac12$ va con $\ket{\phi_1}$ y $\frac{\sqrt3}2$ con $\ket{\phi_2}$.
+4. El estado inicial mezcla $\ket{\phi_1}$ y $\ket{\phi_2}$. Sin una medida, las probabilidades de cada energía no cambian.
+
 # solución
 La evolución es simple en los autoestados de $H$, así que escribimos en ellos el estado inicial. Los coeficientes son los productos escalares $\langle\phi_n|\alpha_1\rangle$, es decir, lo que cada $\ket{\phi_n}$ tiene de $\ket{\alpha_1}$:
 
