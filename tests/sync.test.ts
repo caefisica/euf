@@ -135,6 +135,27 @@ test("devices that answer apart end with the same progress", async () => {
   expect(await answered(laptop)).toEqual(all);
 }, 60_000);
 
+test("what one person answered never enters the account of another", async () => {
+  const shared = await openDevice("/pruebas/2025-1/mc1a");
+  await goHome(shared);
+  await signIn(shared, "eva@example.com");
+
+  // Her session ends while she still has an answer to send.
+  await shared.context().clearCookies();
+  await shared.goto("/pruebas/2025-1/mc1a");
+  await answer(shared);
+  await shared.goto("/cuenta");
+  await shared.getByText("Tu sesión terminó").waitFor();
+  expect(await answered(shared)).toEqual(["2025-1/mc1a"]);
+
+  await signIn(shared, "leo@example.com");
+  expect(await answered(shared)).toEqual([]);
+
+  await confirm(shared, "Salir");
+  await signIn(shared, "eva@example.com");
+  await expect.poll(() => answered(shared)).toEqual(["2025-1/mc1a"]);
+}, 60_000);
+
 test("someone who says no to the provider can try again", async () => {
   const phone = await openDevice("/cuenta");
   await providerSends(phone, { error: "access_denied" });

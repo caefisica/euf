@@ -8,11 +8,10 @@ const [mockRuns, updateRuns, readRuns] = savedSignal<Record<string, MockRun>>("e
 
 export { mockRuns };
 
-export const startMock = (paper: string) =>
-  updateRuns((runs) => ({
-    ...runs,
-    [paper]: { startedAt: Date.now(), answers: {}, seconds: {} },
-  }));
+export function startMock(paper: string): void {
+  const run: MockRun = { startedAt: Date.now(), answers: {}, seconds: {} };
+  updateRuns((runs) => ({ ...runs, [paper]: run }));
+}
 
 export const answerMock = (paper: string, question: string, option: number) =>
   updateOpen(paper, (run) => ({ ...run, answers: { ...run.answers, [question]: option } }));
