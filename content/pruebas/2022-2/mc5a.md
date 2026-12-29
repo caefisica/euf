@@ -19,6 +19,13 @@ El módulo de la fuerza $F$ que actúa sobre un objeto se puede obtener midiendo
 1. Las medidas no están correlacionadas. ¿Se suman sus incertidumbres directamente, o sus varianzas?
 2. La propagación de incertidumbres dice $\sigma_F^2=\left(\dfrac{\partial F}{\partial m}\right)^2\sigma_m^2+\left(\dfrac{\partial F}{\partial a}\right)^2\sigma_a^2$.
 
+# errores
+
+1. Suma los errores relativos, como si siempre empujaran hacia el mismo lado. Si no están correlacionados, se suman sus cuadrados.
+2. Es $(\sigma_F/F)^2$. Falta sacar la raíz.
+3. Saca la raíz sin haber elevado los errores al cuadrado. Si $\sigma_a=0$, daría $\sqrt{\sigma_m/m}$ en vez de $\sigma_m/m$.
+4. Multiplica los errores relativos. Si $a$ fuera exacta, la fuerza no tendría error, aunque la masa sí lo tuviera.
+
 # solución
 **Propagación de errores.** Un error pequeño $\delta m$ en la masa y otro $\delta a$ en la aceleración cambian la fuerza en
 

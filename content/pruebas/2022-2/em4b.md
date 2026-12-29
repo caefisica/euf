@@ -20,6 +20,13 @@ Un conductor cilíndrico largo, de radio interno $a$, radio externo $b$ y permea
 2. La corriente encerrada es $I$ por la razón entre las áreas de dos anillos: el que va de $a$ a $r$ y el que va de $a$ a $b$.
 3. Reemplaza $r=(a+b)/2$ al final, y factoriza $b^2-a^2=(b-a)(b+a)$.
 
+# errores
+
+1. Usa $a-b$ donde va $a+b$, porque $r=(a+b)/2$. Sin hueco, $a=0$, daría $\mu I/(2\pi b)$, el doble de lo correcto.
+2. Es siempre negativa, porque $(a-b)^2$ es menor que $4b^2$. Un módulo no puede serlo.
+3. Resta $2a^2$ en vez de $4a^2$: al sacar el $\frac14$ de $r^2-a^2$ queda $(a+b)^2-4a^2$. Además, el factor que va al cuadrado es $a+b$, no $b-a$.
+4. Resta $2a^2$ en vez de $4a^2$. Sin hueco, $a=0$, daría $\mu I/(2\pi b)$, el doble de lo correcto.
+
 # solución
 La corriente tiene simetría cilíndrica, así que $\mathbf B$ da vueltas alrededor del eje y su módulo depende solo de $r$. La ley de Ampère en una circunferencia de radio $r$ lo relaciona con la corriente encerrada. El punto $r=(a+b)/2$ está dentro del material, entre $a$ y $b$.
 

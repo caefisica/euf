@@ -20,6 +20,13 @@ Una mezcla de gases contiene masas totales iguales de helio (masa molar $4{,}0\u
 2. $V$ y $T$ son los mismos para los dos. Lo que se compara es el número de moles, no la masa.
 3. Si las masas son iguales, ¿qué gas tiene más moles: el de masa molar grande o el de masa molar chica?
 
+# errores
+
+1. Haría falta que el neón fuera solo el doble de pesado que el helio. Las masas molares son $20$ y $4{,}0\un{g/mol}$, y su razón es 5.
+2. Supone que masas iguales tienen el mismo número de moles. El helio es cinco veces más liviano, así que hay cinco veces más moles.
+3. Una razón menor que 1 significaría que hay menos moles de helio que de neón. A igual masa ocurre lo contrario.
+4. Es la razón invertida, $P_{\text{Ne}}/P_{\text{He}}$. A igual masa, el gas más liviano tiene más moles y ejerce más presión.
+
 # solución
 **Ley de Dalton.** En una mezcla de gases ideales, las moléculas de un gas no afectan a las del otro. Cada gas ejerce la presión que tendría si ocupara solo el recipiente. Esa es su presión parcial, y cumple la ecuación de estado con su propio número de moles $n_i$:
 

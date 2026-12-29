@@ -20,6 +20,13 @@ Si $R$ es la constante universal de los gases, la variación de entropía de $n$
 2. La temperatura no cambia, así que la energía interna tampoco. Todo el calor se convierte en trabajo: $\delta Q=P\dd V$.
 3. Con $P=nRT/V$ la temperatura se cancela y queda una integral de $1/V$.
 
+# errores
+
+1. Invierte los volúmenes y sale negativa. Es la variación de la compresión de $2V_i$ a $V_i$; al expandirse, la entropía del gas aumenta.
+2. La entropía es extensiva: con el doble de moles, la variación es el doble. Por eso $n$ multiplica y no divide.
+3. Tiene dos errores: invierte los volúmenes, lo que cambia el signo, y divide entre $n$ en lugar de multiplicar.
+4. Es la variación cuando el volumen se multiplica por 4, porque $\ln4=2\ln2$. Aquí solo se duplica.
+
 # solución
 La entropía es función de estado: $\Delta S$ solo depende del estado inicial y del final. Se calcula por el camino reversible más cómodo, la expansión isotérmica lenta, con $\dd S=\delta Q/T$.
 

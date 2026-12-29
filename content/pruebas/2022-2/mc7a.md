@@ -20,6 +20,13 @@ Una partícula de masa $m$ está cerca de la superficie de la Tierra. Está obli
 2. La curva deja un solo grado de libertad. Deriva $z=ax^2$ respecto del tiempo para relacionar $\dot x$ con $\dot z$.
 3. Elimina $x$ y $\dot x$, para que quede todo en función de $z$ y $\dot z$.
 
+# errores
+
+1. Resta la parte horizontal de la energía cinética. $\dot x^2$ y $\dot z^2$ se suman, y con el signo menos la energía cinética sería negativa cerca del fondo.
+2. Cambia $z$ por $x$ en el resultado. La altura es $z$, no $x$, y con $x$ como coordenada el paréntesis es $1+4a^2x^2$.
+3. La energía cinética es correcta, pero el potencial no: la altura es $ax^2$, no $x$, y en $L=T-V$ entra con signo menos.
+4. Trata $x$ y $z$ como independientes, sin usar la curva $z=ax^2$. Además, el potencial entra en $L$ con signo menos.
+
 # solución
 El lagrangiano es $L=T-V$, la energía cinética menos la potencial. La partícula se mueve sobre una curva, así que basta una coordenada. Las opciones usan $z$, y hay que eliminar $x$.
 

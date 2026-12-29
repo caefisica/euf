@@ -20,6 +20,13 @@ Una mezcla de gases contiene masas totales iguales de argón (masa molar $40\un{
 2. $V$ y $T$ son los mismos para los dos. Lo que se compara es el número de moles, no la masa.
 3. Si las masas son iguales, ¿qué gas tiene más moles: el de masa molar grande o el de masa molar chica?
 
+# errores
+
+1. Es la presión total dividida entre la del neón: $\frac{2+1}{2}=1{,}5$. La pregunta compara el neón con el argón.
+2. Supone que masas iguales tienen el mismo número de moles. El neón es la mitad de pesado, así que hay el doble de moles.
+3. Es la razón invertida, $P_{\text{Ar}}/P_{\text{Ne}}$. A igual masa, el gas más liviano tiene más moles y ejerce más presión.
+4. Es la fracción de la presión total que ejerce el neón, $\frac{2}{2+1}=0{,}67$, no su razón con el argón.
+
 # solución
 **Ley de Dalton.** En una mezcla de gases ideales, las moléculas de un gas no afectan a las del otro. Cada gas ejerce la presión que tendría si ocupara solo el recipiente. Esa es su presión parcial, y cumple la ecuación de estado con su propio número de moles $n_i$:
 

@@ -20,6 +20,13 @@ Un sistema formado por $N$ iones magnéticos localizados está en contacto con u
 2. Al dividir dos probabilidades, la función de partición se cancela.
 3. ¿Cuánto vale la diferencia de energía entre $S_i=-1$ y $S_i=1$?
 
+# errores
+
+1. Con ese valor, $S_i=1$ es el doble de probable que $S_i=0$. Respecto de $S_i=-1$ sería cuatro veces más probable.
+2. Multiplica por 2 en lugar de dividir: de $2\beta\mu_0h=\ln2$ sale $\frac12\ln2$. Con $\ln4$ la razón sería 16.
+3. Sin campo, los tres estados son igual de probables y la razón es 1.
+4. La razón sería $\ee^{2\ln\sqrt8}=8$, no 2.
+
 # solución
 Los iones están localizados y no interactúan, así que cada uno sigue la distribución de Boltzmann por separado.
 

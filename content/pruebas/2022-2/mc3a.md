@@ -20,6 +20,13 @@ Una esfera maciza homogénea de masa $m$ y radio $R$ se lanza sobre una superfic
 2. Escribe $v(t)$ con la segunda ley y $\omega(t)$ con $\tau=I\dot\omega$.
 3. Rodar sin resbalar significa $v=R\omega$. Iguala las dos expresiones y despeja $t$.
 
+# errores
+
+1. En ese instante la esfera todavía resbala: $v=\frac67v_0$ y $\omega R=\frac5{14}v_0$. Es la mitad del tiempo necesario.
+2. Es más que $v_0/(\mu g)$, el tiempo que tardaría la fricción en detener la esfera. Rueda sin resbalar mucho antes.
+3. Invierte el factor. De $v_0=\frac72\mu gt$ se despeja $t$ dividiendo entre $\frac72$, no multiplicando.
+4. Es el tiempo en que la esfera se detendría si nunca girara. La fricción también la hace girar, y basta con que $v$ baje hasta $\omega R$.
+
 # solución
 La fricción hace dos cosas a la vez: frena la traslación y acelera la rotación. La esfera deja de resbalar cuando las dos velocidades encajan.
 

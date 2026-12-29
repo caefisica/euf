@@ -20,6 +20,13 @@ Considera un sistema unidimensional formado por $N$ partículas clásicas en con
 2. ¿Cuántos términos cuadráticos hay por partícula?
 3. ¿Depende ese aporte de los coeficientes $A_i$ y $B_i$?
 
+# errores
+
+1. Cuenta un solo término cuadrático por partícula. Hay dos, $A_ip_{xi}^2$ y $B_ix_i^2$, y cada uno aporta $\frac12k_BT$.
+2. Es la energía de un gas ideal monoatómico en tres dimensiones, con tres términos cuadráticos por partícula. Aquí hay dos.
+3. Cada término cuadrático aporta $\frac12k_BT$, sea cual sea su constante. Además, $A_i$ y $B_i$ tienen unidades distintas y no se pueden sumar.
+4. Cada término cuadrático aporta $\frac12k_BT$, sea cual sea su constante. Además, $A_iB_i$ tiene unidades, y el resultado no sería una energía.
+
 # solución
 **Teorema de equipartición.** En un sistema clásico a temperatura $T$, cada variable que entra en la energía solo como un término cuadrático aporta $\tfrac12k_BT$ a la energía media, sea cual sea su coeficiente.
 

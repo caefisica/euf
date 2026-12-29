@@ -20,6 +20,13 @@ En un tubo de rayos X, los electrones se aceleran con una diferencia de potencia
 2. La energía de un fotón es $hc/\lambda$. El de longitud de onda cuatro veces mayor lleva cuatro veces menos energía.
 3. Usa $hc\approx1240\un{eV\,nm}$.
 
+# errores
+
+1. Ese fotón tendría $49{,}6\un{keV}$, más que los $31{,}0\un{keV}$ del electrón.
+2. Ese fotón tendría $100\un{keV}$, más que los $31{,}0\un{keV}$ del electrón.
+3. Ese fotón tendría $50{,}0\un{keV}$, más que los $31{,}0\un{keV}$ del electrón.
+4. Los dos fotones sumarían solo $5{,}00+1{,}25=6{,}25\un{keV}$, y el electrón pierde $31{,}0\un{keV}$.
+
 # solución
 La energía se conserva. El electrón llega al ánodo con la energía cinética $eV$ que ganó en el tubo y queda en reposo, así que toda esa energía pasa a los dos fotones.
 

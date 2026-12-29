@@ -34,6 +34,13 @@ donde los $e_i$ son cantidades con dimensión de energía y $e_2>e_1>0$. Si el s
 2. Ordena las tres energías de menor a mayor. ¿Cuál corresponde al estado pedido?
 3. Halla el autovector de esa energía y normalízalo. La probabilidad de $a_i$ es $|\langle a_i|\psi\rangle|^2$.
 
+# errores
+
+1. Es el autoestado de energía $+e_1$, el primer excitado. En el fundamental, de energía $-e_1$, las dos probabilidades se intercambian.
+2. El estado fundamental no tiene componente en $\ket{a_3}$, así que $\mathrm P_3=0$.
+3. $\mathrm P_1$ es correcta, pero el $4/5$ es de $\mathrm P_2$. El hamiltoniano mezcla $\ket{a_1}$ con $\ket{a_2}$, no con $\ket{a_3}$.
+4. El hamiltoniano no mezcla $\ket{a_3}$ con los otros dos. En el fundamental, $\mathrm P_3=0$ y $\mathrm P_2=4/5$.
+
 # solución
 La matriz tiene un bloque $2\times2$ y un elemento suelto. El elemento suelto da la energía $e_2$, con autovector $\ket{a_3}$. En el bloque, la traza es cero y el determinante es
 

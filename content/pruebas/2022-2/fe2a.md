@@ -20,6 +20,13 @@ La diferencia entre el comportamiento de un gas de moléculas diatómicas y el d
 2. ¿Qué energía y cuántos estados tiene $\ell=1$? Con eso escribe $Z$ con dos términos.
 3. Calcula $u=-\partial\ln Z/\partial\beta$ y después $c=\partial u/\partial T$.
 
+# errores
+
+1. La exponencial no es la correcta: el primer nivel excitado, $\ell=1$, tiene energía $2J$, no $J$.
+2. Invierte el factor $\left(\frac{J}{k_BT}\right)^2$. Al derivar $\ee^{-2J/k_BT}$ respecto de $T$, $J$ queda en el numerador y $T$ en el denominador.
+3. Es el valor de equipartición, que vale a temperatura alta. A temperatura baja la rotación casi no se excita y $c_{\text{rot}}$ tiende a cero.
+4. Es el calor específico de traslación y rotación juntas a temperatura alta. A temperatura baja, el de la rotación tiende a cero.
+
 # solución
 El camino es: función de partición $Z$, energía media $u$ y calor específico $c_{\text{rot}}=\partial u/\partial T$.
 

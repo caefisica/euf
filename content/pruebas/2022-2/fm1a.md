@@ -20,6 +20,13 @@ Un electrón se acelera desde el reposo entre las placas de un capacitor. Si la 
 2. El electrón gana una energía cinética $K=eV$, y en el límite no relativista $K=\dfrac{p^2}{2m}$.
 3. Multiplica arriba y abajo por $c$ y usa $hc\approx1240\un{eV\,nm}$ y $mc^2\approx5{,}11\times10^5\un{eV}$.
 
+# errores
+
+1. Es diez mil veces mayor. Correspondería a un electrón casi quieto, acelerado con menos de un microvoltio.
+2. Pide $pc\approx2{,}0\un{MeV}$, un electrón muy relativista. Con $16\un{V}$, $pc$ es de solo $4\un{keV}$.
+3. Es la longitud de onda con unos $0{,}6\un{V}$. Con $16\un{V}$ el electrón va más rápido y su longitud de onda es menor.
+4. Es la longitud de onda con unos $10\un{kV}$, no con $16\un{V}$.
+
 # solución
 La relación de De Broglie da la longitud de onda de una partícula a partir de su momento, $\lambda=h/p$. El momento sale de la energía que el electrón gana entre las placas.
 

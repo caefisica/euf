@@ -20,6 +20,13 @@ Una esfera conductora de radio $a$ tiene inicialmente una carga eléctrica $q$. 
 2. Si la esfera tiene carga $Q$, su potencial respecto de tierra es $V=\dfrac{Q}{4\pi\epsilon_0a}$.
 3. La ley de Ohm da la corriente, $V/R$, y esa corriente es $-\dfrac{\dd Q}{\dd t}$.
 
+# errores
+
+1. $4\pi\epsilon_0R^2$ no es un tiempo. $R$ es la resistencia del hilo, no un radio, y la capacitancia es $4\pi\epsilon_0a$.
+2. El exponente no depende de la resistencia del hilo, y $4\pi\epsilon_0a^2$ no es un tiempo. Una resistencia mayor debe alargar la descarga.
+3. En $t=0$ daría $qa/R$, y la carga inicial es $q$. Además, $4\pi\epsilon_0R^2$ no es un tiempo.
+4. En $t=0$ daría $qR/a$, y la carga inicial es $q$. Además, $4\pi\epsilon_0a^2$ no es un tiempo.
+
 # solución
 La esfera se descarga por el hilo como un capacitor por una resistencia. La ley de Ohm relaciona su potencial con la corriente, y la corriente es la carga que la esfera pierde por segundo.
 

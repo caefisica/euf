@@ -20,6 +20,13 @@ Un ion $\mathrm{Li^{2+}}$ ($Z=3$) está en un estado de energía elevada, $n\gg1
 2. La energía del fotón es la diferencia entre dos niveles vecinos.
 3. Como $n\gg1$, la diferencia se aproxima con una derivada: $\left|\dfrac{\dd E_n}{\dd n}\right|$.
 
+# errores
+
+1. Es veinte veces menor. Olvidar el factor 2 de la diferencia daría $122$, y aquí además falta un factor 10.
+2. Usa $Z=1$, como si fuera hidrógeno, y olvida el factor 2 de la diferencia.
+3. Eleva al cuadrado los $13{,}6\un{eV}$ y no el $Z$. El factor correcto es $2\cdot13{,}6\,Z^2$.
+4. Es $13{,}6^2$. Lo que va al cuadrado es $Z$, y falta el factor 2 de la diferencia.
+
 # solución
 El fotón aporta la diferencia de energía entre los dos niveles. El $\mathrm{Li^{2+}}$ tiene un solo electrón, así que sus niveles son los del hidrógeno multiplicados por $Z^2$:
 

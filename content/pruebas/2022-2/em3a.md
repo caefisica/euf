@@ -20,6 +20,13 @@ En cierto instante una partícula con carga $q$ se mueve con una velocidad $\mat
 2. El campo eléctrico del hilo sale de la ley de Gauss y el magnético, de la ley de Ampère. Los dos van como $1/R$.
 3. Iguala $qE$ con $qvB$ y mira qué se cancela.
 
+# errores
+
+1. Olvida el $2\pi$ del campo magnético, $B=\mu_0I/(2\pi R)$. Con él, se cancela el $2\pi$ del campo eléctrico.
+2. Pone el $4\pi$ de una carga puntual en el campo eléctrico y olvida el $2\pi$ del magnético. Para un hilo, los dos llevan $2\pi R$.
+3. Olvida el $2\pi$ del campo eléctrico y pone $4\pi$ en el magnético. Para un hilo, los dos llevan $2\pi R$, y se cancela.
+4. Olvida el $2\pi$ del campo eléctrico, $E=\lambda/(2\pi\epsilon_0R)$. Con él, se cancela el $2\pi$ del magnético.
+
 # solución
 La partícula sigue en línea recta si la fuerza de Lorentz $q(\mathbf E+\mathbf v\times\mathbf B)$ es cero. Hace falta el campo eléctrico de la carga del hilo y el campo magnético de su corriente, los dos a la distancia $R$.
 

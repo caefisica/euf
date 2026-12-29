@@ -34,6 +34,13 @@ III. Sea $\psi(x,t)$ la solución de la ecuación de Schrödinger dependiente de
 2. La energía es $\mean{T}+\mean{V}$. ¿Puede ser $\mean{T}=0$ en un estado normalizado?
 3. Con $V$ constante, piensa en un paquete de ondas. ¿Tiene una sola energía?
 
+# errores
+
+1. La II es falsa: la energía cinética media es siempre mayor que cero, así que la energía no puede ser igual a $V_{\min}$. Además, falta la I.
+2. La III es falsa: solo vale si $\psi(x,0)$ tiene una energía definida. Un paquete de ondas mezcla varias. Además, falta la I.
+3. La I es correcta. En un estado estacionario solo cambia la fase global, y la densidad no varía.
+4. La II y la III son falsas. La energía siempre supera a $V_{\min}$, y un estado cualquiera mezcla varias energías.
+
 # solución
 **I es verdadera.** En un estado estacionario el tiempo solo aparece en una fase:
 
