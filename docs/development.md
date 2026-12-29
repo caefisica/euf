@@ -18,11 +18,11 @@ everything shares.
 
 ## Fonts
 
-Questions, solutions and theory use New Computer Modern, the typeface most of
-the original exams are printed in. The site uses its Book weight, which is
-heavier and reads better on a screen. `scripts/subset-fonts.sh` cuts the
-original fonts down to the characters in `src/fonts/`. If a character shows in
-another typeface, add it there and run the script again.
+All text uses Archivo. Formulas and the lettering of figures use caefisica Math,
+the same font as the caefisica website. The three files in `src/fonts/` are
+copies: `scripts/math-font.py` in the website's repository builds them. If a
+character shows in another typeface, add it there, build the files again and copy
+them here with the `unicode-range` of each one.
 
 ## Accounts
 

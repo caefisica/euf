@@ -1,0 +1,29 @@
+/* The first file has the space, so the browser takes the sizes of fractions and
+   exponents from it. The others load only on a page that uses their letters. */
+@font-face {
+  font-family: "caefisica Math";
+  font-display: swap;
+  src: url("./math-regular.woff2") format("woff2");
+  unicode-range:
+    U+0020-007E, U+00A0-00FF, U+02D9-02DC, U+0300-030C, U+0370-03FF, U+2010-2060, U+20D7,
+    U+210E-210F, U+2113, U+2190-2194, U+21D2, U+21D4, U+2200-222E, U+2234-223C, U+2243-226B,
+    U+2282-2287, U+22C0-22F1, U+2308-230B, U+239B-23B5, U+23DC-23DF, U+27E8-27E9, U+27F6,
+    U+27F9-27FA, U+FE00, U+1D434-1D467, U+1D6E2-1D71B;
+}
+
+@font-face {
+  font-family: "caefisica Math";
+  font-display: swap;
+  src: url("./math-bold.woff2") format("woff2");
+  unicode-range: U+1D400-1D433, U+1D468-1D49B, U+1D6A8-1D6E1, U+1D71C-1D755, U+1D7CE-1D7D7;
+}
+
+@font-face {
+  font-family: "caefisica Math";
+  font-display: swap;
+  src: url("./math-symbols.woff2") format("woff2");
+  unicode-range:
+    U+2100-210D, U+2110-2112, U+2114-214F, U+2195-21D1, U+21D3, U+21D5-21FF, U+222F-2233,
+    U+223D-2242, U+226C-2281, U+2288-22BF, U+22F2-22FF, U+27E6-27E7, U+27EA-27F5, U+27F7-27F8,
+    U+27FB-27FF, U+1D49C-1D6A7, U+1D7D8-1D7FF;
+}

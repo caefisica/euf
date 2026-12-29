@@ -22,13 +22,8 @@ test.each([
   expect(toMathML(tex)).not.toContain("<mspace width");
 });
 
-test("a leaning letter leaves room for the next one, but not for its own exponent", () => {
-  expect(toMathML("Mm")).toContain("--lean:0.102em");
-  expect(toMathML("M^2")).not.toContain("--lean");
-});
-
 test("the exponents of a tall and a short letter are at the same height", async () => {
-  const font = readFileSync("src/fonts/newcm-math-book.woff2", "base64");
+  const font = readFileSync("src/fonts/math-regular.woff2", "base64");
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.setContent(`

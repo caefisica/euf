@@ -2,36 +2,33 @@
   display: flex;
   align-items: center;
   min-width: 0;
+  color: var(--fg-muted);
 }
 
-/* The space between the links belongs to them, so a finger can press it. */
-.home,
+/* The space around the links belongs to them, so a finger can press it. */
 .name {
-  padding: var(--space-3) var(--space-1);
-  color: var(--fg);
+  overflow: hidden;
+  padding: var(--space-3) var(--space-2);
+  color: inherit;
   text-decoration: none;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.home {
-  margin-inline: calc(-1 * var(--space-1)) var(--space-2);
-  font-weight: var(--weight-strong);
+.name:hover {
+  color: var(--fg);
 }
 
-.name {
-  overflow: hidden;
-  font-weight: var(--weight-medium);
-  text-overflow: ellipsis;
+@media (max-width: 39.99rem) {
+  .name[data-on="wide"] {
+    display: none;
+  }
 }
 
 .detail {
   flex: none;
-  padding-inline: var(--space-1);
-  color: var(--fg-muted);
-}
-
-:is(.home, .name):hover {
-  text-decoration: underline;
+  padding-inline: var(--space-2);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Its label ends where the text under it does. */

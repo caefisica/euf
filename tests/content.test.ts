@@ -73,12 +73,14 @@ test.each([
   expect(() => compile(QUESTION.replace(from!, to!))).toThrow(message);
 });
 
-test("a formula stays on the line of the punctuation or suffix after it", () => {
-  const { bodies } = compile(QUESTION.replace("cae de $h$.", "cae de $h$, en el $i$-ésimo piso."));
+test("a formula stays on the line of the bracket, punctuation or suffix that touches it", () => {
+  const sentence = "cae de $h$, en el $i$-ésimo piso ($i>1$).";
+  const { bodies } = compile(QUESTION.replace("cae de $h$.", sentence));
   const { statement } = bodies["mc1a"]!.text.es;
 
+  expect(statement).toMatch(/piso <span class="tied">\(<math.*?<\/math>\)\.<\/span>/s);
   expect(statement).toMatch(/<span class="tied"><math.*?<\/math>,<\/span> en el/s);
-  expect(statement).toMatch(/<\/math>-ésimo<\/span> piso\./);
+  expect(statement).toMatch(/<\/math>-ésimo<\/span> piso/);
 });
 
 const compileWithVideo = (starts: Record<string, number>) => {
@@ -106,8 +108,9 @@ test("a drawing is lettered and its ids belong to it", () => {
     '<svg viewBox="0 0 90 40"><defs><marker id="tip"/></defs><path marker-end="url(#tip)"/><text x="1">*F*_1</text></svg>';
   writeFileSync(join(root, "p", "figures", "caja.svg"), drawing);
   const { bodies } = compile(QUESTION.replace("Uma pedra", "![Uma caixa](caja.svg)\n\nUma pedra"));
-  const { statement } = bodies["mc1a"]!.text.pt;
+  const { statement, figures } = bodies["mc1a"]!.text.pt;
 
+  expect(figures).toMatch(/^<span class="figure".*id="copy-caja-tip".*url\(#copy-caja-tip\)/);
   expect(statement).toContain('aria-label="Uma caixa"');
   expect(statement).toContain('id="caja-tip"');
   expect(statement).toContain("url(#caja-tip)");
