@@ -24,6 +24,13 @@ El capacitor $C$ de la figura se carga con el interruptor en el punto 1. En el i
 2. La corriente en un inductor no puede saltar. ¿Cuánto valía justo antes de $t=0$?
 3. Sin resistencia no se pierde energía: pasa del capacitor al inductor y de vuelta.
 
+# errores
+
+1. Es la forma de la carga, que sí empieza en su máximo. La corriente en un inductor no salta, así que empieza en cero.
+2. Es la caída de un circuito con resistencia, y $R$ quedó fuera al mover el interruptor. Además, la corriente tiene que empezar en cero.
+3. Es la corriente de un inductor conectado a una fuente con resistencia. En el punto 2 solo quedan $L$ y $C$.
+4. Una corriente constante no produce tensión en el inductor. El capacitor empieza cargado y sí le pone una tensión.
+
 # solución
 Con el interruptor en 2, el capacitor y el inductor forman un circuito cerrado, y la fuente y la resistencia quedan afuera.
 

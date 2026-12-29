@@ -32,6 +32,13 @@ Si la gota está en reposo en el instante $t=0$, es correcto afirmar que su velo
 2. La ecuación de movimiento es $m\dfrac{\dd v}{\dd t}=qE-mg-2bv$. Puedes separar variables o buscar cómo decae la diferencia con la velocidad límite.
 3. El coeficiente de la resistencia es $2b$ y aparece en dos lugares: en la velocidad límite y en el tiempo de decaimiento.
 
+# errores
+
+1. Es la solución para una resistencia $bv$. Aquí el coeficiente es $2b$, en la velocidad límite y en el exponente.
+2. Es la solución para una resistencia $3bv$. Con $2bv$, a esa velocidad final todavía sobra un tercio de la fuerza.
+3. Olvida la resistencia del aire. Solo vale al comienzo, cuando $v$ es casi cero.
+4. Es constante, así que no cumple $v(0)=0$. Tampoco es la velocidad límite, que es $\dfrac{qE-mg}{2b}$.
+
 # solución
 La segunda ley de Newton da una ecuación diferencial para la velocidad:
 

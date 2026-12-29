@@ -20,6 +20,13 @@ Un fotón de energía $50\un{keV}$ choca con un electrón en reposo. Después de
 2. El cambio es $\lambda'-\lambda=\dfrac{h}{mc}(1-\cos\theta)$.
 3. La longitud de onda inicial sale de $\lambda=hc/E$, con $hc\approx1240\un{eV\,nm}$.
 
+# errores
+
+1. Olvida el factor 2 del rebote y suma un solo $h/mc$. Eso corresponde a $\theta=90^\circ$.
+2. Es casi la longitud de onda inicial, $24{,}8\un{pm}$. Al rebotar, el fotón pierde energía y su longitud de onda crece $4{,}8\un{pm}$.
+3. Es menor que la inicial, $24{,}8\un{pm}$. El fotón habría ganado energía al chocar con un electrón en reposo.
+4. Es menor que la inicial, $24{,}8\un{pm}$. El corrimiento de Compton siempre alarga la onda, nunca la acorta.
+
 # solución
 El choque de un fotón con un electrón en reposo es el efecto Compton. La conservación de la energía y del momento relaciona las longitudes de onda de antes y después con el ángulo $\theta$ en que se desvía el fotón:
 

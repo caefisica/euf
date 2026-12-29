@@ -46,6 +46,13 @@ curves: [{points: [[0, 0], [0, 1], [2, 1], [2, 2], [3, 2], [3, 3], [4, 3], [4, 1
 2. La función no está normalizada. Tienes que dividir entre el total.
 3. Cuenta cuadros: anota la altura de cada tramo de ancho 1 y elévala al cuadrado.
 
+# errores
+
+1. Es demasiado pequeña. Solo el tramo de altura 2 ya aporta $\frac4{16}=\frac{16}{64}$.
+2. Suma las alturas y eleva al cuadrado después: $\left(\frac{1+2}8\right)^2$. El cuadrado va en cada tramo, antes de sumar.
+3. Divide $1+4$ entre la suma de las alturas, 8. Al normalizar también van al cuadrado, y suman 16.
+4. Suma las alturas, $\frac{1+2}8$, y saca la raíz. La probabilidad sale de elevar al cuadrado cada altura, no de una raíz.
+
 # solución
 La probabilidad de estar en un intervalo es la integral de $|\Psi|^2$ en él, dividida entre la integral en todo el espacio. La división hace falta porque la escala del gráfico no está normalizada.
 

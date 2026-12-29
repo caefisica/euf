@@ -20,6 +20,13 @@ Una estrella tiene radio $R=2R_S$, donde $R_S$ es el radio del Sol. Si la potenc
 2. La potencia total es $\sigma T^4$ por el área de la esfera.
 3. Con potencias iguales, $R^2T^4$ es el mismo para las dos.
 
+# errores
+
+1. Invierte la relación. Con más área y más temperatura, la estrella emitiría 16 veces la potencia del Sol.
+2. Compensa el área, que es 4 veces mayor, con $T$ en lugar de $T^4$.
+3. Usa $T$ en lugar de $T^4$ y además invierte la relación. Una estrella más grande tiene que ser más fría para emitir lo mismo.
+4. Con la misma temperatura emitiría 4 veces la potencia del Sol, porque tiene 4 veces su área.
+
 # solución
 Tratamos a las dos estrellas como cuerpos negros. La ley de Stefan-Boltzmann dice que cada unidad de área emite una potencia $\sigma T^4$, y la superficie de una esfera es $4\pi R^2$:
 

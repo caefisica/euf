@@ -20,6 +20,13 @@ En el sistema de referencia $S$, la partícula A se mueve con velocidad $(4c/5,0
 2. La velocidad de A en $S'$ es $\dfrac{v-u}{1-uv/c^2}$ y debe ser opuesta a la de B.
 3. Resuelve la ecuación de segundo grado para $u/c$ y quédate con la raíz menor que 1.
 
+# errores
+
+1. Tiene el signo al revés. Si $S'$ se mueve hacia $-x$, las dos partículas avanzan hacia $+x$ en $S'$.
+2. Ningún sistema de referencia puede moverse a la velocidad de la luz respecto de otro.
+3. Es la mitad de $4c/5$, el resultado de Galileo. En ese sistema, B tendría rapidez $0{,}40c$ y A, $0{,}59c$.
+4. Toma la mitad de $4c/5$, como en Galileo, y además se mueve hacia el lado contrario al de A.
+
 # solución
 Las velocidades pasan de un sistema a otro con la transformación relativista. Si algo se mueve con velocidad $v$ en $S$, en $S'$ tiene
 

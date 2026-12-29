@@ -20,6 +20,13 @@ Considera un sistema formado por $N$ iones magnéticos localizados, en contacto 
 2. Son tres términos, $e^{-\beta E}$ para cada energía. Junta los de $S_z=\pm1$ en una función hiperbólica.
 3. El momento magnético vale $0$, $+\mu$ o $-\mu$. Promedia con los pesos de Boltzmann, o deriva $\ln z$ respecto de $H$.
 
+# errores
+
+1. Resta en el denominador. Los pesos de los tres estados se suman, y con el signo menos $m$ puede llegar a ser infinita.
+2. Intercambia $\sinh$ y $\cosh$. Sin campo daría una magnetización distinta de cero, aunque los estados $+1$ y $-1$ serían igual de probables.
+3. Es la magnetización de un ion con solo dos estados, $\pm1$. Falta el estado $S_z=0$.
+4. Parte de un ion con solo dos estados y lo multiplica por $e^{-\beta\epsilon}$. El estado $S_z=0$ entra como un término más en la suma del denominador.
+
 # solución
 Los iones están localizados y no interactúan. Cada uno sigue por separado la distribución de Boltzmann: la probabilidad de un estado de energía $E$ es $e^{-\beta E}/z$.
 

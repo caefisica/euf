@@ -46,6 +46,13 @@ curves: [{points: [[0, 0], [0, 1], [2, 1], [2, 2], [3, 2], [3, 3], [4, 3], [4, 1
 2. El eje vertical no tiene números. Llama $A$ a la altura de un cuadro: se cancela al final.
 3. Eleva al cuadrado la altura de cada tramo, suma los del intervalo y divide entre la suma de todos.
 
+# errores
+
+1. Es demasiado pequeña. Solo el tramo de altura 3 ya aporta $\frac9{16}$.
+2. Suma las alturas y eleva al cuadrado después: $\left(\frac{2+3}8\right)^2$. El cuadrado va en cada tramo, antes de sumar.
+3. Usa las alturas sin elevar al cuadrado y cuenta solo el tramo de altura 3. La probabilidad depende de $|\Psi|^2$.
+4. Suma las alturas, $\frac{2+3}8$, y saca la raíz. La probabilidad sale de elevar al cuadrado cada altura, no de una raíz.
+
 # solución
 La probabilidad de estar en un intervalo es la integral de $|\Psi|^2$ en él, dividida entre la integral en todo el espacio. La división hace falta porque la escala del gráfico no está normalizada.
 

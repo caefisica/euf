@@ -20,6 +20,13 @@ Un fotón de energía $60\un{keV}$ choca con un electrón en reposo. Después de
 2. Después suma el cambio de Compton, $\dfrac{h}{mc}(1-\cos\theta)$.
 3. Rebotar hacia atrás significa $\theta=180^\circ$.
 
+# errores
+
+1. Pide un aumento de $7{,}3\un{pm}$. El máximo posible es el del rebote, $2h/mc=4{,}8\un{pm}$.
+2. Es la más cercana a $23{,}1\un{pm}$, que sale de olvidar el factor 2 del rebote y sumar un solo $h/mc$.
+3. Pide un aumento de $10{,}3\un{pm}$, más del doble del máximo posible, $2h/mc=4{,}8\un{pm}$.
+4. Es menor que la inicial, $20{,}7\un{pm}$. El fotón habría ganado energía al chocar con un electrón en reposo.
+
 # solución
 El choque de un fotón con un electrón en reposo es el efecto Compton. La conservación de la energía y del momento relaciona las longitudes de onda de antes y después con el ángulo $\theta$ en que se desvía el fotón:
 

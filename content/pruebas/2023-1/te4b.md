@@ -20,6 +20,13 @@ Un mol de gas monoatómico ideal ocupa inicialmente un volumen $V_0$ a la presi�
 2. A volumen constante, $\dd Q=C_V\,\dd T$. ¿Cuánto vale $C_V$ para este gas?
 3. La ley del gas ideal te da $T_f/T_0$ a partir de las presiones.
 
+# errores
+
+1. Usa $C_P=2{,}5R$, que vale a presión constante. Aquí lo constante es el volumen.
+2. $3{,}5R$ es el calor específico a presión constante de un gas diatómico. Además, la temperatura se multiplica por 2, no por 4.
+3. Es demasiado grande. Aunque todo el calor entrara a la temperatura inicial, la entropía subiría solo $1{,}5R$.
+4. Divide todo el calor entre la temperatura inicial. La temperatura sube durante el proceso, y por eso hay que integrar.
+
 # solución
 La entropía es función de estado, así que $\Delta S$ se calcula por un calentamiento reversible a volumen constante, con $\dd S=\delta Q/T$.
 

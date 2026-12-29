@@ -32,6 +32,13 @@ Ayuda: como los osciladores no interactúan, la probabilidad de observar el sist
 2. ¿De cuántas maneras puedes repartir una suma dada entre dos osciladores que se distinguen?
 3. Suma los casos con total 0, 1, 2 y 3. «Menor que $4\hbar\omega$» no incluye el total 4.
 
+# errores
+
+1. Se detiene en $2\hbar\omega$. Un total de $3\hbar\omega$ también es menor que $4\hbar\omega$, y aporta $4x^3$.
+2. Cuenta una sola configuración por cada total. $(1,0)$ y $(0,1)$ son distintas, y un total $k$ tiene $k+1$.
+3. Es la probabilidad de que la energía sea exactamente $4\hbar\omega$, no menor.
+4. Es la probabilidad de que la energía sea exactamente $3\hbar\omega$. Faltan los totales 0, 1 y 2.
+
 # solución
 La energía total es $\hbar\omega(n_1+n_2)$. Que sea menor que $4\hbar\omega$ significa $n_1+n_2\le3$. Se suman las probabilidades de todas las configuraciones con total 0, 1, 2 o 3.
 

@@ -20,6 +20,13 @@ Un mol de gas monoatómico ideal ocupa inicialmente un volumen $V_0$ a la presi�
 2. ¿Cuánto vale $C_V$ para un mol de gas monoatómico?
 3. A volumen constante, la temperatura crece en la misma proporción que la presión.
 
+# errores
+
+1. Usa $C_P=2{,}5R$, que vale a presión constante. Además, la temperatura se multiplica por 4, no por 2.
+2. $3{,}5R$ es el calor específico a presión constante de un gas diatómico. Aquí el gas es monoatómico y lo constante es el volumen: $1{,}5R$.
+3. No tiene el logaritmo. La temperatura cambia durante el proceso, y al integrar $C_V\,\dd T/T$ sale $\ln(4)$.
+4. Es el valor de $C_P$, no una variación de entropía. Falta el logaritmo, y a volumen constante se usa $C_V=1{,}5R$.
+
 # solución
 La entropía es función de estado, así que $\Delta S$ se calcula por un calentamiento reversible a volumen constante, con $\dd S=\delta Q/T$.
 

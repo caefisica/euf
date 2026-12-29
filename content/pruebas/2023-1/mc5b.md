@@ -24,6 +24,13 @@ Un juguete consta de un resorte de constante elástica $k$, un carrito de masa $
 2. En B, con normal cero, la segunda ley de Newton da $v_B$ en función de $g$ y $R$.
 3. La energía $\frac12k\,\Delta x^2$ paga dos cosas: subir hasta $2R$ y llegar con la velocidad $v_B$.
 
+# errores
+
+1. Cuenta solo la energía cinética en el punto más alto, $\frac12mgR$. Falta la energía para subir $2R$.
+2. La energía del resorte sería $mgR$. Con eso el carrito solo sube hasta la altura del centro del lazo.
+3. Olvida el $\frac12$ de la energía del resorte e iguala $k\,\Delta x^2$ con $\frac52mgR$.
+4. La energía del resorte sería $\frac14mgR$. Con eso el carrito solo sube $R/4$.
+
 # solución
 Con la deformación mínima el carrito pasa por el punto más alto a punto de despegarse. Esa condición da su velocidad, y la energía la relaciona con $k$.
 

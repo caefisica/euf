@@ -20,6 +20,13 @@ Considera un bloque de densidad $\rho$ y volumen $V_0$ que, al sufrir una variac
 2. El coeficiente volumétrico da $\Delta V$ directamente, sin factores 3.
 3. Escribe la masa como $\rho V_0$ y divide.
 
+# errores
+
+1. Es la razón inversa, calor entre trabajo.
+2. No depende de $P$, y sin presión externa no habría trabajo. El 3 relaciona el coeficiente lineal con el volumétrico, que aquí ya es el dato.
+3. La densidad va en el denominador, porque el calor es proporcional a la masa. Además, $\Delta T$ se cancela.
+4. $\Delta T$ está en el trabajo y en el calor, así que se cancela.
+
 # solución
 Se escriben el trabajo $W$ y el calor $Q$ en función de $V_0$ y $\Delta T$, que se cancelan al dividir.
 

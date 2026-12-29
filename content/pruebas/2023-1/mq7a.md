@@ -20,6 +20,13 @@ El positronio es un átomo exótico, que puede formarse en condiciones especiale
 2. En la energía entra la masa reducida, $\mu=m_1m_2/(m_1+m_2)$. Calcúlala para dos masas iguales.
 3. La energía es proporcional a $\mu$ y a $1/n^2$.
 
+# errores
+
+1. Es el estado fundamental del hidrógeno. Faltan la masa reducida, que es la mitad, y el $n^2=4$.
+2. Es el estado fundamental del positronio. Falta dividir entre $n^2=4$.
+3. Multiplica por $n^2$ en lugar de dividir, y olvida la masa reducida. Un estado excitado no puede estar más ligado que el fundamental, $-E_0/2$.
+4. Multiplica por 8 en lugar de dividir. Un estado excitado no puede estar más ligado que el fundamental, $-E_0/2$.
+
 # solución
 Dos cargas $+e$ y $-e$ que se atraen equivalen a una sola partícula con la masa reducida $\mu$. Sus niveles son los del hidrógeno con $\mu$ en el lugar de la masa:
 

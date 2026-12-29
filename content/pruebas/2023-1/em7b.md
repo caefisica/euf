@@ -20,6 +20,13 @@ El campo eléctrico en el interior de un cilindro en el que se hizo vacío es $\
 2. Halla $B_\varphi$ con la corriente de desplazamiento que atraviesa un círculo de radio $\rho$.
 3. Una de las dos funciones se deriva en el tiempo y la otra no.
 
+# errores
+
+1. Usa el seno de $\vec B$ dos veces. $\vec E$ aporta un coseno. Además, $\hat e_\varphi$ es la dirección de $\vec B$, y $\vec S$ es perpendicular a $\vec B$.
+2. Es la densidad de energía eléctrica, no un flujo. Además, $\hat e_\varphi$ es la dirección de $\vec B$, y $\vec S$ es perpendicular a $\vec B$.
+3. Tiene unidades de densidad de energía, no de flujo. Además, $\vec S$ no puede ir en la dirección de $\vec E$.
+4. Olvida la corriente de desplazamiento. El campo eléctrico cambia con el tiempo y crea un campo magnético.
+
 # solución
 El vector de Poynting es $\vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$. Falta el campo magnético, que nace del campo eléctrico variable según la ley de Ampère-Maxwell.
 

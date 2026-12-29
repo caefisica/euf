@@ -20,6 +20,13 @@ Una nave se mueve con velocidad $3c/5$ respecto de un eje $x$ fijo a la Tierra. 
 2. El cronómetro viaja con la nave y mide el tiempo propio, que es menor.
 3. Divide entre $\gamma=1/\sqrt{1-v^2/c^2}$. Con $3/5$ la raíz es exacta.
 
+# errores
+
+1. Es el tiempo a bordo de una nave con velocidad $4c/5$. Esta va a $3c/5$.
+2. Es el tiempo que mediría la Tierra si la nave fuera a $4c/5$. Con $3c/5$, la Tierra mide $100\un{ms}$, y a bordo pasan $80\un{ms}$.
+3. Es el tiempo que mide la Tierra. El cronómetro va en la nave y marca menos.
+4. Multiplica los $100\un{ms}$ por $v/c=\frac35$ en lugar de $\sqrt{1-v^2/c^2}=\frac45$.
+
 # solución
 **En la Tierra.** La nave va a $v=\frac35c=1{,}8\times10^5\un{km/s}$, y el viaje dura
 

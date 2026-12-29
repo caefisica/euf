@@ -24,6 +24,13 @@ Una lámpara de resistencia $R$ tiene sus terminales conectados por un cable que
 2. Cada extremo saca del lazo una longitud $vt$ de cable. ¿Cuánto mide la circunferencia en el instante $t$?
 3. Con $D(t)$, escribe $\Phi=B\,\dfrac{\pi D^2}{4}$ y deriva.
 
+# errores
+
+1. Crece con el tiempo, como si el lazo se agrandara. Al jalar los extremos el lazo se achica, y la fem baja con él.
+2. Cuenta un solo extremo: la circunferencia pierde $2vt$, no $vt$. Además, solo valdría en $t=0$.
+3. Solo vale en $t=0$. El lazo se achica y la fem baja con él.
+4. Supone que el diámetro se reduce con velocidad $v$. Lo que se reduce a $2v$ es la circunferencia, y el diámetro baja a $2v/\pi$.
+
 # solución
 El área del lazo se achica y con ella el flujo magnético. La ley de Faraday da la fem, $\left|\mathcal E\right|=\left|\dd\Phi/\dd t\right|$. Hace falta saber cómo cambia el diámetro $D(t)$.
 

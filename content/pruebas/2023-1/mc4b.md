@@ -33,6 +33,13 @@ donde $a$ es una constante. Sobre esta fuerza, es correcto afirmar que:
 1. Compara $\dfrac{\partial F_y}{\partial x}$ con $\dfrac{\partial F_x}{\partial y}$. ¿Son iguales?
 2. Un potencial es correcto solo si $-\nabla U$ da las dos componentes de la fuerza, con sus coeficientes.
 
+# errores
+
+1. Se contradice. Si el rotacional es cero en todo el plano, la fuerza sale de un potencial y es conservativa.
+2. Que la fuerza se anule en un punto no dice nada sobre si es conservativa. La de un resorte también se anula en el origen.
+3. Las dos derivadas cruzadas valen $-3ax^2$, así que su resta es cero.
+4. Suma lo que sale de cada componente y olvida el $\frac13$ al integrar $x^2$. Da $4ax^3y$, y la fuerza saldría cuatro veces mayor.
+
 # solución
 Una fuerza definida en todo el plano es conservativa si su rotacional es cero. En ese caso existe $U$ con $\vec F=-\nabla U$.
 

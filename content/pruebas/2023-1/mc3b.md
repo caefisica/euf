@@ -32,6 +32,13 @@ En estas condiciones, es correcto decir que $F_{\max}$ es:
 2. El choque es totalmente inelástico contra una pared fija: ¿qué momento le queda al cuerpo?
 3. Iguala ese cambio de momento con el área bajo $F(t)$.
 
+# errores
+
+1. Su impulso es $4mv$, y el cuerpo llega con $3mv$. La fuerza lo haría rebotar, y el choque es totalmente inelástico.
+2. Su impulso es $mv$, solo un tercio del momento $3mv$ con el que llega el cuerpo.
+3. Sin fuerza, la pared no detendría al cuerpo.
+4. Un número sin unidades no puede ser una fuerza.
+
 # solución
 Hay dos etapas. La conservación del momento lineal da el momento con que sale el cuerpo de masa $2m$. El impulso de la pared lo detiene.
 

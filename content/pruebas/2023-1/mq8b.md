@@ -44,6 +44,13 @@ el valor esperado $\mean{\hat p(t)}\equiv\bra{\psi(t)}\hat p\ket{\psi(t)}$ es
 2. Las fases de los dos niveles difieren en $(E_1-E_0)t/\hbar$. Esa es la frecuencia del valor medio.
 3. Puedes hallar primero $\mean{\hat x(t)}$ con $a+a^\dagger$ y luego usar $\mean{\hat p}=m\,\dd\mean{\hat x}/\dd t$.
 
+# errores
+
+1. No es cero en $t=0$. Ahí $\mean{\hat x}$ está en su máximo, y el momento tiene que ser cero.
+2. Usa la frecuencia de la energía $E_1$ sola. Lo que cuenta es la diferencia, $(E_1-E_0)/\hbar=\omega$.
+3. Usa la frecuencia de $E_1$ sola en lugar de la diferencia, y no es cero en $t=0$.
+4. Olvida los factores $\frac1{\sqrt2}$ del estado. Juntos dan $\frac12$ en $\mean a$ y en $\mean{a^\dagger}$.
+
 # solución
 **Estado en $t$.** Con $E_0=\frac12\hbar\omega$ y $E_1=\frac32\hbar\omega$, y sin la fase común,
 

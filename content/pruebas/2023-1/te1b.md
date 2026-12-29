@@ -32,6 +32,13 @@ Datos:
 2. Pasa los litros a metros cúbicos y usa la densidad para hallar la masa de helio.
 3. Pon las dos temperaturas en kelvin antes de restarlas.
 
+# errores
+
+1. Usa $240\un{m^3}$ en lugar de 240 litros, y sale mil veces mayor.
+2. Es muy poca masa. Enfriar 0,45 kg evapora solo 21,6 litros de helio, no 240.
+3. Es cien veces menor. Enfriar 0,05 kg evapora solo 2,4 litros de helio, no 240.
+4. Es demasiada masa. Enfriar 12,5 kg evapora 600 litros de helio, no 240.
+
 # solución
 La energía se conserva: el calor que absorbe el helio al evaporarse es el que cede la bobina al enfriarse. El helio ya está en su temperatura de ebullición, así que todo el calor que recibe lo convierte en vapor sin calentarlo.
 

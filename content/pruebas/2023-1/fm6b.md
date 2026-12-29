@@ -20,6 +20,13 @@ Un cuerpo de masa $M$ está en reposo en el sistema de referencia del laboratori
 2. Iguala la energía total antes y después de la explosión.
 3. Cada parte tiene energía $\gamma mc^2$, y con $v=3c/5$ el factor $\gamma$ es una fracción sencilla.
 
+# errores
+
+1. Es el aporte de una sola parte, $\gamma m=10\un{kg}$, y son dos.
+2. Suma las masas de las partes. Falta su energía cinética, que también salió de la masa $M$.
+3. Multiplica por $\sqrt{1-v^2/c^2}=\frac45$ en lugar de dividir: $16\cdot\frac45=12{,}8$. Da menos que la suma de las partes, y tiene que dar más.
+4. Es menor que la masa de una sola parte, $8\un{kg}$.
+
 # solución
 En la explosión se conserva la energía relativista total, que incluye la energía de reposo. La masa total, en cambio, no se conserva.
 

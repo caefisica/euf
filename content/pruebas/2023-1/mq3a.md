@@ -42,6 +42,13 @@ III. $\hat J_x$ y $\hat J_z$ son observables compatibles.
 2. $\hat J_x$ es una combinación de $\hat J_+$ y $\hat J_-$, que cambian $m$ en una unidad.
 3. Dos observables son compatibles cuando su conmutador es cero.
 
+# errores
+
+1. Falta la II. En cualquier $\ket{j,m}$ el valor medio de $\hat J_x$ es cero, también en los de mayor energía.
+2. Falta la I. Como $\hat J{}_x^2+\hat J{}_y^2=\hat J{}^2-\hat J{}_z^2$, los $\ket{j,m}$ son autoestados de $\hat H$ con esas energías.
+3. La III es falsa. $[\hat J_z,\hat J_x]=i\hbar\hat J_y$, que no es cero.
+4. La III es falsa, porque $\hat J_x$ y $\hat J_z$ no conmutan. Además, falta la I.
+
 # solución
 **I es verdadera.** Como $\hat J{}_x^2+\hat J{}_y^2=\hat J{}^2-\hat J{}_z^2$,
 

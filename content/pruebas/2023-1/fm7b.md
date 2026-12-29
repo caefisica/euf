@@ -42,6 +42,13 @@ Solo son correctas las afirmaciones
 2. No olvides el espín: la función total es la parte espacial por la parte de espín.
 3. La parte espacial debe quedar igual o cambiar de signo al intercambiar $x_1$ y $x_2$. Prueba las tres.
 
+# errores
+
+1. Acepta la II, que no tiene simetría al intercambiar los electrones, y rechaza la III, que sí la tiene y va con el singlete.
+2. Acepta la II porque su energía es la correcta. Eso no basta: al intercambiar los electrones, la función tiene que quedar igual o cambiar solo de signo.
+3. Elige la única falsa. $\psi_1(x_1)\psi_2(x_2)$ dice qué electrón está en cada estado, y los electrones no se distinguen.
+4. Rechaza la I. Los dos electrones caben en $\psi_1$ si sus espines son opuestos.
+
 # solución
 Los electrones son fermiones idénticos: la función de onda total, espacio por espín, debe cambiar de signo al intercambiarlos.
 

@@ -20,6 +20,13 @@ El tiempo de vida de un estado excitado de un átomo es $13{,}2\times10^{-3}\un{
 2. El mínimo es $\Delta E=\hbar/(2\,\Delta t)$, con $\hbar\approx6{,}58\times10^{-16}\un{eV\,s}$.
 3. Las opciones usan potencias de diez distintas. Escribe todo con la misma antes de comparar.
 
+# errores
+
+1. Está cerca, pero es menor que el mínimo, que es $2{,}5\times10^{-14}\un{eV}$. Compara con la misma potencia de diez.
+2. Tiene las cifras de usar $h$ en lugar de $\hbar$, que multiplica por $2\pi$. Aun así, con $h$ saldría $1{,}57\times10^{-13}\un{eV}$, diez veces menos.
+3. Es unas 30 veces menor que el mínimo que permite el principio de incertidumbre.
+4. Cumple la desigualdad, pero no es el mínimo: es unas 50 veces mayor que $\hbar/2\Delta t$.
+
 # solución
 La relación de incertidumbre entre energía y tiempo es
 

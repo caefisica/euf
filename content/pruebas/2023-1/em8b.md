@@ -29,6 +29,13 @@ En una región del espacio hay un campo eléctrico $\vec E=E_0\hat y$ y un campo
 1. ¿Con qué velocidad se cancelan la fuerza eléctrica y la magnética? Esa partícula va en línea recta.
 2. Si la carga parte del reposo, ¿hacia dónde se mueve primero? ¿Hacia dónde la desvía después el campo magnético?
 
+# errores
+
+1. Las dos avanzan hacia la izquierda. $\hat y\times\hat z=\hat x$, así que la carga avanza hacia la derecha.
+2. Las dos avanzan en la dirección de $\vec E$. Con un campo magnético, el avance promedio es perpendicular a los dos campos.
+3. La 1 avanza hacia la izquierda. El avance promedio va en la dirección de $\vec E\times\vec B$, que es $+\hat x$.
+4. La 2 es recta, pero va hacia la izquierda. Ahí la fuerza magnética apunta hacia $+y$, igual que la eléctrica, y no la cancela.
+
 # solución
 **Las rectas.** Buscamos una velocidad $\vec v=v\,\hat x$ que anule la fuerza $q(\vec E+\vec v\times\vec B)$:
 

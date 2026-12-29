@@ -20,6 +20,13 @@ Considera un capacitor de placas paralelas, cargado con una carga $q$ y formado 
 2. La capacitancia de placas paralelas es $C=\epsilon_0A/d$. ¿Cuál es el área de un disco?
 3. Con la carga como dato, conviene escribir la energía con $q$ y $C$.
 
+# errores
+
+1. Escribe $U=qV$, sin el $\frac12$. La diferencia de potencial crece mientras el capacitor se carga.
+2. No depende de $d$. Con la misma carga el campo no cambia, así que más separación es más volumen con campo y más energía.
+3. Crece cuando las placas se acercan. Con carga fija, la energía es proporcional a $d$.
+4. También crece cuando las placas se acercan. Con carga fija, la energía es proporcional a $d$.
+
 # solución
 La energía guardada es el trabajo que cuesta cargar el capacitor. Hace falta su capacitancia $C=q/V$, donde $V$ es la diferencia de potencial entre las placas.
 

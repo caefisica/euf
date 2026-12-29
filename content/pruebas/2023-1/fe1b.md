@@ -20,6 +20,13 @@ Considera un sistema formado por $N$ iones magnéticos localizados, en contacto 
 2. La energía media es $u=-\partial\ln z/\partial\beta$, o el promedio de las tres energías con sus pesos.
 3. Al derivar respecto de $\beta$ hay dos factores que dependen de $\beta$: la exponencial y la función hiperbólica.
 
+# errores
+
+1. Intercambia $\sinh$ y $\cosh$. Sin campo daría cero, pero los iones en $\pm1$ siguen teniendo energía $\epsilon$.
+2. Falta el término con $\sinh$, que es la energía de los iones en el campo.
+3. Sin campo daría cero, pero los iones en $\pm1$ siguen teniendo energía $\epsilon$. Tampoco cuenta el estado $S_z=0$.
+4. Sin campo daría cero, pero los iones en $\pm1$ siguen teniendo energía $\epsilon$. El factor $e^{-\beta\epsilon}$ no reemplaza al estado $S_z=0$ en la suma.
+
 # solución
 Los iones están localizados y no interactúan. Cada uno sigue por separado la distribución de Boltzmann: la probabilidad de un estado de energía $E$ es $e^{-\beta E}/z$.
 

@@ -33,6 +33,13 @@ donde $b$ es una constante. Sobre esta fuerza, es correcto afirmar que:
 1. En el plano, el rotacional solo tiene componente $z$: $\dfrac{\partial F_y}{\partial x}-\dfrac{\partial F_x}{\partial y}$.
 2. Si la fuerza es conservativa, $F_x=-\dfrac{\partial U}{\partial x}$ y $F_y=-\dfrac{\partial U}{\partial y}$. Prueba cada potencial derivándolo.
 
+# errores
+
+1. Se contradice. Si el rotacional es cero en todo el plano, la fuerza sale de un potencial y es conservativa.
+2. Que la fuerza se anule en un punto no dice nada sobre si es conservativa. La de un resorte también se anula en el origen.
+3. Las dos derivadas cruzadas valen $-40bx^3y$, así que su resta es cero.
+4. Cuenta dos veces $5bx^4y^2$, que sale de integrar cualquiera de las dos componentes, y agrega un término $bx^3y^2$ que no está en la fuerza.
+
 # solución
 Una fuerza definida en todo el plano es conservativa si su rotacional es cero. En ese caso existe $U$ con $\vec F=-\nabla U$.
 

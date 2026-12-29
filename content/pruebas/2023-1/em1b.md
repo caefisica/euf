@@ -19,6 +19,13 @@ Considera un capacitor de placas paralelas, cargado con una carga $q$ y formado 
 1. La densidad de energía del campo eléctrico depende solo del valor de $E$ en ese punto.
 2. Entre las placas $E=\sigma/\epsilon_0$, con $\sigma$ la carga por unidad de área de un disco.
 
+# errores
+
+1. Es la mitad de lo correcto. Al multiplicarla por el volumen $\pi R^2d$ da $\dfrac{q^2}{4C}$, y la energía es $\dfrac{q^2}{2C}$.
+2. Olvida elevar $\pi$ al cuadrado. El campo lleva el área $\pi R^2$ en el denominador, y la densidad depende de $E^2$.
+3. Depende de $d$. El campo entre las placas es $\sigma/\epsilon_0$, sin importar la separación.
+4. Depende de $d$, y el campo entre las placas no cambia con la separación. Tampoco lleva el $\pi^2$ del área al cuadrado.
+
 # solución
 Un campo eléctrico $E$ en el vacío guarda una energía por unidad de volumen $u=\frac12\epsilon_0E^2$. Basta con hallar el campo entre las placas.
 

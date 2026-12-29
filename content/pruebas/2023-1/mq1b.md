@@ -20,6 +20,13 @@ Supón que se preparan átomos con momento angular orbital total nulo y espín t
 2. Después de medir en $z$, el átomo está en $\ket{\mathord{+}}$ o en $\ket{\mathord{-}}$, ya no en la superposición.
 3. El autoestado de $\hat S_x$ con valor $+\hbar/2$ es la suma normalizada de $\ket{\mathord{+}}$ y $\ket{\mathord{-}}$.
 
+# errores
+
+1. Es la probabilidad de obtener $+\hbar/2$ en la medición en $z$, no en la de $x$.
+2. Es la probabilidad de obtener $-\hbar/2$ en la medición en $z$, no en la de $x$.
+3. Olvida la medición en $z$. Es lo que daría medir $x$ directamente sobre $\ket\psi$.
+4. Sería cero solo si el átomo ya tuviera $-\hbar/2$ en $x$. Después de medir $z$, los dos resultados en $x$ son igual de probables.
+
 # solución
 **Después de medir en $z$.** El átomo queda en $\ket{\mathord{+}}$, con probabilidad $\cos^2\theta$, o en $\ket{\mathord{-}}$, con probabilidad $\sen^2\theta$.
 

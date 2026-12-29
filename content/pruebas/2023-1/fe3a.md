@@ -28,6 +28,13 @@ Según el principio de equipartición de la energía, la energía media del sist
 2. ¿Cuántos términos cuadráticos tiene una partícula? Cada uno vale $\frac12\kB T$.
 3. Sin interacciones, la energía total es la suma de las energías de todas las partículas.
 
+# errores
+
+1. Combina los números de partículas como una masa reducida. Sin partículas $B$ daría cero, aunque el gas $A$ siga ahí.
+2. Resta las energías de los dos gases. Con $N_A=N_B$ daría cero, y las dos energías son positivas.
+3. No tiene unidades de energía: sobra el volumen. La energía de un gas ideal no depende de $V$.
+4. Cuenta dos términos cuadráticos por partícula. Son tres, $p_x^2$, $p_y^2$ y $p_z^2$, y cada uno aporta $\frac12\kB T$.
+
 # solución
 **Principio de equipartición.** En un sistema clásico en equilibrio a temperatura $T$, cada término cuadrático del hamiltoniano aporta $\frac12\kB T$ a la energía media, sin importar su coeficiente.
 

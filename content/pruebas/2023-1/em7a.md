@@ -20,6 +20,13 @@ El campo eléctrico en el interior de un cilindro en el que se hizo vacío es $\
 2. Aplica la ley de Ampère-Maxwell a un círculo de radio $\rho$ centrado en el eje.
 3. El vector de Poynting es $\vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$. Usa $\hat e_z\times\hat e_\varphi=-\hat e_\rho$.
 
+# errores
+
+1. El módulo está bien, pero $\hat e_\varphi$ es la dirección de $\vec B$. El vector de Poynting es perpendicular a $\vec E$ y a $\vec B$, así que va en $\hat e_\rho$.
+2. Es la densidad de energía eléctrica, no un flujo. Además, $\vec S$ no puede ir en la dirección de $\vec E$.
+3. Es la densidad de energía eléctrica, no un flujo. Además, $\hat e_\varphi$ es la dirección de $\vec B$, y $\vec S$ es perpendicular a $\vec B$.
+4. Olvida la corriente de desplazamiento. El campo eléctrico cambia con el tiempo y crea un campo magnético.
+
 # solución
 El vector de Poynting es $\vec S=\dfrac{1}{\mu_0}\vec E\times\vec B$. Falta el campo magnético, que nace del campo eléctrico variable según la ley de Ampère-Maxwell.
 

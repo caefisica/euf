@@ -42,6 +42,13 @@ En términos de la primera ley de la termodinámica, es correcto afirmar que, a 
 2. Usa $Q=\Delta U+W$, con $W$ el trabajo que hace el gas. En un gas ideal, $U$ depende solo de $T$.
 3. En cada tramo pregunta dos cosas: ¿sube o baja $PV$? ¿Aumenta o disminuye el volumen?
 
+# errores
+
+1. En el isobárico el gas se expande y se calienta, así que absorbe calor en lugar de cederlo.
+2. Falta el isocórico. Ahí el gas se enfría sin hacer trabajo, y toda la energía que pierde sale como calor.
+3. Es justo el único proceso en el que el gas absorbe calor: se expande y se calienta.
+4. El isobárico absorbe calor, no lo cede. El que falta junto al isotérmico es el isocórico.
+
 # solución
 Hay que hallar el signo del calor $Q$ en cada proceso. $Q>0$ es calor que el gas absorbe, y $Q<0$ es calor que cede.
 

@@ -32,6 +32,13 @@ donde $Y_{lm}(\theta,\varphi)$ son los armónicos esféricos, $\theta$ y $\varph
 2. Los armónicos esféricos son ortonormales: la probabilidad de cada uno es el cuadrado de su coeficiente.
 3. Suma las probabilidades, no los coeficientes.
 
+# errores
+
+1. Cuenta solo $Y_{42}$. La pregunta fija $m$, no $l$, así que $Y_{62}$ también cuenta.
+2. Es menor que lo que aporta $Y_{42}$ solo, $\frac9{15}$. Al sumar $Y_{62}$ la probabilidad crece, porque su signo menos desaparece al elevar al cuadrado.
+3. Es la probabilidad de que $m$ no sea 2: $\frac{1+4}{15}$.
+4. Sería cero si ningún término tuviera $m=2$, y hay dos: $Y_{42}$ y $Y_{62}$.
+
 # solución
 Los armónicos esféricos son ortonormales. Por eso la probabilidad de cada par $(l,m)$ es el cuadrado de su coeficiente, con el factor $1/\sqrt{15}$ incluido.
 

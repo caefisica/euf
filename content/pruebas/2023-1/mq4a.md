@@ -50,6 +50,13 @@ Marca la alternativa correcta.
 2. La probabilidad de un autovalor repetido suma los cuadrados de todos los coeficientes que le corresponden.
 3. Para $A$ y $B$ busca los autovectores. Prueba si $\ket{\psi(0)}$ ya es autovector de alguna de las dos.
 
+# errores
+
+1. $\hat A$ intercambia $\ket{u_2}$ y $\ket{u_3}$, que tienen la misma amplitud. El estado no cambia, así que sale $a$ con certeza.
+2. El autoestado de $-b$ es $\frac1{\sqrt2}(\ket{u_1}-\ket{u_2})$. Las amplitudes $\frac1{\sqrt2}$ y $\frac12$ casi se cancelan, y su probabilidad es solo $0{,}02$.
+3. La fase de $\ket{u_3}$ está mal. Su energía es $2\hbar\omega_0$, así que le toca $e^{-i2\omega_0t}$.
+4. $\hat H$ no depende del tiempo. Las probabilidades de cada energía no cambian, y su valor medio tampoco.
+
 # solución
 Los resultados posibles de una medición son los autovalores del observable. La probabilidad de cada uno es la suma de los módulos al cuadrado de los coeficientes de sus autoestados.
 

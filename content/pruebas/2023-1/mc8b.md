@@ -23,6 +23,13 @@ Un conjunto de cuatro masas acopladas por resortes ideales está sobre un plano 
 1. Aísla la masa $m_3$ y dibuja solo las fuerzas de los resortes que la tocan.
 2. Imagina que $m_3$ se mueve un poco a la derecha y las demás quedan fijas. Las dos fuerzas deben apuntar a la izquierda.
 
+# errores
+
+1. Suma las posiciones. El estiramiento de un resorte depende de la diferencia entre sus extremos: si todas las masas se mueven igual, $k_3$ y $k_4$ no se estiran.
+2. Intercambia los resortes. El que une $m_2$ con $m_3$ es $k_3$, y el que une $m_3$ con $m_4$ es $k_4$.
+3. Tiene los signos al revés. La fuerza alejaría a la masa del equilibrio en lugar de devolverla.
+4. Deja quietas a las vecinas. Solo vale si $x_2=x_4=0$.
+
 # solución
 La fuerza sobre $m_3$ sale de derivar la energía potencial de los resortes respecto de $x_3$. El plano no tiene fricción, y no hay más fuerzas horizontales.
 

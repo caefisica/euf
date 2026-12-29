@@ -37,6 +37,13 @@ V. Las fuerzas de un par de acción y reacción actúan siempre sobre partícula
 1. Piensa en un libro quieto sobre una mesa. ¿Cuántas fuerzas actúan sobre él? ¿Sobre qué cuerpo actúa cada una?
 2. La velocidad es un vector. Puede cambiar aunque su módulo no cambie.
 
+# errores
+
+1. La III es falsa. En un movimiento circular uniforme la velocidad cambia de dirección, y la fuerza resultante apunta al centro.
+2. La I es falsa, porque varias fuerzas pueden sumar cero. La IV también, porque la normal y el peso actúan sobre el mismo cuerpo.
+3. La III es falsa: el módulo de la velocidad es constante, pero su dirección cambia. Además, falta la II.
+4. La I y la III son falsas. Fuerza resultante nula no es ausencia de fuerzas, y en un círculo la resultante no es nula.
+
 # solución
 **I es falsa.** Resultante nula quiere decir que las fuerzas se cancelan, no que no existan. Sobre un libro en una mesa actúan el peso y la normal.
 
