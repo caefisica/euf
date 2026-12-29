@@ -5,6 +5,8 @@ import { chromium, type Browser, type Page } from "playwright";
 import { preview, type Plugin, type PreviewServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 
+import { savedDrawings, savedRecords } from "./device-log.ts";
+
 let server: PreviewServer;
 let browser: Browser;
 
@@ -26,22 +28,6 @@ const open = async (path: string) => {
 };
 
 const optionsOf = (page: Page) => page.getByRole("group", { name: "Opciones" }).locator("label");
-
-const savedDrawings = (page: Page) =>
-  page.evaluate(
-    () =>
-      new Promise<number>((resolve) => {
-        const opening = indexedDB.open("euf");
-        opening.addEventListener("success", () => {
-          const database = opening.result;
-          const counting = database.transaction("sheets").objectStore("sheets").count();
-          counting.addEventListener("success", () => {
-            database.close();
-            resolve(counting.result);
-          });
-        });
-      }),
-  );
 
 test("an answer is checked, explained, saved and followed by another question", async () => {
   const page = await open("/pruebas/2025-1/mc1a?serie=practica");
@@ -108,11 +94,12 @@ test("the working on the sheet is there when the question is opened again", asyn
 test("a device that refuses to save says so, and keeps every answer until it can", async () => {
   const page = await open("/pruebas/2023-2/mc1a");
   await page.evaluate(() => {
-    const setItem = Storage.prototype.setItem;
-    Storage.prototype.setItem = () => {
-      throw new DOMException("full", "QuotaExceededError");
+    const begin = IDBDatabase.prototype.transaction;
+    IDBDatabase.prototype.transaction = function (stores, mode) {
+      if (mode === "readwrite") throw new DOMException("full", "QuotaExceededError");
+      return begin.call(this, stores, mode);
     };
-    addEventListener("make-room", () => (Storage.prototype.setItem = setItem));
+    addEventListener("make-room", () => (IDBDatabase.prototype.transaction = begin));
   });
   const giveUp = page.getByRole("button", { name: "No sé" });
   const next = page.getByRole("link", { name: "Siguiente" });
@@ -128,10 +115,29 @@ test("a device that refuses to save says so, and keeps every answer until it can
   await page.waitForURL("**/mc2a");
   await page.evaluate(() => dispatchEvent(new Event("make-room")));
   await giveUp.click();
-  await next.waitFor();
+  await expect.poll(async () => (await savedRecords(page)).length).toBe(3);
 
   await page.goto("/pruebas/2023-2");
   await page.getByText("Malas 3").waitFor();
+});
+
+test("tabs that are open together show and keep the answers of each other", async () => {
+  const context = await browser.newContext({ baseURL: server.resolvedUrls!.local[0]! });
+  const tabs = await Promise.all(
+    ["", "/mc1a", "/mc1b"].map(async (path) => {
+      const tab = await context.newPage();
+      await tab.goto(`/pruebas/2023-2${path}`);
+      await tab.locator("main h1").first().waitFor({ state: "attached" });
+      return tab;
+    }),
+  );
+
+  const [paper, ...questions] = tabs as [Page, Page, Page];
+  await Promise.all(
+    questions.map((question) => question.getByRole("button", { name: "No sé" }).click()),
+  );
+  await paper.getByText("Malas 2").waitFor();
+  expect(await savedRecords(paper)).toHaveLength(2);
 });
 
 test("a tab that asks for a file of an older version loads the current one", async () => {

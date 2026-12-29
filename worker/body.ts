@@ -1,5 +1,4 @@
-/** Holds a full batch, whose attempts take less than 160 bytes each. */
-const MAX_BYTES = 80 * 1024;
+import { MAX_BYTES } from "../src/sync/protocol.ts";
 
 /** The JSON in the body, or undefined when it is too long or is not JSON. */
 export async function readJson(request: Request): Promise<unknown> {

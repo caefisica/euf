@@ -5,6 +5,7 @@ import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { createTestHarness } from "wrangler";
 
+import { savedRecords } from "./device-log.ts";
 import { startProviders } from "./providers.ts";
 
 const providers = await startProviders();
@@ -83,11 +84,8 @@ const answer = async (page: Page) => {
   await page.getByRole("heading", { name: "Solución" }).waitFor();
 };
 
-const answered = (page: Page) =>
-  page.evaluate(() => {
-    const saved = JSON.parse(localStorage.getItem("euf:attempts") ?? "[]");
-    return saved.map(({ question }: { question: string }) => question).toSorted();
-  });
+const answered = async (page: Page) =>
+  (await savedRecords(page)).map(({ question }) => question).toSorted();
 
 const inSync = (page: Page) =>
   page
@@ -154,6 +152,41 @@ test("what one person answered never enters the account of another", async () =>
   await confirm(shared, "Salir");
   await signIn(shared, "eva@example.com");
   await expect.poll(() => answered(shared)).toEqual(["2025-1/mc1a"]);
+}, 60_000);
+
+/** An answer as it was saved before the log. */
+const old = (code: string) => ({ question: `2025-1/${code}`, right: true, at: Date.now() });
+
+test("answers saved before the log keep their account and what it already has", async () => {
+  const device = await openDevice("/");
+  await signIn(device, "rita@example.com");
+
+  // Marked as sent, mc1a would only reach the server if the mark were lost.
+  await device.evaluate(
+    (saved) => {
+      for (const [key, value] of Object.entries(saved)) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+    },
+    {
+      "euf:attempts": [{ ...old("mc1a"), synced: true }, old("em1a")],
+      "euf:parked": { "hugo@example.com": [old("te1a")] },
+    },
+  );
+  await device.reload();
+  await inSync(device);
+  expect(await answered(device)).toEqual(["2025-1/em1a", "2025-1/mc1a"]);
+  const left = await device.evaluate(() => Object.keys(localStorage));
+  expect(left).not.toContain("euf:attempts");
+  expect(left).not.toContain("euf:parked");
+
+  const another = await openDevice("/");
+  await signIn(another, "rita@example.com");
+  await expect.poll(() => answered(another)).toEqual(["2025-1/em1a"]);
+
+  await confirm(device, "Salir");
+  await signIn(device, "hugo@example.com");
+  await expect.poll(() => answered(device)).toEqual(["2025-1/te1a"]);
 }, 60_000);
 
 test("someone who says no to the provider can try again", async () => {
