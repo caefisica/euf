@@ -1,14 +1,19 @@
 import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useParams, useSearchParams } from "@solidjs/router";
+import { ArrowDown, Lightbulb } from "lucide";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 
 import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
+import { ActionIcon } from "../parts/action-icon.tsx";
 import { Content } from "../parts/content.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
 import { Hints } from "../parts/hints.tsx";
+import { KeyHint } from "../parts/key-hint.tsx";
 import { Options } from "../parts/options.tsx";
+import { Pace } from "../parts/pace.tsx";
+import { PageTitle } from "../parts/page-title.tsx";
 import { PaperDrawer } from "../parts/paper-drawer.tsx";
 import { QuestionDesk } from "../parts/question-desk.tsx";
 import { QuestionHelp } from "../parts/question-help.tsx";
@@ -22,7 +27,7 @@ import { nextHref, seriesNamed } from "../practice/links.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
 import { paths } from "../router.ts";
-import { attempts, recordAttempt } from "../store/attempts.ts";
+import { attempts, latest, recordAttempt } from "../store/attempts.ts";
 import { language } from "../store/preferences.ts";
 import NotFound from "./not-found.tsx";
 
@@ -75,10 +80,11 @@ function Practice(props: { question: QuestionSummary }) {
       }
       place={
         <QuestionPlace
-          name={areaById(props.question.area)!.name}
-          href={paths.areas(props.question.area)}
-          nameOn="wide"
-          detail={<PaperDrawer question={props.question} />}
+          parent={{
+            name: areaById(props.question.area)!.name,
+            href: paths.areas(props.question.area),
+          }}
+          position={<PaperDrawer question={props.question} />}
         />
       }
       sheet={props.question.id}
@@ -96,17 +102,15 @@ function Practice(props: { question: QuestionSummary }) {
           when={outcome()}
           fallback={
             <Show when={hintsShown() < body().hints.length}>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => setHintsShown((shown) => shown + 1)}
-              >
-                {hintsShown() ? "Otra pista" : "Pista"}
+              <Button type="button" onClick={() => setHintsShown((shown) => shown + 1)}>
+                <ActionIcon icon={Lightbulb} />
+                {hintsShown() ? `Pista ${hintsShown() + 1}` : "Pista"}
               </Button>
             </Show>
           }
         >
-          <Button type="button" variant="ghost" onClick={() => solution()?.scrollIntoView()}>
+          <Button type="button" onClick={() => solution()?.scrollIntoView()}>
+            <ActionIcon icon={ArrowDown} />
             Solución
           </Button>
         </Show>
@@ -120,7 +124,7 @@ function Practice(props: { question: QuestionSummary }) {
         </Show>
       }
     >
-      <title>{`${props.question.title}: EUF`}</title>
+      <PageTitle>{`${props.question.title}: EUF`}</PageTitle>
       <h1 class="visually-hidden">{props.question.title}</h1>
       <Content size="large" html={text().statement} />
       <Options
@@ -136,6 +140,7 @@ function Practice(props: { question: QuestionSummary }) {
       </Show>
       <Show when={outcome()}>
         <QuestionHelp ref={setSolution} title="Solución">
+          <Pace seconds={latest().get(props.question.id)?.seconds ?? 0} />
           <Content html={body().solution} />
           <VideoLinks videos={body().videos} />
           <ReportLink question={props.question} />
@@ -161,10 +166,11 @@ function AnswerButton(props: { blank: boolean; onBlank: () => void }) {
       fallback={
         <Button type="submit" size="lg" variant="primary">
           Comprobar
+          <KeyHint>↵</KeyHint>
         </Button>
       }
     >
-      <Button type="button" size="lg" variant="ghost" onClick={() => props.onBlank()}>
+      <Button type="button" size="lg" onClick={() => props.onBlank()}>
         No sé
       </Button>
     </Show>
@@ -183,6 +189,7 @@ function NextLink(props: { href: string }) {
   return (
     <LinkButton ref={setLink} size="lg" variant="primary" href={props.href}>
       Siguiente
+      <KeyHint>→</KeyHint>
     </LinkButton>
   );
 }

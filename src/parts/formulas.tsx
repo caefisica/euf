@@ -1,4 +1,5 @@
 import { Accordion } from "@risinghq/ui/solid/accordion";
+import { Sigma } from "lucide";
 import { createMemo, untrack } from "solid-js";
 
 import { areaById } from "../content/areas.ts";
@@ -35,7 +36,12 @@ export function FormulaSections(props: FormulaSectionsProps) {
 /** The formula sheet beside a question, open at the question's area. */
 export function FormulasDrawer(props: { area: AreaId }) {
   return (
-    <SideDrawer trigger="Formulario" title="Formulario de 2017-2" href={paths.formulario()}>
+    <SideDrawer
+      icon={Sigma}
+      trigger="Formulario"
+      title="Formulario de 2017-2"
+      href={paths.formulario()}
+    >
       <AreaFormulas area={props.area} />
     </SideDrawer>
   );

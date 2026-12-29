@@ -1,13 +1,15 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
+import { Show } from "solid-js";
 
 import { PAPERS, QUESTIONS } from "../content/papers.ts";
 import { Actions } from "../parts/actions.tsx";
 import { AreaBands } from "../parts/area-bands.tsx";
 import { Lead } from "../parts/lead.tsx";
 import { MockList } from "../parts/mock-list.tsx";
+import { PageTitle } from "../parts/page-title.tsx";
 import { PaperList } from "../parts/paper-list.tsx";
 import { Section } from "../parts/section.tsx";
-import { practiceHref } from "../practice/links.ts";
+import { dueReviews, practiceHref } from "../practice/links.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
 import { tally } from "../practice/progress.ts";
 import { latest } from "../store/attempts.ts";
@@ -16,7 +18,7 @@ import styles from "./home.module.css";
 export default function Home() {
   return (
     <div class={styles.home}>
-      <title>EUF: preguntas para practicar</title>
+      <PageTitle>EUF: preguntas para practicar</PageTitle>
       <div class={styles.start}>
         <Progress />
         <AreaBands class={styles.areas} />
@@ -47,6 +49,11 @@ function Progress() {
       }
       rest={started() ? "bien respondidas" : undefined}
     >
+      <Show when={started()} fallback={<p>Con pistas y solución paso a paso</p>}>
+        <Show when={dueReviews()}>
+          {(count) => <p>{count() === 1 ? "Te toca 1 repaso" : `Te tocan ${count()} repasos`}</p>}
+        </Show>
+      </Show>
       <Actions size="display">
         <LinkButton variant="primary" href={practiceHref("practica")}>
           Practicar

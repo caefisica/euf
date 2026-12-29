@@ -46,10 +46,7 @@ export function Spectrum(props: SpectrumProps) {
         {(line) => (
           <span
             class={styles.pointer}
-            style={{
-              left: `${((line().x + line().width / 2) / SPAN) * 100}%`,
-              width: `${(line().width / SPAN) * 100}%`,
-            }}
+            style={{ left: `${((line().x + line().width / 2) / SPAN) * 100}%` }}
           />
         )}
       </Show>

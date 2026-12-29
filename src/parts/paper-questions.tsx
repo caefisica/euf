@@ -69,7 +69,10 @@ export function PaperQuestions(props: { paper: Paper; class?: string }) {
         {([id, questions]) => (
           <Section title={areaById(id)!.name} size="medium">
             <VideoLinks videos={props.paper.videos.filter((video) => video.area === id)} />
-            <QuestionList questions={questions} />
+            <QuestionList
+              questions={questions}
+              series={outcome() === "wrong" ? "malas" : undefined}
+            />
           </Section>
         )}
       </For>

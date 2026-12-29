@@ -1,34 +1,39 @@
 import type { JSX } from "@solidjs/web";
+import { Show } from "solid-js";
 
-import { LanguageToggle } from "./language-toggle.tsx";
+import { LanguageChoice } from "./language-choice.tsx";
 import { Logo } from "./logo.tsx";
 import styles from "./question-place.module.css";
 
-type Href = JSX.IntrinsicElements["a"]["href"];
-
 type QuestionPlaceProps = {
-  /** What the question belongs to, and where to see the rest of it. */
-  name: string;
-  href: Href;
-  /** `wide` leaves the name out on a phone, where the detail says enough. */
-  nameOn?: "wide";
-  /** Where it is in that, or a button that shows it. */
-  detail: JSX.Element;
+  /** The page that the question belongs to. A phone has no room for it. */
+  parent?: { name: string; href: JSX.IntrinsicElements["a"]["href"] };
+  /** Where the question is in its paper: a control that shows the others. */
+  position: JSX.Element;
+  /** A short text after the position. */
+  detail?: string;
 };
 
 /**
  * The line over a question: the way home, where the question comes from, and
- * the other language to read it in.
+ * the language to read it in.
  */
 export function QuestionPlace(props: QuestionPlaceProps) {
   return (
     <div class={styles.place}>
       <Logo />
-      <a class={styles.name} data-on={props.nameOn} href={props.href}>
-        {props.name}
-      </a>
-      <div class={styles.detail}>{props.detail}</div>
-      <LanguageToggle class={styles.language} />
+      <Show when={props.parent}>
+        {(parent) => (
+          <a class={styles.parent} href={parent().href}>
+            {parent().name}
+          </a>
+        )}
+      </Show>
+      {props.position}
+      <Show when={props.detail}>
+        <span class={styles.detail}>{props.detail}</span>
+      </Show>
+      <LanguageChoice />
     </div>
   );
 }

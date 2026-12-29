@@ -2,7 +2,7 @@ import { createEffect, createSignal, For } from "solid-js";
 
 import { areaById } from "../content/areas.ts";
 import type { QuestionSummary } from "../content/types.ts";
-import { questionHref } from "../practice/links.ts";
+import { questionHref, type Series } from "../practice/links.ts";
 import { outcomeOf, type Outcome } from "../practice/progress.ts";
 import { latest } from "../store/attempts.ts";
 import styles from "./question-list.module.css";
@@ -19,6 +19,8 @@ type QuestionListProps = {
   under?: string;
   /** The question on screen, which the list opens at. */
   current?: string;
+  /** The series that a question opened from here goes on with. */
+  series?: Series;
   onChoose?: () => void;
 };
 
@@ -32,6 +34,7 @@ export function QuestionList(props: QuestionListProps) {
             question={question}
             under={props.under}
             isCurrent={question.id === props.current}
+            series={props.series}
             onChoose={props.onChoose}
           />
         )}
@@ -40,7 +43,7 @@ export function QuestionList(props: QuestionListProps) {
   );
 }
 
-type QuestionRowProps = Pick<QuestionListProps, "under" | "onChoose"> & {
+type QuestionRowProps = Pick<QuestionListProps, "under" | "series" | "onChoose"> & {
   question: QuestionSummary;
   isCurrent: boolean;
 };
@@ -66,7 +69,7 @@ function QuestionRow(props: QuestionRowProps) {
       <a
         ref={setRow}
         class={styles.row}
-        href={questionHref(props.question)}
+        href={questionHref(props.question, props.series)}
         data-area={props.question.area}
         aria-current={props.isCurrent ? "page" : undefined}
         onClick={() => props.onChoose?.()}

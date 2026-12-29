@@ -15,7 +15,10 @@ export default function FormulasPage() {
       <Lead title="Formulario" />
       <Columns class="page" first="22rem">
         <Content html={sheet().about} />
-        <FormulaSections sheet={sheet()} open={[]} />
+        <section>
+          <h2 class="visually-hidden">Fórmulas por área</h2>
+          <FormulaSections sheet={sheet()} open={[]} />
+        </section>
       </Columns>
     </PageLayout>
   );

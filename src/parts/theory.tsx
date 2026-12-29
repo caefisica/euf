@@ -1,3 +1,4 @@
+import { BookOpen } from "lucide";
 import { createMemo, For, Show } from "solid-js";
 import { SHEETS } from "virtual:theory";
 
@@ -48,7 +49,7 @@ export function TheoryDrawer(props: { topics: Topic[] }) {
     return topic && paths.teoria(topic.id);
   };
   return (
-    <SideDrawer trigger="Teoría" title={only()?.name ?? "Teoría"} href={page()}>
+    <SideDrawer icon={BookOpen} trigger="Teoría" title={only()?.name ?? "Teoría"} href={page()}>
       <Show
         when={only()}
         fallback={

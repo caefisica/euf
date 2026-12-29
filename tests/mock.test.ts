@@ -1,4 +1,6 @@
 // Sits a mock exam on the built site: `bun run build` comes first.
+import { readdirSync } from "node:fs";
+
 import { chromium, type Browser, type Page } from "playwright";
 import { preview, type PreviewServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
@@ -62,7 +64,7 @@ test("an answer and the order of the options are still there after a reload", as
   await heading(page, 1).waitFor({ state: "attached" });
 
   expect(await optionsOf(page).allInnerTexts()).toEqual(options);
-  expect(await page.getByRole("radio").nth(2).isChecked()).toBe(true);
+  expect(await optionsOf(page).nth(2).getByRole("radio").isChecked()).toBe(true);
   expect(await page.getByRole("button", { name: "Pista" }).count()).toBe(0);
 });
 
@@ -82,6 +84,31 @@ test("the mark counts annulled questions, and practice learns every answer", asy
   ]);
   expect(attempts.find(({ question }) => question === "2026-1/mc1a")?.seconds).toBe(120);
   expect(attempts.find(({ question }) => question === ANNULLED)?.right).toBe(false);
+});
+
+test("a finished mock leads through its misses, and then to the paper", async () => {
+  const missed = new Set(["2026-1/mc2a", "2026-1/fe4a"]);
+  const answers = readdirSync(`content/pruebas/${PAPER}`)
+    .filter((file) => file.endsWith("a.md"))
+    .map((file) => `${PAPER}/${file.replace(".md", "")}`)
+    .map((id) => [id, missed.has(id) ? 1 : 0]);
+  const page = await openMock({
+    startedAt: Date.now() - HOUR,
+    answers: Object.fromEntries(answers),
+    seconds: {},
+  });
+  await handIn(page);
+  await page.getByText("Tu nota sería 9,5 sobre 10").waitFor();
+
+  await page.getByRole("link", { name: "Repasar las malas" }).click();
+  await page.waitForURL("**/2026-1/mc2a?serie=malas");
+  await page.getByRole("button", { name: "No sé" }).click();
+  await page.getByRole("link", { name: "Siguiente" }).click();
+  await page.waitForURL("**/2026-1/fe4a?serie=malas");
+  await page.getByRole("button", { name: "No sé" }).click();
+  await page.getByRole("link", { name: "Siguiente" }).click();
+  await page.waitForURL("**/pruebas/2026-1");
+  await expect.poll(() => page.title()).toBe("Prueba 2026-1: EUF");
 });
 
 test("a run left open is handed in at its four hours, once", async () => {
@@ -150,7 +177,7 @@ test("the second round goes only through what was skipped or marked", async () =
   await follow("Siguiente");
   await isAt(3);
   await optionsOf(page).first().click();
-  await page.getByRole("button", { name: "Volver después" }).click();
+  await page.getByRole("button", { name: "Marcar" }).click();
 
   await follow("3 de 40");
   await page.getByRole("link", { name: "Pregunta 3, respondida, marcada" }).waitFor();

@@ -12,7 +12,7 @@ import { MockIndex } from "../parts/mock-index.tsx";
 import { MockQuestion } from "../parts/mock-question.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
 import { SpectrumRow } from "../parts/spectrum.tsx";
-import { mockHref, roundNamed } from "../practice/links.ts";
+import { mockHref, questionHref, roundNamed } from "../practice/links.ts";
 import {
   deadline,
   formatMinutes,
@@ -25,6 +25,8 @@ import {
   type MockRun,
 } from "../practice/mock.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
+import { missesIn } from "../practice/progress.ts";
+import { latest } from "../store/attempts.ts";
 import { discardMock, finishMock, mockRuns, startMock } from "../store/mocks.ts";
 import NotFound from "./not-found.tsx";
 
@@ -207,8 +209,13 @@ function blankText(count: number): string {
   return count === 1 ? "Queda 1 pregunta en blanco." : `Quedan ${count} preguntas en blanco.`;
 }
 
+/** The mark as the exam gives it, from 0 to 10. */
+const gradeOf = (questions: QuestionSummary[], run: MockRun) =>
+  ((10 * markOf(questions, run)) / questions.length).toLocaleString("es");
+
 function Result(props: RunProps) {
   const annulled = () => props.questions.filter((question) => question.annulled).length;
+  const firstMiss = () => missesIn(props.paper.questions, latest())[0];
   return (
     <>
       <Lead
@@ -216,8 +223,8 @@ function Result(props: RunProps) {
         rest={`en el simulacro ${props.paper.id}`}
       >
         <p>
-          Terminaste en {formatMinutes(props.run.finishedAt! - props.run.startedAt)}. Abre una
-          pregunta para ver su solución.
+          Tu nota sería {gradeOf(props.questions, props.run)} sobre 10. Terminaste en{" "}
+          {formatMinutes(props.run.finishedAt! - props.run.startedAt)}.
         </p>
         <Show when={annulled()}>
           {(count) => (
@@ -230,6 +237,13 @@ function Result(props: RunProps) {
         </Show>
       </Lead>
       <Actions class="page">
+        <Show when={firstMiss()}>
+          {(question) => (
+            <LinkButton variant="primary" href={questionHref(question(), "malas")}>
+              Repasar las malas
+            </LinkButton>
+          )}
+        </Show>
         <ConfirmDialog
           trigger="Repetir"
           title="¿Repetir el simulacro?"

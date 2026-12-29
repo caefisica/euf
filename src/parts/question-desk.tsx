@@ -1,9 +1,12 @@
 import { Button } from "@risinghq/ui/solid/button";
 import type { JSX } from "@solidjs/web";
+import { PenLine } from "lucide";
 import { createSignal, Show } from "solid-js";
 
+import { ActionIcon } from "./action-icon.tsx";
 import styles from "./question-desk.module.css";
 import { Sheet } from "./sheet.tsx";
+import { type Outcome, Verdict } from "./verdict.tsx";
 
 type QuestionDeskProps = {
   /** The spectrum along the top edge of the screen. */
@@ -20,7 +23,7 @@ type QuestionDeskProps = {
   start?: JSX.Element;
   /** The button that goes on. */
   main: JSX.Element;
-  outcome?: "right" | "wrong";
+  outcome?: Outcome;
   onSubmit?: () => void;
   /** The question, from its statement to its solution. */
   children: JSX.Element;
@@ -48,21 +51,15 @@ export function QuestionDesk(props: QuestionDeskProps) {
         <div class={styles.bar} data-outcome={props.outcome}>
           <Button
             type="button"
-            variant="ghost"
             class={styles.toggle}
             aria-expanded={sheetOpen() ? "true" : "false"}
             onClick={() => setSheetOpen((open) => !open)}
           >
+            <ActionIcon icon={PenLine} />
             Hoja
           </Button>
           <div class={styles.start}>{props.start}</div>
-          <Show when={props.outcome}>
-            {(outcome) => (
-              <span class={styles.verdict} role="status">
-                {outcome() === "right" ? "Correcto" : "Incorrecto"}
-              </span>
-            )}
-          </Show>
+          <Show when={props.outcome}>{(outcome) => <Verdict outcome={outcome()} />}</Show>
           <div class={styles.main}>{props.main}</div>
         </div>
       </form>

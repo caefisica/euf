@@ -1,4 +1,5 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
+import { ArrowLeft, List } from "lucide";
 import { createMemo, onSettled, Show, untrack } from "solid-js";
 
 import { loadBody } from "../content/papers.ts";
@@ -9,11 +10,13 @@ import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
 import { addMockSeconds, answerMock } from "../store/mocks.ts";
 import { language } from "../store/preferences.ts";
+import { ActionIcon } from "./action-icon.tsx";
 import { Content } from "./content.tsx";
 import { FormulasDrawer } from "./formulas.tsx";
 import { MockMark } from "./mock-mark.tsx";
 import { MockStrip } from "./mock-strip.tsx";
 import { Options } from "./options.tsx";
+import { PageTitle } from "./page-title.tsx";
 import { QuestionDesk } from "./question-desk.tsx";
 import { QuestionHelp } from "./question-help.tsx";
 import { QuestionPlace } from "./question-place.tsx";
@@ -55,8 +58,12 @@ export function MockQuestion(props: MockQuestionProps) {
       light={<MockStrip questions={props.questions} run={props.run} current={props.question} />}
       place={
         <QuestionPlace
-          name={`${number()} de ${props.questions.length}`}
-          href={mockHref(paper)}
+          position={
+            <LinkButton href={mockHref(paper)}>
+              <ActionIcon icon={List} />
+              {number()} de {props.questions.length}
+            </LinkButton>
+          }
           detail={finished() ? verdict(props.question, props.run) : props.timeLeft}
         />
       }
@@ -73,7 +80,8 @@ export function MockQuestion(props: MockQuestionProps) {
       start={
         <Show when={previous()}>
           {(question) => (
-            <LinkButton variant="ghost" href={hrefOf(question())}>
+            <LinkButton href={hrefOf(question())}>
+              <ActionIcon icon={ArrowLeft} />
               Anterior
             </LinkButton>
           )}
@@ -100,7 +108,7 @@ export function MockQuestion(props: MockQuestionProps) {
         </Show>
       }
     >
-      <title>{`Simulacro ${paper}: EUF`}</title>
+      <PageTitle>{`Simulacro ${paper}, pregunta ${number()}: EUF`}</PageTitle>
       <h1 class="visually-hidden">Pregunta {number()}</h1>
       <Content size="large" html={text().statement} />
       <Options
