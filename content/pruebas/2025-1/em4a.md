@@ -19,6 +19,13 @@ Un resistor de resistencia $R$ se conecta en serie a una batería con fem $\math
 1. La corriente es $i=\mathcal E/(R+r)$. Escribe la potencia en el resistor, $P=i^2R$, como función de $R$.
 2. $P$ se anula si $R=0$ y también si $R\to\infty$, así que tiene un máximo en el medio. Deriva e iguala a cero.
 
+# errores
+
+1. Da $P=\frac29\frac{\mathcal E^2}r\approx0{,}22\frac{\mathcal E^2}r$. Con $R=r$ la potencia es mayor: $0{,}25\frac{\mathcal E^2}r$.
+2. Da $P=\frac4{25}\frac{\mathcal E^2}r=0{,}16\frac{\mathcal E^2}r$. Con una resistencia tan grande la corriente baja demasiado.
+3. Da $P=\frac29\frac{\mathcal E^2}r\approx0{,}22\frac{\mathcal E^2}r$, lo mismo que $R=2r$. El máximo está entre los dos, en $R=r$.
+4. Da $P=\frac4{25}\frac{\mathcal E^2}r=0{,}16\frac{\mathcal E^2}r$. La corriente es alta, pero casi toda la energía se queda en la resistencia interna.
+
 # solución
 Escribimos la potencia en función de $R$ y buscamos dónde se anula su derivada.
 

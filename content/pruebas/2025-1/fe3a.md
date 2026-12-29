@@ -27,6 +27,13 @@ en equilibrio térmico con un reservorio a la temperatura $T$. En esta situació
 1. El par tiene cuatro estados. Escribe la energía de cada uno.
 2. La probabilidad de un estado es $\ee^{-\beta\mathcal H}/Z$, donde $Z$ suma los cuatro factores.
 
+# errores
+
+1. Es la probabilidad de que los espines sean opuestos, en cualquiera de los dos estados. Con espines iguales la energía es $-J$ y el peso es $\ee^{\beta J}$.
+2. Es el peso de Boltzmann sin dividir entre $Z$. Es mayor que 1, así que no puede ser una probabilidad.
+3. Cuando $T\to\infty$ da 1. En ese límite los cuatro estados son igual de probables y cada uno debe tener $\frac14$.
+4. Es la probabilidad de $(+1,-1)$. Con espines iguales $s_1s_2=1$, la energía es $-J$ y el exponente es positivo.
+
 # solución
 El par está en equilibrio con un reservorio, así que vale la distribución canónica: un estado de energía $\mathcal H$ tiene probabilidad $\ee^{-\beta\mathcal H}/Z$.
 

@@ -24,6 +24,13 @@ Considera un péndulo invertido formado por un globo de volumen $V$ inmerso en e
 2. Empuje y peso juntos son una gravedad neta que apunta hacia arriba. Es un péndulo normal, visto de cabeza.
 3. Lo que oscila es la masa del helio, $\rho_HV$. Por eso la frecuencia no es $\sqrt{g/L}$.
 
+# errores
+
+1. Olvida el peso del helio y cuenta solo el empuje. Con $\rho_H=\rho_a$ el globo no sube ni baja y la frecuencia debería ser cero, pero esta opción da $\sqrt{g/L}$.
+2. Es la frecuencia de un péndulo común. Aquí la fuerza que lo devuelve al equilibrio es el empuje menos el peso, y depende de las densidades.
+3. Divide entre la masa del aire desplazado. La que oscila es la masa del helio, $\rho_HV$.
+4. Al dividir el peso $\rho_HVg$ entre la masa $\rho_HV$ queda $g$, así que se resta 1, no $\rho_H/\rho_a$.
+
 # solución
 Es un péndulo al revés: la fuerza que lo devuelve al equilibrio apunta hacia arriba.
 

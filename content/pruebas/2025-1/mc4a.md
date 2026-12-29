@@ -34,6 +34,13 @@ donde $x_i(t)$ es la posición de la $i$-ésima partícula y $\omega_0$ es una c
 2. El problema se vuelve de autovalores: $\omega^2=\lambda\,\omega_0^2$, donde $\lambda$ es un autovalor de la matriz.
 3. En una matriz de $2\times2$, los autovalores suman la traza y multiplicados dan el determinante.
 
+# errores
+
+1. Una frecuencia nula exige que el determinante de la matriz sea cero. Aquí vale $5-3=2$.
+2. Toma como frecuencias los elementos fuera de la diagonal, $\frac32$ y $2$, sin el signo. Las frecuencias son las raíces de los autovalores.
+3. Los cuadrados suman $\frac13+\frac23=1$. Deben sumar la traza de la matriz, $\frac52+2=\frac92$.
+4. Son los inversos de los elementos fuera de la diagonal. Sus cuadrados suman menos de 1, y deben sumar la traza, $\frac92$.
+
 # solución
 En un modo normal, las dos partículas oscilan con la misma frecuencia $\omega$. Esas son las frecuencias naturales.
 

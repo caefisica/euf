@@ -19,6 +19,13 @@ Un satélite se aleja de la Tierra con una velocidad constante de $0{,}80c$. En 
 1. Hay dos efectos: el reloj del satélite va lento y cada señal parte de más lejos que la anterior.
 2. Los dos juntos son el efecto Doppler relativista. Si la fuente se aleja, el período aumenta.
 
+# errores
+
+1. Es el período en el sistema del satélite. No cuenta la dilatación del tiempo ni que cada señal sale desde más lejos.
+2. Olvida la raíz cuadrada: multiplica por $\frac{1{,}8}{0{,}2}=9$ en lugar de $\sqrt9=3$.
+3. Es el período si el satélite se acercara. Al alejarse, las señales llegan más espaciadas, no más juntas.
+4. Es menor que el valor correcto. El camino extra ya da $2{,}0\cdot1{,}8=3{,}6\un{s}$ sin relatividad, y la dilatación del tiempo lo aumenta.
+
 # solución
 Es el efecto Doppler relativista. Dos efectos alargan el período: la dilatación del tiempo y el camino extra de cada señal. Sea $T_0=2{,}0\un{s}$ el período en el satélite, $\beta=v/c$ y $\gamma=1/\sqrt{1-\beta^2}$.
 

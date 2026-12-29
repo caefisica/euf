@@ -33,6 +33,13 @@ El volumen $V_c$ y el trabajo realizado por el gas a lo largo de la etapa C-A va
 1. En la adiabática $PV^\gamma$ es constante, con $\gamma=C_p/C_v=5/3$. Aplícalo entre B y C.
 2. A presión constante, el trabajo es $P\,\Delta V$. Cuida el signo: el gas se comprime.
 
+# errores
+
+1. Trata la etapa B-C como isotérmica, con $PV$ constante. En una adiabática lo constante es $PV^{5/3}$, y de ahí sale el exponente $\frac35$.
+2. Usa el exponente $\gamma-1=\frac23$, que relaciona temperatura y volumen. Aquí se relacionan presión y volumen, y el exponente es $\frac1\gamma=\frac35$.
+3. No depende de $r$. Si la presión en B es mayor, la adiabática termina más lejos.
+4. Trata la etapa B-C como isotérmica. Además, da un trabajo positivo, pero en C-A el gas se comprime y su trabajo es negativo.
+
 # solución
 El volumen $V_c$ sale de la etapa adiabática, que une B con C. El trabajo sale de la etapa isobárica, que une C con A.
 

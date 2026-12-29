@@ -24,6 +24,13 @@ Un cubo conductor macizo tiene una cavidad esférica cuyo centro coincide con el
 2. La carga $Q$ del conductor se reparte entre la superficie de la cavidad y la superficie externa.
 3. El metal aísla el exterior de lo que hay en la cavidad, y las seis caras son equivalentes.
 
+# errores
+
+1. La carga de la cavidad tiene el signo de $q$, y debe ser el opuesto. Además, el conductor sumaría $-12+6\cdot4=12\ \mu\mathrm C$ y no $36\ \mu\mathrm C$.
+2. Reparte toda la carga $Q$ entre las caras: $36/6=6$. Falta quitar los $12{,}0\ \mu\mathrm C$ que se fueron a la cavidad.
+3. Tiene los dos signos cambiados. El conductor sumaría $-36\ \mu\mathrm C$ en lugar de $36\ \mu\mathrm C$.
+4. Las cargas suman $36\ \mu\mathrm C$, pero en la cavidad pone $Q-q$. Para anular el campo dentro del conductor debe haber justo $-q=12{,}0\ \mu\mathrm C$.
+
 # solución
 En un conductor en equilibrio el campo es cero dentro del metal. Si no lo fuera, las cargas libres se moverían. Con la ley de Gauss, eso dice dónde está cada carga.
 

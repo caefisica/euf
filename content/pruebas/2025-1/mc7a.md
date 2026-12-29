@@ -79,6 +79,13 @@ Un disco homogéneo de masa $M$ y radio $R$ se pone a girar con velocidad angula
 2. Una fuerza constante da una aceleración constante, y su torque da una aceleración angular constante. ¿Qué forma tienen entonces $V(t)$ y $R\omega(t)$?
 3. Rodar sin resbalar significa $V=R\omega$. A partir de ahí, ¿qué hace la fricción sobre un piso horizontal?
 
+# errores
+
+1. La fricción cinética es constante, así que las dos velocidades cambian en línea recta, no en curva. Además, se igualan justo en $\Delta t$.
+2. Después de $\Delta t$ el disco rueda sin resbalar: $V=R\omega$ y las dos ya no se separan. Además, los tramos anteriores deben ser rectos.
+3. Los tramos rectos son correctos, pero desde $\Delta t$ el disco rueda sin resbalar y $V=R\omega$. No pueden quedar en valores distintos.
+4. $R\omega$ también baja en línea recta. El torque de la fricción, $\mu_cMgR$, es constante, igual que la fuerza.
+
 # solución
 Se aplica la segunda ley de Newton al centro y al giro, y se busca cuándo $V=R\omega$.
 

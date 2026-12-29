@@ -20,6 +20,13 @@ Una molécula diatómica está formada por dos partículas puntuales idénticas 
 2. El fotón tiene espín 1. ¿Cuánto vale $l$ después de absorberlo?
 3. Las dos masas giran alrededor del centro, cada una a distancia $d/2$.
 
+# errores
+
+1. Es una energía de traslación, $\frac{p^2}{2m}$ con el momento $p=\frac{hf}c$ del fotón. La pregunta pide la de rotación.
+2. Tiene unidades de energía, pero no depende de $m$. La energía de rotación es $\frac{L^2}{2I}$, y el momento de inercia contiene la masa.
+3. Es toda la energía del fotón. A la rotación solo va la parte que fija el momento angular; el resto queda en otras formas.
+4. Es la energía de reposo de los dos átomos. No tiene relación con la rotación.
+
 # solución
 La molécula es un rotor rígido: su energía de rotación depende del momento angular $L$ y del momento de inercia $I$. Hallamos $I$, los niveles de energía y el momento angular que entrega el fotón.
 

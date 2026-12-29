@@ -35,6 +35,13 @@ donde los $c_n$ son constantes, ¿cuál es la probabilidad de obtener un valor m
 1. Compara $E_n$ con el límite: ¿para qué valores de $n$ se cumple $n^2/2< 3$?
 2. La probabilidad de obtener $E_n$ es $|c_n|^2$, y todas suman 1.
 
+# errores
+
+1. Incluye $n=3$, cuya energía tiene el factor $\frac92=4{,}5$, mayor que 3.
+2. Deja fuera $n=2$, pero su energía también cuenta: $\frac42=2$ es menor que 3.
+3. Incluye $n=3$ y $n=4$, con factores $4{,}5$ y $8$, mayores que 3.
+4. Los estados $n=1$ y $n=2$ tienen energías menores que el límite, así que la probabilidad no es cero.
+
 # solución
 Al medir la energía solo se obtienen los valores $E_n$. Comparamos cada uno con el límite, $E_n<3\pi^2\hbar^2/m^2a^2$. El factor $\pi^2\hbar^2/m^2a^2$ está en los dos lados y se cancela:
 

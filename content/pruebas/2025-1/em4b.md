@@ -19,6 +19,13 @@ Un resistor de resistencia $R$ se conecta en serie a una batería con fem $\math
 1. La corriente es $i=\mathcal E/(R+r)$. Escribe la potencia en el resistor, $P=i^2R$, como función de $R$.
 2. $P$ se anula si $R=0$ y también si $R\to\infty$, así que tiene un máximo en el medio. Deriva e iguala a cero.
 
+# errores
+
+1. Es la potencia con la batería en cortocircuito, $R=0$. Toda se disipa dentro de la batería y el resistor no recibe nada.
+2. Es la potencia total que entrega la fem cuando $R=r$. La mitad se queda en la resistencia interna.
+3. Es más de lo que la fem puede entregar. Su potencia es $\mathcal Ei$, y la corriente nunca pasa de $\mathcal E/r$.
+4. Pone el 4 en el numerador. Es más de lo que la fem puede entregar, que como máximo es $\mathcal E^2/r$.
+
 # solución
 Escribimos la potencia en función de $R$, buscamos dónde se anula su derivada y evaluamos la potencia ahí.
 

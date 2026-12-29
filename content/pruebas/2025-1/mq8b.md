@@ -33,6 +33,13 @@ III. $\ket{n}$ es una autofunción de $\hat x^2$.
 1. ¿Qué quiere decir que el conjunto sea ortonormal?
 2. Para la afirmación sobre $\hat x^2$, busca un contraejemplo: cualquier pozo.
 
+# errores
+
+1. La III es falsa: $\hat x^2$ no conmuta con la energía cinética. Un estado de energía definida no tiene una posición definida.
+2. La I es falsa: las funciones son ortonormales, y $\langle m|n\rangle=0$ si $m\ne n$.
+3. La II es cierta, pero la I no: las funciones son ortonormales, y $\langle m|n\rangle=0$ si $m\ne n$.
+4. La II es cierta, pero la III no: $\hat x^2$ no conmuta con la energía cinética, así que no comparte sus autofunciones con $\hat H$.
+
 # solución
 - **I es falsa.** Ortonormal quiere decir $\langle m|n\rangle=\delta_{mn}$, que es cero si $m\ne n$.
 - **II es verdadera.** Como $\hat H\ket{n}=E_n\ket{n}$, resulta $\langle m|\hat H|n\rangle=E_n\langle m|n\rangle=\delta_{mn}E_n$.

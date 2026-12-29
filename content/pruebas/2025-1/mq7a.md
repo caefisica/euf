@@ -44,6 +44,13 @@ $$\ket{\psi(0)}=\frac{1}{\sqrt2}\ket{1}+\frac{1}{\sqrt2}\ket{2},$$
 2. Cada uno gana su fase, $\ee^{-iE_nt/\hbar}$.
 3. $\mean{A}=a\left(c_1^*c_2+c_2^*c_1\right)$, donde $c_1$ y $c_2$ son los coeficientes en el instante $t$.
 
+# errores
+
+1. En $t=0$ da $-a$. El estado inicial es el autoestado de $A$ con autovalor $+a$, así que debe dar $a$. El signo menos corresponde a $\ket1-\ket2$.
+2. En $t=0$ da cero, pero el estado inicial es el autoestado de $A$ con autovalor $a$.
+3. En $t=0$ da cero, pero el estado inicial es el autoestado de $A$ con autovalor $a$.
+4. Es la probabilidad de seguir en el estado inicial, multiplicada por $a$. Nunca es negativa, y en $\omega t=\pi/2$ el sistema está en $\ket1-\ket2$, donde $\mean A=-a$.
+
 # solución
 $\ket{1}$ y $\ket{2}$ son autoestados de $H$ con energías $+\hbar\omega$ y $-\hbar\omega$. Cada coeficiente se multiplica por su fase $\ee^{-iEt/\hbar}$:
 

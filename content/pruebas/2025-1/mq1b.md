@@ -27,6 +27,13 @@ La asociación correcta entre $V(x)$ y $\psi(x)$ es:
 1. Mira cada $\psi$ fuera del intervalo $[-a,a]$: ¿se anula de golpe, decae u oscila?
 2. Donde $E>V$ la función oscila. Donde $E<V$ decae en forma exponencial. Una pared infinita la obliga a ser cero.
 
+# errores
+
+1. Intercambia la caja de paredes infinitas y la barrera. La función (1) es cero fuera de $[-a,a]$, y eso exige paredes infinitas, como en (b).
+2. Intercambia los dos pozos. En el pozo finito (a) la función entra un poco en las paredes y tiene colas, como en (2).
+3. Ninguna pareja es correcta. La función (1) es cero fuera de $[-a,a]$, así que va con las paredes infinitas de (b), no con el pozo finito.
+4. Intercambia el pozo finito y la barrera. La función (3) oscila lejos del centro, así que va con (c), donde la partícula está libre fuera.
+
 # solución
 Basta mirar qué hace cada autofunción fuera de $[-a,a]$.
 

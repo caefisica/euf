@@ -79,6 +79,13 @@ Un disco homogéneo de masa $M$ y radio $R$ se desliza sin rodar sobre una super
 2. La fricción frena la traslación y, con su torque, pone a girar el disco. ¿Qué forma tienen $V(t)$ y $R\omega(t)$ si las dos aceleraciones son constantes?
 3. Rodar sin resbalar significa $V=R\omega$. ¿Qué pasa con la fricción después de ese instante?
 
+# errores
+
+1. La fricción cinética es constante, así que las dos velocidades cambian en línea recta, no en curva. Además, se igualan justo en $\Delta t$.
+2. Después de $\Delta t$ el disco rueda sin resbalar: $V=R\omega$ y las dos ya no se separan. Además, los tramos anteriores deben ser rectos.
+3. Los tramos rectos son correctos, pero desde $\Delta t$ el disco rueda sin resbalar y $V=R\omega$. No pueden quedar en valores distintos.
+4. $V$ también baja en línea recta. La fuerza de fricción, $\mu_cMg$, es constante, igual que su torque.
+
 # solución
 Se aplica la segunda ley de Newton al centro y al giro, y se busca cuándo $V=R\omega$. El tiempo se cuenta desde que el disco entra en la región rugosa.
 

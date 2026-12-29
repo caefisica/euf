@@ -19,6 +19,13 @@ El planeta B se encuentra a una distancia de 20 años luz de la Tierra. Si una n
 1. Los 20 años son tiempo propio: los mide un reloj que viaja con la nave. La distancia está medida desde la Tierra.
 2. En la Tierra el viaje dura $\gamma\tau$, así que $d=v\gamma\tau$.
 
+# errores
+
+1. Divide la distancia medida desde la Tierra entre el tiempo de la nave. Son de sistemas distintos, y además la nave no puede llegar a $c$.
+2. Es $0{,}28c$, demasiado lento. A esa velocidad el viaje dura unos 68 años en la nave.
+3. A esa velocidad el viaje dura $33{,}3$ años en la Tierra y $26{,}7$ en la nave, más de 20.
+4. A esa velocidad el viaje dura 25 años en la Tierra y 15 en la nave, menos de 20.
+
 # solución
 Sea $\tau=20$ años el tiempo en la nave y $d=20$ años luz la distancia en el sistema de la Tierra. La salida y la llegada ocurren en el mismo lugar de la nave, así que $\tau$ es el tiempo propio del viaje. Desde la Tierra el viaje dura más, por la dilatación del tiempo:
 

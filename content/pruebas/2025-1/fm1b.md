@@ -26,6 +26,13 @@ Una bomba de energía de reposo $E_0$ explota y se fragmenta en cuatro partes ig
 2. Los fragmentos son iguales y tienen el mismo $p$, así que cada uno se lleva $E_0/4$.
 3. Para cada fragmento, $E^2=(pc)^2+(mc^2)^2$.
 
+# errores
+
+1. Tiene el signo cambiado. La energía de reposo final sería mayor que $E_0$, y no quedaría energía para mover los fragmentos.
+2. Le da a cada fragmento la energía de reposo $E_0$ de la bomba entera. El total sería más de $4E_0$.
+3. Es la energía cinética de cuatro fragmentos, no la de reposo. Además, le da a cada uno la energía de reposo $E_0$ de la bomba entera.
+4. Es la energía total de cuatro fragmentos, no la de reposo. Además, le da a cada uno la energía de reposo $E_0$, así que el total pasaría de $4E_0$.
+
 # solución
 Los fragmentos tienen la misma masa $m$ y el mismo momento $p$, así que tienen la misma energía. Por conservación de la energía, justo después de la explosión cada uno tiene
 

@@ -35,6 +35,13 @@ donde los $c_n$ son constantes, ¿cuál es la probabilidad de obtener un valor m
 1. Compara $E_n$ con el límite: ¿para qué valores de $n$ se cumple $n^2/2< 6$?
 2. La probabilidad de obtener $E_n$ es $|c_n|^2$, y todas suman 1.
 
+# errores
+
+1. Deja fuera $n=3$, pero su energía también cuenta: $\frac92=4{,}5$ es menor que 6.
+2. Solo cuenta $n=1$. Las energías de $n=2$ y $n=3$, con factores $2$ y $4{,}5$, también son menores que 6.
+3. Incluye $n=4$, cuya energía tiene el factor $\frac{16}2=8$, mayor que 6.
+4. Los estados $n=1$, $2$ y $3$ tienen energías menores que el límite, así que la probabilidad no es cero.
+
 # solución
 Al medir la energía solo se obtienen los valores $E_n$. Comparamos cada uno con el límite, $E_n<6\pi^2\hbar^2/m^2a^2$. El factor $\pi^2\hbar^2/m^2a^2$ está en los dos lados y se cancela:
 

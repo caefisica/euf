@@ -18,6 +18,13 @@ Sea $\psi(x)$ una autofunción de energía normalizada que describe el estado de
 # pistas
 1. ¿Qué representa $|\psi(x)|^2$? ¿Qué unidades tiene?
 
+# errores
+
+1. Falta el cuadrado. La densidad de probabilidad es $|\psi|^2$; con $|\psi|$ la integral ni siquiera queda sin unidades.
+2. El factor $x$ sirve para calcular la posición media, no una probabilidad. El resultado tendría unidades de longitud.
+3. Integra sobre todo el espacio. Eso da 1 siempre, porque $\psi$ está normalizada.
+4. Es el valor esperado de la posición, $\mean{x}$. Tiene unidades de longitud, no es una probabilidad.
+
 # solución
 Según la regla de Born, $|\psi(x)|^2$ es la densidad de probabilidad de la posición. La probabilidad de hallar la partícula entre $x$ y $x+\dd x$ es $|\psi(x)|^2\,\dd x$, y en el intervalo se suman todas:
 

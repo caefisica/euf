@@ -19,6 +19,13 @@ Considera una colección de $n$ sistemas distinguibles de dos niveles, cada uno 
 1. ¿De cuántas formas se pueden elegir las $n_1$ partículas que están en el nivel 1?
 2. $\Delta S=\kB\ln(\Omega_f/\Omega_i)$. Casi todos los factoriales se cancelan.
 
+# errores
+
+1. No depende de las poblaciones. El número de formas de repartir las partículas sí cambia con $n_1$ y $n_2$.
+2. Supone que el número de configuraciones se duplica. En realidad se multiplica por $\frac{n_1}{n_2+1}$, que depende de las poblaciones.
+3. Es la aproximación para poblaciones grandes. Al pasar de $n_2!$ a $(n_2+1)!$ aparece el factor $n_2+1$, no $n_2$.
+4. Es la variación en el proceso contrario, cuando una partícula pasa de $\varepsilon_2$ a $\varepsilon_1$.
+
 # solución
 La entropía microcanónica es $S=\kB\ln\Omega$, donde $\Omega$ es el número de microestados compatibles con las poblaciones dadas. Se cuenta $\Omega$ antes y después.
 

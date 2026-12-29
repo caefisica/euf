@@ -24,6 +24,13 @@ Una esfera homogénea de masa $M$ y radio $R$ se desliza (sin rodar) sobre una s
 2. Respecto del CM del sistema, cada esfera se mueve con velocidad $V_0/2$ sobre una recta que pasa a una distancia $R$.
 3. Para el momento de inercia final, traslada el eje de cada esfera desde su centro hasta el punto de contacto.
 
+# errores
+
+1. Cuenta una sola esfera en el momento de inercia, $\frac75MR^2$. Giran las dos juntas: $\frac{14}5MR^2$.
+2. Exigiría $I=\frac52MR^2$. El de las dos esferas respecto del CM es $\frac{14}5MR^2$. El $\frac25$ es el coeficiente de una esfera que gira sobre su propio eje.
+3. Exigiría $I=\frac{14}9MR^2$, menos que los $2MR^2$ que ya aportan los centros de las dos esferas.
+4. Exigiría $I=\frac72MR^2$. El de las dos esferas respecto del CM es $2\left(\frac25+1\right)MR^2=\frac{14}5MR^2$.
+
 # solución
 La superficie no tiene fricción, y las fuerzas entre las esferas son internas. No hay torque externo, y el momento angular respecto del CM se conserva. La energía no, porque las esferas quedan pegadas.
 

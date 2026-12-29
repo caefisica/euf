@@ -26,6 +26,13 @@ El lagrangiano de un sistema descrito por la coordenada generalizada $q$ y su de
 2. El hamiltoniano es $\mathcal H=p\dot q-\mathcal L$, escrito en función de $q$ y $p$, sin $\dot q$.
 3. No desarrolles el cuadrado. De la definición de $p$ sale $a\dot q+bq=\dfrac{p}{2a}$, y entonces $\mathcal L=\dfrac{p^2}{4a^2}$.
 
+# errores
+
+1. El momento canónico es $p=\frac{\partial\mathcal L}{\partial\dot q}=2a(a\dot q+bq)$. El de esta opción no contiene $q$ ni sale de esa derivada.
+2. El momento canónico es $p=\frac{\partial\mathcal L}{\partial\dot q}=2a(a\dot q+bq)$. El de esta opción no contiene $q$ ni sale de esa derivada.
+3. El momento es correcto, pero el hamiltoniano no. Al despejar $\dot q=\frac{p}{2a^2}-\frac{bq}{a}$ aparece un término con $pq$, y ninguno con $q^2$.
+4. Tiene el signo cambiado en el término $\frac{bpq}{a}$. Al despejar $\dot q$, el término $bq$ pasa restando: $\dot q=\frac{p}{2a^2}-\frac{bq}{a}$.
+
 # solución
 El hamiltoniano se define a partir del lagrangiano como
 

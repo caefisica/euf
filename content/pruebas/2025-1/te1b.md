@@ -40,6 +40,13 @@ Solo son *correctas* las afirmaciones:
 2. En la expansión libre el gas entra en el vacío: no empuja nada y no recibe calor.
 3. Para cada proceso, escribe la primera ley, $U=Q-W$, y mira qué término es cero.
 
+# errores
+
+1. La II es cierta, pero la I no: en la isotérmica $U$ no cambia, así que el gas absorbe tanto calor como el trabajo que hace.
+2. La II es cierta, pero la III no: en la adiabática el gas hace trabajo sin recibir calor, y su energía interna baja.
+3. La IV es cierta, pero la I no: en la isotérmica $U$ no cambia, así que el gas absorbe tanto calor como el trabajo que hace.
+4. Sobra la III. En la adiabática el calor es cero, no la variación de energía: el gas hace trabajo y se enfría.
+
 # solución
 Con $W$ como el trabajo que hace el gas, la primera ley es
 
