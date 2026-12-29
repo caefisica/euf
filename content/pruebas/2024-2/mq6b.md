@@ -34,6 +34,13 @@ Aquí, $x$ es la posición de la partícula, $E$ es su energía, $t$ es el tiemp
 2. El promedio de un seno o un coseno al cuadrado sobre medias ondas completas es $1/2$.
 3. Dentro de la caja, $E=\hbar^2k^2/2m$. Lee $k$ en la función de onda.
 
+# errores
+
+1. Olvida la raíz: $2/a$ es $N^2$. Además, $\psi$ tiene que llevar unidades de $1/\sqrt{\text{longitud}}$.
+2. Olvida el $\frac12$ de $E=\hbar^2k^2/2m$.
+3. Con ese $N$ la probabilidad total sería 2, porque la integral de $\cos^2$ en la caja vale $a/2$. La energía es la del segundo nivel.
+4. Es la energía del segundo nivel, con $k=2\pi/a$. Esta función no tiene nodos dentro de la caja, así que es el nivel fundamental.
+
 # solución
 **Normalización.** La probabilidad total debe ser 1. El factor temporal tiene módulo 1 y no cuenta. Para el coseno usamos
 

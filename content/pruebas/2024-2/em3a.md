@@ -20,6 +20,13 @@ Un cable coaxial está formado por un cilindro conductor interno de radio $a$, r
 2. Toma una circunferencia de radio $\rho$ centrada en el eje. La cáscara externa queda fuera de ella.
 3. La corriente encerrada es proporcional al área encerrada.
 
+# errores
+
+1. Usa $4\pi\rho$ como longitud de la circunferencia, que es $2\pi\rho$. En $\rho=a$ da la mitad del campo de un hilo, $\frac{\mu_0I}{2\pi a}$.
+2. Toma la corriente encerrada como $I\rho^3/a^3$, con volúmenes de esferas. La corriente se reparte en el área, así que la fracción es $\rho^2/a^2$.
+3. Se hace infinito en el eje. Ahí la corriente encerrada es cero, y el campo también.
+4. Se hace infinito en el eje, donde el campo es cero. Además, en $\rho=a$ da la mitad de lo que debe.
+
 # solución
 La corriente va a lo largo del eje y tiene simetría cilíndrica. El campo da vueltas alrededor del eje, en la dirección $\hat\varphi$, y su módulo depende solo de $\rho$. Eso permite usar la ley de Ampère.
 

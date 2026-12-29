@@ -20,6 +20,13 @@ Una bomba de masa en reposo $m$ explota y se rompe en tres pedazos cuyas masas e
 2. Las velocidades son comparables con $c$. El momento de cada fragmento es $\gamma m\mathbf v$, no $m\mathbf v$.
 3. Para $v=\frac35c$ se tiene $\gamma=\frac54$. Para $v=\frac45c$, $\gamma=\frac53$.
 
+# errores
+
+1. Usa el momento clásico $m\mathbf v$, sin el factor $\gamma$. A estas velocidades hay que usar $\gamma m\mathbf v$.
+2. Usa el momento clásico $m\mathbf v$ y además se equivoca de signo. Con el factor $\gamma$, los momentos de los fragmentos 1 y 2 ya se cancelan.
+3. Los momentos relativistas de los fragmentos 1 y 2 suman cero. Si el tercero se moviera, el momento total ya no sería cero.
+4. Hace que las tres velocidades sumen cero: $\frac35c-\frac45c+\frac15c=0$. Lo que se conserva es el momento, no la suma de velocidades.
+
 # solución
 La bomba está en reposo, así que los momentos de los tres fragmentos suman cero. Cada uno vale $\mathbf p=\gamma m\mathbf v$, con $\gamma=1/\sqrt{1-v^2/c^2}$.
 

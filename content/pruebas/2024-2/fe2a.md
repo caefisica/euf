@@ -28,6 +28,13 @@ La degeneración del nivel $n$ es $g_n=2n^2$. La razón entre el número de áto
 2. En la razón entre dos niveles, la función de partición se cancela.
 3. Cuida el signo de la diferencia de energías: el nivel excitado está más arriba.
 
+# errores
+
+1. Usa $n=3$ como razón de degeneraciones, cuando $g_3/g_1=n^2=9$. La diferencia de energía tampoco es $\frac45\alpha$, sino $\frac89\alpha$.
+2. La razón de degeneraciones es $18/2=9$, no 6. El exponente $\frac29\alpha$ tampoco es la diferencia entre los niveles 1 y 3.
+3. El 4 es la razón de degeneraciones del nivel $n=2$, el primer estado excitado. Aquí se pide el segundo, $n=3$.
+4. Pide una energía de $\frac83\alpha$, mayor que la que hace falta para arrancar el electrón, $\alpha$. Ningún nivel está tan lejos del fundamental.
+
 # solución
 En equilibrio a temperatura $T$, los átomos se reparten entre sus estados según la distribución de Boltzmann: un estado de energía $E$ tiene probabilidad $\ee^{-E/\kB T}/Z$.
 

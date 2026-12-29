@@ -20,6 +20,13 @@ Un cable coaxial está formado por un cilindro conductor interno de radio $a$, r
 2. Toma una circunferencia de radio $\rho$ centrada en el eje, entre los dos conductores.
 3. ¿Cuál de las dos corrientes atraviesa esa circunferencia?
 
+# errores
+
+1. Usa $4\pi\rho$ como longitud de la circunferencia, que es $2\pi\rho$.
+2. Cae como $1/\rho^2$. Entre los conductores la corriente encerrada siempre es $I$, y eso obliga a que el campo caiga como $1/\rho$.
+3. Cae como $1/\rho^2$ y depende de $b$. La cáscara externa queda fuera de la circunferencia de Ampère, así que su radio no interviene.
+4. Le sobra el factor $b/a$. En la ley de Ampère solo entra la corriente encerrada, no los radios de los conductores.
+
 # solución
 La corriente va a lo largo del eje y tiene simetría cilíndrica. El campo da vueltas alrededor del eje, en la dirección $\hat\varphi$, y su módulo depende solo de $\rho$. Eso permite usar la ley de Ampère.
 

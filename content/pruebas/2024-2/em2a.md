@@ -20,6 +20,13 @@ En cierto instante, un capacitor de capacitancia $C$, totalmente cargado con una
 2. La corriente es la rapidez con que baja la carga. ¿Qué función cumple que su derivada es proporcional a ella misma?
 3. La carga decae como $Q=Q_0e^{-t/RC}$. Iguálala a $Q_0/2$.
 
+# errores
+
+1. Es el instante en que queda un tercio de la carga, no la mitad.
+2. Es el instante en que la energía llega a la mitad. La energía va como $Q^2$ y cae más rápido que la carga.
+3. Al sustituir, queda $Q=Q_0\,3^{-1/3}\approx0{,}69\,Q_0$. Todavía no se perdió la mitad de la carga.
+4. Al sustituir, queda $Q=Q_0/9$. Es demasiado tarde.
+
 # solución
 Primero hallamos cómo decae la carga $Q(t)$ y después el instante en que vale $Q_0/2$.
 

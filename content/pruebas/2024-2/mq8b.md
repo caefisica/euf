@@ -36,6 +36,13 @@ El estado del sistema en un instante $t>0$ será
 2. Un autoestado de energía $E$ evoluciona con el factor $\ee^{-iEt/\hbar}$.
 3. Cuida el signo de la fase en el estado de energía negativa.
 
+# errores
+
+1. Usa $\ee^{+iEt/\hbar}$. La evolución lleva el signo contrario, $\ee^{-iEt/\hbar}$, en las tres fases.
+2. Las fases son correctas, pero el signo de la energía de $\ket c$ aparece también delante del término. En $t=0$ no se recupera $\ket{\psi(0)}$.
+3. Usa $\ee^{+iEt/\hbar}$ y además pone un signo menos delante de $\ket c$. En $t=0$ no se recupera $\ket{\psi(0)}$.
+4. Solo acierta con la fase de $\ket c$. Las de $\ket a$ y $\ket b$ tienen el signo cambiado, y en $t=0$ no se recupera $\ket{\psi(0)}$.
+
 # solución
 $H$ es diagonal en la base $\{\ket a,\ket b,\ket c\}$, con energías
 

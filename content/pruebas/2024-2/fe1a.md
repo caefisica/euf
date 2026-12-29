@@ -36,6 +36,13 @@ donde la probabilidad de que $I$ tome el valor 1 es $P(1)=q$ y la probabilidad d
 2. Calcula $\mean I$ y $\mean{I^2}$ con la suma del enunciado. Los dos salen en función de $q$.
 3. Iguala la dispersión a lo que pide el enunciado y eleva al cuadrado.
 
+# errores
+
+1. Con $q=\frac14$, la dispersión es $\sqrt3$ veces el valor esperado.
+2. Con $q=\frac23$, la dispersión es $\frac1{\sqrt2}$ del valor esperado, no igual a él.
+3. Con $q=\frac45$, la dispersión es la mitad del valor esperado, no igual a él.
+4. Con $q=1$ la señal nunca cambia y la dispersión es cero. Además, el enunciado pide $q<1$.
+
 # solución
 Se calculan $\mean I$ y $\mean{I^2}$ con la definición, se arma la dispersión y se impone la condición.
 

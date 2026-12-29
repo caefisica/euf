@@ -28,6 +28,13 @@ La degeneración del nivel $n$ es $g_n=2n^2$. La razón entre el número de áto
 2. En la razón entre dos niveles, la función de partición se cancela.
 3. Cuida el signo de la diferencia de energías: el nivel excitado está más arriba.
 
+# errores
+
+1. Usa $g_2=8$ sin dividir entre $g_1=2$. La diferencia de energía tampoco es $\frac25\alpha$, sino $\frac34\alpha$.
+2. La razón de degeneraciones es $8/2=4$, no 3. La diferencia de energía es $\alpha-\frac\alpha4=\frac34\alpha$, no $\frac23\alpha$.
+3. Usa $n=2$ como razón de degeneraciones, cuando $g_2/g_1=n^2=4$. La diferencia de energía tampoco es $\frac56\alpha$, sino $\frac34\alpha$.
+4. Olvida la degeneración, y usa $\alpha$, la energía que hace falta para arrancar el electrón, en lugar de $\frac34\alpha$.
+
 # solución
 En equilibrio a temperatura $T$, los átomos se reparten entre sus estados según la distribución de Boltzmann: un estado de energía $E$ tiene probabilidad $\ee^{-E/\kB T}/Z$.
 

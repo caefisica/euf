@@ -19,6 +19,13 @@ En cierta región del espacio el campo eléctrico está dado, en coordenadas esf
 1. Conoces el campo en toda una región y buscas la densidad en cada punto. Usa la ley de Gauss en forma diferencial.
 2. Para un campo radial, $\nabla\cdot\mathbf E=\dfrac{1}{r^2}\,\dfrac{\dd}{\dd r}\left(r^2E_r\right)$.
 
+# errores
+
+1. Agrega un $\pi$, quizá por el $4\pi$ del área de la esfera. En la divergencia ese factor se cancela.
+2. Es el doble de lo correcto. Derivar $r^2E_r=\kappa r^5$ da un 5, y no hay otro factor 2.
+3. Es el doble de lo correcto y además lleva un $\pi$, que no sale de ninguna derivada.
+4. Es la carga encerrada, $4\pi\kappa\epsilon_0r^5$, dividida entre $r^3$. La densidad en un punto sale de derivar, no de dividir la carga total.
+
 # solución
 Conocemos el campo en todo punto y queremos la carga que lo produce. Eso lo da la ley de Gauss en forma diferencial:
 

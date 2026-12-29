@@ -20,6 +20,13 @@ Radiación electromagnética con longitud de onda de $2\ \mathrm{pm}$ incide sob
 2. Halla la nueva longitud de onda con $\Delta\lambda=\dfrac{h}{mc}(1-\cos\theta)$.
 3. El electrón recibe la diferencia de energía entre los dos fotones. Usa $hc\approx1240\ \mathrm{keV\cdot pm}$.
 
+# errores
+
+1. Esa energía corresponde a un fotón dispersado a unos $10^\circ$, no a $60^\circ$.
+2. Esa energía corresponde a un fotón dispersado a unos $24^\circ$, no a $60^\circ$.
+3. Esa energía corresponde a un fotón dispersado a unos $29^\circ$, no a $60^\circ$.
+4. Esa energía corresponde a un fotón dispersado a unos $86^\circ$. A $60^\circ$ el fotón pierde un tercio de sus $620\ \mathrm{keV}$, no casi la mitad.
+
 # solución
 El choque de un fotón con un electrón en reposo es el efecto Compton. La conservación de la energía y del momento da cuánto crece la longitud de onda del fotón cuando se desvía un ángulo $\theta$:
 

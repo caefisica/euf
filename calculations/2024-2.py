@@ -86,6 +86,12 @@ def thermal():
         spread = q * (1 - q) - (ratio * q) ** 2
         same(f"fe1{version}", sp.solve(spread, q)[0], stated)
 
+    relative = sp.sqrt(q * (1 - q)) / q
+    for chance, stated in ((R(1, 4), sp.sqrt(3)), (R(1, 2), 1), (R(2, 3), 1 / sp.sqrt(2)), (R(4, 5), R(1, 2)), (1, 0)):
+        same(f"fe1 mistake, q = {chance}", relative.subs(q, chance), stated)
+    same("fe1b mistake, half not squared", sp.solve(q * (1 - q) - q**2 / 2, q)[0], R(2, 3))
+    same("fe1b mistake, variance for its root", sp.solve(q * (1 - q) - q / 2, q)[0], R(1, 2))
+
     for version, n, degeneracy, gap in (("a", 3, 9, R(8, 9)), ("b", 2, 4, R(3, 4))):
         states = [(l, projection, spin) for l in range(n) for projection in range(-l, l + 1) for spin in "ud"]
         same(f"fe2{version} degeneracy", R(len(states), 2), degeneracy)
@@ -129,6 +135,11 @@ def mechanics():
     same("mc6a", m * v0 * radius / (M * radius**2 / 2), 2 * m * v0 / (M * radius))
     same("mc6b", m * v0 * L / 4 / (M * L**2 / 12), 3 * m * v0 / (M * L))
 
+    for arm, stated in ((L, 12), (L / 2, 6)):
+        same(f"mc6b mistake, arm {arm}", m * v0 * arm / (M * L**2 / 12), stated * m * v0 / (M * L))
+    by_energy = sp.solve(m * v0**2 / 2 - M * L**2 / 12 * t**2 / 2, t)[0]
+    same("mc6b mistake, energy", by_energy, sp.sqrt(12 * m / M) * v0 / L)
+
     for version, inertia, stated in (("a", R(1, 2), R(2, 3)), ("b", R(2, 5), R(5, 7))):
         same(f"mc7{version}", k / (M * (1 + inertia)), stated * k / M)
 
@@ -155,6 +166,13 @@ def modern():
     for version, celsius, stated in (("a", 45, 580), ("b", 47, 595)):
         near(f"fm4{version} flux", 5.67e-8 * (celsius + 273) ** 4, stated)
 
+    for version, celsius, area, in_celsius, net, cold in (("a", 45, 2.1, 0.49, 120, 96), ("b", 47, 1.9, 0.53, 130, 98)):
+        near(f"fm4{version} mistake, Celsius", 5.67e-8 * area * celsius**4, in_celsius, tolerance=0.02)
+        absorbed = 5.67e-8 * area * (celsius + 273) ** 4
+        emitted = 5.67e-8 * area * (37 + 273) ** 4
+        near(f"fm4{version} mistake, net", absorbed - emitted, net, tolerance=0.06)
+        near(f"fm4{version} mistake, ten watts", (10 / (5.67e-8 * area)) ** 0.25, cold)
+
     for version, wavelength, stated in (("a", 3, 103), ("b", 2, 207)):
         scattered = wavelength + 2 * (1 - sp.cos(sp.pi / 3))
         near(f"fm6{version} in keV", 1240 * (R(1, wavelength) - 1 / scattered), stated)
@@ -162,6 +180,18 @@ def modern():
     for version, wavelength, stated in (("a", 121.6, 2), ("b", 102.6, 3)):
         level = 1 / sp.sqrt(1 - 1240 / wavelength / 13.6)
         near(f"fm8{version}", level, stated, tolerance=0.02)
+
+    for version, wavelength, mistakes in (
+        ("a", 3, ((10, 16), (50, 37), (70, 46))),
+        ("b", 2, ((10, 10), (50, 24), (70, 29), (300, 86))),
+    ):
+        for energy, stated in mistakes:
+            scattered = 1 / (R(1, wavelength) - R(energy, 1240))
+            angle = sp.deg(sp.acos(1 - (scattered - wavelength) / 2))
+            near(f"fm6{version} mistake, {energy} keV", angle, stated, tolerance=0.04)
+
+    for level, stated in ((2, 121.6), (3, 102.6), (4, 97.2), (5, 95.0)):
+        near(f"fm8 mistake, from n = {level}", 1240 / (13.6 * (1 - 1 / level**2)), stated)
 
 
 def quantum():

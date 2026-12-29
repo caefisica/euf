@@ -20,6 +20,13 @@ Considera cierto gas que realiza un proceso de expansión adiabática cuasiestá
 2. Escribe el calor de un proceso cuasiestático en función de la temperatura y de otra variable de estado.
 3. Si $\delta Q=0$ en cada paso, ¿qué cantidad no cambia?
 
+# errores
+
+1. Mantiene fija la presión, pero en una expansión adiabática la presión disminuye.
+2. Describe la expansión libre, que es irreversible y sin trabajo. Aquí el gas hace trabajo y $U$ disminuye.
+3. Mantiene fija la energía libre $F$. Lo que no cambia en un proceso cuasiestático sin calor es la entropía.
+4. Mantiene fija la entalpía, como en el paso irreversible por una válvula. En una expansión cuasiestática sin calor lo que se conserva es $S$.
+
 # solución
 La variación de temperatura en un proceso se describe con una derivada parcial de $T$. Hay que ver qué variable cambia, que va en el denominador, y cuáles quedan fijas, que van como subíndices.
 

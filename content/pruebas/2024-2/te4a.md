@@ -20,6 +20,13 @@ Considera cierto gas que realiza un proceso de compresión adiabática cuasiest�
 2. Escribe el calor de un proceso cuasiestático en función de la temperatura y de otra variable de estado.
 3. Si $\delta Q=0$ en cada paso, ¿qué cantidad no cambia?
 
+# errores
+
+1. Mantiene fijo el volumen, pero en una compresión el volumen disminuye.
+2. Mantiene fija la energía interna. Al comprimir sin calor se hace trabajo sobre el gas, y $U$ aumenta.
+3. Mantiene fija la energía libre $F$. Lo que no cambia en un proceso cuasiestático sin calor es la entropía.
+4. Es el coeficiente de Joule-Thomson, para el paso irreversible por una válvula. En una compresión cuasiestática $H$ aumenta y lo que se conserva es $S$.
+
 # solución
 La variación de temperatura en un proceso se describe con una derivada parcial de $T$. Hay que ver qué variable cambia, que va en el denominador, y cuáles quedan fijas, que van como subíndices.
 

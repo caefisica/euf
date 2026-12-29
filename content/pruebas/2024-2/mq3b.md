@@ -36,6 +36,13 @@ Sea $\ket n$ ($n=0,1,2,\dots$) el $n$-ésimo autoestado de energía de un oscila
 2. En una superposición, $\mean H=\sum_n|c_n|^2\,\hbar\omega\left(n+\frac12\right)$.
 3. Calcula $\mean H$ para cada estado que menciona el enunciado y compáralo con $1{,}5\hbar\omega$.
 
+# errores
+
+1. Falla en la primera, que lleva un "no". El autoestado con $n=1$ tiene energía $\frac32\hbar\omega$, así que sí es posible.
+2. Falla en la cuarta, que lleva un "no". En el estado fundamental el valor esperado sería $\frac12\hbar\omega$, así que el oscilador no está en él.
+3. Falla en la tercera. Esa superposición da $\frac12\cdot\frac12\hbar\omega+\frac12\cdot\frac52\hbar\omega=\frac32\hbar\omega$, así que es posible.
+4. Se contradice: da por verdadero que el oscilador no puede estar en $n=1$ y también que está ahí con certeza.
+
 # solución
 Para un estado $\sum_nc_n\ket n$,
 

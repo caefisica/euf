@@ -34,6 +34,13 @@ donde $\omega$ es proporcional al campo magnético. Obtén los valores esperados
 2. $\mean{S_y}=\hbar\,\mathrm{Im}(c_1^*c_2)$. Aquí sí importa la fase relativa.
 3. Mira cuál de los dos valores depende del tiempo.
 
+# errores
+
+1. El espín precesa alrededor del campo, que apunta en $z$. Por eso $\mean{S_y}=-\frac{\sqrt3}{4}\hbar\sen\omega t$ no es constante.
+2. $\mean{S_z}$ no oscila: las fases desaparecen en $|c_1|^2=\frac14$ y $|c_2|^2=\frac34$, y queda $\mean{S_z}=-\frac\hbar4$ en todo instante.
+3. Eso exigiría que el estado fuera un autoestado de $S_z$. Aquí tiene las dos componentes, así que $\mean{S_y}$ cambia con el tiempo.
+4. Solo en un autoestado de $S_y$ el valor esperado apunta a lo largo de $y$. Aquí $\mean{S_z}=-\frac\hbar4$, y $\mean{S_y}$ cambia con el tiempo.
+
 # solución
 Las componentes son $c_1=\frac12\ee^{i\omega t/2}$ y $c_2=\frac{\sqrt3}{2}\ee^{-i\omega t/2}$. Sus probabilidades son $\frac14$ y $\frac34$, sin dependencia del tiempo:
 

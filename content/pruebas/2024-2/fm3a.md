@@ -136,6 +136,13 @@ Un conjunto de partículas que no interactúan está confinado en un potencial d
 2. Los niveles del oscilador están igualmente espaciados en energía. ¿Qué frecuencias salen de las diferencias entre niveles?
 3. El eje horizontal es longitud de onda, no frecuencia. Frecuencias igualmente espaciadas no dan longitudes de onda igualmente espaciadas: usa $\lambda=c/f$.
 
+# errores
+
+1. Muestra valles, que son de absorción. Además, las líneas están igualmente espaciadas en longitud de onda, y deberían estarlo en frecuencia.
+2. Los picos son de emisión, pero están igualmente espaciados en longitud de onda. Como $\lambda_n=\lambda_1/n$, tienen que juntarse hacia la izquierda.
+3. Tiene el mismo problema de espaciado: las líneas son equidistantes en frecuencia, no en longitud de onda. Mover el máximo del fondo no lo arregla.
+4. El espaciado es correcto, pero los valles son de absorción. Las partículas excitadas emiten y agregan luz al fondo.
+
 # solución
 **Picos o valles.** Las partículas excitadas añaden luz al fondo en sus frecuencias características. Son líneas de emisión: picos hacia arriba.
 

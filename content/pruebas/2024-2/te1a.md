@@ -20,6 +20,13 @@ Considera un mol de un gas ideal, con capacidad térmica a volumen constante $C_
 2. El gas cambia de temperatura, así que hay que integrar $\dd Q/T$ a volumen constante. El reservorio no cambia de temperatura.
 3. El calor que pierde el gas es el que gana el reservorio: $Q=C_v(T_0-T_R)$.
 
+# errores
+
+1. Es solo la variación del reservorio. Falta la del gas, $-C_v\ln2$.
+2. Es la variación del gas con el signo cambiado, y falta la del reservorio. El gas se enfría, así que su entropía baja.
+3. Suma la variación del gas con signo positivo. El gas se enfría, así que aporta $-C_v\ln2$.
+4. Eso valdría en un proceso reversible. Aquí el calor pasa entre cuerpos con temperaturas distintas y la entropía total aumenta.
+
 # solución
 La entropía es función de estado. El proceso real es irreversible, pero $\Delta S$ de cada parte se calcula por un camino reversible con los mismos estados inicial y final, con $\dd S=\delta Q/T$.
 

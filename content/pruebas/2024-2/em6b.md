@@ -26,6 +26,13 @@ El potencial vectorial de cierta distribución de corriente eléctrica en una re
 2. Cuando $\mathbf A=A_z(\rho)\,\hat z$, el rotacional es $-\dfrac{\dd A_z}{\dd\rho}\,\hat\varphi$.
 3. Fíjate en la dirección del campo y en cómo cambia con $\rho$. ¿Qué distribución de corriente da un campo así?
 
+# errores
+
+1. Deja la $a$ en el resultado. Como $\ln(\rho/a)=\ln\rho-\ln a$, la constante desaparece al derivar.
+2. El campo es correcto, pero la fuente no. En el eje de una espira el campo va a lo largo del eje, no según $\hat\varphi$.
+3. Un $\mathbf A$ según $\hat z$ que solo depende de $\rho$ da un campo según $\hat\varphi$, no según $\hat z$. Dentro de un solenoide largo, además, el campo es uniforme.
+4. El campo crece con $\rho$, cuando la derivada del logaritmo da $1/\rho$. Dentro de un solenoide largo, además, el campo es uniforme.
+
 # solución
 El campo magnético es el rotacional del potencial vectorial, $\mathbf B=\nabla\times\mathbf A$. Lo calculamos en coordenadas cilíndricas y después buscamos qué corriente produce ese campo.
 

@@ -20,6 +20,13 @@ Según el modelo de Bohr, ¿cuál es la razón entre los radios de la primera ó
 2. En el modelo de Bohr, el momento angular está cuantizado, $mvr=n\hbar$, y la atracción del núcleo hace de fuerza centrípeta.
 3. ¿Cómo depende el radio de la carga nuclear $Ze$ cuando $n$ está fijo?
 
+# errores
+
+1. Olvida la carga del núcleo. El helio tiene $Z=2$, atrae más al electrón y su órbita es más pequeña.
+2. Es la razón de las energías, que van con $Z^2$. El radio va con $1/Z$.
+3. Usa $Z^2$ y además invierte la razón. Un valor menor que 1 diría que la órbita del hidrógeno es la más pequeña.
+4. Con $r_1=a_0/Z$ y cargas 1 y 2, la razón solo puede ser 2. Un 3 correspondería al litio, con $Z=3$.
+
 # solución
 En el modelo de Bohr, el electrón gira en una órbita circular alrededor de un núcleo de carga $Ze$, y su momento angular solo puede ser un múltiplo de $\hbar$.
 

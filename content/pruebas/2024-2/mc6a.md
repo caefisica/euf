@@ -34,6 +34,13 @@ Supón que el centro de masa del sistema "disco + proyectil" después del choque
 2. El momento lineal da $V_f$, sin importar dónde pegue el proyectil.
 3. Antes del choque, el momento angular respecto al centro es $mv_0$ por la distancia entre el centro y la recta en que viaja el proyectil.
 
+# errores
+
+1. Multiplica por el $\frac12$ del momento de inercia. Al despejar $\omega$ de $mv_0R=\frac12MR^2\omega$, ese factor pasa dividiendo y da un 2.
+2. Usa $I=MR^2$, el momento de inercia de un aro. El del disco es la mitad.
+3. El $\frac12$ del momento de inercia no entra en la traslación: $mv_0=MV_f$ da $V_f=\frac mMv_0$. Además, $\omega$ sale con la inercia de un aro.
+4. Obtiene $V_f$ igualando energías cinéticas, $\frac12mv_0^2=\frac12MV_f^2$. El choque es inelástico: se conserva el momento, no la energía cinética.
+
 # solución
 La superficie no tiene fricción y no hay fuerzas externas en el plano. La fuerza entre el proyectil y el disco es interna. Por eso se conservan el momento lineal y el momento angular del sistema. La energía cinética no, porque el choque es inelástico.
 

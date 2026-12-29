@@ -20,6 +20,13 @@ Considera un sistema de 2 átomos. Cada átomo puede estar en uno de tres estado
 2. Dos fermiones idénticos no pueden ocupar el mismo estado.
 3. Haz la lista de los estados posibles del par y anota la energía total de cada uno.
 
+# errores
+
+1. Es la función de partición de un solo átomo. Con dos, la energía es la suma de los dos estados ocupados.
+2. Le falta la opción con los átomos en $\varepsilon$ y $2\varepsilon$, de energía $3\varepsilon$.
+3. El término 1 pide los dos átomos en el estado de energía cero, y la exclusión lo prohíbe. También falta la opción de energía $\varepsilon$.
+4. El término 1 pide los dos átomos en el estado de energía cero, y la exclusión lo prohíbe. Además, solo cuenta dos opciones y hay tres.
+
 # solución
 La función de partición canónica es la suma de $\ee^{-E/\kB T}$ sobre los estados del sistema completo, no sobre los de un átomo. Primero hay que contar esos estados.
 

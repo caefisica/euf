@@ -20,6 +20,13 @@ Considera un sistema de 2 átomos. Cada átomo puede estar en uno de dos estados
 2. Varios bosones idénticos pueden ocupar el mismo estado.
 3. Haz la lista de los estados posibles del par y anota la energía total de cada uno.
 
+# errores
+
+1. Incluye la energía $3\varepsilon$, pero dos átomos suman como máximo $2\varepsilon$. También falta la opción con un átomo en cada estado, de energía $\varepsilon$.
+2. Le falta el término 1, el de los dos átomos en el estado de energía cero. Además, dos átomos no pueden sumar $3\varepsilon$.
+3. Es la función de partición de un solo átomo. Con dos bosones también pueden estar los dos en $\varepsilon$, con energía $2\varepsilon$.
+4. Las energías $3\varepsilon$ y $4\varepsilon$ son imposibles: dos átomos suman como máximo $2\varepsilon$. También faltan las opciones de energía cero y $\varepsilon$.
+
 # solución
 La función de partición canónica es la suma de $\ee^{-E/\kB T}$ sobre los estados del sistema completo, no sobre los de un átomo. Primero hay que contar esos estados.
 

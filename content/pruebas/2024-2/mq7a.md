@@ -20,6 +20,13 @@ Si fuera posible determinar que el módulo del momento angular orbital del elect
 2. Halla el entero $l$ que da el módulo del enunciado.
 3. Para cada $l$, $L_z=m\hbar$ con $m$ entero de $-l$ a $l$.
 
+# errores
+
+1. Solo sería seguro con $l=0$, y entonces $L$ sería cero. Aquí $l=1$ y hay tres valores de $m$.
+2. Olvida el valor negativo. $L_z$ puede apuntar en los dos sentidos del eje.
+3. Incluye $2\hbar$, que es mayor que el propio módulo $L=\sqrt2\hbar$. También olvida los valores negativos.
+4. Son los valores de $l=2$, con $L=\sqrt6\hbar$. Con $L=\sqrt2\hbar$, $l(l+1)=2$ y $l=1$.
+
 # solución
 El módulo fija el número cuántico $l$:
 

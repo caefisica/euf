@@ -24,6 +24,13 @@ Un bloque de masa $M$ solo puede moverse sobre un riel de aire con fricción des
 2. La velocidad horizontal de $m$ es la suma de la del bloque y la del péndulo. Al elevarla al cuadrado aparece un término cruzado.
 3. La energía potencial no depende de las velocidades, así que no aporta al momento canónico.
 
+# errores
+
+1. Es el momento de un péndulo con el punto de suspensión fijo. Aquí el bloque se mueve y agrega un término con $\dot x$.
+2. El término con $\dot x$ se anula en $\theta=0$, justo donde el giro mueve la masa en la misma dirección que el bloque. Ahí tiene que ser máximo.
+3. Pone la masa del lado de $x$ negativo, con $x_m=x-L\sen\theta$. En la figura, $\theta$ crece hacia $x$ positivo.
+4. Sale de escribir $x_m=x+L\cos\theta$, como si $\theta$ se midiera desde la horizontal. Se mide desde la vertical.
+
 # solución
 Se escribe la velocidad de la partícula respecto al riel, con ella el lagrangiano $\mathcal L=T-U$, y se deriva.
 

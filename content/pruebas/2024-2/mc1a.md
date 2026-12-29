@@ -24,6 +24,13 @@ Una configuración central es aquella en que la atracción gravitatoria mutua de
 2. Dos lados del triángulo forman $60^\circ$, y la línea que va al centro parte ese ángulo en dos.
 3. La fuerza total es la fuerza centrípeta $M\omega^2R$. El radio de la órbita es $R$, no $a$.
 
+# errores
+
+1. Cuenta la atracción de un solo cuerpo. Sobre cada masa actúan dos, y sus componentes hacia el centro se suman.
+2. Usa el lado $a$ como radio de la órbita. El radio es $R=a/\sqrt3$.
+3. Da un $\omega^2$ menor que el que produciría la atracción de un solo cuerpo, $\frac{3GM}{2a^3}$. Con dos cuerpos tiene que ser mayor.
+4. Tiene el 3 en el denominador. Así $\omega^2$ sale nueve veces menor que el necesario.
+
 # solución
 Se calcula la fuerza total sobre uno de los cuerpos y se iguala a la que hace falta para girar en un círculo de radio $R$. Por simetría, los otros dos cumplen lo mismo.
 
