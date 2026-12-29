@@ -59,18 +59,58 @@ test("the working on the sheet is there when the question is opened again", asyn
   await expect.poll(() => clear.isEnabled()).toBe(true);
 });
 
-test("a device that refuses to save says so when a question is answered", async () => {
-  const page = await open("/pruebas/2025-1/mc1a");
+test("a device that refuses to save says so, and keeps every answer until it can", async () => {
+  const page = await open("/pruebas/2023-2/mc1a");
   await page.evaluate(() => {
+    const setItem = Storage.prototype.setItem;
     Storage.prototype.setItem = () => {
       throw new DOMException("full", "QuotaExceededError");
     };
+    addEventListener("make-room", () => (Storage.prototype.setItem = setItem));
   });
-  await page.getByRole("button", { name: "No sé" }).click();
+  const giveUp = page.getByRole("button", { name: "No sé" });
+  const next = page.getByRole("link", { name: "Siguiente" });
+  await giveUp.click();
   await page.getByText("No se pudo guardar", { exact: true }).waitFor();
-
   await page.getByRole("button", { name: "Entendido" }).click();
   await page.getByText("No se pudo guardar", { exact: true }).waitFor({ state: "hidden" });
+
+  await next.click();
+  await page.waitForURL("**/mc1b");
+  await giveUp.click();
+  await next.click();
+  await page.waitForURL("**/mc2a");
+  await page.evaluate(() => dispatchEvent(new Event("make-room")));
+  await giveUp.click();
+  await next.waitFor();
+
+  await page.goto("/pruebas/2023-2");
+  await page.getByText("Malas 3").waitFor();
+});
+
+test("a tab that asks for a file of an older version loads the current one", async () => {
+  const page = await browser.newPage({
+    baseURL: server.resolvedUrls!.local[0]!,
+    serviceWorkers: "block",
+  });
+  await page.goto("/");
+  await page.getByRole("link", { name: "El examen" }).waitFor();
+
+  // The page's own files are gone once, as they are after an update.
+  let isGone = true;
+  await page.route("**/files/*.js", (route) =>
+    isGone ? route.fulfill({ status: 404 }) : route.fallback(),
+  );
+  page.on("request", (request) => {
+    if (request.isNavigationRequest()) isGone = false;
+  });
+  const reloaded = page.waitForEvent("load");
+  await page.getByRole("link", { name: "El examen" }).click();
+  await reloaded;
+
+  await page.getByRole("link", { name: "El examen" }).click();
+  await page.waitForURL("**/examen");
+  await page.getByRole("heading", { level: 1 }).waitFor();
 });
 
 test("the theory opens beside a question, which can still be answered", async () => {

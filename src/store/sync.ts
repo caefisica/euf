@@ -24,7 +24,14 @@ import {
   type Provider,
   type SignInRequest,
 } from "../sync/sign-in.ts";
-import { attempts, dropSynced, forgetSynced, mergeSynced, unsyncedAttempts } from "./attempts.ts";
+import {
+  attempts,
+  forgetSynced,
+  mergeSynced,
+  parkAttempts,
+  unparkAttempts,
+  unsyncedAttempts,
+} from "./attempts.ts";
 import { savedSignal } from "./saved.ts";
 
 export type SyncFailure =
@@ -51,7 +58,7 @@ export type AccountResult = "done" | "refused" | "busy" | "offline" | "unavailab
 /** The session itself is in a cookie that scripts cannot read. */
 type Account = { email: string; epoch?: string; after: number; syncedAt?: number };
 
-type Activity = "idle" | "syncing" | "offline" | "signed-out" | SyncFailure;
+type Activity = "idle" | "syncing" | "offline" | SyncFailure;
 
 type Answer = { error?: undefined; body: unknown } | { error: SyncError | "offline" };
 
@@ -65,16 +72,18 @@ const MAX_ROUNDS = (2 * MAX_ATTEMPTS) / MAX_BATCH;
 const ERRORS: Record<number, SyncError> = { 401: "signed-out", 409: "full", 429: "busy" };
 
 const [account, updateAccount, readAccount] = savedSignal<Account | null>("euf:account", null);
+/** The account whose progress stayed on the device after its session ended by itself. */
+const [owner, updateOwner, readOwner] = savedSignal<string | null>("euf:owner", null);
 const [activity, setActivity] = createSignal<Activity>("idle");
 
 export function syncState(): SyncState {
   const current = account();
   const now = activity();
-  if (!current) return { kind: "off", ended: now === "signed-out" };
+  if (!current) return { kind: "off", ended: owner() !== null };
 
   const { syncedAt } = current;
   if (now === "syncing" || now === "offline") return { kind: now, syncedAt };
-  if (now !== "idle" && now !== "signed-out") return { kind: "failed", reason: now, syncedAt };
+  if (now !== "idle") return { kind: "failed", reason: now, syncedAt };
   return syncedAt === undefined ? { kind: "syncing" } : { kind: "synced", syncedAt };
 }
 
@@ -100,18 +109,33 @@ export async function finishSignIn(wanted: FinishRequest): Promise<AccountResult
 
   const email = textField(answer.body, "email");
   if (!email) return "unavailable";
-  forgetSynced();
+  if (!takeOver(email)) return "unavailable";
   if (updateAccount(() => ({ email, after: 0 }))) syncNow();
   else setActivity("storage");
   return "done";
 }
 
 /**
- * Sends what is left, and then takes from this device what the account has:
- * someone else may use the device next.
+ * Leaves on the device only what this account may have: its own attempts, and
+ * those made before anyone signed in. Returns false when there is no room.
+ */
+function takeOver(email: string): boolean {
+  const previous = readAccount()?.email ?? readOwner();
+  if (previous && previous !== email && !parkAttempts(previous)) return false;
+
+  updateOwner(() => null);
+  forgetSynced();
+  unparkAttempts(email);
+  return true;
+}
+
+/**
+ * Sends what is left, and then takes the progress off this device: someone else
+ * may use it next. What could not be sent waits for the account to come back.
  */
 export const signOut = (): Promise<AccountResult> =>
   navigator.locks.request(LOCK, async () => {
+    const email = readAccount()?.email;
     setActivity("syncing");
     const synced = await catchUp();
     const answer = await post(SIGN_OUT_PATH, {});
@@ -120,8 +144,9 @@ export const signOut = (): Promise<AccountResult> =>
       return resultOf(answer.error);
     }
 
-    dropSynced();
-    forgetAccount("idle");
+    const isClear = !email || parkAttempts(email);
+    forgetAccount();
+    updateOwner(() => (isClear ? null : email));
     return "done";
   });
 
@@ -131,7 +156,7 @@ export const deleteAccount = (): Promise<AccountResult> =>
     const answer = await post(DELETE_PATH, {});
     if (answer.error) return resultOf(answer.error);
 
-    forgetAccount("idle");
+    forgetAccount();
     return "done";
   });
 
@@ -183,8 +208,9 @@ async function trade(): Promise<Activity | "unfinished"> {
   if (readAccount()?.email !== email) return "unfinished";
 
   if (reply.error === "signed-out") {
-    forgetAccount("signed-out");
-    return "signed-out";
+    updateOwner(() => email);
+    forgetAccount();
+    return "idle";
   }
   if (reply.error) return reply.error === "invalid" ? "unavailable" : reply.error;
 
@@ -204,10 +230,10 @@ async function trade(): Promise<Activity | "unfinished"> {
   return done ? "idle" : "unfinished";
 }
 
-function forgetAccount(next: Activity): void {
+function forgetAccount(): void {
   updateAccount(() => null);
   forgetSynced();
-  setActivity(next);
+  setActivity("idle");
 }
 
 async function post(path: string, body: object): Promise<Answer> {
