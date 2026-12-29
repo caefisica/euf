@@ -119,7 +119,7 @@ export function MockQuestion(props: MockQuestionProps) {
       <Show when={finished() && props.question.flawed}>
         <FlawNote />
       </Show>
-      <Content size="large" html={text().statement} />
+      <Content part="statement" html={text().statement} />
       <Options
         options={text().options}
         order={order}

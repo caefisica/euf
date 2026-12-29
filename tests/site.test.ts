@@ -1,7 +1,7 @@
 // Drives the built site in a browser: `bun run build` comes first.
 import { readFileSync } from "node:fs";
 
-import { chromium, type Browser, type Page } from "playwright";
+import { chromium, type Browser, type Locator, type Page } from "playwright";
 import { preview, type Plugin, type PreviewServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 
@@ -43,6 +43,15 @@ test("an answer is checked, explained, saved and followed by another question", 
 
   await page.goto("/");
   await page.getByRole("heading", { name: /^1 de \d+ bien respondidas/ }).waitFor();
+});
+
+test("the drawings to choose from stay beside a sheet that takes over the statement's", async () => {
+  const page = await open("/pruebas/2023-2/em6a");
+  await optionsOf(page).first().waitFor();
+
+  const shown = (part: Locator) => part.getByRole("img").and(page.locator(".figure")).count();
+  expect(await shown(optionsOf(page))).toBe(5);
+  expect(await shown(page.locator("form"))).toBe(5);
 });
 
 test("the reviews that are due count down to an end", async () => {

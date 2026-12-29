@@ -10,14 +10,14 @@
 }
 
 @media (min-width: 40rem) {
-  .content[data-size="large"] {
+  .content[data-part] {
     font-size: 1.125rem;
   }
 }
 
 /* Whoever shows the figures of a statement somewhere else hides them here with
    `--statement-figure`. */
-.content[data-size="large"] :is(p:has(> :global(.figure)), :global(.figure)) {
+.content[data-part="statement"] :is(p:has(> :global(.figure)), :global(.figure)) {
   display: var(--statement-figure, block);
 }
 
