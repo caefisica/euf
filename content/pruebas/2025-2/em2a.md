@@ -20,6 +20,13 @@ Considera el potencial vectorial magnético $\mathbf A=(\alpha x+\beta e^{\gamma
 2. $\mathbf A$ no tiene componente $z$ ni depende de $z$. ¿Qué componentes de $\mathbf B$ sobreviven?
 3. Deriva primero y evalúa en el origen después. Usa $B_z=\dfrac{\partial A_y}{\partial x}-\dfrac{\partial A_x}{\partial y}$.
 
+# errores
+
+1. Mezcla constantes de dos componentes. La derivada de $\beta e^{\gamma y}$ da $\beta\gamma$, y $\epsilon$ solo aparece con $\delta$, en un término que se anula en el origen. Además, falta el signo menos.
+2. Usa los valores de $\mathbf A$ en el origen, $\beta$ y $\delta$, como si fueran componentes de $\mathbf B$. Hay que derivar primero, y el rotacional aquí solo tiene componente $z$.
+3. $\mathbf A$ está en el plano $xy$ y no depende de $z$, así que $\mathbf B$ solo tiene componente $z$. Además, $\alpha=\partial A_x/\partial x$ es parte de la divergencia, no del rotacional.
+4. El módulo es correcto, pero la dirección no. $\mathbf A$ está en el plano $xy$ y no depende de $z$, así que $\mathbf B$ va en la dirección $z$.
+
 # solución
 El campo magnético es el rotacional del potencial vectorial, $\mathbf B=\nabla\times\mathbf A$. Primero derivamos y al final evaluamos en el origen.
 

@@ -50,6 +50,13 @@ expresado en los autoestados $\ket{\Phi_{n_1,n_2}}$ comunes a $H_1$ y $H_2$. Det
 2. La probabilidad de un resultado es la suma de $|c|^2$ sobre todos los estados que dan esa energía.
 3. Para la partícula 1, fíjate solo en $n_1$. El otro número puede ser cualquiera.
 
+# errores
+
+1. $\mathcal P_1$ es correcta, pero $\frac23$ es la probabilidad de encontrar una energía total $2\hbar\omega$. La energía $\hbar\omega$ solo la tiene $\ket{\Phi_{0,0}}$.
+2. Intercambia las dos probabilidades. Solo $\ket{\Phi_{0,0}}$ tiene energía total $\hbar\omega$, y la partícula 1 está en su nivel más bajo en dos de los tres términos.
+3. Olvida que cada partícula tiene al menos $\hbar\omega/2$. En $\ket{\Phi_{0,0}}$ las dos suman $\hbar\omega$, así que esa energía sí puede salir.
+4. Para $\mathcal P_1$ cuenta solo $\ket{\Phi_{0,0}}$. En $\ket{\Phi_{0,1}}$ la partícula 1 también tiene $\hbar\omega/2$, y no importa en qué estado está la otra.
+
 # solución
 Cada uno de los tres estados tiene probabilidad $1/3$. Sus energías son:
 

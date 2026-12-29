@@ -26,6 +26,13 @@ Un acelerador produce un haz colimado de partículas con velocidad $v=\frac13c$.
 2. El tiempo propio del viaje es $t'=\dfrac{L}{\gamma v}$. Debe ser el mismo en los dos casos.
 3. Entonces $\gamma v$ tiene que multiplicarse por 2. Con $\beta=v/c$, trabaja con $\gamma\beta=\dfrac{\beta}{\sqrt{1-\beta^2}}$.
 
+# errores
+
+1. No alcanza. La distancia recorrida en una vida media es proporcional a $\gamma\beta$, que debe duplicarse, y con $\frac12c$ solo crece unas 1,6 veces.
+2. No hay que combinar nada: son el mismo efecto visto desde dos marcos. Basta usar la dilatación de la vida media en el laboratorio.
+3. Confunde $\gamma\beta$ con $\beta$. Lo que vale $\frac{1}{\sqrt2}$ es $\gamma'\beta'$, y de ahí sale $\beta'=\frac{1}{\sqrt3}$.
+4. No alcanza. Con esa velocidad, $\gamma\beta$ crece solo $\sqrt2$ veces, y la distancia se duplicó.
+
 # solución
 Las partículas decaen durante el viaje. De $N_0$ quedan $N=N_0\,\ee^{-t'/\tau}$, donde $t'$ es el tiempo que pasa en el reloj de las partículas, porque $\tau$ se mide en su propio marco.
 

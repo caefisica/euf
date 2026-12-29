@@ -30,6 +30,13 @@ En la figura representamos un hilo largo cargado, cuya densidad lineal de carga 
 2. Compara esa dirección con la normal de cada base y con la normal de la pared curva.
 3. Aplica la ley de Gauss al cilindro entero. La carga encerrada es $\lambda h$.
 
+# errores
+
+1. $\lambda h/\epsilon_0$ es el flujo total del cilindro, y pasa entero por la pared curva. En las bases el campo es paralelo a la superficie.
+2. El hilo está cargado, así que el campo a su alrededor no es cero. Además, $\lambda h/\epsilon_0$ es el flujo por la pared curva, no por las bases.
+3. Multiplica por el área de la base, $\pi r^2$, pero el campo es paralelo a las bases y no las atraviesa. Además, las unidades no son de flujo.
+4. El flujo es correcto, pero la razón no. El hilo tiene carga $\lambda$ por unidad de longitud y crea un campo radial.
+
 # solución
 El hilo largo se ve igual desde cualquier ángulo y a cualquier altura. Ninguno de los dos sentidos a lo largo del hilo es distinto del otro, así que el campo no puede apuntar en esa dirección. Es **radial**, perpendicular al hilo, y su módulo depende solo de $r$.
 

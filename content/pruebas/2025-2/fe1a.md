@@ -20,6 +20,13 @@ Un sistema de $N$ partículas que no interactúan está en contacto con un reser
 2. En la función de partición se suma sobre estados, no sobre niveles. ¿Cuántos estados tienen energía $\varepsilon$?
 3. La energía media es $\sum_i\varepsilon_i\,e^{-\beta\varepsilon_i}/z$, con la suma sobre todos los estados.
 
+# errores
+
+1. Una partícula tiene como máximo una energía $\varepsilon$. La degeneración da más estados con esa energía, no más energía.
+2. Falta la degeneración en la función de partición. A temperatura alta daría $\frac32\varepsilon$, más que la energía máxima de una partícula.
+3. Falta la degeneración en el numerador. Los tres estados excitados aportan energía, no solo uno.
+4. Supone que todas las partículas están excitadas. Incluso a temperatura muy alta solo lo están tres de cada cuatro.
+
 # solución
 Las partículas no interactúan, así que cada una sigue la distribución de Boltzmann por separado. La energía media por partícula es la de una sola.
 

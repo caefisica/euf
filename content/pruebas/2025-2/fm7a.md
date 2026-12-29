@@ -19,6 +19,13 @@ Supón que el máximo de la radiación emitida por la Estrella X corresponde a l
 1. ¿Qué estrella es más caliente, la que brilla más en longitudes de onda largas o en cortas?
 2. La ley de Wien dice que $\lambda_{\text{máx}}T$ es la misma constante para todo cuerpo negro.
 
+# errores
+
+1. Eleva la razón al cuadrado. En la ley de Wien, $\lambda_{\text{máx}}T$ es constante, sin potencias.
+2. Toma la temperatura proporcional a $\lambda_{\text{máx}}$. Es inversamente proporcional: la estrella más roja es la más fría.
+3. Toma la temperatura proporcional a $\lambda_{\text{máx}}$ y además eleva al cuadrado. La estrella X es la más fría, así que la razón es menor que 1.
+4. Con la misma temperatura, los dos máximos estarían en la misma longitud de onda.
+
 # solución
 La ley de desplazamiento de Wien relaciona la temperatura de un cuerpo negro con la longitud de onda en la que emite más:
 

@@ -38,6 +38,13 @@ Si se toman en cuenta los efectos relativistas, ¿qué afirmaciones son verdader
 2. El observador del centro del tren avanza hacia la luz que viene de adelante. ¿Cuál luz le llega primero? Para él, las dos viajan a $c$ y recorren media longitud de tren.
 3. El observador de la plataforma ve el tren contraído, y así contraído mide lo mismo que la plataforma. ¿Cuánto mide el tren en reposo?
 
+# errores
+
+1. Dos eventos simultáneos en la plataforma, en lugares distintos, no lo son en el tren. En el tren, el rayo delantero cae antes, como dice la II.
+2. Falta la III. La plataforma ve al tren contraído y mide lo mismo que ella, así que en reposo el tren es más largo.
+3. Falta la II. En el tren los rayos no son simultáneos: el delantero cae antes.
+4. La I es falsa: los rayos son simultáneos en la plataforma, no en el tren. Además, falta la II.
+
 # solución
 **I es falsa y II es verdadera.** Visto desde la plataforma, el pasajero del centro avanza hacia la luz del rayo delantero y se aleja de la del trasero. Recibe primero la de adelante. En su marco las dos luces viajan a $c$ y recorren la misma distancia, media longitud del tren. Si una llega primero, su rayo cayó primero: el de adelante.
 

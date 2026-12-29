@@ -20,6 +20,13 @@ Un capacitor de placas paralelas tiene placas de área $A$ separadas por una dis
 2. Trata cada mitad como un capacitor aparte. ¿Qué espesor tiene cada uno?
 3. En serie se suman los inversos: $\dfrac1C=\dfrac1{C_1}+\dfrac1{C_2}$.
 
+# errores
+
+1. Usa el espesor $D$ en cada mitad. Cada dieléctrico ocupa solo $D/2$, y de ahí sale el factor 2.
+2. Invierte la fracción. Así la capacitancia bajaría al aumentar $\kappa_1$ y $\kappa_2$, y un dieléctrico siempre la aumenta.
+3. Invierte la fracción y además usa el espesor $D$ en cada mitad. La capacitancia bajaría al aumentar $\kappa_1$ y $\kappa_2$.
+4. Falla cuando las dos mitades son iguales. Con $\kappa_1=\kappa_2=\kappa$ debe salir $\kappa\epsilon_0A/D$, y esta opción da $\frac{\kappa^2+1}{2\kappa}\frac{\epsilon_0A}{D}$.
+
 # solución
 La frontera $z=D/2$ es paralela a las placas, así que toda ella está al mismo potencial. Se puede imaginar ahí una lámina conductora muy delgada sin que nada cambie. El capacitor equivale entonces a dos **en serie**, cada uno de espesor $D/2$.
 

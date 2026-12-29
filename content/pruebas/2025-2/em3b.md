@@ -20,6 +20,13 @@ Considera un campo eléctrico dado por $\mathbf E=(k/r)\hat r$, donde $k$ es con
 2. El campo es radial. Solo cuenta el desplazamiento radial: $W=q\displaystyle\int E\,\dd r'$.
 3. ¿Qué función tiene como derivada $1/r'$?
 
+# errores
+
+1. Pone en el logaritmo el desplazamiento, $2r$. Ahí va el cociente entre la distancia final y la inicial, que es 3.
+2. Multiplica la fuerza inicial, $kq/r$, por $3r$. La fuerza baja mientras la carga se aleja y, además, la carga solo recorre $2r$.
+3. Multiplica la fuerza inicial, $kq/r$, por la circunferencia $2\pi\cdot3r$. La carga se mueve en línea radial.
+4. Es la fuerza final, $kq/3r$, por una distancia $r$. La carga recorre $2r$, y antes de llegar la fuerza era mayor.
+
 # solución
 El trabajo es la integral de la fuerza $q\mathbf E$ a lo largo del camino:
 

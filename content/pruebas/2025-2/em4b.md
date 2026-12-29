@@ -20,6 +20,13 @@ Considera un capacitor esférico con dos cáscaras esféricas concéntricas de r
 2. La forma general es $V(r)=\dfrac{\alpha}{r}+\beta$.
 3. Halla $\alpha$ y $\beta$ con los dos valores que da el enunciado.
 
+# errores
+
+1. Se anula en $3a$, pero en $r=a$ da $2V_0$. Falta dividir entre 2 para que $V(a)=V_0$.
+2. Une los dos valores con una recta. Cumple las dos condiciones, pero eso vale entre placas planas. Entre esferas el potencial va como $1/r$.
+3. Crece con $r$ y da $V(3a)=8V_0$ en lugar de cero. El potencial debe bajar de $V_0$ a cero, y como $1/r$.
+4. No cumple las condiciones: da $V(a)=0$ en lugar de $V_0$, y en $3a$ no se anula.
+
 # solución
 Entre las cáscaras no hay carga, así que el potencial cumple la ecuación de Laplace, $\nabla^2V=0$. Los dos valores en los bordes fijan las constantes.
 

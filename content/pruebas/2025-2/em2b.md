@@ -20,6 +20,13 @@ Considera el potencial vectorial magnético $\mathbf A=(\alpha x+\beta e^{\gamma
 2. Aquí $A_x=0$ y nada depende de $z$. Escribe las tres componentes del rotacional y tacha lo que se anula.
 3. Deriva primero y evalúa en el origen después. ¿Cuánto vale $\sen(\epsilon x)$ allí?
 
+# errores
+
+1. $\beta\gamma$ es $\partial A_y/\partial y$, que es parte de la divergencia, no del rotacional. Además, el signo de $\alpha$ está cambiado: $B_z=\partial A_y/\partial x=+\alpha$.
+2. El signo de $\alpha$ está cambiado. Además, $B_x=\partial A_z/\partial y=0$, y $B_y$ se anula en el origen.
+3. La componente $z$ es correcta, pero sobran las otras dos: $B_x=\partial A_z/\partial y=0$, y $B_y=\delta\epsilon\sen(\epsilon x)$ se anula en el origen.
+4. $\beta$ es parte del valor de $\mathbf A$ en el origen, no de su rotacional. Falta $\partial A_y/\partial x=\alpha$, que da la componente $z$.
+
 # solución
 El campo magnético es el rotacional del potencial vectorial, $\mathbf B=\nabla\times\mathbf A$. Primero derivamos y al final evaluamos en el origen. Las componentes de $\mathbf A$ son
 

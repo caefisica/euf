@@ -24,6 +24,13 @@ Un resorte de masa despreciable y constante elástica $k$ está sujeto por un ex
 2. ¿A qué distancia del eje está el extremo donde tira el resorte? No es $L$.
 3. Para un giro pequeño $\theta$, esa distancia da a la vez el estiramiento del resorte y el brazo de la fuerza.
 
+# errores
+
+1. Es la frecuencia de un bloque que se traslada sujeto al resorte. La barra gira, y cuentan su momento de inercia y el brazo $L/2$.
+2. Toma $L$ como brazo. El eje pasa por el centro, así que el resorte actúa a $L/2$.
+3. Con el brazo correcto, $L/2$, exigiría $I=\frac{ML^2}{16}$. El de la barra respecto de su centro es $\frac{ML^2}{12}$.
+4. El brazo es correcto, $L/2$, pero usa $I=ML^2$, como si toda la masa estuviera a una distancia $L$ del eje.
+
 # solución
 La barra solo puede girar, así que se usa la segunda ley para la rotación alrededor del centro: $I\ddot\theta$ es igual a la suma de los torques.
 

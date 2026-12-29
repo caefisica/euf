@@ -26,6 +26,13 @@ Dos sistemas aislados, A y B, tienen $\Omega_A=10^3$ y $\Omega_B=10^2$ microesta
 2. La entropía de Boltzmann es $S=\kB\ln\Omega$.
 3. Si hay $\Omega$ microestados igual de probables, ¿qué probabilidad tiene cada uno?
 
+# errores
+
+1. Multiplica los exponentes, $3\cdot2=6$. Al multiplicar potencias de 10 los exponentes se suman: $10^3\cdot10^2=10^5$.
+2. Toma 6 como el número de microestados, pero son $10^5$. Además, $10^{-2}$ es la probabilidad de un microestado de B solo.
+3. La entropía es correcta, pero $10^{-2}$ es la probabilidad de un microestado de B solo. El sistema combinado tiene $10^5$ microestados.
+4. Multiplica los exponentes en lugar de sumarlos. Además, $10^{-2}$ es la probabilidad de un microestado de B solo.
+
 # solución
 Se cuentan los microestados del sistema combinado. De ese número salen la entropía y la probabilidad.
 

@@ -19,6 +19,13 @@ La densidad de estados electrónicos en un metal en función de la energía $E$ 
 1. A $T=0$, ¿qué estados están llenos y cuáles vacíos?
 2. $g(E)\,\dd E$ es el número de estados entre $E$ y $E+\dd E$. Súmalos desde el fondo de la banda hasta el último estado lleno.
 
+# errores
+
+1. Deriva $g(E)$ en lugar de integrarla. Así, el número de estados bajaría al subir $E_F$.
+2. Es la densidad de estados en el nivel de Fermi, $g(E_F)$. Falta integrar desde cero hasta $E_F$.
+3. Integra como si $g$ fuera la constante $A$. Al integrar $\sqrt E$ el exponente es $\frac32$.
+4. El exponente no es correcto. Al integrar $\sqrt E$ sube de $\frac12$ a $\frac32$, y el factor es $\frac23$.
+
 # solución
 La densidad de estados dice cuántos hay por unidad de energía: entre $E$ y $E+\dd E$ hay $g(E)\,\dd E$ estados. Los electrones son fermiones y no comparten estado, así que llenan los niveles desde abajo. A $T=0$ están llenos todos los estados con $E<E_F$ y vacíos los demás.
 

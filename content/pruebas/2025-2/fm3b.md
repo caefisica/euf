@@ -26,6 +26,13 @@ Según el modelo de Bohr, el radio de la órbita $n=1$ del átomo de hidrógeno 
 2. La atracción eléctrica es la fuerza centrípeta: $\dfrac{m_ev^2}{r}=\dfrac{e^2}{4\pi\epsilon_0r^2}$. De ahí $v^2\propto1/r$.
 3. Combina las dos relaciones para ver cómo dependen $r$ y $v$ de $n$.
 
+# errores
+
+1. Intercambia los exponentes. El radio crece como $n^2$ y la velocidad baja como $1/n$, no al revés.
+2. El radio es correcto, pero la velocidad baja como $1/n$, no como $1/n^2$. Lo que baja como $1/n^2$ es la energía.
+3. La velocidad es correcta, pero el radio crece como $n^2$. Con $2a_0$ y $\frac12v_0$ el momento angular sería el mismo que en $n=1$.
+4. Cumple la fuerza de Coulomb a un radio $2a_0$, pero su momento angular sería $\sqrt2\hbar$. En el modelo de Bohr debe ser $2\hbar$.
+
 # solución
 En el modelo de Bohr, el electrón gira en una órbita circular alrededor del protón, y su momento angular solo puede valer $m_evr=n\hbar$, con $n=1,2,3,\ldots$
 

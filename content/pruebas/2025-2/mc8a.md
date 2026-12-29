@@ -28,6 +28,13 @@ donde $b(t)$ es una función conocida del tiempo. Determina el hamiltoniano $\ma
 2. Despeja $\dot x$ y $\dot y$ en función de los momentos.
 3. Forma $\mathcal H=p_x\dot x+p_y\dot y-\mathcal L$ y deja todo en función de $x$, $p_x$ y $p_y$. El término lineal en $\dot y$ se cancela.
 
+# errores
+
+1. Tiene un signo cambiado. De $p_y=m\dot y+b(t)x$ se despeja $m\dot y=p_y-b(t)x$, con signo menos.
+2. Pone el término en $p_x$. En el lagrangiano, $b(t)$ multiplica a $x\,\dot y$, así que cambia $p_y$, y $p_x=m\dot x$ queda igual.
+3. Pone el término en $p_x$ y con $y$. En el lagrangiano, $b(t)$ multiplica a $x\,\dot y$: el que cambia es $p_y$, y lo hace con $x$.
+4. Es el hamiltoniano de una partícula libre. Usa $p_y=m\dot y$ y olvida que $x\,\dot y\,b(t)$ también depende de $\dot y$.
+
 # solución
 El hamiltoniano se define como
 

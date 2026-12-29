@@ -39,6 +39,13 @@ Entre las alternativas de abajo, marca aquella en la que es físicamente imposib
 1. Ninguna señal viaja más rápido que la luz. ¿Qué condición pone eso entre la distancia y el tiempo que separan dos eventos?
 2. La luz recorre $300\un{m}$ en $1\,\mu\text{s}$. Compara $|\Delta x|$ con $c\,|\Delta t|$ en cada par.
 
+# errores
+
+1. Puede haber relación causal. En $2\,\mu\text{s}$ la luz recorre $600\un{m}$, más que los $400\un{m}$ que los separan.
+2. Puede haber relación causal. En $1\,\mu\text{s}$ la luz recorre $300\un{m}$, más que los $200\un{m}$ que los separan.
+3. Puede haber relación causal. En $3\,\mu\text{s}$ la luz recorre $900\un{m}$, y solo los separan $100\un{m}$.
+4. Puede haber relación causal. Están lejos, a $700\un{m}$, pero en $4\,\mu\text{s}$ la luz recorre $1200\un{m}$.
+
 # solución
 Un evento solo puede causar otro si una señal alcanza a ir de uno al otro sin superar a la luz:
 

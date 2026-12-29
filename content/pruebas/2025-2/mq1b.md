@@ -50,6 +50,13 @@ expresado en los autoestados $\ket{\Phi_{n_1,n_2}}$ comunes a $H_1$ y $H_2$. Det
 2. La probabilidad de un resultado es la suma de $|c|^2$ sobre todos los estados que dan esa energía.
 3. Para la partícula 2, fíjate solo en $n_2$. El otro número puede ser cualquiera.
 
+# errores
+
+1. Para $\mathcal P_2$ suma también $\ket{\Phi_{1,0}}$. En ese estado el cuanto de más lo tiene la partícula 1.
+2. Intercambia las dos probabilidades. Dos términos tienen energía total $2\hbar\omega$, y solo $\ket{\Phi_{0,1}}$ tiene a la partícula 2 excitada.
+3. En $\ket{\Phi_{1,0}}$ y $\ket{\Phi_{0,1}}$ la energía total es $\frac32\hbar\omega+\frac12\hbar\omega=2\hbar\omega$, así que $\mathcal P_{12}$ no es cero. Y $\mathcal P_2$ cuenta un término de más.
+4. Para $\mathcal P_{12}$ cuenta un solo término. Tanto $\ket{\Phi_{1,0}}$ como $\ket{\Phi_{0,1}}$ tienen energía total $2\hbar\omega$.
+
 # solución
 Cada uno de los tres estados tiene probabilidad $1/3$. Sus energías son:
 

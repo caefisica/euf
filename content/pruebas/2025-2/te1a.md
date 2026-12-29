@@ -20,6 +20,13 @@ Un cilindro tiene un pistón interno y, a cada lado de él, hay un mol de un gas
 2. En una isotérmica reversible, un mol de gas ideal hace un trabajo $W=RT\ln\dfrac{V_f}{V_i}$.
 3. Un gas se expande y el otro se comprime. Suma los dos trabajos, cada uno con su signo.
 
+# errores
+
+1. Cuenta solo el gas que se expande, de $2$ a $6\un{L}$. Falta el que se comprime, que hace un trabajo negativo.
+2. Al sumar los dos trabajos, dentro del logaritmo queda $\frac{8}{12}\cdot\frac62=2$, no $\frac52$.
+3. Lo que vale cero es el cambio de energía interna, porque la temperatura no cambia. Los trabajos de los dos gases no se cancelan: sus presiones son distintas.
+4. Cuenta solo el gas que se comprime, de $12$ a $8\un{L}$, y en módulo. Falta el que se expande.
+
 # solución
 Se calcula el trabajo que hace cada gas y se suman los dos.
 

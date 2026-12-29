@@ -26,6 +26,13 @@ En un plano inclinado hay dos bloques: uno baja con velocidad inicial $v_1$ y el
 2. Si un bloque frena con desaceleración constante $a$ y recorre $d$, entonces $v^2=2ad$. Con la misma $d$, el cociente de velocidades depende solo del cociente de desaceleraciones.
 3. Con $\theta=\pi/4$, $\sen\theta=\cos\theta$, y ese factor común se cancela.
 
+# errores
+
+1. La relación sí está entre las opciones: el cociente de los cuadrados es $\frac{\mu-1}{\mu+1}=\frac13$, y falta sacar la raíz.
+2. Es el cociente de los cuadrados, $v_1^2/v_2^2$. Falta sacar la raíz.
+3. Olvida el peso en el bloque que sube y lo frena solo con la fricción. Así $\frac{v_1^2}{v_2^2}=\frac{\mu-1}{\mu}=\frac12$.
+4. Olvida el peso en el bloque que sube, con lo que sale $\frac{v_1^2}{v_2^2}=\frac12$, y además no saca la raíz.
+
 # solución
 Se halla la desaceleración de cada bloque a lo largo del plano y se relaciona con la distancia que recorre.
 

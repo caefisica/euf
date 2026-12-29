@@ -36,6 +36,13 @@ donde $\lambda$ es una constante. Marca la alternativa que da, a primer orden en
 2. La delta solo mira un punto: $\int f(x)\,\delta(x)\,\dd x=f(0)$.
 3. ¿Cuánto vale $\sen(n\pi x/a)$ en el centro del pozo?
 
+# errores
+
+1. Es la corrección de los estados con $n$ impar, que son máximos en el centro. Con $n$ par el seno se anula ahí.
+2. La corrección depende solo de $|\psi_n(0)|^2$. Con $n$ par vale cero para cualquier $n$, no crece con él.
+3. Lo que crece como $n^2$ es la energía sin perturbar. La corrección es $\lambda|\psi_n(0)|^2$, que se anula con $n$ par.
+4. $|\psi_n(0)|^2$ solo puede valer cero o $2/a$, nunca $\frac{1}{2a}$. Con $n$ par vale cero.
+
 # solución
 La corrección a primer orden es el valor medio de la perturbación en el estado sin perturbar:
 

@@ -28,6 +28,13 @@ donde $b(t)$ es una función conocida del tiempo. Determina las ecuaciones de mo
 2. En la ecuación de $x$, el término $x\dot yb(t)$ aparece en $\partial\mathcal L/\partial x$. En la de $y$ aparece en $\partial\mathcal L/\partial\dot y$.
 3. La derivada respecto del tiempo es total: en el producto $x\,b(t)$ cambian los dos factores.
 
+# errores
+
+1. Al derivar $x\,b(t)$ respecto del tiempo, trata $b$ como constante. Falta el término $x\,\dd b/\dd t$.
+2. Tiene cambiados los signos de todos los términos con $b$. De $\frac{\dd}{\dd t}(m\dot x)=\frac{\partial\mathcal L}{\partial x}=\dot y\,b$ sale $m\ddot x-\dot y\,b=0$.
+3. Tiene cambiados los signos de los términos con $b$ y además falta $x\,\dd b/\dd t$, porque $b$ depende del tiempo.
+4. Al derivar $x\,b(t)$ respecto del tiempo, trata $x$ como constante. Falta el término $\dot x\,b(t)$.
+
 # solución
 Las ecuaciones de movimiento son las de Euler-Lagrange, una por cada coordenada $q$:
 

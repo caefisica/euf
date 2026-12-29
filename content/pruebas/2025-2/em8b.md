@@ -78,6 +78,13 @@ Indica el gráfico que mejor representa cómo depende del tiempo la corriente en
 2. Las líneas de campo salen del polo norte y entran por el polo sur. ¿Hacia dónde apunta el campo de la barra en la espira?
 3. Usa la ley de Lenz al acercarse la barra. Con la regla de la mano derecha, la corriente positiva de la figura crea un campo hacia arriba dentro de la espira.
 
+# errores
+
+1. Tiene los signos al revés. Así, la corriente atraería al imán cuando llega. Es lo que se vería con el polo N abajo.
+2. Tiene un solo signo. Al salir el imán, el flujo deja de crecer y empieza a bajar, y la corriente se invierte.
+3. Los dos picos tienen el mismo signo, pero el flujo primero crece y luego baja. Además, con el polo S abajo el primer pico es negativo.
+4. El primer pico es correcto, pero le da el mismo signo a la salida. Ahí el flujo baja en lugar de crecer, y la corriente se invierte.
+
 # solución
 La barra cambia el flujo magnético por la espira, y eso induce una corriente. Por la ley de Lenz, el campo de esa corriente se opone al **cambio** del flujo.
 

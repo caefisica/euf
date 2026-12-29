@@ -28,6 +28,13 @@ donde $\gamma$ es una constante (la razón giromagnética). Para un campo $\vec 
 2. Una matriz $2\times2$ de traza cero tiene autovalores $\pm E$, con $-E^2$ igual al determinante.
 3. También puedes elegir el eje $z$ a lo largo de $\vec B$: solo importa $|\vec B|$.
 
+# errores
+
+1. Es el resultado con $B_x=2B_0$. Aquí $B_x=\sqrt2B_0$, y su cuadrado es $2B_0^2$, no $4B_0^2$.
+2. Usa solo la componente $z$ del campo. La componente $x$ también cambia la energía.
+3. Los dos autovalores deben sumar cero, porque $S_x$ y $S_z$ tienen traza nula. Aquí suman $\hbar\omega_0$.
+4. Exigiría que los cuadrados de las componentes del campo sumaran $4B_0^2$. Suman $(2+1)B_0^2$.
+
 # solución
 **Hamiltoniano.** El campo tiene componentes en $x$ y en $z$:
 

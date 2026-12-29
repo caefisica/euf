@@ -44,6 +44,13 @@ curves: [{smooth: true, points: [[0.77, 4.42], [0.81, 3.65], [0.9, 2.9], [1.01, 
 2. Mira la pendiente de $U$ en cada punto. Su signo da el sentido de la fuerza y su tamaño da el módulo.
 3. La fuerza siempre empuja hacia donde $U$ disminuye. ¿Hacia qué lado baja la curva en cada punto?
 
+# errores
+
+1. Dibuja la fuerza tangente a la curva, como si fuera una rampa. El eje vertical es energía, no altura: la fuerza solo tiene componente $x$.
+2. Dibuja la fuerza tangente a la curva y hacia donde $U$ crece. La fuerza solo tiene componente $x$ y apunta hacia donde $U$ disminuye.
+3. Olvida el signo menos de $F=-\dd U/\dd x$. La fuerza apunta hacia el mínimo de $U$: a la derecha en $a$ y a la izquierda en $b$.
+4. En $a$ dibuja una fuerza vertical, pero la partícula se mueve en el eje $x$ y la fuerza va en ese eje. En $b$ el sentido está al revés.
+
 # solución
 La fuerza es $F(x)=-\dfrac{\dd U}{\dd x}$, y siempre va a lo largo del eje $Ox$.
 

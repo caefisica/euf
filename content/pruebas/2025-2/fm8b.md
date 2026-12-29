@@ -38,6 +38,13 @@ III. Si la frecuencia de la luz se reduce a $f=2{,}0\times10^{14}\un{Hz}$, no ha
 2. La energía cinética máxima es $K_{\text{máx}}=hf-\phi$.
 3. En electronvolts, $h\approx4{,}14\times10^{-15}\un{eV\,s}$. Una luz de $10^{15}\un{Hz}$ tiene fotones de unos $4{,}1\un{eV}$.
 
+# errores
+
+1. Falta la III. Con $2{,}0\times10^{14}\un{Hz}$ cada fotón tiene unos $0{,}8\un{eV}$, menos que la función trabajo, y no hay emisión.
+2. Toma la energía del fotón, $2{,}1\un{eV}$, como la del electrón. Falta restar la función trabajo: quedan $1{,}1\un{eV}$ como máximo.
+3. Falta la I. Cada fotón tiene unos $2{,}1\un{eV}$, más que la función trabajo de $1{,}0\un{eV}$.
+4. La II es falsa: los electrones salen con $2{,}1-1{,}0=1{,}1\un{eV}$ como máximo. Además, falta la III.
+
 # solución
 En el efecto fotoeléctrico, un fotón entrega toda su energía $hf$ a un solo electrón. El electrón gasta al menos la función trabajo $\phi$ en salir del metal, y solo sale si $hf>\phi$. Le queda como máximo
 

@@ -44,6 +44,13 @@ curves: [{smooth: true, points: [[0.79, 0.5], [0.84, 1.32], [1.01, 2.27], [1.24,
 2. Mira la pendiente de $U$ en cada punto. Su signo da el sentido de la fuerza y su tamaño da el módulo.
 3. La fuerza siempre empuja hacia donde $U$ disminuye. ¿Hacia qué lado baja la curva en cada punto?
 
+# errores
+
+1. Las flechas están inclinadas, pero la fuerza solo tiene componente $x$. Además, apuntan hacia la cima, y la fuerza empuja hacia donde $U$ disminuye.
+2. El sentido en $x$ es correcto, pero las flechas están inclinadas. El eje vertical es energía, no altura: la fuerza no tiene componente vertical.
+3. Olvida el signo menos de $F=-\dd U/\dd x$. Eso invierte las dos flechas y hace que apunten hacia la cima.
+4. En $b$ acierta, pero en $a$ dibuja una fuerza vertical. La partícula se mueve en el eje $x$ y la fuerza va en ese eje.
+
 # solución
 La fuerza es $F(x)=-\dfrac{\dd U}{\dd x}$, y siempre va a lo largo del eje $Ox$.
 

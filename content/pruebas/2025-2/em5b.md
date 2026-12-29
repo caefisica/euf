@@ -30,6 +30,13 @@ En la figura representamos un hilo largo cargado, cuya densidad lineal de carga 
 2. ¿Qué partes del cilindro atraviesa el campo, y cuáles solo roza?
 3. La ley de Gauss da el flujo total a partir de la carga encerrada. ¿Cuánta carga hay en una longitud $h$ de hilo?
 
+# errores
+
+1. Un flujo nulo corresponde a las bases, donde el campo es paralelo a la superficie. La pared curva lo recibe de frente.
+2. Se contradice: si el campo fuera cero, el flujo también lo sería. El flujo es correcto, y de él sale $E=\frac{\lambda}{2\pi\epsilon_0r}$.
+3. Multiplica por el área de la base, $\pi r^2$. El campo no atraviesa las bases, y las unidades no son de flujo.
+4. El hilo tiene carga $\lambda$ por unidad de longitud. Dentro del cilindro hay una carga $\lambda h$, así que ni el campo ni el flujo son cero.
+
 # solución
 El hilo largo se ve igual desde cualquier ángulo y a cualquier altura. Ninguno de los dos sentidos a lo largo del hilo es distinto del otro, así que el campo no puede apuntar en esa dirección. Es **radial**, perpendicular al hilo, y su módulo depende solo de $r$.
 

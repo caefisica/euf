@@ -42,6 +42,13 @@ con $s$ la entropía por partícula y $p$ la presión, es correcto afirmar que
 2. Deriva otra vez: $\partial s/\partial T$ y $\partial p/\partial v$ son segundas derivadas de $f$ con el signo cambiado.
 3. La compresibilidad usa la derivada inversa: $(\partial v/\partial p)_T=1/(\partial p/\partial v)_T$.
 
+# errores
+
+1. Olvida el signo menos de $s=-\left(\frac{\partial f}{\partial T}\right)_v$. Con él, $c_v=-T\,\partial^2f/\partial T^2$ es positivo.
+2. Olvida los signos menos de $s=-\left(\frac{\partial f}{\partial T}\right)_v$ y de $p=-\left(\frac{\partial f}{\partial v}\right)_T$. Un sistema así sería inestable.
+3. Olvida el signo menos de $p=-\left(\frac{\partial f}{\partial v}\right)_T$. Con $\kappa_T<0$ el volumen crecería al aumentar la presión, y el sistema sería inestable.
+4. Las condiciones son desigualdades y no obligan a que las dos cantidades sean cero. Un gas ideal es estable y tiene $c_v>0$ y $\kappa_T=1/p$.
+
 # solución
 La idea es escribir $c_v$ y $\kappa_T$ con las segundas derivadas de $f$, cuyos signos da el enunciado.
 

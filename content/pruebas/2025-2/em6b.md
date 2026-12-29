@@ -20,6 +20,13 @@ Un material óhmico de conductividad $\sigma$ llena el espacio entre dos cáscar
 2. La corriente va de una cáscara a la otra. ¿Qué superficie atraviesa a una distancia $\rho$ del eje?
 3. Esa superficie es un cilindro de radio $\rho$ y altura $H$. Al final reemplaza $\rho=(a+b)/3$.
 
+# errores
+
+1. Usa el área del anillo, $\pi(b^2-a^2)$, que sería la sección si la corriente fuera paralela al eje. Además, el signo es negativo y el campo apuntaría hacia adentro.
+2. Usa la separación $b-a$ en lugar de la distancia al eje. La corriente atraviesa un cilindro de radio $\rho$ y área $2\pi\rho H$.
+3. La corriente va de la cáscara interna a la externa, así que $\mathbf E=\mathbf J/\sigma$ es radial, no circular. Además, usa $b-a$ en lugar de la distancia al eje.
+4. La corriente es radial, y por eso el campo también lo es, no circular. Además, usa el área del anillo, que corresponde a una corriente paralela al eje.
+
 # solución
 Conocemos la corriente, así que hallamos primero la densidad de corriente $\mathbf J$ y después el campo con la ley de Ohm.
 
