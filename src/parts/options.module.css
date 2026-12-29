@@ -107,9 +107,18 @@
   stroke-linejoin: round;
 }
 
+/* It starts where the text of its option does. */
+.reason {
+  padding: 0 var(--space-3) var(--space-3) calc(2rem + 2 * var(--space-3));
+}
+
 @media (min-width: 40rem) {
   .option {
     column-gap: var(--space-4);
     min-height: 4rem;
+  }
+
+  .reason {
+    padding-inline-start: calc(2rem + var(--space-3) + var(--space-4));
   }
 }

@@ -72,6 +72,12 @@ III. Los niveles de energía de vibración de una molécula de este gas son $E_{
 2. Un movimiento está congelado mientras $\kB T$ es mucho menor que la separación entre sus niveles.
 3. Cada subida de la curva marca una temperatura característica. Lee en el gráfico, con la escala logarítmica, en qué potencia de 10 ocurre cada una.
 
+# errores
+1. Las tres afirmaciones se leen en el gráfico: el valor $\frac52$ entre 20 K y 100 K, y las subidas cerca de 10 K y cerca de $10^3$ K.
+2. Descarta I, que es cierta. Entre 20 K y 100 K se lee $C_V=\frac52R$: tres grados de traslación y dos de rotación, sin vibración.
+3. Descarta II, que es cierta. La rotación se activa donde $C_V$ sube de $\frac32R$ a $\frac52R$, a unos pocos kelvin, y eso da $E_{\mathrm r}/k_B\sim10\un{K}$.
+4. Descarta III, que es cierta. La vibración se activa donde $C_V$ sube de $\frac52R$ a $\frac72R$, a cientos de kelvin, y eso da $E_{\mathrm v}/k_B\sim10^3\un{K}$.
+
 # solución
 Las mesetas dicen qué movimientos están activos:
 

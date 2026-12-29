@@ -24,6 +24,12 @@ En una demostración de conservación del momento angular en clase, una alumna e
 2. La masa $M$ entra porque la rueda, a una distancia $b$ del eje del banco, gira junto con la alumna.
 3. El giro propio de la rueda pasa de $+I_{\mathrm r}\omega_0$ a $-I_{\mathrm r}\omega_0$. ¿Cuánto debe ganar el resto del sistema?
 
+# errores
+1. Olvida el factor 2. Sería correcta si la rueda se detuviera, pero se invierte: su momento angular cambia en $-2I_{\mathrm r}\omega_0$.
+2. Sale de $I_{\mathrm r}\omega_0=(I_{\mathrm{ab}}+2Mb^2)\,\omega'$, con el 2 en el lugar equivocado. El 2 multiplica a $I_{\mathrm r}\omega_0$, porque la rueda se invierte.
+3. Sale de $I_{\mathrm r}\omega_0=(2I_{\mathrm{ab}}+Mb^2)\,\omega'$, con el 2 en el lugar equivocado. El 2 multiplica a $I_{\mathrm r}\omega_0$, porque la rueda se invierte.
+4. Olvida el factor 2 y también a la alumna con el banquito. Sin $I_{\mathrm{ab}}$, toda la inercia sería de la rueda.
+
 # solución
 El banquito gira libremente y no hay torque externo sobre el eje vertical. La fuerza con que la alumna voltea la rueda es interna. Por eso se conserva la componente $z$ del momento angular del conjunto “alumna + banquito + rueda”.
 

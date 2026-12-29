@@ -41,6 +41,12 @@ Marca la alternativa correcta sobre el efecto de estas modificaciones en $K_{\ma
 1. Cada electrón absorbe un solo fotón. ¿Qué parte del experimento fija la energía de cada fotón y qué parte fija cuántos llegan?
 2. Escribe la ecuación de Einstein, $K_{\mathrm{max}}=hf-\phi$, y mira qué cambia en cada caso.
 
+# errores
+1. II no es la única que altera algo: I aumenta la corriente, y III aumenta $K_{\mathrm{max}}$ porque reduce $\phi$.
+2. I no altera $K_{\mathrm{max}}$. Con más intensidad llegan más fotones, pero cada uno sigue teniendo la energía $hf$. Y III sí cambia $K_{\mathrm{max}}$.
+3. Olvida II. Al aumentar $f$, cada fotón entrega más energía y $K_{\mathrm{max}}=hf-\phi$ crece.
+4. I no altera $K_{\mathrm{max}}$: la intensidad fija cuántos electrones salen, no la energía de cada uno.
+
 # solución
 Cada electrón emitido absorbió un fotón de energía $hf$ y gastó al menos la función de trabajo $\phi$:
 

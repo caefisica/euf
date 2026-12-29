@@ -20,6 +20,12 @@ Considera un sistema de referencia inercial $S$ asociado a los ejes $x$ e $y$ y 
 2. En $S'$ la componente $u_x'$ del fotón es cero. Transfórmala a $S$.
 3. $u_x=\dfrac{u_x'+v}{1+u_x'v/c^2}$.
 
+# errores
+1. Es el coseno en $S'$. Visto desde $S$, el fotón también avanza en $x$ con la velocidad del emisor, $u_x=v$.
+2. Es el seno del ángulo: $u_y/c=\sqrt{1-0{,}6^2}=0{,}8$.
+3. Significaría que el fotón va justo a lo largo de $x$. En $S$ conserva una componente en $y$, $u_y=0{,}8c$.
+4. Suma velocidades como Galileo y deja $u_y=c$. Ese fotón iría más rápido que $c$.
+
 # solución
 El coseno del ángulo es la componente $x$ de la velocidad del fotón dividida entre su rapidez, las dos medidas en $S$.
 

@@ -30,6 +30,12 @@ Considera dos partículas idénticas, cada una con número cuántico de espín $
 2. Al intercambiarlas, ¿el estado total debe conservar el signo o cambiarlo? La parte espacial es la misma para las dos.
 3. Lista los valores de $j$ que salen de sumar los dos espines y calcula el signo $(-1)^{2s-j}$ de cada uno.
 
+# errores
+1. Son todos los estados que permite sumar $\frac12+\frac12$. Con dos fermiones idénticos y el resto igual, $j=1$ es simétrico y no se permite.
+2. Acepta $j=1$ con los dos espines paralelos. Con el resto igual, las dos partículas estarían en el mismo estado, y Pauli lo prohíbe.
+3. Con $m_j=\pm1$ los dos espines son paralelos y las partículas estarían en el mismo estado. Es lo que Pauli prohíbe.
+4. Es el triplete, que es simétrico al intercambiar las partículas. Los fermiones necesitan un estado antisimétrico.
+
 # solución
 El espín es semientero: son **fermiones**, y el estado total es antisimétrico al intercambiarlos. La parte espacial es simétrica, así que la parte angular debe cumplir $P_{12}=-1$.
 

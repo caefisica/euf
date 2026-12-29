@@ -40,6 +40,12 @@ escrito con los operadores posición $X$ y momento $P$, y su conjugado hermític
 2. Si el primer orden se anula, pasa al segundo: $\sum_{n\ne0}\dfrac{|\langle n|H_1|0\rangle|^2}{E_0-E_n}$.
 3. Escribe $X$ con $a$ y $a^\dagger$. ¿A qué estados lleva a $\ket0$?
 
+# errores
+1. Es lineal en $E$, como una corrección de primer orden. Esa se anula, porque $\langle0|X|0\rangle=0$.
+2. Pierde el $\frac12$ que viene de $\sqrt{\hbar/(2m\omega)}$ al elevar al cuadrado. Sale el doble de lo correcto.
+3. Es lineal en $E$. El valor medio de $X$ en el estado fundamental es cero, así que la primera corrección que queda va como $E^2$.
+4. Va como $E^4$. La corrección con $E^2$ ya es distinta de cero, así que el orden más bajo es ese.
+
 # solución
 En $a^\dagger$ el término con $P$ cambia de signo. Al sumar $a+a^\dagger$ ese término se cancela y se despeja la posición:
 

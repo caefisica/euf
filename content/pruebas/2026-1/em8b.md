@@ -24,6 +24,12 @@ Un haz de luz no polarizada, que corresponde a una onda plana de intensidad $I_0
 2. Del primer polarizador sale la mitad de la intensidad, ya polarizada a lo largo de $x$.
 3. En el segundo vale la ley de Malus, $I=I_1\cos^2\theta$, donde $I_1$ es la intensidad que llega a él.
 
+# errores
+1. Con los ejes perpendiculares no pasa nada de luz.
+2. Con $45^\circ$ pasa la mitad de $I_0/2$, es decir, $I_0/4$.
+3. Confunde el seno con el coseno. Con $30^\circ$ pasaría $3I_0/8$.
+4. Con $15^\circ$ pasaría casi todo lo que deja el primer polarizador: cerca de $0{,}47I_0$, no $0{,}125I_0$.
+
 # solución
 Un polarizador deja pasar solo la componente del campo a lo largo de su eje, $E\cos\alpha$, donde $\alpha$ es el ángulo entre el campo y el eje. La intensidad va con el cuadrado del campo, y eso da la ley de Malus: $I'=I\cos^2\alpha$.
 

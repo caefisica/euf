@@ -19,6 +19,12 @@ Una partícula de masa $m$ está en un pozo cuadrado infinito de ancho $a$, en u
 1. La palabra clave es "lentamente". ¿Qué dice el teorema adiabático sobre el número cuántico $n$?
 2. ¿Cómo depende la energía de un nivel del ancho del pozo?
 
+# errores
+1. Supone que la energía se conserva. En una expansión lenta la partícula empuja la pared y pierde energía; lo que se conserva es el número $n$.
+2. Toma $E\propto1/L$. En el pozo infinito la energía va como $1/L^2$.
+3. La energía solo tendería a cero si el pozo creciera sin límite. Con ancho $2a$ sigue siendo positiva.
+4. Toma $E\propto1/\sqrt L$. En el pozo infinito la energía va como $1/L^2$.
+
 # solución
 El cambio es lento, así que vale el teorema adiabático: la partícula sigue en el autoestado con el mismo $n$, mientras el nivel cambia con el pozo.
 

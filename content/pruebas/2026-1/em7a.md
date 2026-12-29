@@ -24,6 +24,12 @@ La figura representa un corte transversal, perpendicular al eje común de dos ci
 2. Dibuja una superficie de Gauss cilíndrica con radio entre $c$ y $d$. ¿Qué carga total encierra?
 3. Lo que se compensa son las cargas, no las densidades. En un largo $\ell$, el área de una superficie de radio $\rho$ es $2\pi\rho\ell$.
 
+# errores
+1. Tiene el signo equivocado. El campo es cero dentro del conductor externo, así que las cargas de las dos caras deben sumar cero.
+2. Invierte el cociente. Las dos caras tienen la misma carga en módulo, así que la de mayor área, en $\rho=c$, tiene menor densidad.
+3. Invierte el cociente y además tiene el signo equivocado: las cargas de las dos caras son opuestas.
+4. Olvida la carga inducida. Sin carga en $\rho=c$, el campo del cilindro interno entraría en el conductor externo.
+
 # solución
 En un conductor en equilibrio el campo es cero dentro del metal, y la carga está solo en sus superficies. Con la ley de Gauss, eso relaciona las cargas de las caras.
 

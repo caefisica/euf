@@ -42,6 +42,12 @@ Marca la alternativa correcta sobre el efecto de estas modificaciones en la ener
 2. La intensidad cambia cuántos fotones llegan, no la energía de cada uno.
 3. Una alternativa que dice "solo" es falsa si hay otra modificación con el mismo efecto.
 
+# errores
+1. I no es la única que altera la corriente. En III, $\phi>hf$: ya no sale ningún electrón y la corriente se anula.
+2. II no es la única que altera las dos cosas. En III, $\phi>hf$, y desaparecen los electrones y la corriente.
+3. I no altera $K_{\mathrm{max}}$. Con más intensidad llegan más fotones, pero cada uno sigue teniendo la energía $hf$.
+4. I altera la corriente, pero no $K_{\mathrm{max}}$: la intensidad fija cuántos electrones salen, no la energía de cada uno.
+
 # solución
 Para el metal original $hf$ es apenas mayor que $\phi$, y la energía cinética máxima es
 

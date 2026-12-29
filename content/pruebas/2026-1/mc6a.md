@@ -27,6 +27,12 @@ donde $V_0$ y $V_1$ son constantes positivas y $r=|\mathbf r|$. Supón que el mo
 1. Reduce el problema a una dimensión con el potencial efectivo, que suma a $V(r)$ la energía del movimiento angular.
 2. $V_{\mathrm{ef}}(r)=V(r)+\dfrac{L^2}{2mr^2}$. En una órbita circular, $r$ no cambia: ¿qué condición cumple $V_{\mathrm{ef}}$?
 
+# errores
+1. Es el mínimo de $V(r)$, no el del potencial efectivo. Ahí la partícula está quieta, con $L=0$.
+2. Pone el 2 en el término equivocado. Al derivar, $V_1/r^2$ da $2V_1/r^3$, mientras que en $L^2/(2mr^2)$ el 2 se cancela.
+3. Olvida el término $V_1/r^2$. Es el radio de la órbita con el potencial $-V_0/r$ solo.
+4. Pierde el 2 que sale de derivar $V_1/r^2$. En el término de $L^2$ ese 2 se cancela con el $\frac12$, pero aquí no.
+
 # solución
 En un potencial central el momento angular se conserva. Eso permite tratar el movimiento de $r$ como si fuera en una sola dimensión.
 

@@ -24,6 +24,12 @@ Una barra delgada y homogénea, de longitud $L$ y masa $m$, está sujeta por uno
 2. ¿Cuánto baja la partícula? ¿Y cuánto baja el centro de masa de la barra?
 3. Las dos partes giran con la misma $\omega$. Suma el momento de inercia de la partícula, $ML^2$, al de la barra.
 
+# errores
+1. Es demasiado lenta: explica solo la novena parte de la energía que se pierde al bajar, $\frac32mgL$.
+2. Invierte la fracción. Es demasiado lenta: la partícula sola, en un hilo, ya llegaría abajo con $\sqrt{2g/L}$.
+3. Es demasiado rápida. La barra sola llegaría abajo con $\sqrt{3g/L}$ y la partícula sola con $\sqrt{2g/L}$; el conjunto queda entre las dos.
+4. Es demasiado lenta. La partícula sola, en un hilo, llegaría abajo con $\sqrt{2g/L}$, y la barra sola con $\sqrt{3g/L}$.
+
 # solución
 No hay fricción, y la fuerza del eje actúa sobre un punto fijo y no hace trabajo. Se conserva la energía mecánica entre la posición horizontal y la vertical.
 

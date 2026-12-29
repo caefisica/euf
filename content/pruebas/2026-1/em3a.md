@@ -20,6 +20,12 @@ Una carga puntual $Q$ está fija en el origen de un sistema de coordenadas. Cons
 2. El elemento de área sobre la esfera es $R^2\sen\theta\,\dd\theta\,\dd\varphi$.
 3. Con $E=\dfrac Q{4\pi\varepsilon_0R^2}$, el radio se cancela. Falta integrar $\sen\theta$ entre los dos ángulos.
 
+# errores
+1. Es el flujo por media esfera, con $\beta=\pi/2$. El casquete hasta $\pi/4$ es más pequeño.
+2. Tiene el signo equivocado: $1-\sqrt2<0$, y con $Q>0$ el campo sale de la esfera, así que el flujo es positivo.
+3. Es el flujo por cada unidad de ángulo sólido. Falta multiplicar por el ángulo sólido del casquete, $2\pi(1-\cos\beta)$.
+4. Usa $\cos30^\circ=\frac{\sqrt3}2$ en vez de $\cos45^\circ$. Además conserva el $\pi$ del campo, que se cancela con el del área.
+
 # solución
 La región es un casquete alrededor del eje $z$, de abertura $\beta$. El flujo es la integral de $\mathbf E\cdot\hat n$ sobre él.
 

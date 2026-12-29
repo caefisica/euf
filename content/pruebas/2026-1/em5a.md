@@ -26,6 +26,12 @@ Considera un cilindro con una magnetización permanente paralela a su eje de sim
 2. Las definiciones son $\mathbf J_M=\nabla\times\mathbf M$ y $\mathbf K_M=\mathbf M\times\hat n$, con $\hat n$ hacia afuera.
 3. Evalúa $\mathbf M\times\hat n$ por separado: en la superficie lateral $\hat n=\hat\rho$ y en las tapas $\hat n=\pm\hat z$.
 
+# errores
+1. Pone la corriente en las tapas. Ahí la normal es paralela a $\mathbf M$ y $\mathbf M\times\hat n=0$. La corriente va por la superficie lateral.
+2. Confunde $\mathbf J_M$ con $\mathbf M$. La corriente de volumen es $\nabla\times\mathbf M$, que es cero si $\mathbf M$ es uniforme. Tampoco coinciden las unidades.
+3. Pone en el volumen la corriente que va en la superficie lateral. En el interior, $\nabla\times\mathbf M=0$ porque $\mathbf M$ es uniforme.
+4. Acierta en el volumen, pero no en la superficie. En el borde lateral la magnetización se corta de golpe, y ahí $\mathbf M\times\hat n=M_0\hat\varphi$.
+
 # solución
 Un material magnetizado produce el mismo campo que dos corrientes ligadas, una en el volumen y otra en la superficie:
 

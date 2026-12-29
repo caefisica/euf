@@ -19,6 +19,12 @@ Sean $\ket a$ y $\ket b$ autoestados del operador posición $\hat x$ con autoval
 1. ¿Qué resulta de aplicar $\hat x$ sobre $\ket b$?
 2. $\hat x$ es hermítico. ¿Cómo son entre sí sus autoestados con autovalores distintos?
 
+# errores
+1. Aplica $\hat x$ hacia la izquierda y olvida el producto que queda, $\langle a|b\rangle$, que es cero si $a\ne b$.
+2. Aplica $\hat x$ a $\ket b$ y olvida el producto que queda, $\langle a|b\rangle$, que es cero si $a\ne b$.
+3. Multiplica los dos autovalores, pero $\hat x$ actúa una sola vez. Además, $|ab|$ tiene unidades de longitud al cuadrado.
+4. Mezcla los dos autovalores en una media. Si $\hat x$ actúa hacia un lado sale $a\langle a|b\rangle$ y hacia el otro $b\langle a|b\rangle$: solo coinciden si $\langle a|b\rangle=0$.
+
 # solución
 Como $\ket b$ es autoestado, $\hat x\ket b=b\ket b$. Entonces
 

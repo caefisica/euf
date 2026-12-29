@@ -24,6 +24,12 @@ Un proyectil de masa $m$, que se mueve en horizontal con velocidad de módulo $v
 2. El conjunto cuelga de un hilo, no de una barra. ¿Qué debe cumplir la tensión en el punto más alto?
 3. En el punto más alto, la velocidad mínima cumple $v_{\mathrm s}^2=gL$. Usa la energía para volver al punto más bajo.
 
+# errores
+1. Pide velocidad cero en el punto más alto. Eso vale para una barra rígida: un hilo se afloja antes si arriba no se cumple $v^2\ge gL$.
+2. Usa bien $v^2=gL$ arriba, pero toma $L$ como altura. Del punto más bajo al más alto hay $2L$.
+3. Solo alcanza para subir hasta la altura del soporte, $L$, y detenerse ahí.
+4. Es la velocidad mínima en el punto más alto. Abajo hace falta más, porque el conjunto todavía tiene que subir $2L$.
+
 # solución
 Se resuelve de atrás hacia adelante: la velocidad mínima arriba, la que hace falta abajo y la que debe traer el proyectil.
 

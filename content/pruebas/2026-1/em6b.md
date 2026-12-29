@@ -62,6 +62,12 @@ curves:
 2. No hay resistencia, así que la energía va y viene entre el capacitor y el inductor.
 3. Halla primero $Q(t)$ con la ley de Kirchhoff. Después usa $I=\dfrac{\dd Q}{\dd t}$.
 
+# errores
+1. Es la forma de la carga, no la de la corriente. La corriente empieza en cero, porque el inductor impide que cambie de golpe.
+2. Crece hasta un valor constante, como en un circuito con batería, resistencia e inductor. Aquí no hay batería que mantenga esa corriente.
+3. Es la corriente de un capacitor que se descarga en una resistencia. Con un inductor la corriente empieza en cero y oscila.
+4. Oscila bien, pero no empieza en cero. Antes de cerrar el interruptor no hay corriente, y el inductor impide que salte de golpe.
+
 # solución
 Tomamos $t=0$ como el instante en que se cierra el circuito. Hallamos la carga $Q(t)$ y la derivamos para obtener la corriente.
 

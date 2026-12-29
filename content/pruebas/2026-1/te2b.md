@@ -28,6 +28,12 @@ donde $T$, $p$, $U$, $V$ y $N$ son, respectivamente, la temperatura, la presión
 2. De ahí salen $\dfrac{\partial S}{\partial U}=\dfrac1T$ y $\dfrac{\partial S}{\partial V}=\dfrac pT$.
 3. Integra $1/T$ respecto de $U$. Luego deriva respecto de $V$ para ver si cumple la otra ecuación.
 
+# errores
+1. Es proporcional a $U$, y entonces $T$ no dependería de $U$. Además disminuye al crecer $V$, lo que daría una presión negativa.
+2. Va como $U^{2/3}$, así que da $1/T\propto U^{-1/3}$. La ecuación de estado pide $U^{-1/4}$.
+3. Es proporcional a $U$, y entonces $T$ no dependería de $U$. Además disminuye al crecer $V$, lo que daría una presión negativa.
+4. Va como $U^{3/5}$, así que da $1/T\propto U^{-2/5}$, y debe salir $U^{-1/4}$. Además depende de $N$, que no aparece en las ecuaciones de estado.
+
 # solución
 Las ecuaciones de estado dan las derivadas de la entropía. Se integra una y se usa la otra para fijar lo que falta.
 

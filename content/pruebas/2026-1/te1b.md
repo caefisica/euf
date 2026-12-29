@@ -35,6 +35,12 @@ donde $R$ es la constante de los gases ideales y $a$, $b$ y $c$ son constantes p
 2. La energía interna de este gas también depende del volumen. ¿Qué término de $u$ cambia si $T$ es constante?
 3. Al integrar el primer término de $p$ aparece $\ln(v-b)$, no $\ln v$.
 
+# errores
+1. $W=0$ es una expansión libre, sin nada que empujar. Aquí el gas se expande a temperatura constante y empuja contra una presión.
+2. Es el resultado de un gas ideal, con $a=b=0$. En el gas real la energía interna también depende del volumen.
+3. Integra $RT/v$ en lugar de $RT/(v-b)$, duplica el término de $a$ y se equivoca en el signo de $\Delta u$: al separarse, las moléculas que se atraen ganan energía potencial.
+4. Integra $RT/v$ en lugar de $RT/(v-b)$ y suma el término de $a$. La atracción entre las moléculas baja la presión, así que resta trabajo.
+
 # solución
 El trabajo se calcula integrando la presión, y $\Delta u$ sale directo de la ecuación de estado para $u$.
 

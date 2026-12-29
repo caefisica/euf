@@ -24,6 +24,12 @@ Un recipiente muy largo de masa $m_0$ se mueve sobre un plano horizontal sin fri
 2. El líquido llega sin velocidad horizontal, así que no trae momento lineal horizontal. ¿Qué pasa con el momento del conjunto?
 3. La masa en movimiento en el instante $t$ es $m(t)=m_0+\gamma t$. Al derivar el momento, recuerda que la masa también cambia.
 
+# errores
+1. Quita masa en vez de sumarla: con ese signo el recipiente se estaría vaciando. Además pone la velocidad inicial $v_0$ donde va la velocidad de cada instante, $\dot x$.
+2. Deja fija la masa que se frena. El líquido que ya cayó también se mueve, así que la masa es $m_0+\gamma t$. Esta ecuación solo vale en el primer instante.
+3. Da una aceleración positiva: el recipiente ganaría velocidad. Nada lo empuja hacia adelante, y el líquido que entra lo frena.
+4. Da una velocidad negativa e infinita en $t=0$. En ese instante el recipiente avanza con $v_0$.
+
 # solución
 La masa que se mueve cambia, así que no sirve $F=ma$ con masa fija. Se usa el momento lineal horizontal del sistema completo: el recipiente y todo el líquido, también el que todavía no cayó.
 

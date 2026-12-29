@@ -20,6 +20,12 @@ En cierto sistema de referencia inercial, una partícula relativista se mueve en
 2. La velocidad es comparable a $c$: la energía cinética es $(\gamma-1)mc^2$, no $\frac12mv^2$.
 3. Calcula $\gamma_0=\dfrac{1}{\sqrt{1-v_0^2/c^2}}$. Con $v_0=4c/5$ sale una fracción exacta.
 
+# errores
+1. Usa la energía cinética clásica, $\frac12mv_0^2$. A $4c/5$ se queda corta: la relativista es $(\gamma-1)mc^2$.
+2. Pone el cociente $c/v_0=\frac54$ en lugar de $v_0/c$. Con eso, una partícula más lenta llegaría más lejos.
+3. Usa $1-v_0^2/c^2=\frac9{25}$. Esa cantidad entra en $\gamma$, pero no es la energía cinética.
+4. Es el resultado para $v_0=3c/5$, con $\gamma=\frac54$. Con $4c/5$ se tiene $\gamma=\frac53$.
+
 # solución
 La única fuerza viene del potencial, así que la energía total se conserva. Es la suma de la energía relativista de la partícula y la potencial:
 

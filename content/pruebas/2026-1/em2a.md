@@ -20,6 +20,12 @@ Dos cascarones cilíndricos largos y concéntricos tienen radios $a$ y $b$, con 
 2. La ley de Gauss sobre un cilindro de largo $\ell$ da $E\,(2\pi\rho\ell)=\dfrac{\lambda\ell}{\varepsilon_0}$.
 3. Integra el campo entre los dos radios. Cuida el signo: el potencial baja cuando avanzas en el sentido del campo.
 
+# errores
+1. Pierde el $\pi$ del área lateral $2\pi\rho\ell$ al aplicar la ley de Gauss.
+2. Toma el campo como uniforme, con el valor que tiene en $\rho=a$, y lo multiplica por $b-a=a$. El campo disminuye con la distancia, así que exagera.
+3. Pierde el $\pi$ del área lateral y además toma el campo como uniforme, con el valor que tiene en $\rho=a$.
+4. Toma el campo como uniforme, con el valor que tiene en $\rho=b$, y lo multiplica por $b-a=a$. Entre los cascarones el campo es mayor, así que se queda corto.
+
 # solución
 La diferencia de potencial es la integral del campo entre los dos cascarones, con signo negativo. Hallamos primero el campo.
 

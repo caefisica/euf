@@ -20,6 +20,12 @@ Considera un anillo delgado de radio $R$, cargado uniformemente con carga total 
 2. Todos los puntos del anillo están a la misma distancia de la partícula. Por simetría, solo se suma la componente del campo a lo largo de $z$.
 3. Esa distancia es $\sqrt{z^2+R^2}$ y la componente a lo largo de $z$ se obtiene con el factor $\dfrac z{\sqrt{z^2+R^2}}$.
 
+# errores
+1. Incluye el coseno, $1/\sqrt2$, pero usa $R$ como distancia. Cada punto del anillo está a $\sqrt2R$ de la partícula, y eso agrega un factor $\frac12$.
+2. El $\sqrt3$ no puede salir de $z=R$: la distancia al anillo cumple $d^2=R^2+R^2=2R^2$.
+3. El $\sqrt3$ no puede salir de $z=R$, donde $d=\sqrt2R$. Además le falta el factor $\frac12$ que viene de $1/d^2$.
+4. Trata el anillo como una carga puntual en su centro. Solo es buena aproximación si $z\gg R$.
+
 # solución
 La partícula queda en equilibrio si la fuerza eléctrica hacia arriba iguala al peso. Hallamos primero el campo del anillo sobre el eje.
 

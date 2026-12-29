@@ -28,6 +28,12 @@ donde $n_i^{(a)}\in\{0,1\}$ indica la ocupación del sitio $i$ por una molécula
 2. ¿Cuántos estados tiene un sitio? Escribe el valor de $\mathcal H_i$ en cada uno.
 3. El peso de cada estado es $e^{-\beta\mathcal H_i}$, con $\beta=1/\kB T$. ¿Qué fracción del total corresponde al tipo 2?
 
+# errores
+1. No depende de la temperatura ni de los potenciales químicos. Solo saldría en un caso particular, no en general.
+2. Es el número medio de moléculas del tipo 1.
+3. Supone todos los sitios ocupados por el tipo 2. Eso es solo un límite, cuando $\mu_2+\varepsilon_2$ es muy grande frente a $\kB T$ y a $\mu_1+\varepsilon_1$.
+4. Es el número medio de sitios vacíos: el 1 del numerador es el peso del estado vacío.
+
 # solución
 Los sitios son independientes, así que basta estudiar uno y multiplicar por $M$. El hamiltoniano efectivo ya incluye los potenciales químicos, y por eso el peso de cada estado es $e^{-\beta\mathcal H_i}$, con $\beta=1/\kB T$.
 

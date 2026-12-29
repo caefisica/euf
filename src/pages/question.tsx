@@ -15,6 +15,7 @@ import { FormulasDrawer } from "../parts/formulas.tsx";
 import { Hints } from "../parts/hints.tsx";
 import { KeyHint } from "../parts/key-hint.tsx";
 import { Options } from "../parts/options.tsx";
+import { OtherOptions } from "../parts/other-options.tsx";
 import { Pace } from "../parts/pace.tsx";
 import { PageTitle } from "../parts/page-title.tsx";
 import { PaperDrawer } from "../parts/paper-drawer.tsx";
@@ -160,6 +161,7 @@ function Practice(props: { question: QuestionSummary; values: number }) {
         chosen={chosen()}
         onChoose={setChosen}
         checked={outcome() !== undefined}
+        reasons={body().reasons}
       />
 
       <Show when={hintsShown() > 0}>
@@ -169,6 +171,12 @@ function Practice(props: { question: QuestionSummary; values: number }) {
         <QuestionHelp ref={setSolution} title="Solución">
           <Pace seconds={latest().get(props.question.id)?.seconds ?? 0} />
           <Content html={body().solution} />
+          <OtherOptions
+            options={text().options}
+            order={order}
+            chosen={chosen()}
+            reasons={body().reasons}
+          />
           <Show when={props.question.otherValues}>
             <Actions>
               <LinkButton

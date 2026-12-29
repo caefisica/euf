@@ -24,6 +24,12 @@ En una demostración de conservación del momento angular en clase, una alumna e
 2. Al inicio solo gira la rueda. Al final hay dos partes: el giro propio de la rueda, ahora con signo contrario, y el giro de todo el conjunto alrededor del eje del banco.
 3. La rueda está a una distancia $b$ del eje del banco. Cuando la alumna gira, su centro de masa describe un círculo y aporta $Mb^2$ al momento de inercia.
 
+# errores
+1. Olvida el factor 2. Sería correcta si la rueda se detuviera, pero se invierte: su momento angular cambia en $-2I_{\mathrm r}\omega_0$.
+2. Pone el 2 junto a $Mb^2$. Ese factor viene de invertir la rueda y multiplica a $I_{\mathrm r}\omega_0$. El momento de inercia de la rueda a distancia $b$ es $Mb^2$.
+3. Pone el 2 junto a $I_{\mathrm{ab}}$. Ese factor viene de invertir la rueda y multiplica a $I_{\mathrm r}\omega_0$, no al momento de inercia de la alumna.
+4. Olvida el factor 2 y también a la alumna con el banquito, que giran junto con la rueda y aportan $I_{\mathrm{ab}}$.
+
 # solución
 El banquito gira libremente y no hay torque externo sobre el eje vertical. La fuerza con que la alumna voltea la rueda es interna. Por eso se conserva la componente $z$ del momento angular del conjunto “alumna + banquito + rueda”.
 

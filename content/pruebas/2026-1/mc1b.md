@@ -25,6 +25,12 @@ Un recipiente de masa $m_0$ se mueve sobre un plano horizontal sin fricción con
 2. La masa que queda en el recipiente en el instante $t$ es $m(t)=m_0-\gamma t$.
 3. La respuesta oficial supone que $m(t)\,\dot x$ no cambia con el tiempo. Deriva ese producto y no olvides la masa variable.
 
+# errores
+1. Hace crecer la masa con $+\gamma t$, pero el recipiente pierde líquido: su masa es $m_0-\gamma t$.
+2. Deja la masa fija en $m_0$ y cambia un signo. Con esa ecuación el recipiente frenaría, y en la oficial acelera.
+3. Usa todo el tiempo la masa y la velocidad iniciales. Solo coincide con la ecuación oficial en $t=0$.
+4. Toma $\gamma t$ como la masa del recipiente. Esa es la masa que ya salió, no la que queda.
+
 # solución
 **Cómo se llega a la respuesta oficial.** En el instante $t$ queda una masa $m(t)=m_0-\gamma t$. La respuesta oficial supone que el momento horizontal de esa masa es constante, como en el caso del recipiente que se llena:
 
