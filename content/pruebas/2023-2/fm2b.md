@@ -19,6 +19,13 @@ Considera un reactor nuclear en el que se emiten neutrones, de masa $m_N$, y hay
 1. En equilibrio térmico, las dos especies tienen la misma temperatura y la misma energía cinética media.
 2. La longitud de onda de De Broglie es $\lambda=h/p$. Escribe $p$ con la energía cinética y la masa.
 
+# errores
+
+1. Es la razón inversa, la de los neutrones a los deuterones. El deuterón es más pesado y su longitud de onda es menor.
+2. Supone que las dos partículas tienen la misma velocidad y, además, invierte el cociente.
+3. Supone que las dos partículas tienen la misma velocidad. En equilibrio térmico tienen la misma energía media, y de ahí sale la raíz.
+4. Daría cero para dos masas iguales. En ese caso, las longitudes de onda son iguales y la razón tiene que ser 1.
+
 # solución
 La longitud de onda de De Broglie de una partícula es $\lambda=h/p$. La temperatura fija la energía, y de la energía sale el momento $p$.
 

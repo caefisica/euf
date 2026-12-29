@@ -20,6 +20,13 @@ Una molécula diatómica está formada por un átomo de masa $2M$ y otro de masa
 2. Halla el momento de inercia respecto del centro de masa. Se puede escribir como $I=\mu d^2$, con $\mu$ la masa reducida.
 3. Cuidado con $\hbar=\dfrac{h}{2\pi}$: las opciones usan $h$.
 
+# errores
+
+1. Necesita un momento de inercia de $\frac12Md^2$. El de esta molécula es $\frac65Md^2$.
+2. Es el doble: usa $h/\pi$ en lugar de $\hbar=h/2\pi$.
+3. Multiplica por $\frac65$ en vez de dividir. Un momento de inercia mayor tiene que dar una velocidad angular menor.
+4. Es 4 veces mayor. Necesita un momento de inercia de $\frac3{10}Md^2$, y el de esta molécula es $\frac65Md^2$.
+
 # solución
 La regla de Bohr dice que el momento angular $L$ solo puede ser un múltiplo entero de $\hbar$. Para un cuerpo que gira, $L=I\omega$, así que primero hace falta el momento de inercia $I$.
 

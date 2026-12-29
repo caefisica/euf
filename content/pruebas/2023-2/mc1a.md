@@ -20,6 +20,13 @@ Un satélite de masa $m$ se mueve en una órbita circular de radio $r$, medido d
 2. Con $v$ conocida, $L=mvr$. Mete $m$ y $r$ dentro de la raíz.
 3. La energía total es $\frac12mv^2-\dfrac{GMm}{r}$. Escribe el primer término en función de $r$.
 
+# errores
+
+1. Da solo la energía potencial, $-GMm/r$. Falta sumar la cinética, que es la mitad de ese valor con signo positivo.
+2. Intercambia las masas en $L$: con el doble de $m$, el momento angular tiene que ser el doble. Además, una energía positiva es la de un satélite que escapa.
+3. Intercambia las masas en $L$. Además, $GMm/r^2$ es una fuerza, no una energía.
+4. A $L$ le falta un factor $\sqrt m$, y no tiene unidades de momento angular. Además, $GMm/r^2$ es una fuerza, no una energía.
+
 # solución
 La condición de órbita circular fija la velocidad $v$. Con ella se calculan $L$ y $E$.
 

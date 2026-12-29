@@ -20,6 +20,13 @@ Dos espiras conductoras concéntricas $A$ y $B$, de radios $a$ y $b$ respectivam
 2. Al girar cambia el ángulo entre la normal de $A$ y el campo. En $t=0$ ese ángulo es cero.
 3. Halla primero la fem con la ley de Faraday. La corriente sale de la ley de Ohm.
 
+# errores
+
+1. Da la corriente máxima en $t=0$. En ese instante las espiras están en el mismo plano, el flujo es máximo y la corriente es cero.
+2. Intercambia los radios. El campo lo crea la espira grande, con $b$ en el denominador, y el área que gira es la de la pequeña, $\pi a^2$.
+3. Intercambia los radios y, además, da la corriente máxima en $t=0$, cuando tiene que ser cero.
+4. Usa el campo de un cable recto, $\mu_0I_B/2\pi b$, en lugar del de una espira, $\mu_0I_B/2b$. También pierde el $\pi$ del área.
+
 # solución
 La espira $B$ crea un campo magnético constante. La espira $A$ gira dentro de él y su flujo $\Phi$ cambia. La ley de Faraday da la fem, $\mathcal E=-\dd\Phi/\dd t$, y la ley de Ohm, la corriente.
 

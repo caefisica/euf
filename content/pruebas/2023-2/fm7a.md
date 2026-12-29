@@ -26,6 +26,13 @@ Se prepara una muestra con $1{,}0\times10^{20}$ partículas radiactivas de vida 
 2. Con vida media $\tau$, quedan $N=N_0e^{-t/\tau}$ partículas y la actividad es $N/\tau$.
 3. Un año tiene unos $3{,}15\times10^7\ \mathrm s$, y $hc\approx1{,}99\times10^{-25}\ \mathrm{J\,m}$.
 
+# errores
+
+1. Es la tasa inicial si 1,0 año fuera el tiempo en que la muestra se reduce a la mitad: $6{,}3\ln2\approx4{,}4\un{W}$. Tampoco tiene en cuenta el año que pasó.
+2. Es la tasa después de 3 vidas medias, $6{,}3\,e^{-3}\approx0{,}3\un{W}$. Solo pasó una.
+3. Es la tasa después de 2 vidas medias, $6{,}3\,e^{-2}\approx0{,}9\un{W}$. Solo pasó una.
+4. Es la tasa en el instante inicial. Después de una vida media queda la fracción $e^{-1}$.
+
 # solución
 La potencia es el número de decaimientos por segundo multiplicado por la energía que emite cada uno.
 

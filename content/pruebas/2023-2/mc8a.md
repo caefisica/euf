@@ -42,6 +42,13 @@ III. Para ciertos valores de la energía total $E$, la partícula puede tener ó
 2. Para la órbita circular, iguala la fuerza $\left|U'(a)\right|$ con la fuerza centrípeta escrita con $L$: $\dfrac{L^2}{ma^3}$.
 3. Para las órbitas no acotadas, mira qué hace $U(r)$ cuando $r\to\infty$ y compáralo con una energía $E$ finita.
 
+# errores
+
+1. Da por falsa la II. La fuerza es $ka^2$ hacia el centro, y al igualarla a $L^2/ma^3$ sale $L^2=mka^5$. La órbita es estable.
+2. Da por falsa la I. La fuerza es central y viene de un potencial, así que se conservan $\vec L$ y $E$.
+3. Da por verdadera la III, que es falsa: $U$ crece sin límite, y ninguna energía permite llegar al infinito. También da por falsa la II.
+4. Da por verdadera la III. Hay órbitas abiertas en la gravedad, porque su potencial tiende a cero. Este crece sin límite.
+
 # solución
 **I es verdadera.** La fuerza es central, así que el torque respecto del centro es cero y $\vec L$ es constante. Además viene de un potencial que no depende del tiempo, así que $E$ es constante.
 

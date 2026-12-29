@@ -20,6 +20,13 @@ Dos esferas conductoras de radios $R_A$ y $R_B$, con $R_A>R_B$, están unidas po
 2. Como $d\gg R_A$, cada esfera se comporta como si estuviera sola: $V=\dfrac{1}{4\pi\epsilon_0}\dfrac{q}{R}$.
 3. Despeja la carga de cada esfera en función de $V$ y suma.
 
+# errores
+
+1. Resta los radios. Con dos esferas casi iguales, el potencial sería infinito.
+2. Cuenta dos veces la esfera $B$. Con dos esferas iguales de radio $R$, el denominador tiene que ser $2R$, y aquí sale $3R$.
+3. Cuenta dos veces la esfera $A$. Si $R_B$ se hace muy pequeño, toda la carga queda en $A$ y el denominador tiene que ser $R_A$, no $2R_A$.
+4. Si $R_B$ se hace muy pequeño, toda la carga queda en $A$ y el denominador tiene que ser $R_A$, no $3R_A$.
+
 # solución
 Las esferas y el cable son un solo conductor en equilibrio, así que todos sus puntos tienen el mismo potencial $V$. Sean $Q_A$ y $Q_B$ las cargas de las esferas.
 

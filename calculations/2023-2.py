@@ -29,6 +29,18 @@ def electromagnetism():
         moment = sp.solve(sp.exp(-2 * t / tau) - R(1, part), t)[0]
         same(f"em3{version}", sp.expand_log(moment, force=True), sp.expand_log(sp.log(part) / 2 * tau))
 
+    for version, moment, left in (
+        ("a", sp.log(2) / 4, 0.71),
+        ("a", 4, 0.0003),
+        ("a", 2, 0.02),
+        ("a", R(1, 4), 0.61),
+        ("b", sp.log(2) / 3, 0.63),
+        ("b", 3, 0.0025),
+        ("b", 2, 0.02),
+        ("b", R(1, 3), 0.51),
+    ):
+        near(f"em3{version} energy left at {moment}", sp.exp(-2 * moment), left, tolerance=0.13)
+
     for version, field, stated in (("a", (t / tau) ** 2, t / tau**2), ("b", t / tau, 1 / (2 * tau))):
         around = mu * eps * sp.pi * r**2 * sp.diff(E0 * field, t) / (2 * sp.pi * r)
         same(f"em4{version}", around, r * mu * eps * E0 * stated)
@@ -71,6 +83,17 @@ def thermal():
         same(f"te4{version} work", work, T0 / x * growth)
         same(f"te4{version} heat", work + R(degrees, 2) * T0 * growth, 0)
 
+    # The heat is proportional to degrees/2 + 1/x, and these options leave it different from zero.
+    for version, degrees, x, stated in (
+        ("a", 3, -1, R(1, 2)),
+        ("a", 3, -R(1, 3), -R(3, 2)),
+        ("b", 5, -1, R(3, 2)),
+        ("b", 5, -R(2, 9), -2),
+    ):
+        work = sp.integrate((V / V0) ** x / V, (V, V0, V1))
+        growth = (V1 / V0) ** x - 1
+        same(f"te4{version} heat with x = {x}", work + R(degrees, 2) * growth, stated * growth)
+
     D_pair = positive("D_pair")
     pair = [D_pair, gap, gap, 2 * gap + D_pair]
     total = sp.exp(-beta * D_pair) + 2 * sp.exp(-beta * gap) + sp.exp(-beta * (2 * gap + D_pair))
@@ -81,6 +104,8 @@ def thermal():
     grown = sp.exp(2 * beta * gap)
     same("fe2a", mean_energy(sp.exp(-beta * gap) * ladder, beta), gap * (grown + 1) / (grown - 1))
     same("fe2b", mean_energy(ladder, beta), 2 * gap / (grown - 1))
+    every = 1 / (1 - sp.exp(-beta * gap))
+    same("fe2b every integer", mean_energy(every, beta), gap / (sp.exp(beta * gap) - 1))
 
     p, q = sp.symbols("p q", real=True)
     kinetic = sp.integrate(sp.exp(-beta * p**2 / (2 * mass)), (p, -sp.oo, sp.oo))
@@ -99,6 +124,10 @@ def thermal():
     magnet = moment * (3 * outer * sp.sinh(3 * y) + inner * sp.sinh(y)) / bottom
     same("fe4a", average([(energy[s], s**2) for s in spins], beta), quadrupole.rewrite(sp.exp))
     same("fe4b", average([(energy[s], moment * s) for s in spins], beta), magnet.rewrite(sp.exp))
+
+    small = [(D * s**2 - moment * field * s, s**2) for s in (-1, 0, 1)]
+    spin_one = 2 * sp.cosh(y) / (sp.exp(beta * D) + 2 * sp.cosh(y))
+    same("fe4a spin 1", average(small, beta), spin_one.rewrite(sp.exp))
 
 
 def mechanics():
@@ -125,6 +154,25 @@ def mechanics():
     same("mc5a", sp.integrate(4 * x * path + 3 * path**2 * slope, (x, 0, c)), 2 * c**3)
     same("mc5b", sp.integrate(5 * path**2 + 4 * x**2 * slope, (x, 0, c)), 3 * c**3)
 
+    # Two sides of the square: along x first and then up, or up first and then along y = c.
+    for version, across, up, x_first, y_first in (
+        ("a", lambda x, y: 4 * x * y, lambda x, y: 3 * y**2, None, 3),
+        ("b", lambda x, y: 5 * y**2, lambda x, y: 4 * x**2, 4, 5),
+    ):
+        if x_first:
+            along = sp.integrate(across(x, 0), (x, 0, c)) + sp.integrate(up(c, r), (r, 0, c))
+            same(f"mc5{version} x first", along, x_first * c**3)
+        upward = sp.integrate(up(0, r), (r, 0, c)) + sp.integrate(across(x, c), (x, 0, c))
+        same(f"mc5{version} y first", upward, y_first * c**3)
+
+    for version, speed, stated in (
+        ("a", sp.sqrt(3) * k / x, -3 * m * k**2 / x**3),
+        ("a", k / (sp.sqrt(3) * x), -m * k**2 / (3 * x**3)),
+        ("b", k / (2 * x**2), -m * k**2 / (2 * x**5)),
+        ("b", k / (2 * sp.sqrt(2) * x**2), -m * k**2 / (4 * x**5)),
+    ):
+        same(f"mc6{version} with {speed}", m * speed * sp.diff(speed, x), stated)
+
     for version, power, stated in (("a", 1, -m * k**2 / x**3), ("b", 2, -2 * m * k**2 / x**5)):
         velocity = k / x**power
         same(f"mc6{version}", m * velocity * sp.diff(velocity, x), stated)
@@ -144,6 +192,10 @@ def modern():
     for version, wavenumber, stated in (("a", 300, 37), ("b", 200, 25)):
         near(f"fm1{version} in meV", 1240 * wavenumber * 1e-7 * 1000, stated)
 
+    for version, wavenumber, as_wavelength, inverted in (("a", 300, 4.1, 240), ("b", 200, 6.2, 161)):
+        near(f"fm1{version} as a wavelength", 1240 / wavenumber, as_wavelength, tolerance=0.02)
+        near(f"fm1{version} multiplied", wavenumber * 8065 * 1e-4, inverted)
+
     M, d, h, neutron, deuteron, heat = positive("M d h neutron deuteron heat")
     same(
         "fm2a",
@@ -156,12 +208,37 @@ def modern():
         inertia = first * M * arm**2 + second * M * (d - arm) ** 2
         same(f"fm3{version}", h / (2 * sp.pi * inertia), stated * h / (sp.pi * M * d**2))
 
+    for name, needed, option in (("fm3", R(1, 2), 1), ("fm3a", R(3, 7), R(7, 6)), ("fm3b", R(3, 10), R(5, 3))):
+        same(f"{name} inertia for {option}", h / (2 * sp.pi * needed * M * d**2), option * h / (sp.pi * M * d**2))
+
+    for version, beta, kilometres, minutes in (
+        ("a", 0.8, 8.5e8, 60),
+        ("a", 0.8, 1.0e9, 69),
+        ("a", 0.8, 9.2e8, 64),
+        ("b", 0.6, 8.4e8, 80),
+        ("b", 1.0, 1.8e9, 100),
+        ("b", 0.6, 9.7e8, 90),
+    ):
+        near(f"fm5{version} trip of {kilometres} km", kilometres / (beta * 300_000 * 60), minutes, tolerance=0.03)
+
     for version, beta, minutes, stated in (("a", R(4, 5), 60, 1.44e9), ("b", R(3, 5), 80, 1.08e9)):
         near(f"fm5{version} in km", beta * 300_000 * minutes * 60 / sp.sqrt(1 - beta**2), stated)
 
     for version, moving, kinetic, target, stated in (("a", 1, 2, 2, 17), ("b", 2, 1, 1, 11)):
         momentum_squared = (moving + kinetic) ** 2 - moving**2
         same(f"fm6{version}", (moving + kinetic + target) ** 2 - momentum_squared, stated)
+
+    near("fm6a slow motion left", 2 * R(1, 3), 0.67)
+    for version, energy, mass, momentum in (("a", 5, 4.67, 1.8), ("b", 4, 3.86, 1.0)):
+        near(f"fm6{version} momentum for {mass}", sp.sqrt(energy**2 - mass**2), momentum, tolerance=0.06)
+
+    for decay, stated in ((sp.log(2), 4.4), (sp.exp(-3), 0.3), (sp.exp(-2), 0.9)):
+        near(f"fm7a with {decay}", 1e20 / 3.15e7 * 10 * 6.63e-34 * 3.0e8 / 1e-12 * decay, stated, tolerance=0.06)
+    for picometres, watts in ((0.56, 2.5), (0.23, 6), (1.1, 1.3), (1.5, 0.9)):
+        near(f"fm7b with {picometres} pm", 2.0 * 0.70 / picometres, watts, tolerance=0.05)
+
+    for observed_peak, kelvin in ((700, 4.1e3), (400, 7.2e3), (970, 3.0e3), (600, 4.8e3), (470, 6.2e3)):
+        near(f"fm8 peak at {observed_peak} nm", 2.9e-3 / (observed_peak * 1e-9), kelvin, tolerance=0.02)
 
     planck_light, year = 6.63e-34 * 3.0e8, 3.15e7
     near("fm7a in W", 1e20 / year * sp.exp(-1) * 10 * planck_light / 1e-12, 2.3, tolerance=0.02)
@@ -196,6 +273,15 @@ def quantum():
 
     for version, weights, stated in (("a", (5, 3, 2), R(12, 10)), ("b", (3, 2, 5), R(17, 10))):
         same(f"mq4{version}", sum(R(weight, 10) * (n + R(1, 2)) for n, weight in enumerate(weights)), stated)
+
+    for version, weights, stated in (
+        ("a", (0.5, 0.3, 0.2**2), 0.80),
+        ("a", (0.5, 0.3, 0.04**2), 0.70),
+        ("b", (0.3, 0.2, 0.5**2), 1.1),
+        ("b", (0.3, 0.2, 0.25**2), 0.61),
+    ):
+        wrong_energy = sum(weight * (n + 0.5) for n, weight in enumerate(weights))
+        near(f"mq4{version} with {weights[2]}", wrong_energy, stated, tolerance=0.03)
 
     coupling = sum((sp.kronecker_product(part, part) for part in spin(R(1, 2))), sp.zeros(4))
     same("mq7 lowest", min(coupling.eigenvals()), -R(3, 4))

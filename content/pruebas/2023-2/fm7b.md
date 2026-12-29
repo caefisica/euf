@@ -26,6 +26,13 @@ Se prepara una muestra con $2{,}0\times10^{20}$ partículas radiactivas de vida 
 2. Con vida media $\tau$, quedan $N=N_0e^{-t/\tau}$ partículas y la actividad es $N/\tau$. Aquí $t=\tau$.
 3. Despeja $\lambda$ de $P=A\cdot6\,\dfrac{hc}{\lambda}$. Un año tiene unos $3{,}15\times10^7\ \mathrm s$, y $hc\approx1{,}99\times10^{-25}\ \mathrm{J\,m}$.
 
+# errores
+
+1. Con esa longitud de onda, cada fotón trae más energía y la tasa sería de $2{,}5\un{W}$, no de $2{,}0\un{W}$.
+2. Con esa longitud de onda, la tasa sería de unos $6\un{W}$, el triple de la dada.
+3. Con esa longitud de onda, cada fotón trae menos energía y la tasa sería de $1{,}3\un{W}$, no de $2{,}0\un{W}$.
+4. Con esa longitud de onda, la tasa sería de $0{,}9\un{W}$, menos de la mitad de la dada.
+
 # solución
 La potencia es el número de decaimientos por segundo multiplicado por la energía que emite cada uno.
 

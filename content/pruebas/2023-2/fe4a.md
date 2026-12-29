@@ -20,6 +20,13 @@ Un sistema está formado por $N$ iones magnéticos localizados e independientes,
 2. Escribe los cuatro pesos $e^{-\beta\epsilon}$. El término $DS^2$ es igual para $S$ y $-S$.
 3. Para promediar $S^2$, junta los estados $S$ y $-S$: los dos aportan con el mismo signo.
 
+# errores
+
+1. Pone $\sinh$ en el numerador, como si promediara $S_i$. $S_i^2$ no cambia de signo y da $\cosh$. Sin campo daría $q=0$, pero $S_i^2$ vale al menos 1.
+2. Es el promedio de una magnitud positiva, así que no puede ser negativo. Además, usa $\sinh$ y tiene cambiado el signo de los exponentes con $D$.
+3. Es el promedio de una magnitud positiva, así que no puede ser negativo. Además, tiene cambiado el signo de los exponentes con $D$.
+4. Es la respuesta para un espín que toma los valores $-1$, $0$ y $1$. Aquí los valores son $\pm1$ y $\pm3$.
+
 # solución
 Los iones son independientes, así que cada uno sigue la distribución de Boltzmann por separado. Todos son iguales, y el promedio por ion es el de uno solo: $q=\mean{S^2}$.
 

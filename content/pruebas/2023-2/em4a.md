@@ -20,6 +20,13 @@ El campo eléctrico en el interior de un capacitor de placas paralelas circulare
 2. Por la simetría, las líneas de $\mathbf B$ son círculos alrededor del eje de las placas.
 3. Aplica la ley a un círculo de radio $r$: circunferencia $2\pi r$, área $\pi r^2$.
 
+# errores
+
+1. El módulo es correcto, pero la dirección no. El campo magnético forma círculos alrededor de $\partial\mathbf E/\partial t$, que apunta en $\hat{\mathbf z}$.
+2. Deja un $\pi$ de más. El del área, $\pi r^2$, se cancela con el de la circunferencia, $2\pi r$.
+3. Deja un $\pi$ de más y, además, apunta en $\hat{\mathbf z}$, la dirección del campo eléctrico.
+4. Pierde el $\frac12$ que queda al dividir $\pi r^2$ entre $2\pi r$ y, además, deja un $\pi$ de más.
+
 # solución
 Entre las placas no hay corriente de conducción, solo un campo eléctrico que cambia. La ley de Ampère-Maxwell queda
 

@@ -60,6 +60,13 @@ labels: [{at: [1, 0.1], text: "*r*_0", anchor: "start"}]
 2. Cerca del mínimo, $U(r)\approx U(r_0)+\frac12U''(r_0)(r-r_0)^2$. Compara con la energía de un resorte.
 3. Antes de reemplazar $r_0$ en $U''$, escribe $C$ como una potencia de $r_0$.
 
+# errores
+
+1. La distancia es correcta, pero $k$ pierde el factor $\alpha e^2$. Si la energía se duplica, la constante de resorte también.
+2. Busca dónde $U(r)=0$ en lugar de dónde $U'(r)=0$. En $(C/7)^{1/6}$ la curva cruza el eje, y el mínimo está más lejos.
+3. Usa el punto donde $U(r)=0$, no el mínimo. Además, $k$ pierde el factor $\alpha e^2$.
+4. La posición del mínimo no depende de $\alpha e^2$, que multiplica a toda la energía. Tampoco va dentro de una raíz en $k$.
+
 # solución
 El equilibrio está donde la fuerza $-U'(r)$ es cero. La constante de resorte sale de aproximar $U$ por una parábola en ese punto.
 

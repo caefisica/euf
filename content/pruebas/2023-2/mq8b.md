@@ -42,6 +42,13 @@ representado en la misma base. Se mide la magnitud física asociada al operador 
 2. Después de medir, el estado es la proyección sobre ese subespacio, y hay que normalizarlo de nuevo.
 3. La probabilidad de cada valor de $J$ se calcula con el estado nuevo, no con el inicial.
 
+# errores
+
+1. Intercambia las dos probabilidades. La componente de $+a$ es la mayor: $1/\sqrt2$ frente a $1/2$.
+2. Usa el estado inicial. La primera medida ya dio $J^2=a^2$, y eso eliminó la componente con $J=0$.
+3. Si $J$ valiera $0$, la primera medida habría dado $J^2=0$, no $a^2$.
+4. Después de medir $J^2=a^2$, obtener $0$ es imposible. Además, falta el resultado $-a$, que tiene probabilidad 1/3.
+
 # solución
 **Primera medida.** Los autovalores de $J$ son $+a$, $0$ y $-a$. Al elevar al cuadrado, los dos extremos dan $a^2$:
 

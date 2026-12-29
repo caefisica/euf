@@ -23,6 +23,13 @@ Un sistema formado por una masa $m$ unida a cuatro resortes ideales, dos de cons
 1. Mueve la masa una distancia $x$ hacia la derecha. ¿Cuánto se deforma cada uno de los cuatro resortes?
 2. Los de la izquierda se estiran y los de la derecha se comprimen. Mira hacia dónde apunta la fuerza de cada par.
 
+# errores
+
+1. Trata los dos lados como si estuvieran en serie y, aun así, olvida invertir la suma. El resultado no tiene unidades de frecuencia.
+2. Suma los inversos de las cuatro constantes. Con resortes más duros, la masa oscilaría más despacio, y ocurre lo contrario.
+3. Cuenta solo los resortes de un lado. Los del otro empujan en el mismo sentido y duplican la fuerza.
+4. Suma bien las cuatro constantes, pero la suma queda en el denominador. El resultado no tiene unidades de frecuencia.
+
 # solución
 Se desplaza la masa una distancia $x$ desde el equilibrio, se suman las fuerzas de los resortes y se compara con el oscilador armónico.
 

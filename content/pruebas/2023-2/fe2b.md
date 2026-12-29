@@ -20,6 +20,13 @@ Considera un sistema de $N$ partículas independientes en contacto con un reserv
 2. La función de partición de una partícula es una serie geométrica. ¿Cuál es su razón?
 3. La energía media es $u=-\dfrac{\partial\ln z}{\partial\beta}$.
 
+# errores
+
+1. Con $T\to0$ da $N\epsilon$. El nivel más bajo es $n=0$, así que la energía tiene que tender a cero.
+2. Tiene un signo $+$ en el denominador. Con él, la energía nunca pasaría de $N\epsilon$, y aquí los niveles no tienen tope.
+3. Es la respuesta cuando $n$ toma todos los enteros. Aquí solo hay $n$ pares y la separación entre niveles es $2\epsilon$.
+4. Con $T\to0$ da $N\epsilon$. El nivel más bajo es $n=0$, así que la energía tiene que tender a cero.
+
 # solución
 Las partículas son independientes: basta la función de partición $z$ de una, su energía media $u$, y multiplicar por $N$.
 

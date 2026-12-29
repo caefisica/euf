@@ -24,6 +24,13 @@ Considera la dinámica cuántica de una partícula en un pozo de potencial infin
 2. Dentro del pozo toda la energía es cinética: $\mean{p^2}=2mE$. También sale de derivar $\Psi$ dos veces.
 3. Para $\mean{x^2}$ usa $\cos^2u=\frac12(1+\cos2u)$ e integra por partes.
 
+# errores
+
+1. Su $\mean{x^2}$ es la mitad del correcto. Además, un producto de $0{,}40\,\hbar$ viola el principio de incertidumbre, que exige al menos $0{,}5\,\hbar$.
+2. Los valores esperados son correctos, pero el producto no sale de ellos: $\sqrt{0{,}32}\approx0{,}57$. Además, $0{,}40\,\hbar$ viola el principio de incertidumbre.
+3. Su $\mean{x^2}$ es la mitad del correcto y no concuerda con su propio producto: $\sqrt{0{,}16}=0{,}40$, no $0{,}57$.
+4. Da un $\mean p$ distinto de cero. La función de onda es real, así que la partícula va igual hacia los dos lados y $\mean p=0$.
+
 # solución
 **Valores nulos.** La densidad $|\Psi|^2$ es par, así que $x|\Psi|^2$ es impar y $\mean x=0$. La función es real y par, y su derivada es impar, así que $\Psi\Psi'$ es impar y $\mean p=0$.
 

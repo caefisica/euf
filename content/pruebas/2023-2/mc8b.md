@@ -42,6 +42,13 @@ III. La partícula **solo** puede tener órbitas acotadas, es decir, órbitas cu
 2. Para la órbita circular, halla tú la relación entre $L$ y $a$ y luego compárala. Iguala $\left|U'(a)\right|$ con $\dfrac{L^2}{ma^3}$.
 3. Para saber si las órbitas son acotadas, mira qué hace $U(r)$ cuando $r\to\infty$ y compáralo con una energía $E$ finita.
 
+# errores
+
+1. Da por falsa la III. El potencial crece sin límite, así que cualquier energía deja a la partícula entre dos puntos de retorno.
+2. Da por falsa la I. La fuerza es central y viene de un potencial, así que se conservan $\vec L$ y $E$.
+3. Da por verdadera la II, que tiene un 2 de más: la relación correcta es $L^2=mka^5$. También da por falsa la III.
+4. Da por verdadera la II. La órbita circular estable existe, pero la relación correcta es $L^2=mka^5$, sin el 2.
+
 # solución
 **I es verdadera.** La fuerza es central, así que el torque respecto del centro es cero y $\vec L$ es constante. Además viene de un potencial que no depende del tiempo, así que $E$ es constante.
 

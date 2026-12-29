@@ -23,6 +23,13 @@ Se quiere calentar un líquido de masa $m$ hasta que su temperatura suba $\Delta
 1. El calor que recibe el líquido es la energía que disipa el resistor en el tiempo $\Delta t$.
 2. La tensión en el resistor es $\varepsilon$. Escribe la potencia en función de $\varepsilon$ y $R$.
 
+# errores
+
+1. Con ese calor específico, el líquido necesitaría el doble del calor que da el resistor, $\varepsilon^2\Delta t/R$.
+2. Con ese calor específico, el líquido necesitaría 1,5 veces el calor que da el resistor, $\varepsilon^2\Delta t/R$.
+3. Supone que solo la mitad del calor llega al líquido. El enunciado dice que pasa todo.
+4. Supone que solo un tercio del calor llega al líquido. El enunciado dice que pasa todo.
+
 # solución
 La energía se conserva: el calor que genera el resistor en el tiempo $\Delta t$ es el que recibe el líquido.
 

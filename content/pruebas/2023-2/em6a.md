@@ -30,6 +30,13 @@ La figura muestra un conductor elipsoidal, aislado y neutro, que tiene una cavid
 2. El metal aísla la cavidad del exterior. La pared de la cavidad solo ve la carga $q$, que está en su centro.
 3. En la superficie de afuera, la carga se acumula donde el conductor es más puntiagudo.
 
+# errores
+
+1. Junta la carga de afuera en las zonas más planas. La densidad es mayor donde la superficie es más curva, en las puntas izquierda y derecha.
+2. Junta la carga de afuera en las zonas más planas. Además, la de adentro tiene que ser uniforme, porque $q$ está en el centro de una esfera.
+3. La carga de afuera está bien, pero la de adentro no siente la forma externa. Con $q$ en el centro de una esfera, es uniforme.
+4. Reparte la carga de afuera como en una esfera. En un elipsoide, la densidad es mayor en las puntas.
+
 # solución
 En un conductor en equilibrio el campo es cero dentro del metal, y la carga queda solo en sus superficies. Vemos cada una por separado.
 

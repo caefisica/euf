@@ -24,6 +24,13 @@ La figura muestra la sección recta de dos conductores cilíndricos paralelos, i
 2. Dentro de un cilindro con $J$ uniforme, la ley de Ampère da un campo de módulo $\frac12\mu_0J\rho$, donde $\rho$ es la distancia a su eje.
 3. Escríbelo como vector: $\vec B=\frac12\mu_0\,\vec J\times\vec\rho$. Al sumar, fíjate en la diferencia entre los dos vectores $\vec\rho$.
 
+# errores
+
+1. Se anula en $a=0$. En ese punto, entre los dos ejes, los campos de los dos cilindros apuntan en el mismo sentido y se suman.
+2. Es el módulo del campo de un solo cilindro, con el signo contrario. Al sumar los dos vectores, la parte que depende de $a$ se cancela.
+3. Depende de $R$. Dentro de un cilindro con corriente uniforme, el campo solo depende de la distancia al eje, y no del radio total.
+4. Depende de $R$ y crece con $a$. En toda la zona blanca, el campo es uniforme.
+
 # solución
 Usamos superposición: el campo en P es la suma de los campos de dos cilindros completos, uno con corriente que sale y otro con corriente que entra. En la región blanca las dos corrientes suman cero, como pide el enunciado.
 

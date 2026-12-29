@@ -23,6 +23,13 @@ Se quiere calentar un líquido de masa $m$ y calor específico $c$ hasta que su 
 1. Compara dos energías: la que entrega el resistor en el tiempo $\Delta t$ y la que necesita el líquido.
 2. Como la pila no tiene resistencia interna, toda la fuerza electromotriz cae en $R$. ¿Qué potencia disipa el resistor?
 
+# errores
+
+1. Con esa fuerza electromotriz, el resistor daría el doble del calor necesario. Todo el calor pasa al líquido, así que no sobra nada.
+2. Con esa fuerza electromotriz, el resistor daría 9 veces el calor necesario, porque la potencia depende de $\varepsilon^2$.
+3. Con esa fuerza electromotriz, el resistor daría el triple del calor necesario. Todo el calor pasa al líquido, así que no sobra nada.
+4. Con esa fuerza electromotriz, el resistor daría 4 veces el calor necesario, porque la potencia depende de $\varepsilon^2$.
+
 # solución
 La energía se conserva: el calor que genera el resistor en el tiempo $\Delta t$ es el que recibe el líquido.
 

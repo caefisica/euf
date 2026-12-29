@@ -30,6 +30,13 @@ Si un proceso de dispersión se detecta con $\Delta\left(\frac1\lambda\right)=20
 2. La energía de un fotón es $E=\dfrac{hc}{\lambda}$. ¿Cómo queda $\Delta E$ en función de $\Delta\left(\frac1\lambda\right)$?
 3. Usa $hc\approx1240\ \mathrm{eV\,nm}$ y pasa los nanómetros a centímetros: $1\ \mathrm{nm}=10^{-7}\ \mathrm{cm}$.
 
+# errores
+
+1. Tiene las cifras correctas, pero es 1000 veces mayor. El producto da $24{,}8\times10^{-3}\un{eV}$, es decir, milielectronvoltios.
+2. Toma 200 como una longitud de onda en nanómetros: $1240/200\approx6{,}2\un{eV}$. El dato es un inverso de longitud.
+3. Toma 200 como una longitud de onda en nanómetros, $1240/200\approx6{,}2$, y además pone milielectronvoltios en vez de electronvoltios.
+4. Invierte la conversión. Un electronvoltio equivale a $8065\ \mathrm{cm^{-1}}$, y hay que dividir 200 entre ese número, no multiplicar.
+
 # solución
 La energía se conserva: lo que el fotón pierde al dispersarse se lo lleva la vibración de la red.
 

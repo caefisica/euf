@@ -20,6 +20,13 @@ Dos esferas conductoras de radios $R_A$ y $R_B$, con $R_A=2R_B$, están unidas p
 2. Como $d\gg R_A$, cada esfera se comporta como si estuviera sola: $V=\dfrac{1}{4\pi\epsilon_0}\dfrac{q}{R}$.
 3. Con el mismo potencial, la carga es proporcional al radio. Reparte $Q$ en esa proporción.
 
+# errores
+
+1. Pone toda la carga en la esfera pequeña. El cable iguala los potenciales, y la grande se lleva $\frac23Q$.
+2. Cuenta dos veces la esfera pequeña: $R_A+2R_B=4R_B$. Los radios se suman una vez cada uno.
+3. Cuenta dos veces la esfera grande: $2R_A+R_B=5R_B$. Los radios se suman una vez cada uno.
+4. Pone toda la carga en la esfera grande. La pequeña también se lleva una parte, $\frac13Q$.
+
 # solución
 Las esferas y el cable son un solo conductor en equilibrio, así que todos sus puntos tienen el mismo potencial $V$. Sean $Q_A$ y $Q_B$ las cargas de las esferas.
 
