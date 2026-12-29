@@ -50,6 +50,12 @@ Marca la alternativa verdadera.
 2. Si la varilla no resbala, gira alrededor del punto de apoyo. El momento de inercia respecto a un extremo es $\frac13mL^2$.
 3. ¿Se puede escribir la fricción cinética como un término de energía potencial? ¿Y dónde está la energía cinética del movimiento horizontal?
 
+# errores
+1. Descarta II, que es cierta. Sin resbalar, la varilla gira alrededor del punto de apoyo, con momento de inercia $\frac13mL^2$, y eso da $T=\frac16mL^2\dot\theta^2$.
+2. Acepta III, que es falsa: le falta la energía cinética de $x_{\mathrm{cm}}$, y la fricción cinética no sale de un potencial. También descarta I, que es cierta.
+3. Cambia II por III. En III falta la energía cinética de $x_{\mathrm{cm}}$, y la fricción cinética no se puede poner como un potencial $\mu mgx_{\mathrm{cm}}$.
+4. Acepta III. Ese lagrangiano no tiene $\dot x_{\mathrm{cm}}$ y trata la fricción cinética, que disipa energía, como si viniera de un potencial.
+
 # solución
 **I es verdadera.** Un cuerpo rígido en un plano necesita dos coordenadas para un punto y un ángulo para la orientación.
 

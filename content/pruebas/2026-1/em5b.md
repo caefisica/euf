@@ -26,6 +26,12 @@ Considera un cilindro con una magnetización permanente en la dirección radial,
 2. La densidad superficial es $\mathbf K_M=\mathbf M\times\hat n$, con $\hat n$ hacia afuera.
 3. En la tapa superior $\hat n=\hat z$ y en la inferior $\hat n=-\hat z$. Recuerda el orden cíclico: $\hat\rho\times\hat\varphi=\hat z$.
 
+# errores
+1. Es el resultado para una magnetización a lo largo del eje. Aquí $\mathbf M$ es radial: es paralela a la normal en la superficie lateral y perpendicular en las tapas.
+2. Da una corriente paralela a $\mathbf M$. Como $\mathbf K_M=\mathbf M\times\hat n$, tiene que ser perpendicular a $\mathbf M$.
+3. Da una corriente perpendicular a las tapas. Una corriente superficial solo puede ir a lo largo de la superficie.
+4. Solo es cierto en la superficie lateral. En las tapas $\mathbf M$ y $\hat n$ son perpendiculares, y su producto no es cero.
+
 # solución
 Un material magnetizado tiene en su superficie una corriente ligada de densidad
 

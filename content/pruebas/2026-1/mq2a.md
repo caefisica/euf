@@ -20,6 +20,12 @@ Considera un sistema de dos niveles con estados de base $\ket{u_1}$ y $\ket{u_2}
 2. Calcula $\sigma_x^2$ y úsalo para sumar la serie de $e^{-i\Omega t\sigma_x/2}$.
 3. Las potencias pares de $\sigma_x$ dan la identidad y las impares dan $\sigma_x$. ¿Qué hace $\sigma_x$ con $\ket{u_1}$?
 
+# errores
+1. Es la probabilidad de pasar a $\ket{u_2}$. En $t=0$ daría cero, y el sistema empieza en $\ket{u_1}$.
+2. Solo pasa en ciertos instantes, como $\Omega t=\pi$. En $t=0$ la probabilidad es 1.
+3. Trata $\ket{u_1}$ como estacionario. No es autoestado de $H$: $\sigma_x$ lo lleva a $\ket{u_2}$.
+4. Es el promedio en el tiempo, no la probabilidad en un instante $t$.
+
 # solución
 Al reemplazar $H$ en $U(t)$, $\hbar$ se cancela:
 

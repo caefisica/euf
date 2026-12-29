@@ -40,6 +40,12 @@ donde $C_A$, $C_B$, $\alpha$ y $\beta$ son constantes positivas. El sistema evol
 2. Escribe $S=\kB\ln(\Omega_A\Omega_B)$ como función de una sola energía, usando que $E$ es fija.
 3. Deriva e iguala a cero. Las constantes $C_A$ y $C_B$ no influyen.
 
+# errores
+1. Es el cociente $E_B/E_A$, no la fracción $E_B/E$. Con $\beta>\alpha$ sería mayor que 1.
+2. Es la fracción de energía en $A$. El sistema con mayor exponente se queda con más energía.
+3. Es el cociente $E_A/E_B$: invierte los subsistemas y además no divide entre la energía total.
+4. Si $\alpha=\beta$, los dos subsistemas se reparten la energía por igual y debe salir $\frac12$. Aquí saldría 2.
+
 # solución
 Se escribe la entropía total en función de $E_A$ y se busca su máximo.
 

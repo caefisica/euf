@@ -24,6 +24,12 @@ Un vagón de masa $M$ puede moverse sin fricción a lo largo de rieles horizonta
 2. La fuerza del resorte depende solo del desplazamiento relativo $u=x-X$.
 3. Escribe la ecuación de movimiento de cada cuerpo y réstalas. Aparece $\dfrac1m+\dfrac1M$, el inverso de la masa reducida.
 
+# errores
+1. Saca de la raíz el factor $1+m/M$. Si $m\to\infty$, la frecuencia crecería sin límite, cuando debe tender a $\sqrt{k/M}$.
+2. Es solo la aproximación para $m\ll M$, porque $\sqrt{1+x}\approx1+x/2$. El enunciado no dice que el bloque sea mucho más liviano que el vagón.
+3. Trata el vagón como si tuviera masa $2M$. Si $m\to\infty$ daría $\sqrt{k/(2M)}$, y debe salir $\sqrt{k/M}$.
+4. Eleva $1+m/M$ al cuadrado, cuando le toca la potencia $\frac12$. Ese factor suma los inversos de las masas y va dentro de la raíz.
+
 # solución
 Se mueven los dos cuerpos, el bloque y el vagón. Se escribe la segunda ley para cada uno y se busca una ecuación para la distancia entre ellos.
 

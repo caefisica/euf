@@ -30,6 +30,12 @@ Considera dos partículas idénticas, cada una con número cuántico de espín $
 2. Al intercambiarlas, ¿el estado total debe conservar el signo o cambiarlo? La parte espacial es la misma para las dos.
 3. Lista los valores de $j$ que salen de sumar los dos espines y calcula el signo $(-1)^{2s-j}$ de cada uno.
 
+# errores
+1. Son todos los $j$ que permite sumar $1+1$. Eso vale para partículas distinguibles: con dos bosones idénticos, $j=1$ es antisimétrico y no se permite.
+2. Acepta $j=1$, que es antisimétrico y no sirve para bosones. También olvida $j=2$, que es simétrico.
+3. Olvida $j=0$. También es simétrico, porque $(-1)^{2-0}=+1$.
+4. Es justo el único que se prohíbe: $(-1)^{2-1}=-1$. Ese signo corresponde a fermiones, y con $s=1$ las partículas son bosones.
+
 # solución
 El espín es entero: son **bosones**, y el estado total es simétrico al intercambiarlos. La parte espacial ya es simétrica, así que la parte angular debe cumplir $P_{12}=+1$.
 

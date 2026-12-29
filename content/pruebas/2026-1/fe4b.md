@@ -36,6 +36,12 @@ Marca la alternativa correcta.
 2. El peso de un nivel es $g\,e^{-\beta E}$, con $\beta=1/\kB T$.
 3. Para los límites, mira cuánto vale $e^{-\beta\varepsilon}$ cuando $T\to0$ y cuando $T\to\infty$.
 
+# errores
+1. Intercambia las degeneraciones. El 2 corresponde al nivel excitado: $Z=1+2e^{-\beta\varepsilon}$.
+2. Cuando $T\to0$, $e^{-\beta\varepsilon}\to0$ y el sistema queda en el nivel fundamental. La degeneración no lo compensa.
+3. A temperatura alta se iguala la probabilidad de cada estado, no la de cada nivel. Con 2 de los 3 estados, el nivel excitado tiende a $\frac23$.
+4. La energía media depende de la temperatura: es $\varepsilon P_1$, que va de $0$ a $\frac23\varepsilon$.
+
 # solución
 En el ensamble canónico, la probabilidad de un estado de energía $E$ es $e^{-\beta E}/Z$, con $\beta=1/\kB T$. La degeneración dice cuántos estados tienen esa energía.
 

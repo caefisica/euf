@@ -50,6 +50,12 @@ IV. $B^2$ y $C$ forman un conjunto completo de observables compatibles.
 2. $B$ y $C$ son diagonales por bloques. ¿Qué es $B$ dentro del bloque de abajo?
 3. Haz una lista de los autoestados comunes y anota junto a cada uno su par de autovalores. ¿Se repite algún par?
 
+# errores
+1. Falla en I y en IV. $A$ no es hermítica, porque sus elementos $i$ e $i$ no son conjugados entre sí. $B^2$ es la identidad y no ayuda a distinguir estados.
+2. Falla en IV. $B^2$ es la identidad, y $C$ tiene el autovalor 1 repetido: quedan dos estados con las mismas etiquetas.
+3. Intercambia III y IV. Con $B$ y $C$ las tres parejas de autovalores son distintas; con $B^2$ y $C$ hay una repetida.
+4. Falla en I, II y IV. $A$ no es hermítica, $B$ y $C$ sí conmutan, y $B^2$ es la identidad, que no distingue estados.
+
 # solución
 **I es falsa.** En $A$, $A_{23}=i$ y $A_{32}=i$. Para que $A$ fuera hermítica, $A_{32}$ tendría que ser $A_{23}^*=-i$. Entonces $A$ no representa un observable.
 

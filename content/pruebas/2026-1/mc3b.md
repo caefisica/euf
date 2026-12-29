@@ -50,6 +50,12 @@ Marca la alternativa verdadera.
 2. Un lagrangiano de dos coordenadas debe tener la energía cinética de las dos. Búscala en la afirmación II.
 3. Si el extremo apoyado está fijo, toda la energía cinética es de rotación alrededor de él, con momento de inercia $\frac13mL^2$.
 
+# errores
+1. Descarta III, que es cierta. Sin resbalar, la varilla gira alrededor del punto de apoyo, con momento de inercia $\frac13mL^2$, y eso da $T=\frac16mL^2\dot\theta^2$.
+2. Acepta II, que es falsa: le falta la energía cinética de $x_{\mathrm A}$, y la fricción cinética no sale de un potencial. También descarta I, que es cierta.
+3. Cambia III por II. En II falta la energía cinética de $x_{\mathrm A}$, y la fricción cinética no se puede poner como un potencial $\mu mgx_{\mathrm A}$.
+4. Acepta II. Ese lagrangiano no tiene $\dot x_{\mathrm A}$ y trata la fricción cinética, que disipa energía, como si viniera de un potencial.
+
 # solución
 **I es verdadera.** La posición de un extremo y el ángulo determinan dónde está cada punto de la varilla. Son 3 coordenadas independientes.
 

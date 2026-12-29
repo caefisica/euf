@@ -20,6 +20,12 @@ Un objeto (que se puede considerar un cuerpo negro perfecto) de área superficia
 2. La potencia cambia mientras el objeto se enfría. Llama $\theta$ a la temperatura en el instante $t$ y plantea $C\,\dd\theta=-\sigma A\theta^4\,\dd t$.
 3. Separa variables e integra $\theta^{-4}$ desde $T$ hasta la temperatura final.
 
+# errores
+1. No tiene unidades de tiempo: olvida el $T^4$ de la potencia. Además, la energía perdida es $CT/3$, no $2CT/3$.
+2. No tiene unidades de tiempo: le sobra una temperatura en el denominador. Debe quedar $T^3$.
+3. Se queda con $\left(\frac32\right)^3=\frac{27}8$. Falta restar el 1 de la temperatura inicial y dividir entre el 3 de la integral.
+4. No tiene unidades de tiempo: le sobra una temperatura en el denominador. Debe quedar $T^3$.
+
 # solución
 Sea $\theta(t)$ la temperatura en cada instante. Planteamos la conservación de la energía: lo que el objeto emite sale de su energía interna.
 

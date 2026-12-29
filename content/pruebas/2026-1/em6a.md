@@ -62,6 +62,12 @@ curves:
 2. Escribe la ley de Kirchhoff para la carga. Obtienes la misma ecuación que la de una masa con un resorte.
 3. Hacen falta dos condiciones iniciales: la carga en $t=0$ y la corriente en $t=0$. El inductor no deja que la corriente salte.
 
+# errores
+1. Empieza en cero, pero el capacitor empieza cargado con $Q_0$. Esa es la forma de la corriente, no la de la carga.
+2. Es la carga de un capacitor que empieza vacío, con una batería y una resistencia. Aquí empieza lleno.
+3. Es la descarga en una resistencia, un circuito RC. Aquí no hay resistencia: la energía pasa al inductor y vuelve.
+4. Oscila bien, pero empieza en $0{,}7\,Q_0$. En $t=0$ el capacitor tiene toda la carga, $Q_0$.
+
 # solución
 Buscamos la ecuación que cumple $Q(t)$, la resolvemos con las condiciones iniciales y la comparamos con las curvas.
 

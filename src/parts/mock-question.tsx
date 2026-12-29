@@ -16,6 +16,7 @@ import { FormulasDrawer } from "./formulas.tsx";
 import { MockMark } from "./mock-mark.tsx";
 import { MockStrip } from "./mock-strip.tsx";
 import { Options } from "./options.tsx";
+import { OtherOptions } from "./other-options.tsx";
 import { PageTitle } from "./page-title.tsx";
 import { QuestionDesk } from "./question-desk.tsx";
 import { QuestionHelp } from "./question-help.tsx";
@@ -125,10 +126,17 @@ export function MockQuestion(props: MockQuestionProps) {
         chosen={props.run.answers[id]}
         onChoose={(option) => answerMock(paper, id, option)}
         checked={finished()}
+        reasons={body().reasons}
       />
       <Show when={finished()}>
         <QuestionHelp title="Solución">
           <Content html={body().solution} />
+          <OtherOptions
+            options={text().options}
+            order={order}
+            chosen={props.run.answers[id]}
+            reasons={body().reasons}
+          />
           <VideoLinks videos={body().videos} />
           <ReportLink question={props.question} />
         </QuestionHelp>

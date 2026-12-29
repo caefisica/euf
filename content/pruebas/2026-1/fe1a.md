@@ -26,6 +26,12 @@ Considera dos compartimentos, $A$ y $B$, que contienen en total $N$ bolas idént
 2. Sigue una sola bola. Después de muchos pasos, ¿con qué probabilidad está en $A$?
 3. Cuenta de cuántas maneras puede haber $n$ bolas en $A$.
 
+# errores
+1. Eso describe el comienzo, cuando las bolas salen de $A$. En el régimen estacionario el promedio ya no cambia.
+2. Confunde las configuraciones con los valores de $n$. Las $2^N$ configuraciones son igual de probables, pero hay muchas más con $n$ cerca de $N/2$.
+3. Son los menos probables: cada uno se logra de una sola manera, con todas las bolas del mismo lado.
+4. El promedio empieza en su valor máximo, $N$, y baja hasta $N/2$. En el régimen estacionario ya no cambia.
+
 # solución
 Se sigue primero a una sola bola y después se cuentan todas.
 

@@ -143,6 +143,10 @@ def mechanics():
     same("mc4a", k * turned * 2 * L / 3, R(2, 5) * force)
     same("mc4b", k * turned * L / 3, force / 5)
 
+    # The share of the force's torque that the springs give when A pulls with `far`.
+    for far, share in ((R(1, 4), R(5, 8)), (R(3, 8), R(15, 16)), (R(3, 4), R(15, 8)), (R(8, 5), 4)):
+        same(f"mc4 mistake {far}", (far * R(2, 3) + far / 2 * R(1, 3)) / R(1, 3), share)
+
     wheel, person, w0, spin = positive("wheel person w0 spin")
     balance = -wheel * w0 + (person + M * b**2) * spin - wheel * w0
     same("mc5a", sp.solve(balance, spin)[0], 2 * wheel * w0 / (person + M * b**2))
@@ -157,6 +161,8 @@ def mechanics():
     square = 2 * (m * g * L + m * g * L / 2) / (m * L**2 / 3 + m * L**2)
     same("mc7a", sp.sqrt(square), R(3, 2) * sp.sqrt(g / L))
     same("mc7b", sp.sqrt(square) * L, R(3, 2) * sp.sqrt(g * L))
+    same("mc7 mistake rod alone", 2 * (m * g * L / 2) / (m * L**2 / 3), 3 * g / L)
+    same("mc7 mistake particle alone", 2 * (m * g * L) / (m * L**2), 2 * g / L)
 
     needed = sp.sqrt(g * L + 4 * g * L)
     same("mc8a", (m + M) * needed / m, (m + M) / m * sp.sqrt(5 * L * g))
@@ -181,6 +187,10 @@ def modern():
         density = 2 * sp.sin(sp.pi * x / width) ** 2 / width
         found = sp.integrate(density, (x, R(width - probe, 2), R(width + probe, 2)))
         near(f"fm8{version}", found, stated, tolerance=0.001)
+
+    # The probability 2a/L of each wrong width.
+    for probe, width, stated in ((1, 80, R(1, 40)), (1, 160, R(1, 80)), (1, 1600, R(1, 800)), (2, 400, R(1, 100)), (2, 10, R(2, 5))):
+        same(f"fm8 mistake {width}", R(2 * probe, width), stated)
 
 
 def quantum():

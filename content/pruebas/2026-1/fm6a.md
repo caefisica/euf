@@ -42,6 +42,12 @@ Marca la alternativa correcta.
 2. Si el electrón pierde energía al radiar, ¿qué le pasa al radio de su órbita? ¿Y a su frecuencia de giro?
 3. La frecuencia de la radiación clásica es la frecuencia de giro. ¿Cambia a saltos o de forma gradual?
 
+# errores
+1. Descarta II y III, que son consecuencias de I. Al radiar, el electrón pierde energía y cae en espiral: su frecuencia cambia de forma continua y el átomo colapsa.
+2. Acepta II, pero descarta I, que es su causa: el espectro continuo aparece porque el electrón acelerado radia. III también es cierta.
+3. Descarta III, que es cierta. Si el electrón radia, pierde energía y cae al núcleo. Los átomos reales son estables.
+4. Descarta II, que es cierta. Mientras cae, el radio disminuye y la frecuencia de giro crece poco a poco, sin saltos: el espectro sería continuo.
+
 # solución
 **I es verdadera.** En una órbita circular la velocidad cambia de dirección: hay aceleración centrípeta. Según el electromagnetismo clásico, toda carga acelerada en una órbita así radia.
 

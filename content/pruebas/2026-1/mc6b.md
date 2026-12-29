@@ -27,6 +27,12 @@ donde $k$ y $\gamma$ son constantes positivas y $r=|\mathbf r|$. Supón que el m
 1. En una órbita circular, la fuerza central es justo la que hace falta para mantener el radio constante. El potencial efectivo resume esa condición.
 2. El término $\frac12\gamma r^{-2}$ tiene la misma forma que la barrera centrífuga $\dfrac{L^2}{2mr^2}$. Júntalos.
 
+# errores
+1. Saca raíz cuadrada en vez de raíz cuarta. La condición es $kr_0=(\cdots)/r_0^3$, que da $r_0^4$.
+2. Es el mínimo de $V(r)$, no el del potencial efectivo. Ahí la partícula está quieta, con $L=0$.
+3. Olvida el momento angular y además saca raíz cuadrada en vez de raíz cuarta. Las unidades de $\gamma/k$ son longitud a la cuarta.
+4. Olvida el término con $\gamma$. Es el radio de la órbita con el resorte $\frac12kr^2$ solo.
+
 # solución
 En un potencial central el momento angular se conserva. Eso permite tratar el movimiento de $r$ como si fuera en una sola dimensión.
 

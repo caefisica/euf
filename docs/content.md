@@ -34,6 +34,10 @@ The translation. Leave out the options when they are only formulas.
 
 1. From the most general hint to the most specific.
 
+# errores
+
+1. Why the first wrong option is wrong. One reason for each, in their order.
+
 # solución
 
 The steps to the official answer.
@@ -50,6 +54,10 @@ The steps to the official answer.
   solution explains the error.
 - The site shuffles the options, so a solution never refers to one by its
   letter.
+- A reason in `# errores` names the mistake that leads to its option, in one to
+  three sentences. When no mistake leads there, it says what rules the option
+  out: its units, its sign or a limit case. A paper has reasons in all its
+  questions or in none.
 - A solution shows the whole path. It names the principle and says why it
   applies, defines each symbol, writes every line of algebra and justifies each
   approximation. It never puts "al resolver" or "se obtiene" in place of the

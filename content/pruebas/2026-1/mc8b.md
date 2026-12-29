@@ -24,6 +24,12 @@ Un proyectil de masa $m$, que se mueve en horizontal con velocidad de módulo $v
 2. En el punto más alto el hilo debe seguir tenso. En el límite, el peso solo da la fuerza centrípeta.
 3. En el choque se conserva el momento lineal: $\dfrac{v_0}v=\dfrac{m+M}m=1+\dfrac Mm$.
 
+# errores
+1. Pide velocidad cero en el punto más alto. Eso vale para una barra rígida: un hilo se afloja antes si arriba no se cumple $v^2\ge gL$.
+2. Tiene dos errores: pide velocidad cero arriba, como con una barra rígida, y olvida que el proyectil sigue en el conjunto, que es lo que da el $-1$.
+3. Olvida que el proyectil también forma parte del conjunto. La masa que gira es $m+M$, y de ahí sale el $-1$.
+4. Usa abajo la velocidad mínima del punto más alto, $\sqrt{gL}$, y olvida que el proyectil sigue en el conjunto, que es lo que da el $-1$.
+
 # solución
 Se resuelve de atrás hacia adelante: la velocidad mínima arriba, la que hace falta abajo y la masa que el proyectil puede llevar con esa velocidad.
 

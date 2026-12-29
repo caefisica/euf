@@ -34,6 +34,12 @@ El sentido del ciclo que permite que el sistema funcione como máquina térmica 
 2. El gas recibe calor solo en las etapas en que se calienta. Con $PV=RT$, mira dónde crece $PV$.
 3. A volumen constante, $Q=c_V\,\Delta T=\frac32V\,\Delta P$. A presión constante, $c_P=\frac52R$ y $Q=\frac52P\,\Delta V$.
 
+# errores
+1. En sentido antihorario el trabajo neto es negativo: el sistema funciona como refrigerador, no como máquina térmica.
+2. Es el calor que el gas cede a la fuente fría en la etapa D-A. El que recibe entra en A-B y en B-C.
+3. En sentido antihorario el sistema es un refrigerador. Además, $\frac52P_0V_0$ es el calor que se intercambia en la etapa D-A.
+4. Suma al calor de A-B solo el trabajo de B-C. En esa etapa el gas también gana energía interna, $3P_0V_0$.
+
 # solución
 **Sentido.** Una máquina térmica entrega trabajo neto positivo. En el plano $P$-$V$, el trabajo de cada etapa es el área bajo su curva, positiva en una expansión y negativa en una compresión. El neto es positivo si el gas se expande a la presión alta (B-C) y se comprime a la presión baja (D-A). Eso es recorrer A-B-C-D-A, en sentido horario.
 

@@ -27,6 +27,12 @@ donde $Y_{lm}(\theta,\varphi)$ son los armónicos esféricos, $\theta$ y $\varph
 1. Cada armónico esférico es autofunción de $L^2$. ¿Con qué autovalor?
 2. ¿Con qué probabilidad se mide cada valor de $l$? Mira el cuadrado de los coeficientes.
 
+# errores
+1. Es el promedio de los $l$, $\frac12(4+2)$. Hay que promediar $l(l+1)$.
+2. Olvida las probabilidades. Suma $20\hbar^2+6\hbar^2$ sin multiplicar cada uno por $\frac12$.
+3. Es el valor de $l=2$ solo. La mitad de las veces se mide $l=4$, que da $20\hbar^2$.
+4. Usa $\hbar^2l^2$ en vez de $\hbar^2l(l+1)$: $\frac12(16+4)\hbar^2$.
+
 # solución
 Los armónicos esféricos son autofunciones de $L^2$ con autovalor $\hbar^2l(l+1)$:
 

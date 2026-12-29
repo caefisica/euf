@@ -28,6 +28,12 @@ con $E>V_0$. La función de onda en la región $x\le0$ es $\psi_L(x)=Ae^{ik_Lx}+
 2. Con esas dos ecuaciones, despeja $B/A$.
 3. La probabilidad es un cociente de flujos. La onda incidente y la reflejada están en la misma región: ¿qué factor se cancela?
 
+# errores
+1. Es la respuesta clásica: con $E>V_0$ la partícula pasaría siempre. Una onda se refleja en parte cuando cambia su número de onda.
+2. Eso pasa si $E<V_0$. Con $E>V_0$ una parte de la onda sigue propagándose en $x>0$.
+3. Es mayor que 1, porque $k_L>k_R$. Una probabilidad no puede serlo.
+4. Es la probabilidad de transmisión. Si $k_L=k_R$ no hay escalón y no debe reflejarse nada, pero aquí saldría 1.
+
 # solución
 La función de onda y su derivada son continuas en $x=0$:
 

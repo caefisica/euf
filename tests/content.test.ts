@@ -28,6 +28,12 @@ Una piedra cae de $h$.
 1. Primera.
 2. Segunda.
 
+# errores
+1. Uno.
+2. Dos.
+3. Tres.
+4. Cuatro.
+
 # solución
 Es $gt$.
 `;
@@ -68,6 +74,7 @@ test.each([
   ],
   ["a missing option", ["- [ ] $5gt$\n", ""], /4 options/],
   ["an unknown topic", ["newton", "magia"], /no topic magia/],
+  ["a wrong option without its reason", ["4. Cuatro.\n", ""], /explains 3 wrong options/],
   ["no solution", ["# solución\nEs $gt$.\n", ""], /solución/],
   ["a formula that does not parse", ["Es $gt$", "Es $\\frac{1$"], /mc1a\.md/],
 ])("refuses %s", (_, [from, to], message) => {
@@ -161,7 +168,7 @@ test("a question is asked again with other values, and says why each wrong optio
   expect(other!.hints[0]).toContain("Son 20 m");
   expect(other!.text.es.options[0]).toContain("20 m/s");
   expect(other!.solution).toContain("Llega a 20 m/s");
-  expect(other!.solution).toContain("23 m/s: suma 3");
+  expect(other!.reasons[2]).toContain("Suma 3");
 });
 
 test.each([

@@ -28,6 +28,12 @@ con $E>V_0$. La función de onda en la región $x\le0$ es $\psi_L(x)=Ae^{ik_Lx}+
 2. Con esas dos ecuaciones, despeja $C/A$.
 3. La probabilidad es un cociente de flujos, y el flujo de cada onda es proporcional a $k|\psi|^2$. La velocidad no es la misma a los dos lados.
 
+# errores
+1. Eso pasa si $E<V_0$. Con $E>V_0$ la onda sigue propagándose en $x>0$.
+2. Es la respuesta clásica: con $E>V_0$ la partícula pasaría siempre. Una onda se refleja en parte cuando cambia su número de onda.
+3. Es mayor que 1, porque $k_L>k_R$. Una probabilidad no puede serlo.
+4. Es la probabilidad de reflexión. Si $k_L=k_R$ no hay escalón y debe pasar todo, pero aquí saldría 0.
+
 # solución
 La función de onda y su derivada son continuas en $x=0$:
 

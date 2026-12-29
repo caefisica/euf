@@ -12,13 +12,15 @@ type OptionsProps = {
   onChoose: (option: number) => void;
   /** Shows which one was right, and lets nobody change the choice. */
   checked: boolean;
+  /** Why each option after the official one is wrong, for the one chosen. */
+  reasons: string[];
 };
 
 type Mark = "right" | "wrong";
 
 const OFFICIAL = 0;
 
-const LETTERS = ["A", "B", "C", "D", "E"];
+export const LETTERS = ["A", "B", "C", "D", "E"];
 
 export function Options(props: OptionsProps) {
   const mark = (option: number): Mark | undefined => {
@@ -26,6 +28,8 @@ export function Options(props: OptionsProps) {
     if (option === OFFICIAL) return "right";
     return option === props.chosen ? "wrong" : undefined;
   };
+  const reason = (option: number) =>
+    mark(option) === "wrong" ? props.reasons[option - 1] : undefined;
 
   const [fieldset, setFieldset] = createSignal<HTMLFieldSetElement>();
   // The option takes the focus with its letter, so Enter then checks the answer.
@@ -42,23 +46,32 @@ export function Options(props: OptionsProps) {
       <legend class="visually-hidden">Opciones</legend>
       <For each={props.order}>
         {(option, place) => (
-          <label
-            class={styles.option}
-            data-checked={props.checked ? "" : undefined}
-            data-mark={mark(option)}
-          >
-            <input
-              class={styles.input}
-              type="radio"
-              name="option"
-              value={option}
-              checked={props.chosen === option}
-              onChange={() => props.onChoose(option)}
-            />
-            <span class={styles.letter}>{LETTERS[place()]}</span>
-            <Content size="large" html={props.options[option]!} />
-            <Show when={mark(option)}>{(shown) => <Verdict mark={shown()} />}</Show>
-          </label>
+          <div>
+            <label
+              class={styles.option}
+              data-checked={props.checked ? "" : undefined}
+              data-mark={mark(option)}
+            >
+              <input
+                class={styles.input}
+                type="radio"
+                name="option"
+                value={option}
+                checked={props.chosen === option}
+                onChange={() => props.onChoose(option)}
+              />
+              <span class={styles.letter}>{LETTERS[place()]}</span>
+              <Content size="large" html={props.options[option]!} />
+              <Show when={mark(option)}>{(shown) => <Verdict mark={shown()} />}</Show>
+            </label>
+            <Show when={reason(option)}>
+              {(html) => (
+                <div class={styles.reason}>
+                  <Content html={html()} />
+                </div>
+              )}
+            </Show>
+          </div>
         )}
       </For>
     </fieldset>

@@ -24,6 +24,12 @@ La figura muestra una barra muy delgada de longitud $L$ y perfectamente rígida 
 2. A está a $\frac23L$ de O y B está a $\frac13L$. El resorte de A se deforma el doble que el de B.
 3. Iguala a cero la suma de torques respecto a O. La fuerza del eje no aparece porque su brazo es cero.
 
+# errores
+1. Es la fuerza en el otro extremo, A, que está al doble de distancia del eje. También es lo que sale en B si $F$ actúa en A y no a $\frac13L$ del eje.
+2. Olvida el torque del propio resorte B. Con solo el de A queda $F=4F_{\mathrm B}$, y falta sumar un $F_{\mathrm B}$ más.
+3. No equilibra la barra. Con $F_{\mathrm B}=\frac38F$ y $F_{\mathrm A}=\frac34F$, los resortes darían casi el doble del torque que hace $F$.
+4. Exigiría $F_{\mathrm A}=\frac85F$, y los resortes darían cuatro veces el torque que hace $F$.
+
 # solución
 La barra es rígida y solo puede girar alrededor de O. El giro dice cuánto se deforma cada resorte, y el equilibrio de torques dice cuánta fuerza hace cada uno.
 

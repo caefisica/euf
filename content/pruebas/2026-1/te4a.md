@@ -33,6 +33,12 @@ donde $R$ es una constante y $U_i$, $n_i$, $p_i$ y $T_i$ son, respectivamente, l
 1. Cada cosa que la pared deja pasar iguala una magnitud entre los dos lados. ¿Qué iguala el paso de calor? ¿Y el movimiento de la pared?
 2. En el equilibrio final hay equilibrio térmico y mecánico. Escribe las dos condiciones y usa $p_i=n_iRT_i/V_i$.
 
+# errores
+1. Acierta en los volúmenes, pero no en las temperaturas. La pared deja pasar calor hasta que $T_1=T_2$.
+2. Pone en las temperaturas la razón que va en los volúmenes. Con la pared diatérmica $T_1=T_2$, y con presiones iguales $V_1=2V_2$.
+3. Las temperaturas se igualan, porque la pared es diatérmica. Además invierte los volúmenes: el lado con más moles ocupa más espacio.
+4. Los volúmenes serían iguales solo con $n_1=n_2$. A igual $T$ y $p$, el volumen es proporcional al número de moles.
+
 # solución
 El sistema está aislado, así que en el equilibrio la entropía total $S=S_1+S_2$ es máxima. Cada intercambio que permite la pared da una condición.
 

@@ -68,6 +68,12 @@ export function compilePaper(root: string, id: string, families: Family[] = []):
     });
   }
 
+  // The reasons are written a paper at a time.
+  const unexplained = file.questions.filter((code) => !bodies[code]![0]!.reasons.length);
+  if (unexplained.length && unexplained.length < file.questions.length) {
+    throw new Error(`${folder}: no "# errores" section in ${unexplained.join(", ")}`);
+  }
+
   const lost = families.find(({ question }) => {
     const [paper, code] = question.split("/") as [string, string];
     return paper === id && !(code in bodies);
@@ -126,7 +132,21 @@ function compileBody(sections: Sections, render: Render, videos: VideoLink[]): Q
   const es = compileText(section(sections, "es"), render, pt.options);
   const hints = splitItems(section(sections, "pistas"), /^\d+\. /m).map(render);
   if (hints.length === 0) throw new Error("has no hints");
-  return { text: { pt, es }, hints, solution: render(section(sections, "solución")), videos };
+  return {
+    text: { pt, es },
+    hints,
+    reasons: compileReasons(sections["errores"], render),
+    solution: render(section(sections, "solución")),
+    videos,
+  };
+}
+
+/** Why each wrong option is wrong, in the order of the options. */
+function compileReasons(source: string | undefined, render: Render): string[] {
+  if (source === undefined) return [];
+  const reasons = splitItems(source, /^\d+\. /m).map(render);
+  if (reasons.length !== 4) throw new Error(`explains ${reasons.length} wrong options, not 4`);
+  return reasons;
 }
 
 function section(sections: Sections, name: string): string {

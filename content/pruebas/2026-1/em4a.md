@@ -28,6 +28,12 @@ $$\mathbf E(z,t)=E_0\cos(\omega t-\beta z)\,\hat x.$$
 2. En una onda plana en el vacío, $B=E/c$ y los dos campos son perpendiculares.
 3. El módulo de $\mathbf S$ queda proporcional a $\cos^2(\omega t-\beta z)$. ¿Cuál es el promedio de un coseno al cuadrado en un periodo?
 
+# errores
+1. Deja un $\pi$ que no queda en el promedio. Al integrar $\cos^2$ en un periodo y dividir entre el periodo, el $\pi$ se cancela y sale $\frac12$.
+2. Promedia dos veces, una por $E$ y otra por $B$. Los dos campos oscilan en fase: su producto da un solo $\cos^2$, con promedio $\frac12$.
+3. Junta un $\frac12$ de más con un $\pi$ que se cancela al dividir entre el periodo. El promedio de $\cos^2$ es $\frac12$.
+4. Es el valor máximo de $S$, no el promedio. Falta el $\frac12$ del promedio de $\cos^2$.
+
 # solución
 El vector de Poynting, $\mathbf S=\dfrac1{\mu_0}\mathbf E\times\mathbf B$, da la energía que la onda transporta por unidad de área y de tiempo. Falta el campo magnético.
 

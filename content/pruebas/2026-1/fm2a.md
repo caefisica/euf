@@ -20,6 +20,12 @@ La ley de Hubble dice que la velocidad de recesión $v$ de una galaxia es propor
 2. Si la fuente se aleja con $\beta=v/c$, la frecuencia recibida es $f_{\mathrm o}=f_{\mathrm e}\sqrt{\dfrac{1-\beta}{1+\beta}}$.
 3. Escribe $(z+1)^2$ en función de $\beta$, despeja $\beta$ y luego usa $v=Hx$.
 
+# errores
+1. Usa $v=zc$, que solo vale si $z\ll1$. Con $z>1$ la galaxia iría más rápido que la luz.
+2. Olvida la raíz en la fórmula de Doppler relativista. Con $z\ll1$ daría $v\approx zc/2$, la mitad de lo correcto.
+3. Olvida la raíz en la fórmula de Doppler y también el factor $c$. Sin $c$, el resultado es un tiempo y no una distancia.
+4. Le falta el factor $c$: $z/H$ es un tiempo, no una distancia. Además usa $v=zc$, que solo vale si $z\ll1$.
+
 # solución
 El corrimiento al rojo da la velocidad de la galaxia por el efecto Doppler. La ley de Hubble une después esa velocidad con la distancia.
 

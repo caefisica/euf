@@ -26,6 +26,12 @@ Considera dos compartimentos, $A$ y $B$, que contienen en total $N$ bolas idént
 2. Sigue una sola bola. Después de muchos pasos, ¿con qué probabilidad está en $A$?
 3. Cuenta de cuántas maneras puede haber $n$ bolas en $A$.
 
+# errores
+1. El promedio empieza en su valor máximo, $N$, y baja hasta $N/2$. En el régimen estacionario ya no cambia.
+2. Es al revés: si $N$ es par, $n=N/2$ es el valor más probable, porque se logra de más maneras que cualquier otro.
+3. Confunde la varianza con el cuadrado del promedio. $\langle n\rangle^2$ crece como $N^2$, pero $\sigma^2=N/4$ crece como $N$.
+4. Eso describe el comienzo, cuando las bolas salen de $A$. En el régimen estacionario el promedio ya no cambia.
+
 # solución
 Se sigue primero a una sola bola y después se cuentan todas.
 

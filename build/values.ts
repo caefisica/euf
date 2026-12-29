@@ -53,7 +53,8 @@ export function withOtherValues(sections: Sections, { printed, others }: Family)
       pt: `${pt}\n\n${optionList(written)}`,
       es: `${es}\n\n${optionList(spanish)}`,
       pistas: replaceEach(sections["pistas"]!, printed.hints ?? [], written.hints ?? []),
-      solución: `${written.solution.trim()}\n\n${reasons(spanish)}`,
+      errores: reasonList(written),
+      solución: written.solution.trim(),
     };
   });
 }
@@ -81,11 +82,10 @@ function optionList({ answer, mistakes }: Written): string {
   return [`- [x] ${answer}`, ...wrong.map((option) => `- [ ] ${option}`)].join("\n");
 }
 
-const reasons = ({ mistakes }: Written) =>
-  [
-    "**Por qué no las otras opciones.**\n",
-    ...mistakes.map(([option, reason]) => `- ${option}: ${reason}`),
-  ].join("\n");
+const reasonList = ({ mistakes }: Written) =>
+  mistakes.map(([, reason], index) => `${index + 1}. ${capitalized(reason)}`).join("\n");
+
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Replaces each phrase, found in the text as it was, by the one in the same place. */
 function replaceEach(text: string, before: string[], after: string[]): string {

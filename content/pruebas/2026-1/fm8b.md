@@ -19,6 +19,12 @@ Un electrón se encuentra en el estado fundamental de un pozo de potencial infin
 1. Si $\psi$ casi no cambia en la sonda, la probabilidad es $|\psi(L/2)|^2$ por el ancho $a$.
 2. El estado fundamental es medio período de seno con máximo en el centro: $\psi(x)=\sqrt{2/L}\sen(\pi x/L)$.
 
+# errores
+1. Supone que el electrón está repartido por igual, con $P=a/L$. En el centro del pozo la densidad es el doble del promedio.
+2. Toma solo el inverso de la probabilidad, 25. Faltan el ancho de la sonda, $a=2\un{nm}$, y el factor 2 de la densidad en el centro.
+3. Tiene un factor 4 de más. Con $L=400\un{nm}$ la probabilidad sería $2a/L=\frac1{100}$.
+4. Con $L=10\un{nm}$ la probabilidad sería $2a/L=\frac25$, diez veces mayor. Además, no se cumpliría $a\ll L$.
+
 # solución
 La autofunción normalizada del estado fundamental, con el pozo entre $0$ y $L$, es
 

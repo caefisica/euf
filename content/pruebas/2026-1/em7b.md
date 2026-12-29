@@ -24,6 +24,12 @@ La figura representa un corte transversal, perpendicular al eje común de dos ci
 2. Supón que el cilindro externo es neutro. ¿Qué relación hay entre las cargas de sus dos caras?
 3. Lo que se compensa son las cargas, no las densidades. En un largo $\ell$, el área de una superficie de radio $\rho$ es $2\pi\rho\ell$.
 
+# errores
+1. Tiene el signo equivocado. El cilindro externo es neutro, así que las cargas de sus dos caras deben sumar cero.
+2. Invierte el cociente. Las dos caras tienen la misma carga en módulo, así que la de mayor área, en $\rho=d$, tiene menor densidad.
+3. Invierte el cociente y además tiene el signo equivocado: las cargas de las dos caras son opuestas.
+4. Eso pasaría con el cilindro externo conectado a tierra. Aislado y neutro, la carga que falta en una cara aparece en la otra.
+
 # solución
 Las superficies $\rho=c$ y $\rho=d$ son las dos caras del cilindro externo. En equilibrio el campo es cero dentro del metal, así que por la ley de Gauss tampoco hay carga ahí. Toda la carga del conductor está en esas dos caras.
 
