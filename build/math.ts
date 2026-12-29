@@ -29,7 +29,9 @@ export function toMathML(tex: string): string {
     strict: true,
     macros: { ...MACROS },
   });
-  return withLevelExponents(withTuckedSubscripts(withRootStruts(withAccents(withFontSigns(math)))));
+  return withLevelExponents(
+    withTuckedSubscripts(withRootStruts(withFixedBrackets(withAccents(withFontSigns(math))))),
+  );
 }
 
 /**
@@ -55,6 +57,13 @@ const ACCENTED =
  * from their letter, as it does with a limit over a sum.
  */
 const withAccents = (math: string) => math.replaceAll(ACCENTED, '<mover accent="true">');
+
+/** A pair of brackets that can stretch, around one line of symbols. */
+const LOW_BRACKETS =
+  /(<mo fence="true" form="prefix" stretchy=)"true"(>[^<]<\/mo>(?:(?!stretchy="true"|<m(?:frac|table|under|underover|over|sqrt|root)\b).)*<mo fence="true" form="postfix" stretchy=)"true"/gsu;
+
+/** Keeps the brackets around low symbols from stretching: Chrome leaves a gap inside those. */
+const withFixedBrackets = (math: string) => math.replaceAll(LOW_BRACKETS, '$1"false"$2"false"');
 
 /**
  * Gives every square root the height of a full line. Chrome hangs the root sign
