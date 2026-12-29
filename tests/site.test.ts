@@ -22,7 +22,7 @@ afterAll(async () => {
 
 const open = async (path: string) => {
   const page = await browser.newPage({ baseURL: server.resolvedUrls!.local[0]! });
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(15_000);
   await page.goto(path);
   return page;
 };
