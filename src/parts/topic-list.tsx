@@ -1,7 +1,7 @@
 import { For, Show } from "solid-js";
 
 import type { Topic } from "../content/areas.ts";
-import { QUESTIONS } from "../content/papers.ts";
+import { questionsOn } from "../content/papers.ts";
 import { tally } from "../practice/progress.ts";
 import { paths } from "../router.ts";
 import { latest } from "../store/attempts.ts";
@@ -18,7 +18,7 @@ export function TopicList(props: { topics: Topic[]; class?: string }) {
 
 /** A topic with the lines of its questions. Its page has the theory too. */
 function TopicRow(props: { topic: Topic }) {
-  const questions = () => QUESTIONS.filter((question) => question.topics.includes(props.topic.id));
+  const questions = () => questionsOn(props.topic);
   return (
     <li>
       <a class={styles.topic} href={paths.teoria(props.topic.id)}>

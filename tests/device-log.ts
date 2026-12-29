@@ -30,5 +30,8 @@ export async function savedRecords(page: Page): Promise<ProgressRecord[]> {
     .toSorted((a, b) => a.at - b.at);
 }
 
+export const savedAnswers = async (page: Page) =>
+  (await savedRecords(page)).filter((record) => record.kind === "answer");
+
 export const savedDrawings = async (page: Page) =>
   (await valuesIn(page, { name: "euf", store: "sheets" })).length;

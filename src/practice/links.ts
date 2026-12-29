@@ -1,24 +1,40 @@
-import { followingQuestion, paperById, QUESTIONS } from "../content/papers.ts";
+import { topicById, type Topic } from "../content/areas.ts";
+import { followingQuestion, paperById, QUESTIONS, questionsOn } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { paths } from "../router.ts";
 import { attempts, latest } from "../store/attempts.ts";
+import type { MockRun } from "./mock.ts";
 import { MOCK_PAPERS } from "./mocks.ts";
 import { countDue, firstDueAt, pickDue, pickNext, type Practice } from "./picker.ts";
 import { missesIn } from "./progress.ts";
 
 const SERIES = ["practica", "repaso", "sin-papel", "otros-valores", "malas"] as const;
 
+const TOPIC_PREFIX = "tema-";
+type TopicSeries = `${typeof TOPIC_PREFIX}${string}`;
+
 /**
  * A run of questions: all of them, the reviews that are due, those that need no
- * paper or those that have other values, in the order the app chooses, or the
- * ones missed in one paper. Only the reviews and the misses come to an end.
+ * paper, those that have other values or those of one topic, in the order the
+ * app chooses, or the ones missed in one paper. Only the reviews and the misses
+ * come to an end.
  */
-export type Series = (typeof SERIES)[number];
+export type Series = (typeof SERIES)[number] | TopicSeries;
 
 type PickedSeries = Exclude<Series, "malas">;
 
+export const topicSeries = ({ id }: Topic): TopicSeries => `${TOPIC_PREFIX}${id}`;
+
+const topicOf = (series: Series): Topic | undefined =>
+  series.startsWith(TOPIC_PREFIX) ? topicById(series.slice(TOPIC_PREFIX.length)) : undefined;
+
 /** The series that an address names in `?serie=`. */
-export const seriesNamed = (name: unknown) => SERIES.find((series) => series === name);
+export function seriesNamed(name: unknown): Series | undefined {
+  const series = SERIES.find((known) => known === name);
+  if (series || typeof name !== "string") return series;
+  const topic = topicOf(name as Series);
+  return topic && topicSeries(topic);
+}
 
 /** A question as printed, or with one of its other values, from 1. */
 export function questionHref(question: QuestionSummary, series?: Series, values = 0): string {
@@ -55,11 +71,22 @@ export type Round = "all" | "pending";
 /** The round that an address names in `?ronda=`. */
 export const roundNamed = (name: unknown): Round => (name === "pendientes" ? "pending" : "all");
 
-/** A question of the mock by its place in it, from 1, or its index without one. */
-export function mockHref(paper: string, number?: number, round: Round = "all"): string {
-  const index = String(paths.simulacros(paper));
-  if (!number) return index;
-  return `${index}?pregunta=${number}${round === "pending" ? "&ronda=pendientes" : ""}`;
+type MockPlace = {
+  /** The run to open. Only one that was handed in needs to be named. */
+  run?: MockRun;
+  /** A question by its place in the mock, from 1. Without one, its index opens. */
+  number?: number;
+  round?: Round;
+};
+
+export function mockHref(paper: string, { run, number, round }: MockPlace = {}): string {
+  const search = new URLSearchParams();
+  if (run?.finishedAt) search.set("intento", String(run.startedAt));
+  if (number) search.set("pregunta", String(number));
+  if (number && round === "pending") search.set("ronda", "pendientes");
+
+  const address = String(paths.simulacros(paper));
+  return search.size ? `${address}?${search}` : address;
 }
 
 /** The reader's practice as it stands now. */
@@ -71,7 +98,12 @@ const practiceNow = (): Practice => ({
   reserved: MOCK_PAPERS,
 });
 
-const WITH_OTHER_VALUES = QUESTIONS.filter(({ otherValues }) => otherValues);
+/** The questions that a series chooses from. */
+function questionsOf(series: PickedSeries): QuestionSummary[] {
+  if (series === "otros-valores") return QUESTIONS.filter(({ otherValues }) => otherValues);
+  const topic = topicOf(series);
+  return topic ? questionsOn(topic) : QUESTIONS;
+}
 
 export const dueReviews = () => countDue(practiceNow());
 
@@ -82,7 +114,7 @@ export function practiceHref(series: PickedSeries, current?: string): string | u
   const pick = series === "repaso" ? pickDue : pickNext;
   const next = pick({
     ...practiceNow(),
-    ...(series === "otros-valores" && { questions: WITH_OTHER_VALUES }),
+    questions: questionsOf(series),
     current,
     withoutPaper: series === "sin-papel",
   });

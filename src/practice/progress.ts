@@ -1,3 +1,4 @@
+import type { Topic } from "../content/areas.ts";
 import type { QuestionSummary } from "../content/types.ts";
 
 export type Attempt = {
@@ -27,6 +28,39 @@ export function outcomeOf(latest: Map<string, Attempt>, question: string): Outco
 
 export const missesIn = (questions: QuestionSummary[], latest: Map<string, Attempt>) =>
   questions.filter((question) => outcomeOf(latest, question.id) === "wrong");
+
+export type TopicScore = { topic: Topic; right: number; answered: number };
+
+/** With fewer answers, one slip would make a topic look weak. */
+const ENOUGH_ANSWERS = 3;
+const WEAK_SHARE = 0.6;
+const WEAK_TOPICS = 3;
+
+const shareOf = ({ right, answered }: TopicScore) => right / answered;
+
+/**
+ * The few topics that go worst, the worst one first. A question whose official
+ * answer is wrong says nothing about the reader, so it does not count.
+ */
+export function weakestTopics(
+  topics: Topic[],
+  questions: QuestionSummary[],
+  latest: Map<string, Attempt>,
+): TopicScore[] {
+  const fair = questions.filter(({ annulled, flawed }) => !annulled && !flawed);
+  const scores = topics.map((topic) => {
+    const counts = tally(
+      fair.filter((question) => question.topics.includes(topic.id)),
+      latest,
+    );
+    return { topic, right: counts.right, answered: counts.right + counts.wrong };
+  });
+
+  return scores
+    .filter((score) => score.answered >= ENOUGH_ANSWERS && shareOf(score) < WEAK_SHARE)
+    .toSorted((a, b) => shareOf(a) - shareOf(b) || b.answered - a.answered)
+    .slice(0, WEAK_TOPICS);
+}
 
 export function tally(questions: QuestionSummary[], latest: Map<string, Attempt>): Tally {
   const counts: Tally = { unseen: 0, right: 0, wrong: 0 };

@@ -5,7 +5,7 @@ import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { createTestHarness } from "wrangler";
 
-import { savedRecords } from "./device-log.ts";
+import { savedAnswers } from "./device-log.ts";
 import { startProviders } from "./providers.ts";
 
 const providers = await startProviders();
@@ -85,7 +85,7 @@ const answer = async (page: Page) => {
 };
 
 const answered = async (page: Page) =>
-  (await savedRecords(page)).map(({ question }) => question).toSorted();
+  (await savedAnswers(page)).map(({ question }) => question).toSorted();
 
 const inSync = (page: Page) =>
   page

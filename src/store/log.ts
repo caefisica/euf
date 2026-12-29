@@ -57,12 +57,12 @@ async function load(): Promise<void> {
   if (!old.isEmpty && (await save()) && (await park(old.parked))) old.remove();
 }
 
-/** Adds what was done on this device. */
-export function addRecords(added: ProgressRecord[]): void {
-  hold(added.map((record) => ({ record })));
-  void save();
+/** Adds what was done on this device. Returns false when it could not be saved. */
+export function addRecords(added: ProgressRecord[]): Promise<boolean> {
+  hold(added.filter((record) => !entries.has(idOf(record))).map((record) => ({ record })));
   // Asks the browser not to clear the progress when the device runs low on space.
   void navigator.storage?.persist?.();
+  return save();
 }
 
 export const unsyncedRecords = (epoch?: string): ProgressRecord[] =>

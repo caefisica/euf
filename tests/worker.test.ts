@@ -3,7 +3,7 @@
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { createTestHarness } from "wrangler";
 
-import type { AnswerRecord } from "../src/practice/records.ts";
+import type { AnswerRecord, MockRecord } from "../src/practice/records.ts";
 import {
   MAX_BATCH,
   MAX_BYTES,
@@ -98,6 +98,16 @@ const answer = (code: string, minute: number, right = true): AnswerRecord => ({
   at: NOW + minute * 60_000,
 });
 
+const mock: MockRecord = {
+  kind: "mock",
+  at: NOW,
+  startedAt: NOW - 60_000,
+  paper: "2025-1",
+  answers: { "2025-1/mc1a": 4 },
+  seconds: { "2025-1/mc1a": 60 },
+  marked: ["2025-1/mc1a"],
+};
+
 const batch = (size: number) => Array.from({ length: size }, (_, i) => answer("mc1a", i));
 
 test("two devices end with the records of both, and a repeat changes nothing", async () => {
@@ -105,18 +115,18 @@ test("two devices end with the records of both, and a repeat changes nothing", a
   const [mine, other] = [answer("mc1a", 1), answer("em2b", 0, false)];
 
   const phone = await signIn(email, "google");
-  const first = await sync(phone, { records: [mine] });
+  const first = await sync(phone, { records: [mine, mock] });
   expect(first.records).toEqual([]);
 
   const laptop = await signIn(email.toUpperCase(), "github");
   const second = await sync(laptop, { records: [other] });
-  expect(second.records).toEqual([mine]);
+  expect(second.records).toEqual([mine, mock]);
 
   const { epoch, after } = first;
-  const caughtUp = await sync(phone, { epoch, after, records: [mine] });
+  const caughtUp = await sync(phone, { epoch, after, records: [mine, mock] });
   expect(caughtUp).toEqual({ epoch, after: second.after, more: false, records: [other] });
 
-  expect((await sync(laptop)).records).toEqual([mine, other]);
+  expect((await sync(laptop)).records).toEqual([mine, mock, other]);
   expect((await sync(await signIn(newPerson()))).records).toEqual([]);
 });
 
@@ -243,10 +253,11 @@ test("a practice saved before the records keeps its answers, each in its place",
 });
 
 test("a practice that nobody uses expires, and with it the session", async () => {
-  // About a second, instead of a year.
+  // Four seconds instead of a year: longer than a sign-in takes on a busy machine.
+  // Each request may renew the life, so the poll waits longer than that.
   const config = {
     configPath: "wrangler.toml",
-    vars: { ...vars, KEEP_DAYS: 1 / 86_400 },
+    vars: { ...vars, KEEP_DAYS: 4 / 86_400 },
     secrets,
   };
   const brief = createTestHarness({ workers: [config] });
@@ -254,7 +265,7 @@ test("a practice that nobody uses expires, and with it the session", async () =>
     const email = newPerson();
     const session = await signIn(email, "google", brief);
     const status = async () => (await send(session, {}, brief)).status;
-    await expect.poll(status, { interval: 2000, timeout: 15_000 }).toBe(401);
+    await expect.poll(status, { interval: 5000, timeout: 20_000 }).toBe(401);
 
     const again = await signIn(email, "google", brief);
     expect((await send(again, {}, brief)).status).toBe(200);
@@ -274,6 +285,8 @@ test.each([
   ["an outcome that is not one", { ...valid, records: [{ ...batch(1)[0], right: "yes" }] }],
   ["a time that is not one", { ...valid, records: [{ ...batch(1)[0], at: 1.5 }] }],
   ["hints that are not a count", { ...valid, records: [{ ...batch(1)[0], hints: -1 }] }],
+  ["a mock that ends before it starts", { ...valid, records: [{ ...mock, at: 0 }] }],
+  ["a mock of a sixth option", { ...valid, records: [{ ...mock, answers: { "p/mc1a": 5 } }] }],
   ["a batch that is too long", { ...valid, records: batch(MAX_BATCH + 1) }],
   ["a body that is too long", { ...valid, padding: " ".repeat(MAX_BYTES) }],
 ])("refuses %s", async (_, body) => {

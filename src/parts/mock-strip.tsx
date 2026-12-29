@@ -34,7 +34,7 @@ export function MockStrip(props: MockStripProps) {
                 {(question) => (
                   <a
                     class={styles.question}
-                    href={mockHref(question.paper, numberOf(question))}
+                    href={mockHref(question.paper, { run: props.run, number: numberOf(question) })}
                     title={`Pregunta ${numberOf(question)}`}
                     tabindex="-1"
                     data-lit={lit(question) ? "" : undefined}
