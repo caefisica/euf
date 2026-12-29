@@ -1,4 +1,4 @@
-import { family, num, plain, power, ratio } from "../../build/values.ts";
+import { family, num, plain, power, ratio, twoFigures } from "../../build/values.ts";
 
 const tex = String.raw;
 
@@ -383,6 +383,324 @@ $$2T_{\mathrm{eq}}^2=T_0^2+${hot * hot}T_0^2=${squares}T_0^2$$
 $$T_{\mathrm{eq}}=\sqrt{\frac{${squares}}2}\,T_0${Number.isInteger(decimal) || hot === 3 ? `=${root}` : ""}$$
 
 **Comprobación.** Son unas $${num(decimal, 2)}\,T_0$, entre $T_0$ y $${hot}T_0$. Queda por encima del promedio $${num((1 + hot) / 2, 1)}\,T_0$, porque el cuerpo caliente tiene más capacidad térmica y pesa más.`,
+      };
+    },
+  }),
+
+  // The conductivity of a bar between two temperatures.
+  family({
+    question: "2022-2/te3a",
+    printed: { metres: 1, area: 10, hot: 500, cold: 300, current: 50 },
+    others: [
+      { metres: 0.5, area: 20, hot: 400, cold: 300, current: 80 },
+      { metres: 1.5, area: 10, hot: 450, cold: 300, current: 40 },
+      { metres: 0.8, area: 5, hot: 600, cold: 350, current: 25 },
+    ],
+    write({ metres, area, hot, cold, current }) {
+      const drop = hot - cold;
+      const conductivity = (current * metres) / (area * 1e-4 * drop);
+      const option = (value: number) => `${Math.round(value)} W/m·K`;
+      const three = (value: number) => value.toPrecision(3).replace(".", "{,}");
+      const squareMetres = tex`${num(area / 10, 2)}\times10^{-3}\un{m^2}`;
+      return {
+        pt: [
+          tex`$${three(metres)}\un{m}$`,
+          tex`$${three(area)}\un{cm^2}$`,
+          tex`$${hot}\un{K}$`,
+          tex`$${cold}\un{K}$`,
+          tex`$${three(current)}\un{J/s}$`,
+        ],
+        answer: option(conductivity),
+        mistakes: [
+          [
+            option((conductivity * drop) / hot),
+            tex`usa la temperatura caliente, $${hot}\un{K}$, en vez de la diferencia.`,
+          ],
+          [
+            option((conductivity * drop) / cold),
+            tex`usa la temperatura fría, $${cold}\un{K}$, en vez de la diferencia.`,
+          ],
+          [option(conductivity / metres), "olvida multiplicar por la longitud de la barra."],
+          [
+            option(conductivity / 10),
+            tex`pasa mal el área: $1\un{cm^2}$ son $10^{-4}\un{m^2}$, no $10^{-3}\un{m^2}$.`,
+          ],
+        ],
+        solution: tex`
+**Ley de Fourier.** La corriente de calor $\dot Q$ que cruza la barra es proporcional al área $A$ y a lo rápido que cae la temperatura. La constante $k$ es la conductividad térmica:
+
+$$\dot Q=-kA\,\frac{\dd T}{\dd x}$$
+
+**Régimen estacionario.** Los extremos no cambian de temperatura, porque su capacidad térmica es infinita. En el vacío no hay aire que se lleve calor por los costados. Después de mucho tiempo, la misma $\dot Q$ cruza todas las secciones, y la temperatura cae de forma pareja a lo largo de $L$:
+
+$$\dot Q=kA\,\frac{\Delta T}{L}\quad\Rightarrow\quad k=\frac{\dot Q\,L}{A\,\Delta T}$$
+
+**Datos en unidades del SI.** Como $1\un{cm^2}=10^{-4}\un{m^2}$,
+
+$$A=${three(area)}\un{cm^2}=${squareMetres}$$
+
+$$\Delta T=${hot}\un{K}-${cold}\un{K}=${drop}\un{K}$$
+
+**Resultado.**
+
+$$k=\frac{(${three(current)}\un{W})(${three(metres)}\un{m})}{(${squareMetres})(${drop}\un{K})}$$
+
+$$k=\frac{${three(current * metres)}}{${three(area * 1e-4 * drop)}}\un{W/(m\cdot K)}=${Math.round(conductivity)}\un{W/(m\cdot K)}$$
+
+**Comprobación.** Las unidades salen bien: $\un{W\cdot m/(m^2\cdot K)}=\un{W/(m\cdot K)}$. El valor es propio de un metal: el del cobre está cerca de $400$.`,
+      };
+    },
+  }),
+
+  // The partial pressures of argon and neon, from their masses.
+  family({
+    question: "2022-2/te1a",
+    printed: { argon: 1, neon: 1 },
+    others: [
+      { argon: 20, neon: 30 },
+      { argon: 80, neon: 60 },
+      { argon: 50, neon: 20 },
+    ],
+    write({ argon, neon }) {
+      const equal = argon === neon;
+      const masses = neon / argon;
+      const option = (value: number) => tex`$P_{\text{Ne}}/P_{\text{Ar}}=${twoFigures(value)}$`;
+      const moles = (mass: number, molar: number) => num(mass / molar, 2);
+      return {
+        pt: equal
+          ? ["iguais massas totais de argônio", ") e de neônio"]
+          : [tex`$${argon}\un{g}$ de argônio`, tex`) e $${neon}\un{g}$ de neônio`],
+        es: equal
+          ? ["masas totales iguales de argón", ") y de neón"]
+          : [tex`$${argon}\un{g}$ de argón`, tex`) y $${neon}\un{g}$ de neón`],
+        hints: [
+          equal
+            ? "Si las masas son iguales, ¿qué gas tiene más moles: el de masa molar grande o el de masa molar chica?"
+            : "Los moles de cada gas son su masa entre su masa molar.",
+        ],
+        answer: option(2 * masses),
+        mistakes: [
+          [
+            option(masses),
+            "compara las masas. La presión depende del número de moles, no de la masa.",
+          ],
+          [
+            option(masses / 2),
+            "divide las masas molares al revés. Con la misma masa hay más moles del gas más liviano.",
+          ],
+          [option(1 / (2 * masses)), "es la razón al revés, la del argón entre el neón."],
+          [
+            option(2),
+            "compara solo las masas molares. Eso basta cuando hay la misma masa de los dos gases, y aquí no la hay.",
+          ],
+        ],
+        solution: tex`
+**Ley de Dalton.** En una mezcla de gases ideales, cada gas ejerce la presión que tendría si ocupara solo el recipiente. Esa es su presión parcial:
+
+$$P_iV=n_iRT\quad\Rightarrow\quad P_i=n_i\,\frac{RT}{V}$$
+
+**Razón de presiones.** Los dos gases tienen el mismo volumen y la misma temperatura. El factor $RT/V$ se cancela:
+
+$$\frac{P_{\text{Ne}}}{P_{\text{Ar}}}=\frac{n_{\text{Ne}}}{n_{\text{Ar}}}$$
+
+**Número de moles.** Es la masa del gas entre su masa molar:
+
+$$n_{\text{Ne}}=\frac{${neon}\un{g}}{20\un{g/mol}}=${moles(neon, 20)}\un{mol}$$
+
+$$n_{\text{Ar}}=\frac{${argon}\un{g}}{40\un{g/mol}}=${moles(argon, 40)}\un{mol}$$
+
+**Resultado.**
+
+$$\frac{P_{\text{Ne}}}{P_{\text{Ar}}}=\frac{${moles(neon, 20)}}{${moles(argon, 40)}}=${twoFigures(2 * masses)}$$
+
+**Comprobación.** Con la misma masa de los dos, la razón sería $40/20=2$. Aquí la masa de neón es $${twoFigures(masses)}$ veces la de argón, y $2\times${twoFigures(masses)}=${twoFigures(2 * masses)}$.`,
+      };
+    },
+  }),
+
+  // The entropy a gas gains when its pressure grows at constant volume.
+  family({
+    question: "2023-1/te4a",
+    printed: { times: 4 },
+    others: [{ times: 3 }, { times: 5 }, { times: 8 }],
+    write({ times }) {
+      const answer = tex`1{,}5R\ln(${times})`;
+      return {
+        pt: [`$${times}P_0$`],
+        answer: `$${answer}$`,
+        mistakes: [
+          [
+            tex`$2{,}5R\ln(${times})$`,
+            "usa el calor específico a presión constante. Aquí lo constante es el volumen.",
+          ],
+          [
+            tex`$R\ln(${times})$`,
+            tex`usa $R$ en vez de $C_V$. En un gas monoatómico, $C_V=\frac32R$ por mol.`,
+          ],
+          [
+            tex`$${num(1.5 * (times - 1), 1)}R$`,
+            "divide todo el calor entre la temperatura inicial. La temperatura crece durante el proceso, así que hay que integrar.",
+          ],
+          [
+            tex`$-1{,}5R\ln(${times})$`,
+            "tiene el signo al revés. El gas recibe calor, así que su entropía aumenta.",
+          ],
+        ],
+        solution: tex`
+La entropía es función de estado, así que $\Delta S$ se calcula por un calentamiento reversible a volumen constante, con $\dd S=\delta Q/T$.
+
+**Calor recibido.** A volumen constante el gas no hace trabajo, y la primera ley deja $\delta Q=\dd U$. Un mol de gas ideal monoatómico tiene $U=\frac32RT$:
+
+$$\delta Q=C_V\dd T,\qquad C_V=\frac32R$$
+
+**Cambio de entropía.** Se integra desde la temperatura inicial $T_0$ hasta la final $T_f$:
+
+$$\Delta S=\int_{T_0}^{T_f}\frac{\delta Q}{T}=\frac32R\int_{T_0}^{T_f}\frac{\dd T}{T}=\frac32R\ln\frac{T_f}{T_0}$$
+
+**Razón de temperaturas.** La ecuación de estado de un mol es $PV=RT$. El volumen es $V_0$ en los dos estados:
+
+$$\frac{T_f}{T_0}=\frac{(${times}P_0)V_0/R}{P_0V_0/R}=${times}$$
+
+**Resultado.**
+
+$$\Delta S=\frac32R\ln(${times})=${answer}$$
+
+**Comprobación.** El gas recibe calor, así que su entropía sube: $1{,}5\ln${times}\approx${num(1.5 * Math.log(times), 2)}$ es positivo.`,
+      };
+    },
+  }),
+
+  // The entropy of water, of a reservoir and of the universe.
+  family({
+    question: "2023-2/te3a",
+    printed: { kilos: 1, start: 0, end: 100, log: [3, 10], share: 4 },
+    others: [
+      { kilos: 2, start: 0, end: 100, log: [3, 10], share: 4 },
+      { kilos: 3, start: 27, end: 87, log: [18, 100], share: 6 },
+      { kilos: 0.5, start: 7, end: 77, log: [22, 100], share: 5 },
+    ],
+    write({ kilos, start, end, log: [top, bottom], share }) {
+      const [initial, final] = [start + 273, end + 273] as [number, number];
+      const rise = end - start;
+      const capacity = kilos * 4000;
+      const water = Math.round((capacity * top!) / bottom!);
+      const reservoir = capacity / share;
+      const universe = water - reservoir;
+      const option = (...values: number[]) => tex`$${values.join(tex`,\ `)}$`;
+      const degrees = (value: number) => tex`$${value}\,^\circ\mathrm C$`;
+      return {
+        pt: [
+          tex`$${num(kilos, 1)}\ \mathrm{kg}$ a ${degrees(start)}`,
+          `até ${degrees(end)}`,
+          `térmico a ${degrees(end)}`,
+          tex`\ln\left(\frac{${final}}{${initial}}\right)\approx\frac{${top}}{${bottom}}`,
+          tex`\frac{${rise}}{${final}}\approx\frac1${share}`,
+        ],
+        es: [
+          tex`$${num(kilos, 1)}\ \mathrm{kg}$ a ${degrees(start)}`,
+          `hasta ${degrees(end)}`,
+          `térmico a ${degrees(end)}`,
+          tex`\ln\left(\frac{${final}}{${initial}}\right)\approx\frac{${top}}{${bottom}}`,
+          tex`\frac{${rise}}{${final}}\approx\frac1${share}`,
+        ],
+        answer: option(water, -reservoir, universe),
+        mistakes: [
+          [
+            option(reservoir, -reservoir, 0),
+            "usa la temperatura del reservorio también para el agua. La del agua cambia, así que hay que integrar.",
+          ],
+          [
+            option(water, -reservoir, 0),
+            "supone que la entropía del universo no cambia. Eso solo pasa en un proceso reversible.",
+          ],
+          [
+            option(water, -reservoir, -water - reservoir),
+            "suma mal las dos variaciones. La del agua es positiva, y la del universo no puede ser negativa.",
+          ],
+          [
+            option(water, 0, water),
+            "olvida el reservorio. Su temperatura no cambia, pero pierde calor y con él entropía.",
+          ],
+        ],
+        solution: tex`
+La entropía es función de estado. El proceso real es irreversible, pero $\Delta S$ de cada cuerpo se puede calcular por un camino reversible con los mismos estados inicial y final, con $\dd S=\delta Q/T$.
+
+**Capacidad térmica del agua.** El calor específico es por gramo y por kelvin, y la masa es $m=${kilos * 1000}\ \mathrm g$:
+
+$$mc=${kilos * 1000}\cdot4=${capacity}\ \mathrm{J/K}$$
+
+**Agua.** Para subir $\dd T$ recibe $\delta Q=mc\dd T$. Va de $${start}+273=${initial}\ \mathrm K$ a $${end}+273=${final}\ \mathrm K$:
+
+$$\Delta S_a=\int_{${initial}}^{${final}}\frac{mc\dd T}{T}=mc\ln\frac{${final}}{${initial}}$$
+
+$$\Delta S_a\approx${capacity}\cdot\frac{${top}}{${bottom}}=${water}\ \mathrm{J/K}$$
+
+**Reservorio.** Entrega el calor que el agua recibe, $Q=mc\,(T_f-T_i)=${capacity}\cdot${rise}\ \mathrm J$. Su temperatura es siempre $${final}\ \mathrm K$, y el signo es negativo porque pierde calor:
+
+$$\Delta S_r=-\frac{Q}{${final}}=-${capacity}\cdot\frac{${rise}}{${final}}\approx-${capacity}\cdot\frac1${share}=-${reservoir}\ \mathrm{J/K}$$
+
+**Universo.** Solo cambian el agua y el reservorio, y la entropía se suma:
+
+$$\Delta S_u=${water}-${reservoir}=${universe}\ \mathrm{J/K}$$
+
+**Comprobación.** El proceso es irreversible, así que la entropía del universo tiene que aumentar, y aumenta.
+
+**Un detalle del enunciado.** El calor específico está impreso como $4\ \mathrm{J/g}$. Falta el kelvin: debe ser $4\ \mathrm{J/(g\,K)}$.`,
+      };
+    },
+  }),
+
+  // The entropy of two gases that reach the same temperature.
+  family({
+    question: "2025-1/te4a",
+    printed: { hot: 4 },
+    others: [{ hot: 6 }, { hot: 8 }, { hot: 9 }],
+    write({ hot }) {
+      const option = (top: number, bottom: number) => tex`$\Delta S=C_v${logarithm(top, bottom)}$`;
+      const sum = 1 + hot;
+      return {
+        pt: [`$${hot}T_0$`],
+        answer: option(sum ** 2, 4 * hot),
+        mistakes: [
+          [
+            tex`$\Delta S=0$`,
+            "vale para un proceso reversible en un sistema aislado. Aquí el calor pasa entre dos temperaturas distintas, y eso es irreversible.",
+          ],
+          [
+            option(sum, 2),
+            "es solo lo que gana el gas frío. Falta sumar lo que pierde el caliente.",
+          ],
+          [
+            option(2 * hot, sum),
+            "es solo el gas caliente, y con el signo cambiado: ese gas pierde entropía.",
+          ],
+          [
+            option(hot, 1),
+            "compara las dos temperaturas iniciales. Importa cómo llega cada gas a la temperatura final.",
+          ],
+        ],
+        solution: tex`
+**Temperatura final.** El sistema está aislado y la pared es rígida, así que no hay trabajo. El calor que gana el gas frío es el que pierde el caliente:
+
+$$C_v(T_f-T_0)=C_v(${hot}T_0-T_f)$$
+
+El factor $C_v$ se cancela y queda $2T_f=${sum}T_0$:
+
+$$T_f=\frac{${sum}}2\,T_0$$
+
+**Entropía de un gas.** El proceso es irreversible, pero la entropía es función de estado. Se calcula con un calentamiento reversible a volumen constante, en el que $\delta Q=C_v\dd T$:
+
+$$\Delta S_i=\int_{T_i}^{T_f}\frac{C_v\dd T}T=C_v\ln\frac{T_f}{T_i}$$
+
+**Total.** Un gas parte de $T_0$ y el otro de $${hot}T_0$:
+
+$$\Delta S=C_v\ln\frac{${sum}}{2}+C_v\ln\frac{${sum}}{${2 * hot}}$$
+
+La suma de logaritmos es el logaritmo del producto:
+
+$$\Delta S=C_v\ln\left(\frac{${sum}}2\cdot\frac{${sum}}{${2 * hot}}\right)=C_v${logarithm(sum ** 2, 4 * hot)}$$
+
+**Comprobación.** El sistema está aislado y el proceso es irreversible, así que $\Delta S$ debe ser positivo. Lo es, porque el número dentro del logaritmo es mayor que 1.`,
       };
     },
   }),

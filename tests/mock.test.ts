@@ -159,7 +159,7 @@ test("the next question opens from its top", async () => {
   await heading(page, 1).waitFor({ state: "attached" });
   await page.mouse.wheel(0, 400);
 
-  await page.getByRole("link", { name: "Saltar" }).click();
+  await page.getByRole("link", { name: "Saltar", exact: true }).click();
   await heading(page, 2).waitFor({ state: "attached" });
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });

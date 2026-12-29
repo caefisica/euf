@@ -20,27 +20,37 @@ const displayMath: TokenizerAndRendererExtension = {
 
 /**
  * A formula in a sentence, with the bracket, comma, period or suffix
- * ("$i$-ésimo") that touches it. A browser may break the line between the two,
- * so they are tied. Two formulas in a row ("$L=1$; $K=2$") get a wider space
- * between them.
+ * ("$i$-ésimo") that touches it, or the word whose exponent it is ("Na$^+$"). A
+ * browser may break the line between the two, so they are tied. Two formulas in
+ * a row ("$L=1$; $K=2$") get a wider space between them. No browser breaks inside
+ * a formula, so each "\allowbreak" starts another one.
  */
 const inlineMath: TokenizerAndRendererExtension = {
   name: "inlineMath",
   level: "inline",
-  start: (source) => source.match(/\(?\$/)?.index,
+  start: (source) => source.match(/\(?\$|\p{L}+\$\^/u)?.index,
   tokenizer(source) {
-    const match = /^(\()?\$([^$]+)\$([,.;:?!)]+|-\p{L}+)?((?<=;) (?=\$))?/u.exec(source);
+    const match = /^(\(|\p{L}+(?=\$\^))?\$([^$]+)\$([,.;:?!)]+|-\p{L}+)?((?<=;) (?=\$))?/u.exec(
+      source,
+    );
     if (!match) return undefined;
     const [raw, head = "", tex, tail = "", gap] = match;
     return { type: "inlineMath", raw, head, tex, tail, gap };
   },
   renderer(token) {
-    const math = toMathML(token["tex"]);
-    const { head, tail, gap } = token;
-    const tied = head || tail ? `<span class="tied">${head}${math}${tail}</span>` : math;
-    return gap ? `${tied}&emsp;` : tied;
+    const { head, tex, tail, gap } = token;
+    const [first, ...rest]: string[] = tex.split("\\allowbreak");
+    // The empty group keeps the space around a sign that starts a part.
+    const parts = [first!, ...rest.map((part) => `{}${part}`)].map(toMathML);
+
+    parts[0] = head + parts[0];
+    parts[parts.length - 1] += tail;
+    const formula = parts.map((part) => (head || tail ? tied(part) : part)).join("<wbr>");
+    return gap ? `${formula}&emsp;` : formula;
   },
 };
+
+const tied = (html: string) => `<span class="tied">${html}</span>`;
 
 /** Lines that start with I., II., III.: the statements a question asks about. */
 const statements: TokenizerAndRendererExtension = {

@@ -12,11 +12,11 @@ onde $\alpha$ e $\beta$ são constantes reais, e $\psi_n(x)$ e $\psi_m(x)$ são 
 
 Assinale abaixo a alternativa correta sobre o valor médio da posição $\langle\hat x\rangle_\Psi$ da partícula no estado $\Psi(x,0)$ e a probabilidade $P(x,t)dx$ de se encontrar a partícula entre $x$ e $x+dx$ no instante $t$.
 
-- [x] $\langle\hat x\rangle_\Psi=2\alpha\beta\int_{-\infty}^{\infty}x\,\psi_n(x)\psi_m(x)\,dx$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos[(n-m)\omega t]\big)dx$
-- [ ] $\langle\hat x\rangle_\Psi=0$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos(\omega t)\big)dx$
-- [ ] $\langle\hat x\rangle_\Psi=0$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos[(n-m)\omega t]\big)dx$
-- [ ] $\langle\hat x\rangle_\Psi=\int_{-\infty}^{\infty}x\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\big)dx$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos(\omega t)\big)dx$
-- [ ] $\langle\hat x\rangle_\Psi=\int_{-\infty}^{\infty}x\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\big)dx$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\big)dx$
+- [x] $\langle\hat x\rangle_\Psi=2\alpha\beta\int_{-\infty}^{\infty}x\,\psi_n(x)\psi_m(x)\,dx$, $P(x,t)dx=(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos[(n-m)\omega t])dx$
+- [ ] $\langle\hat x\rangle_\Psi=0$, $P(x,t)dx=(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos(\omega t))dx$
+- [ ] $\langle\hat x\rangle_\Psi=0$, $P(x,t)dx=(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos[(n-m)\omega t])dx$
+- [ ] $\langle\hat x\rangle_\Psi=\int_{-\infty}^{\infty}x(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x))dx$, $P(x,t)dx=(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x)\cos(\omega t))dx$
+- [ ] $\langle\hat x\rangle_\Psi=\int_{-\infty}^{\infty}x(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\allowbreak+2\alpha\beta\psi_n(x)\psi_m(x))dx$, $P(x,t)dx=\big(\alpha^2\psi_n^2(x)+\beta^2\psi_m^2(x)\big)dx$
 
 # es
 Considera una partícula cuántica en un potencial armónico de frecuencia $\omega$ centrado en $x=0$, cuyo estado inicial es la función de onda normalizada

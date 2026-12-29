@@ -593,4 +593,60 @@ $$E_1=E_0+\Delta E=${ground}+${next - last}=${excited}$$`,
       };
     },
   }),
+
+  // An electron that stops in two photons.
+  family({
+    question: "2021-1/fm4a",
+    printed: { kinetic: 41.3, second: 0.12 },
+    others: [
+      { kinetic: 31, second: 0.2 },
+      { kinetic: 62, second: 0.1 },
+      { kinetic: 16.4, second: 0.31 },
+    ],
+    write({ kinetic, second }) {
+      const hc = 1.24;
+      const secondEnergy = hc / second;
+      const firstEnergy = kinetic - secondEnergy;
+      const length = (value: number) => tex`${num(value, 3)}\ \mathrm{nm}`;
+      const energy = (value: number) => num(value, 1);
+      const option = (value: number) => `$${length(value)}$`;
+      return {
+        pt: [tex`$${energy(kinetic)}\ \mathrm{keV}$`, option(second)],
+        answer: option(hc / firstEnergy),
+        mistakes: [
+          [
+            option(hc / kinetic),
+            "le da al primer fotón toda la energía inicial. El segundo se lleva una parte.",
+          ],
+          [option(second), "es la longitud de onda del segundo fotón."],
+          [
+            option(hc / (kinetic + secondEnergy)),
+            "suma la energía del segundo fotón a la inicial en vez de restarla.",
+          ],
+          [
+            option(second - hc / kinetic),
+            "resta longitudes de onda. Lo que se conserva es la energía, que es inversa a la longitud de onda.",
+          ],
+        ],
+        solution: tex`
+**La conservación de la energía.** El electrón queda en reposo y no hay otras pérdidas. Toda su energía cinética se va en los dos fotones:
+
+$$K=E_1+E_2$$
+
+**El segundo fotón.** Su energía es $\frac{hc}{\lambda_2}$, con $hc=1240\ \mathrm{eV\,nm}=1{,}24\ \mathrm{keV\,nm}$:
+
+$$E_2=\frac{1{,}24\ \mathrm{keV\,nm}}{${length(second)}}=${energy(secondEnergy)}\ \mathrm{keV}$$
+
+**El primer fotón.** Se lleva el resto:
+
+$$E_1=K-E_2=${energy(kinetic)}-${energy(secondEnergy)}=${energy(firstEnergy)}\ \mathrm{keV}$$
+
+Su longitud de onda es
+
+$$\lambda_1=\frac{hc}{E_1}=\frac{1{,}24\ \mathrm{keV\,nm}}{${energy(firstEnergy)}\ \mathrm{keV}}=${length(hc / firstEnergy)}$$
+
+**Comprobación.** $E_1$ es $${energy(firstEnergy / secondEnergy)}$ veces $E_2$. Como $\lambda$ es inversa a la energía, $\lambda_1$ debe ser $\lambda_2$ entre ese número, y lo es.`,
+      };
+    },
+  }),
 ];

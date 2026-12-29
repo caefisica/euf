@@ -1,6 +1,29 @@
-import { family, num, plain, power, times, twoFigures } from "../../build/values.ts";
+import { family, num, plain, power, ratio, times, twoFigures } from "../../build/values.ts";
 
 const tex = String.raw;
+
+/** What two polarisers let through at each angle, and the square and value of its cosine. */
+const POLARISERS: Record<number, { through: string; square: string; cosine: string }> = {
+  0: { through: "I_0/2", square: "1", cosine: "1" },
+  30: { through: "3I_0/8", square: tex`\frac34`, cosine: tex`\frac{\sqrt3}2` },
+  45: { through: "I_0/4", square: tex`\frac12`, cosine: tex`\frac{\sqrt2}2` },
+  60: { through: "I_0/8", square: tex`\frac14`, cosine: tex`\frac12` },
+  90: { through: "0", square: "0", cosine: "0" },
+};
+
+const PT_PARTS: Record<number, string> = {
+  2: "metade",
+  3: "um terço",
+  4: "um quarto",
+  5: "um quinto",
+};
+
+const ES_PARTS: Record<number, string> = {
+  2: "la mitad",
+  3: "un tercio",
+  4: "un cuarto",
+  5: "un quinto",
+};
 
 export const electromagnetismo = [
   // The resistance of a wire once stretched.
@@ -376,6 +399,410 @@ $$2e=\frac\lambda{2n}\quad\Rightarrow\quad e=\frac\lambda{4n}$$
 $$e=\frac{${wavelength}\un{nm}}{4(${n})}=${Math.round(inside / 4)}\un{nm}$$
 
 **Comprobación.** Dentro de la capa, $\lambda/n=${wavelength}/${n}=${Math.round(inside)}\un{nm}$. El recorrido de ida y vuelta es $${Math.round(inside / 2)}\un{nm}$, justo media longitud de onda.`,
+      };
+    },
+  }),
+
+  // The angle between two polarisers, from the light that gets through.
+  family({
+    question: "2026-1/em8a",
+    printed: { angle: 30 },
+    others: [{ angle: 45 }, { angle: 60 }],
+    write({ angle }) {
+      const { through, square, cosine } = POLARISERS[angle]!;
+      const option = (degrees: number) => tex`$${degrees}^\circ$`;
+      const wrong = [0, 30, 45, 60, 90].filter((one) => one !== angle);
+      return {
+        pt: [`$${through}$`],
+        answer: option(angle),
+        mistakes: wrong.map((one) => [
+          option(one),
+          one === 90 - angle
+            ? tex`confunde el seno con el coseno. Con ese ángulo saldría $${POLARISERS[one]!.through}$.`
+            : one === 60 && angle === 45
+              ? tex`olvida que el primer polarizador deja pasar solo la mitad. Con ese ángulo saldría $${POLARISERS[one]!.through}$.`
+              : one === 90
+                ? "con los ejes perpendiculares no pasa nada de luz."
+                : tex`con ese ángulo saldría $${POLARISERS[one]!.through}$.`,
+        ]),
+        solution: tex`
+Un polarizador deja pasar solo la componente del campo a lo largo de su eje, $E\cos\alpha$, donde $\alpha$ es el ángulo entre el campo y el eje. La intensidad va con el cuadrado del campo, y eso da la ley de Malus: $I'=I\cos^2\alpha$.
+
+**Primer polarizador.** La luz no polarizada tiene todas las direcciones por igual, y el promedio de $\cos^2\alpha$ es $\dfrac12$. Sale luz polarizada en $x$ con intensidad
+
+$$I_1=\frac{I_0}2$$
+
+**Segundo polarizador.** La luz llega polarizada en $x$ y el eje forma un ángulo $\theta$ con esa dirección. Por la ley de Malus,
+
+$$I=\frac{I_0}2\cos^2\theta=${through}$$
+
+Se multiplica por $2/I_0$ y se toma la raíz positiva, porque el ángulo entre dos ejes no pasa de $90^\circ$:
+
+$$\cos^2\theta=${square}\quad\Rightarrow\quad\cos\theta=${cosine}$$
+
+Entonces $\theta=${angle}^\circ$.
+
+**Comprobación.** La mayor intensidad posible es $I_0/2$, con los ejes paralelos. Con los ejes perpendiculares no pasa nada. Lo que sale, $${through}$, está entre los dos.`,
+      };
+    },
+  }),
+
+  // When the capacitor of an RC circuit holds a given part of the resistor's voltage.
+  family({
+    question: "2024-1/em8a",
+    printed: { top: 1, under: 2, pt: "à metade da", es: "a la mitad de la" },
+    others: [
+      { top: 1, under: 3, pt: "a um terço da", es: "a un tercio de la" },
+      { top: 2, under: 1, pt: "ao dobro da", es: "al doble de la" },
+      { top: 3, under: 1, pt: "ao triplo da", es: "al triple de la" },
+    ],
+    write({ top, under, pt, es }) {
+      const sum = top + under;
+      const log = (above: number, below: number) => {
+        const [a, b] = ratio(above, below).split("/");
+        return b ? tex`\ln\left(\dfrac{${a}}{${b}}\right)` : tex`\ln(${a})\,`;
+      };
+      const option = (above: number, below: number) => `$t=${log(above, below)}RC$`;
+      const part = (value: string) =>
+        under === 1 ? `${top}${value}` : tex`\frac{${value}}{${under}}`;
+      return {
+        pt: [`é igual ${pt} diferença`],
+        es: [`es igual ${es} diferencia`],
+        hints: [`V_C=${top === 1 ? "" : top}V_R${under === 1 ? "" : `/${under}`}`],
+        answer: option(sum, under),
+        mistakes: [
+          [
+            option(under, sum),
+            "pierde el signo del exponente. Ese logaritmo es negativo, y daría un tiempo anterior al cierre del circuito.",
+          ],
+          [
+            option(sum, top),
+            "confunde las dos tensiones: en ese instante la relación entre ellas es la contraria.",
+          ],
+          [option(2, 1), "es el instante en que las dos tensiones son iguales."],
+          [
+            option(under, top),
+            tex`iguala $e^{-t/RC}$ a $V_C/V_R$. Lo que vale esa exponencial es $V_R/\mathcal E$.`,
+          ],
+        ],
+        solution: tex`
+Primero se halla cuánto vale la tensión del capacitor en ese instante, y después el tiempo que tarda en llegar a ese valor.
+
+**Las tensiones.** El capacitor y el resistor están en serie con la fuente, así que por la ley de mallas $V_C+V_R=\mathcal E$. La condición es $V_C=${part("V_R")}$. De las dos,
+
+$$V_C=\frac{${top}}{${sum}}\,\mathcal E,\qquad V_R=\frac{${under}}{${sum}}\,\mathcal E$$
+
+**La tensión en función del tiempo.** Con la carga del enunciado,
+
+$$V_C(t)=\frac{q(t)}{C}=\mathcal E\left(1-e^{-t/RC}\right)$$
+
+**El instante.** Se iguala a $\frac{${top}}{${sum}}\mathcal E$, y $\mathcal E$ se cancela:
+
+$$1-e^{-t/RC}=\frac{${top}}{${sum}}\quad\Rightarrow\quad e^{-t/RC}=\frac{${under}}{${sum}}$$
+
+Se toma el logaritmo de los dos lados. Como $\ln\frac{${under}}{${sum}}=-${log(sum, under)}$,
+
+$$t=${log(sum, under)}RC$$
+
+**Comprobación.** Son unas $${num(Math.log(sum / under), 2)}\,RC$. Las dos tensiones son iguales en $\ln(2)\,RC\approx0{,}69\,RC$. Aquí el capacitor tiene ${top > under ? "más tensión que el resistor, así que el instante es posterior" : "menos tensión que el resistor, así que el instante es anterior"}.`,
+      };
+    },
+  }),
+
+  // The force of light on a plate that reflects a part of it.
+  family({
+    question: "2025-1/em8a",
+    printed: { percent: 80 },
+    others: [{ percent: 60 }, { percent: 40 }, { percent: 90 }],
+    write({ percent }) {
+      const reflected = percent / 100;
+      const decimal = (value: number) => num(value, 2).replace(/0$/, "");
+      const force = (value: number) => tex`${decimal(value)}\,\dfrac{E_0^2}{\mu_0c^2}b^2\,\hat z`;
+      const option = (value: number) => tex`$\mathbf F_{\mathrm{rad}}=${force(value)}$`;
+      return {
+        pt: [`${percent}%`],
+        answer: option((1 + reflected) / 2),
+        mistakes: [
+          [
+            option(0.5),
+            "cuenta solo la luz que llega. La reflejada empuja otra vez al salir hacia atrás.",
+          ],
+          [option(reflected), "cuenta solo la luz reflejada. La absorbida también empuja."],
+          [
+            option(1 + reflected),
+            tex`olvida el promedio en el tiempo: el de $\cos^2$ es $\frac12$.`,
+          ],
+          [
+            option(1 - reflected / 2),
+            "cambia los papeles: cuenta dos veces la luz absorbida y una la reflejada.",
+          ],
+        ],
+        solution: tex`
+La luz lleva momento, y la placa recibe el que la luz pierde al llegar. Primero se halla la intensidad, después la presión y al final la fuerza.
+
+**La intensidad.** Es el promedio en el tiempo del vector de Poynting. Las partes reales de los campos son $E_0\cos(\omega t-kz)$ y $\frac{E_0}c\cos(\omega t-kz)$, y el promedio de $\cos^2$ es $\frac12$:
+
+$$I=\frac{1}{\mu_0}\mean{EB}=\frac{E_0^2}{\mu_0c}\,\mean{\cos^2(\omega t-kz)}=\frac{E_0^2}{2\mu_0c}$$
+
+**La presión.** Una onda con energía $U$ lleva momento $U/c$. Por unidad de área y de tiempo llega un momento $I/c$, que es la presión de la luz incidente. La parte reflejada, $${decimal(reflected)}\,I$, sale en sentido contrario, y la placa recibe además ese retroceso:
+
+$$P=\frac Ic+${decimal(reflected)}\,\frac Ic=${decimal(1 + reflected)}\,\frac Ic$$
+
+$$P=${decimal(1 + reflected)}\cdot\frac{E_0^2}{2\mu_0c^2}=${decimal((1 + reflected) / 2)}\,\frac{E_0^2}{\mu_0c^2}$$
+
+**La fuerza.** Es la presión por el área $b^2$. Empuja en el sentido en que viaja la onda, $+\hat z$, porque la fase es $\omega t-kz$:
+
+$$\mathbf F_{\mathrm{rad}}=${force((1 + reflected) / 2)}$$
+
+**Comprobación.** Con absorción total el factor sería $0{,}5$ y con reflexión total sería $1$. Con ${percent}% de reflexión queda entre los dos.`,
+      };
+    },
+  }),
+
+  // When a capacitor that discharges keeps a part of its energy.
+  family({
+    question: "2023-2/em3a",
+    printed: { part: 4, pt: "um quarto", es: "un cuarto" },
+    others: [
+      { part: 5, pt: "um quinto", es: "un quinto" },
+      { part: 6, pt: "um sexto", es: "un sexto" },
+      { part: 10, pt: "um décimo", es: "un décimo" },
+    ],
+    write({ part, pt, es }) {
+      const option = (value: string) => `$t'=${value}$`;
+      const answer = tex`\dfrac{\ln(${part})}{2}\tau`;
+      return {
+        pt: [pt],
+        es: [es],
+        answer: option(answer),
+        mistakes: [
+          [
+            option(tex`\ln(${part})\,\tau`),
+            tex`usa $e^{-t/\tau}$ para la energía. Ese es el decaimiento de la carga, y la energía va con su cuadrado.`,
+          ],
+          [
+            option(tex`2\ln(${part})\,\tau`),
+            tex`multiplica por 2 en vez de dividir. La energía decae más rápido que la carga, no más lento.`,
+          ],
+          [
+            option(tex`${part}\tau`),
+            "olvida el logaritmo. La energía decae como una exponencial, no de forma pareja.",
+          ],
+          [
+            option(tex`\dfrac{\tau}{${part}}`),
+            "toma la fracción de energía como si fuera la fracción del tiempo.",
+          ],
+        ],
+        solution: tex`
+Primero se halla cómo decae la carga $Q(t)$ y con ella la energía $U(t)$.
+
+**La carga.** Por la ley de mallas de Kirchhoff, el voltaje del capacitor es igual al del resistor, $Q/C=RI$. La corriente es lo que la carga pierde por segundo, $I=-\dd Q/\dd t$:
+
+$$\frac{\dd Q}{\dd t}=-\frac{Q}{RC}=-\frac Q\tau$$
+
+Se separan las variables y se integra desde $t=0$, cuando la carga es $Q_0$:
+
+$$\int_{Q_0}^{Q}\frac{\dd Q'}{Q'}=-\frac1\tau\int_0^t\dd t''\quad\Rightarrow\quad Q(t)=Q_0\,e^{-t/\tau}$$
+
+**La energía.** Un capacitor con carga $Q$ almacena $U=Q^2/2C$. Al elevar al cuadrado, el exponente se duplica:
+
+$$U(t)=\frac{Q_0^2}{2C}\,e^{-2t/\tau}=U_0\,e^{-2t/\tau}$$
+
+**El instante $t'$.** Se pide $U(t')=U_0/${part}$:
+
+$$e^{-2t'/\tau}=\frac1{${part}}\quad\Rightarrow\quad\frac{2t'}{\tau}=\ln(${part})$$
+
+$$t'=${answer}$$
+
+**Comprobación.** Son unas $${num(Math.log(part) / 2, 2)}\,\tau$. La carga tarda el doble, $${num(Math.log(part), 2)}\,\tau$, en caer a esa misma fracción.`,
+      };
+    },
+  }),
+
+  // When a capacitor that discharges keeps a part of its charge, and of its energy.
+  family({
+    question: "2020-1/em2",
+    printed: { charge: 3, energy: 3 },
+    others: [
+      { charge: 2, energy: 3 },
+      { charge: 4, energy: 5 },
+      { charge: 5, energy: 2 },
+    ],
+    write({ charge, energy }) {
+      const plainLog = (part: number) => tex`\ln(${part})\tau`;
+      const halfLog = (part: number) => tex`\dfrac{\ln(${part})}{2}\tau`;
+      const option = (ofCharge: string, ofEnergy: string) =>
+        `$t_Q=${ofCharge}$ e $t_U=${ofEnergy}$`;
+      const hint =
+        charge === energy
+          ? tex`a $1/${charge}$ y toma logaritmos: $\ln(1/${charge})=-\ln${charge}$`
+          : tex`a la fracción que queda y toma logaritmos: $\ln(1/n)=-\ln n$`;
+      return {
+        pt: [`${PT_PARTS[charge]} de sua carga`, `${PT_PARTS[energy]} de sua energia`],
+        es: [`${ES_PARTS[charge]} de su carga`, `${ES_PARTS[energy]} de su energía`],
+        hints: [hint],
+        answer: option(plainLog(charge), halfLog(energy)),
+        mistakes: [
+          [
+            option(plainLog(charge), plainLog(energy)),
+            "hace decaer la energía como la carga. La energía va con el cuadrado, y el exponente se duplica.",
+          ],
+          [
+            option(halfLog(charge), plainLog(energy)),
+            "pone el 2 en la carga. La que va con el cuadrado es la energía.",
+          ],
+          [
+            option(tex`${charge}\tau`, halfLog(energy)),
+            "olvida el logaritmo en la carga. La carga decae como una exponencial, no de forma pareja.",
+          ],
+          [
+            option(plainLog(charge), tex`2\ln(${energy})\tau`),
+            "multiplica por 2 en vez de dividir. La energía decae más rápido que la carga, no más lento.",
+          ],
+        ],
+        solution: tex`
+**La carga.** La ley de mallas dice que el voltaje del capacitor es igual al de la resistencia: $Q/C=RI$. La corriente sale de la carga que pierde el capacitor, $I=-\dd Q/\dd t$:
+
+$$\frac{\dd Q}{\dd t}=-\frac{Q}{RC}=-\frac Q\tau\quad\Rightarrow\quad Q(t)=Q_0e^{-t/\tau}$$
+
+**El instante $t_Q$.** Se pide $Q(t_Q)=Q_0/${charge}$:
+
+$$e^{-t_Q/\tau}=\frac1{${charge}}\quad\Rightarrow\quad t_Q=\ln(${charge})\,\tau$$
+
+**La energía.** Es $U=Q^2/(2C)$. Al elevar la carga al cuadrado, el exponente se duplica:
+
+$$U(t)=\frac{Q_0^2}{2C}\,e^{-2t/\tau}=U_0e^{-2t/\tau}$$
+
+**El instante $t_U$.** Se pide $U(t_U)=U_0/${energy}$:
+
+$$e^{-2t_U/\tau}=\frac1{${energy}}\quad\Rightarrow\quad\frac{2t_U}{\tau}=\ln(${energy})\quad\Rightarrow\quad t_U=${halfLog(energy)}$$
+
+**Comprobación.** En $t_U$ la carga es $Q_0/\sqrt{${energy}}$, y su cuadrado es $Q_0^2/${energy}$, como se pedía.`,
+      };
+    },
+  }),
+
+  // The current in a ring that turns in a magnetic field.
+  family({
+    question: "2020-1/em8",
+    printed: { diameter: 10, turns: 5, field: 2, resistance: 4.9 },
+    others: [
+      { diameter: 20, turns: 10, field: 1, resistance: 4.9 },
+      { diameter: 20, turns: 5, field: 3, resistance: 9.9 },
+      { diameter: 10, turns: 20, field: 5, resistance: 9.9 },
+    ],
+    write({ diameter, turns, field, resistance }) {
+      const metres = diameter / 100;
+      const area = (Math.PI * metres ** 2) / 4;
+      const angular = 2 * Math.PI * turns;
+      const voltage = field * 1e-3 * area * angular;
+      const current = voltage / (resistance * 1e-3);
+      const hertz = (value: number) => tex`${twoFigures(value)}\ \mathrm{Hz}`;
+      const amount = (amperes: number) => (amperes < 1 ? power(amperes) : twoFigures(amperes));
+      const option = (amperes: number, frequency: number) =>
+        tex`$${amount(amperes)}\ \mathrm A$ e $${hertz(frequency)}$`;
+      return {
+        pt: [
+          tex`$D=${diameter}\ \mathrm{cm}$`,
+          `$${hertz(turns)}$`,
+          tex`$B=${num(field, 1)}\times10^{-3}\ \mathrm T$`,
+          tex`$${num(resistance, 1)}\ \mathrm{m\Omega}$`,
+        ],
+        answer: option(current, turns),
+        mistakes: [
+          [
+            option(current, 2 * turns),
+            "cuenta dos ciclos por vuelta. En media vuelta la corriente se invierte, así que el ciclo completo dura una vuelta.",
+          ],
+          [
+            option(current, turns / 2),
+            "divide la frecuencia entre 2. El flujo vuelve a su valor inicial después de una sola vuelta.",
+          ],
+          [option(4 * current, turns), "usa el diámetro como si fuera el radio."],
+          [
+            option(current / (2 * Math.PI), turns),
+            tex`usa $f$ en vez de $\omega=2\pi f$ para la amplitud.`,
+          ],
+        ],
+        solution: tex`
+**El flujo.** El campo es constante, pero el anillo gira alrededor de un diámetro perpendicular al campo. El ángulo entre el campo y la normal al anillo es $\omega t$:
+
+$$\Phi=BA\cos(\omega t),\qquad A=\frac{\pi D^2}{4}$$
+
+**La corriente.** La ley de Faraday da la fem, y la ley de Ohm la corriente:
+
+$$\mathcal E=-\frac{\dd\Phi}{\dd t}=BA\omega\sen(\omega t)\quad\Rightarrow\quad i=\frac{BA\omega}{R}\sen(\omega t)$$
+
+**La frecuencia.** La corriente lleva $\sen(\omega t)$, con la misma $\omega$ del giro. Su frecuencia es la del anillo: $${hertz(turns)}$.
+
+**La amplitud de la fem.** En el examen no hay calculadora. Conviene juntar las $\pi$ antes de poner números, con $\omega=2\pi f$ y $\pi^2\approx9{,}9$:
+
+$$BA\omega=B\cdot\frac{\pi D^2}{4}\cdot2\pi f=\frac{\pi^2}{2}BD^2f$$
+
+$$\mathcal E_0\approx4{,}9\,(${num(field, 1)}\times10^{-3})(${num(metres, 2)})^2(${twoFigures(turns)})\ \mathrm V\approx${power(voltage)}\ \mathrm V$$
+
+**La amplitud de la corriente.** Se divide entre la resistencia, $${num(resistance, 1)}\ \mathrm{m\Omega}=${num(resistance, 1)}\times10^{-3}\ \mathrm\Omega$:
+
+$$i_0=\frac{${power(voltage)}\ \mathrm V}{${num(resistance, 1)}\times10^{-3}\ \mathrm\Omega}\approx${power(current)}\ \mathrm A$$`,
+      };
+    },
+  }),
+
+  // The potential between two spherical shells of radii a and times a.
+  family({
+    question: "2025-2/em4a",
+    printed: { times: 2 },
+    others: [{ times: 3 }, { times: 4 }, { times: 5 }],
+    write({ times: outer }) {
+      const share = outer - 1;
+      const factor = share === 1 ? "" : tex`\dfrac1{${share}}`;
+      const option = (value: string) => `$V(r)=${value}V_0$`;
+      const answer = tex`${factor}\left(\dfrac{${outer}a}{r}-1\right)`;
+      return {
+        pt: [`$b=${outer}a$`],
+        answer: option(answer),
+        mistakes: [
+          [
+            option(tex`${factor}\left(${outer}-\dfrac ra\right)`),
+            tex`une los dos valores con una recta. Eso vale entre placas planas, no entre esferas.`,
+          ],
+          [
+            option(tex`\left(\dfrac{${outer}a}{r}-1\right)`),
+            tex`se anula en $r=b$, pero en $r=a$ da $${share}V_0$ y no $V_0$.`,
+          ],
+          [
+            option(tex`\dfrac ar`),
+            tex`da $V_0$ en $r=a$, pero no se anula en $r=b$. Es el potencial de una esfera sola.`,
+          ],
+          [
+            option(tex`${factor}\left(\dfrac{${outer}r}{a}-1\right)`),
+            tex`crece con $r$. El potencial tiene que bajar de $V_0$ a $0$.`,
+          ],
+        ],
+        solution: tex`
+Entre las cáscaras no hay carga, así que el potencial cumple la ecuación de Laplace, $\nabla^2V=0$. Los dos valores en los bordes fijan las constantes.
+
+**La forma del potencial.** Por la simetría esférica, $V$ depende solo de $r$:
+
+$$\frac1{r^2}\,\frac{\dd}{\dd r}\left(r^2\frac{\dd V}{\dd r}\right)=0$$
+
+Lo que está dentro de la derivada es entonces una constante, que llamamos $-\alpha$:
+
+$$\frac{\dd V}{\dd r}=-\frac{\alpha}{r^2}\quad\Rightarrow\quad V(r)=\frac{\alpha}{r}+\beta$$
+
+**La cáscara externa.** La condición $V(${outer}a)=0$ da
+
+$$\frac{\alpha}{${outer}a}+\beta=0\quad\Rightarrow\quad\beta=-\frac{\alpha}{${outer}a}$$
+
+**La cáscara interna.** Con $V(a)=V_0$:
+
+$$\frac{\alpha}{a}-\frac{\alpha}{${outer}a}=\frac{${share}\,\alpha}{${outer}a}=V_0\quad\Rightarrow\quad\alpha=\frac{${outer}}{${share}}\,aV_0$$
+
+Entonces $\beta=-\dfrac{V_0}{${share}}$, y el potencial es
+
+$$V(r)=${answer}V_0$$
+
+**Comprobación.** En $r=a$ el paréntesis vale $${outer}-1=${share}$, y $V=V_0$. En $r=${outer}a$ vale $1-1=0$.`,
       };
     },
   }),

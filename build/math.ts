@@ -58,12 +58,21 @@ const ACCENTED =
  */
 const withAccents = (math: string) => math.replaceAll(ACCENTED, '<mover accent="true">');
 
-/** A pair of brackets that can stretch, around one line of symbols. */
-const LOW_BRACKETS =
-  /(<mo fence="true" form="prefix" stretchy=)"true"(>[^<]<\/mo>(?:(?!stretchy="true"|<m(?:frac|table|under|underover|over|sqrt|root)\b).)*<mo fence="true" form="postfix" stretchy=)"true"/gsu;
+/** How a bracket written with "\left" or with "\big" says that it is larger than a letter. */
+const LARGE = String.raw`(?:stretchy="true"|symmetric="true" minsize="[^"]*" maxsize="[^"]*")`;
 
-/** Keeps the brackets around low symbols from stretching: Chrome leaves a gap inside those. */
-const withFixedBrackets = (math: string) => math.replaceAll(LOW_BRACKETS, '$1"false"$2"false"');
+/** What makes a line tall: another large bracket, or a part that stacks. An accent does not. */
+const TALL = String.raw`stretchy="true"|minsize=|<m(?:frac|table|under|underover|over(?! accent)|sqrt|root)\b`;
+
+/** A pair of large brackets around one line of symbols. */
+const LOW_BRACKETS = new RegExp(
+  String.raw`(<mo fence="true" form="prefix" )${LARGE}(>[^<]</mo>(?:(?!${TALL}).)*<mo fence="true" form="postfix" )${LARGE}`,
+  "gsu",
+);
+
+/** Gives the brackets around low symbols their plain size: Chrome leaves a gap inside large ones. */
+const withFixedBrackets = (math: string) =>
+  math.replaceAll(LOW_BRACKETS, '$1stretchy="false"$2stretchy="false"');
 
 /**
  * Gives every square root the height of a full line. Chrome hangs the root sign

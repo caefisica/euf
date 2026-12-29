@@ -56,6 +56,9 @@ The steps to the official answer.
 - On a phone, a formula on its own line breaks before the second `=`, before
   `\Rightarrow` and between the formulas of a list. A long sum breaks wherever
   it has `\allowbreak`.
+- A formula inside a sentence or an option breaks only at `\allowbreak`. Put one
+  in any that is wider than about 300 px. A break cannot fall between `\left` and
+  `\right`: use plain brackets or `\big`.
 - `mc1a` and `mc1b` are two versions of the same idea. After a wrong answer, the
   other version comes up the next day. After a right answer with hints, it comes
   up in three days, and after a right answer without help, in three weeks.
@@ -93,6 +96,8 @@ family({
   official answer, or if two options of another set are equal.
 - `mistakes` holds the four wrong options. Each one comes from a real mistake,
   and the solution tells the reader which.
+- Write the options in Portuguese. The "e" between two values becomes "y" in
+  Spanish.
 - Choose values that keep the numbers easy without a calculator, as the exam
   does.
 - A figure stays as printed, so leave out a question whose figure shows a value.
