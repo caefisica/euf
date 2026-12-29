@@ -7,8 +7,9 @@ export default defineConfig({
     // A browser test has many steps. Each step has its own shorter limit, which
     // names what it waited for.
     testTimeout: 20_000,
-    // A step may load a whole page while other files use the processor.
-    expect: { poll: { timeout: 4000 } },
+    // The limit of a step stops a hang. It must not measure speed: a page takes
+    // almost 4 s to answer a click on a busy machine.
+    expect: { poll: { timeout: 15_000 } },
     // Several files start a browser or the Workers runtime. More at once run
     // out of memory on an 8 GB machine, and are slower.
     maxWorkers: 3,

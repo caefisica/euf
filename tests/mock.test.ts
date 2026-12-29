@@ -28,7 +28,7 @@ afterAll(async () => {
 /** Opens the mock, with a run already under way if one is given. */
 async function openMock(run?: MockRun): Promise<Page> {
   const page = await browser.newPage({ baseURL: server.resolvedUrls!.local[0]! });
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(15_000);
   if (run) {
     await page.goto("/");
     await page.evaluate(
@@ -129,7 +129,7 @@ test("the time runs out on a question, and its seconds up to then count", async 
     seconds: { "2026-1/mc1a": 100 },
   });
   await page.goto(`/simulacros/${PAPER}?pregunta=1`);
-  await page.getByRole("heading", { name: "Solución" }).waitFor({ timeout: 8000 });
+  await page.getByRole("heading", { name: "Solución" }).waitFor();
 
   const seconds = (await savedAnswers(page)).find(({ question }) =>
     question.endsWith("/mc1a"),
