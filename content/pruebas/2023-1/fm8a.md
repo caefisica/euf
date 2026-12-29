@@ -38,6 +38,13 @@ Solo son correctas las afirmaciones
 2. Para un momento angular $j$ hay $2j+1$ proyecciones.
 3. Halla $j$ en cada caso. En la tercera, resuelve $j(j+1)=15/4$. En el helio, los espines de los dos electrones están apareados.
 
+# errores
+
+1. La II es falsa: el helio en su estado fundamental tiene $j=0$ y su haz no se divide. Además, falta la III.
+2. La II es falsa. Los dos electrones del helio tienen espines opuestos, $j=0$, y sale un solo haz.
+3. Falta la III. De $j(j+1)=\frac{15}4$ sale $j=\frac32$, que da $2j+1=4$ haces.
+4. La II es falsa. El helio en su estado fundamental tiene $j=0$, y su haz no se divide.
+
 # solución
 En un campo no uniforme, un átomo con momento magnético $\boldsymbol\mu$ siente la fuerza
 

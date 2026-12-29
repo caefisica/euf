@@ -38,6 +38,13 @@ V. En un movimiento circular uniforme, la fuerza resultante es nula, porque el m
 2. Para la normal y el peso, pregunta quién ejerce cada fuerza y sobre quién.
 3. Mantener el módulo de la velocidad no es lo mismo que mantener la velocidad.
 
+# errores
+
+1. La V es falsa. En un movimiento circular uniforme la velocidad cambia de dirección, y la fuerza resultante apunta al centro.
+2. La I y la V son falsas. Fuerza resultante nula no es ausencia de fuerzas, y en un círculo la resultante no es nula.
+3. La I es falsa, porque varias fuerzas pueden sumar cero. La VI no existe en la lista.
+4. La II es falsa. La normal y el peso actúan sobre el mismo cuerpo, y un par de acción y reacción actúa sobre dos.
+
 # solución
 **I es falsa.** Varias fuerzas pueden sumar cero. Un cuerpo en reposo sobre el piso tiene peso y normal.
 

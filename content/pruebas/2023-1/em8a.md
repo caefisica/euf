@@ -30,6 +30,13 @@ En una región del espacio hay un campo eléctrico $\vec E=E_0\hat x$ y un campo
 2. Una partícula que parte del reposo empieza a moverse en la dirección de $\vec E$.
 3. En promedio, la partícula avanza en la dirección de $\vec E\times\vec B$.
 
+# errores
+
+1. La 4 es recta, pero va hacia arriba. Ahí la fuerza magnética apunta hacia $+x$, igual que la eléctrica, y no la cancela.
+2. La 3 avanza hacia arriba. El avance promedio va en la dirección de $\vec E\times\vec B$, que es $-\hat y$.
+3. Las dos avanzan hacia arriba. $\hat x\times\hat z=-\hat y$, así que la carga avanza hacia abajo.
+4. Las dos avanzan en la dirección de $\vec E$. Con un campo magnético, el avance promedio es perpendicular a los dos campos.
+
 # solución
 **Las rectas.** La fuerza total es $q(\vec E+\vec v\times\vec B)$. Para anularla con una velocidad $\vec v=v\,\hat y$:
 

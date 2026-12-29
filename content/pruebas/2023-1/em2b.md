@@ -20,6 +20,13 @@ Un anillo circular de plástico de diámetro $D$ tiene una carga $q$ distribuida
 2. El campo en el centro de una espira de radio $r$ es $\mu_0I/(2r)$.
 3. El dato es el diámetro, no el radio.
 
+# errores
+
+1. Es el doble de lo correcto. Sale de usar $\mu_0I/r$ con $r=D/2$, y en el centro de una espira el campo es $\mu_0I/2r$.
+2. Multiplica por $2\pi$ para hallar la corriente. La carga $q$ pasa una vez por vuelta, y la vuelta dura $2\pi/\omega$: $I=q\omega/2\pi$.
+3. Pone el $4\pi$ en el numerador. Tanto la ley de Biot y Savart como la corriente $q\omega/2\pi$ dividen entre $\pi$.
+4. Es ocho veces lo correcto. Con $I=q\omega/2\pi$, pediría un campo $8\mu_0I/D$ en lugar de $\mu_0I/D$.
+
 # solución
 El anillo cargado que gira equivale a una espira con corriente. Hallamos esa corriente y después el campo con la ley de Biot-Savart.
 

@@ -32,6 +32,13 @@ En estas condiciones, es correcto decir que $F_{\max}$ es:
 2. En un choque totalmente inelástico con una pared fija, el cuerpo se queda quieto.
 3. El impulso es el área bajo $F(t)$, y esa gráfica es un triángulo.
 
+# errores
+
+1. Su impulso es $3mv$, y el cuerpo llega con $4mv$. Todavía le quedaría momento $mv$ hacia la pared.
+2. Usa $v$ como velocidad del cuerpo de masa $m$. Esa es la del cuerpo de masa $4m$, y el otro sale con $4v$.
+3. Sin fuerza, la pared no detendría al cuerpo.
+4. Un número sin unidades no puede ser una fuerza.
+
 # solución
 Hay dos etapas. La conservación del momento lineal da la velocidad con que sale el cuerpo de masa $m$. El impulso de la pared lo detiene.
 

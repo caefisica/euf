@@ -38,6 +38,13 @@ Solo son correctas las afirmaciones
 2. ¿Qué momento angular total tiene un átomo con todos sus electrones apareados?
 3. Para la tercera, encuentra $j$ con $\mean{J^2}=j(j+1)\hbar^2$ y cuenta las proyecciones.
 
+# errores
+
+1. La II es falsa. El helio en su estado fundamental tiene $j=0$, y su haz no se divide.
+2. La II es falsa: el helio tiene $j=0$ y da un solo haz. Además, falta la I: el hidrógeno tiene $j=\frac12$ y da 2 haces.
+3. La III es falsa. De $j(j+1)=\frac{15}4$ sale $j=\frac32$, que da $2j+1=4$ haces, no 2.
+4. La II y la III son falsas. El helio da un solo haz, y $j=\frac32$ da 4.
+
 # solución
 En un campo no uniforme, un átomo con momento magnético $\boldsymbol\mu$ siente la fuerza
 

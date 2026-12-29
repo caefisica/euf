@@ -24,6 +24,13 @@ Un juguete consta de un resorte de constante elástica $k$, un carrito de masa $
 2. En el caso límite la normal en B es cero, y el peso solo hace de fuerza centrípeta.
 3. Conserva la energía entre el resorte comprimido y el punto B, a una altura $2R$.
 
+# errores
+
+1. Cuenta solo la energía cinética en el punto más alto, $\frac12mgR$. Falta la energía para subir $2R$.
+2. La energía del resorte sería $mgR$. Con eso el carrito solo sube hasta la altura del centro del lazo.
+3. Olvida el $\frac12$ de la energía del resorte e iguala $k\,\Delta x^2$ con $\frac52mgR$.
+4. La energía del resorte sería $\frac14mgR$. Con eso el carrito solo sube $R/4$.
+
 # solución
 Primero se halla la velocidad mínima en el punto más alto, que es donde el carrito puede despegarse. Después, la energía dice cuánto hay que comprimir el resorte.
 

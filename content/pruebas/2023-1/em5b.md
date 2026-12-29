@@ -24,6 +24,13 @@ El capacitor $C$ de la figura se carga con el interruptor en el punto 1. En el i
 2. En la posición 2 el capacitor queda conectado solo con el inductor. ¿Hay algo que disipe energía?
 3. Compara $L\ddot Q+Q/C=0$ con la ecuación de una masa y un resorte que se suelta desde el reposo.
 
+# errores
+
+1. Es la descarga a través de una resistencia, y $R$ quedó fuera al mover el interruptor. Sin ella la energía no se pierde.
+2. Es la forma de la corriente. La carga no empieza en cero, porque el capacitor ya estaba cargado.
+3. Es la carga de un capacitor conectado a la fuente. Aquí ya está cargado y la fuente quedó desconectada.
+4. El capacitor no conserva su carga, porque el inductor cierra el circuito y deja pasar corriente.
+
 # solución
 En la posición 1 el capacitor se carga hasta $Q_0=CV$. En la posición 2 queda conectado solo con el inductor, y la fuente y la resistencia quedan afuera.
 

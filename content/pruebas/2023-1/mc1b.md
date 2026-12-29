@@ -27,6 +27,13 @@ que describe el movimiento unidimensional de una partícula de masa $m$, donde $
 1. Usa la ecuación de Euler-Lagrange, $\dfrac{\dd}{\dd t}\dfrac{\partial L}{\partial\dot q}=\dfrac{\partial L}{\partial q}$. La exponencial no la cambia.
 2. La derivada total en el tiempo actúa sobre $\dot q$ y también sobre la exponencial.
 
+# errores
+
+1. Le falta el término con $\dot q$, que sale de derivar la exponencial. Además, con $\gamma=0$ tendría que quedar $\omega^2$, sin el $\frac13$.
+2. Pierde el 3 del exponente al derivar $e^{3\gamma t}$. Además, con $\gamma=0$ tendría que quedar $\omega^2$, no $2\omega^2$.
+3. Pasa el 3 de $\gamma$ a $\omega^2$. La exponencial multiplica todo el término del potencial y se cancela sin cambiarlo.
+4. Pierde el 3 de $\gamma$ y divide $\omega^2$ entre 3. La exponencial se cancela y deja $\omega^2$ intacto. Además, le falta el $=0$.
+
 # solución
 La ecuación de movimiento sale de la ecuación de Euler-Lagrange, que vale también si $L$ depende del tiempo:
 

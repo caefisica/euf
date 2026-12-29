@@ -28,6 +28,13 @@ donde $\theta>0$ es una constante. La expresión para la energía media $u(\beta
 2. ¿Cuánta energía separa el segundo nivel del primero?
 3. La energía media es la del primer nivel más la separación por la probabilidad de estar en el segundo.
 
+# errores
+
+1. Tiene el signo cambiado. La energía media no puede ser menor que la del estado fundamental, $\theta$.
+2. Usa el factor de la energía $E_1$. Lo que cuenta es la diferencia entre los dos primeros niveles, $4\theta-\theta=3\theta$.
+3. Da una energía media menor que la del estado fundamental, $\theta$, y eso es imposible.
+4. Es un resultado clásico, que vale a temperatura alta. A temperatura baja tendería a cero, y la energía mínima es $\theta$.
+
 # solución
 **Energía media.** La probabilidad del nivel $n$ es proporcional a $e^{-\beta E_n}$. El promedio es
 

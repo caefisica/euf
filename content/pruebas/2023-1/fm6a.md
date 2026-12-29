@@ -20,6 +20,13 @@ Un cuerpo de masa $M$ está en reposo en el sistema de referencia del laboratori
 2. Antes de la explosión la energía es $Mc^2$. Después, cada parte tiene $\gamma mc^2$.
 3. Halla $\gamma$ para $v=4c/5$: la raíz es exacta.
 
+# errores
+
+1. Es el doble de lo correcto. Cada parte aporta $\gamma m=5\un{kg}$, y son dos.
+2. Pediría que cada parte aportara $8\un{kg}$. Con $\gamma=\frac53$, cada una aporta $5\un{kg}$.
+3. Pediría que cada parte aportara $6{,}5\un{kg}$. Con $\gamma=\frac53$, cada una aporta $5\un{kg}$.
+4. Multiplica por $\sqrt{1-v^2/c^2}=\frac35$ en lugar de dividir. Da menos que los $6\un{kg}$ de las dos partes, y su energía cinética tiene que salir de la masa.
+
 # solución
 En la explosión se conserva la energía relativista total, que incluye la energía de reposo. La masa total, en cambio, no se conserva.
 

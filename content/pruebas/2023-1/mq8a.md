@@ -44,6 +44,13 @@ el valor esperado $\mean{\hat x(t)}\equiv\bra{\psi(t)}\hat x\ket{\psi(t)}$ es
 2. Pon la fase de cada nivel, $e^{-iE_nt/\hbar}$. En los valores medios solo queda la diferencia de energías.
 3. $a\ket1=\ket0$ y $a\ket0=0$. Calcula primero $\mean a$ y luego súmale su conjugado.
 
+# errores
+
+1. Da cero en $t=0$. Ahí $\ket0$ y $\ket1$ están en fase, y $\mean{\hat x}$ tiene su valor máximo.
+2. Usa la frecuencia de la energía $E_1$ sola. Lo que cuenta es la diferencia, $(E_1-E_0)/\hbar=\omega$.
+3. Usa la frecuencia de $E_1$ sola en lugar de la diferencia, y da cero en $t=0$, cuando $\mean{\hat x}$ es máximo.
+4. Olvida los factores $\frac1{\sqrt2}$ del estado. Juntos dan $\frac12$ en $\mean a$ y en $\mean{a^\dagger}$.
+
 # solución
 **Estado en $t$.** Con $E_0=\frac12\hbar\omega$ y $E_1=\frac32\hbar\omega$, y sin la fase común,
 

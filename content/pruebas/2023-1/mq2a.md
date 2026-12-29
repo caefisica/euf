@@ -34,6 +34,13 @@ III. La *densidad de probabilidad* de encontrar la partícula en una posición d
 2. Con dos niveles aparece un término cruzado que oscila con frecuencia $(E_n-E_m)/\hbar$.
 3. En el pozo infinito $E_n=n^2E_1$. Compara las diferencias de energía de la tercera afirmación.
 
+# errores
+
+1. Falta la II. Dos energías distintas dan una fase relativa que cambia con el tiempo, y la densidad oscila.
+2. Falta la I. Un estado estacionario solo cambia de fase global, y la densidad no la nota.
+3. La III es falsa. La rapidez depende de la diferencia de energías: $5E_1$ entre los niveles 2 y 3, y $15E_1$ entre el 1 y el 4.
+4. La III es falsa, porque $5E_1$ es menor que $15E_1$. Además, falta la I.
+
 # solución
 **I es verdadera.** $\psi_1$ solo gana una fase global, $e^{-iE_1t/\hbar}$, que desaparece en $|\psi|^2$. Es un estado estacionario.
 

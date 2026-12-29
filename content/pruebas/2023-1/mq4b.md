@@ -50,6 +50,13 @@ Marca la alternativa correcta.
 2. Dos estados de la base comparten la misma energía. Sus probabilidades se suman.
 3. Para la evolución, cada $\ket{u_i}$ lleva la fase de su propia energía. Compara cada exponente con la matriz $H$.
 
+# errores
+
+1. El autoestado de $-a$ es $\frac1{\sqrt2}(\ket{u_1}-\ket{u_2})$. Las amplitudes $\frac1{\sqrt2}$ y $\frac12$ casi se cancelan, y su probabilidad es solo $0{,}02$.
+2. $\hat B$ intercambia $\ket{u_2}$ y $\ket{u_3}$, que tienen la misma amplitud. El estado no cambia, así que sale $b$ con certeza.
+3. Intercambia las fases de $\ket{u_1}$ y $\ket{u_3}$. La energía de $\ket{u_1}$ es $2\hbar\omega_0$ y la de $\ket{u_3}$ es $\hbar\omega_0$.
+4. $\hat H$ no depende del tiempo. Las probabilidades de cada energía no cambian, y su valor medio tampoco.
+
 # solución
 Los resultados posibles de una medición son los autovalores del observable. La probabilidad de cada uno es la suma de los módulos al cuadrado de los coeficientes de sus autoestados.
 

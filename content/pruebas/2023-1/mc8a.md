@@ -24,6 +24,13 @@ Un conjunto de cuatro masas acopladas por resortes ideales está sobre un plano 
 2. La fuerza de cada resorte depende de la diferencia entre las posiciones de sus dos extremos.
 3. Si $m_2$ se mueve a la derecha y las otras quedan quietas, los dos resortes la empujan de vuelta. Usa eso para revisar los signos.
 
+# errores
+
+1. Suma las posiciones. El estiramiento de un resorte depende de la diferencia entre sus extremos: si todas las masas se mueven igual, $k_2$ y $k_3$ no se estiran.
+2. Intercambia los resortes. El que une $m_1$ con $m_2$ es $k_2$, y el que une $m_2$ con $m_3$ es $k_3$.
+3. Tiene los signos al revés. La fuerza alejaría a la masa del equilibrio en lugar de devolverla.
+4. Deja quietas a las vecinas. Solo vale si $x_1=x_3=0$.
+
 # solución
 Se suman las fuerzas de los resortes que tocan a $m_2$ y se aplica la segunda ley de Newton. Son dos: $k_2$, que la une a $m_1$, y $k_3$, que la une a $m_3$. El plano no tiene fricción, y no hay más fuerzas horizontales.
 

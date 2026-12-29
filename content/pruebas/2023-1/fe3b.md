@@ -28,6 +28,13 @@ con $\omega_i=\omega_A$ u $\omega_i=\omega_B$ para los osciladores $A$ o $B$, re
 2. ¿Depende la energía de cada término del coeficiente que lo multiplica?
 3. Multiplica la energía de un oscilador por el número total de osciladores.
 
+# errores
+
+1. Combina los números de osciladores como una masa reducida. Sin osciladores $B$ daría cero, aunque los $A$ sigan ahí.
+2. Resta las energías de los dos tipos, y las dos son positivas. Además, cuenta solo tres de los seis términos cuadráticos.
+3. Cuenta osciladores de una sola dimensión, con dos términos cuadráticos. En tres dimensiones son seis.
+4. Cuenta un solo término cuadrático por oscilador. Son seis: tres del momento y tres de la posición.
+
 # solución
 **Principio de equipartición.** En un sistema clásico en equilibrio a temperatura $T$, cada término cuadrático del hamiltoniano aporta $\frac12\kB T$ a la energía media, sin importar su coeficiente.
 

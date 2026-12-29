@@ -20,6 +20,13 @@ Un solenoide largo de $n$ vueltas por unidad de longitud conduce una corriente $
 2. El flujo por la espira es el campo por el área $A$. Solo la corriente depende del tiempo.
 3. Deriva el flujo y no olvides el signo de la ley de Faraday.
 
+# errores
+
+1. Deja el seno de la corriente. La fem sigue a la rapidez con que cambia la corriente, y la derivada del seno es un coseno.
+2. Un seno al cuadrado nunca es negativo. La fem tiene que cambiar de sentido cuando la corriente pasa de subir a bajar.
+3. Escribe $n^2$, que aparece en la autoinductancia del solenoide. Aquí el campo tiene un solo $n$, y la espira da una sola vuelta.
+4. La derivada de un seno es un coseno, no un coseno al cuadrado. Así la fem nunca cambiaría de sentido.
+
 # solución
 La corriente del solenoide cambia, así que cambia el flujo magnético $\Phi$ por la espira. La ley de Faraday da la fem: $\mathcal E=-\dd\Phi/\dd t$.
 

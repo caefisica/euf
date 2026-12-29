@@ -27,6 +27,13 @@ que describe el movimiento unidimensional de una partícula de masa $m$, donde $
 1. La ecuación de Euler-Lagrange vale igual cuando $L$ depende del tiempo.
 2. El momento canónico $p=\dfrac{\partial L}{\partial\dot q}$ también lleva la exponencial. Al derivarlo respecto del tiempo hay que usar la regla del producto.
 
+# errores
+
+1. No deriva la exponencial. El momento es $m\dot q\,e^{2\gamma t}$, y su derivada también tiene el término $2\gamma m\dot q\,e^{2\gamma t}$.
+2. Pierde el 2 del exponente al derivar $e^{2\gamma t}$.
+3. Pasa el 2 de $\gamma$ a $\omega^2$. La exponencial multiplica todo el término del potencial y se cancela sin cambiarlo. Además, le falta el $=0$.
+4. Pierde el 2 de $\gamma$ y multiplica $\omega^2$ por 4. Con $\gamma=0$ tiene que quedar el oscilador de frecuencia $\omega$, no $2\omega$.
+
 # solución
 La ecuación de movimiento sale de la ecuación de Euler-Lagrange, que vale también si $L$ depende del tiempo:
 

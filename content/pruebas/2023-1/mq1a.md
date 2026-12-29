@@ -20,6 +20,13 @@ Supón que se preparan átomos con momento angular orbital total nulo y espín t
 2. Escribe el autoestado de $\hat S_y$ con valor $+\hbar/2$ en la base de $\hat S_z$.
 3. Calcula la probabilidad desde $\ket{\mathord{+}}$ y desde $\ket{\mathord{-}}$, y combínalas con el peso de cada resultado.
 
+# errores
+
+1. Es la probabilidad de obtener $+\hbar/2$ en la medición en $z$, no en la de $y$.
+2. Es la probabilidad de obtener $-\hbar/2$ en la medición en $z$, no en la de $y$.
+3. Es lo que daría medir $x$ directamente sobre $\ket\psi$. Aquí se mide $y$, y antes se midió $z$.
+4. Sería cero solo si el átomo ya tuviera $-\hbar/2$ en $y$. Después de medir $z$, los dos resultados en $y$ son igual de probables.
+
 # solución
 **Después de medir en $z$.** El átomo queda en $\ket{\mathord{+}}$, con probabilidad $\cos^2\theta$, o en $\ket{\mathord{-}}$, con probabilidad $\sen^2\theta$.
 

@@ -32,6 +32,13 @@ donde $Y_{lm}(\theta,\varphi)$ son los armónicos esféricos, $\theta$ y $\varph
 2. ¿Qué términos de la suma tienen el segundo índice igual a 2?
 3. Eleva al cuadrado cada uno de esos coeficientes, con el factor de adelante incluido, y suma.
 
+# errores
+
+1. Cuenta solo $Y_{42}$. La pregunta fija $m$, no $l$, así que $Y_{62}$ también cuenta.
+2. Resta los cuadrados por el signo menos de $Y_{62}$: $\frac{16-4}{25}$. El signo desaparece al elevar al cuadrado.
+3. Es la probabilidad de que $m$ no sea 2: $\frac{1+4}{25}$.
+4. Sería cero si ningún término tuviera $m=2$, y hay dos: $Y_{42}$ y $Y_{62}$.
+
 # solución
 Los armónicos esféricos son ortonormales. Por eso la probabilidad de cada par $(l,m)$ es el cuadrado de su coeficiente, con el factor $1/\sqrt{25}$ incluido.
 

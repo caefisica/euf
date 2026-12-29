@@ -34,6 +34,13 @@ III. La *densidad de probabilidad* de encontrar la partícula en una posición d
 2. En una mezcla de dos niveles, la densidad oscila con la frecuencia que da la diferencia de energías.
 3. Las energías del pozo infinito crecen como $n^2$. Calcula $4^2-1^2$ y $3^2-2^2$.
 
+# errores
+
+1. La I es falsa. En un estado estacionario cambia la fase de la función de onda, no su densidad.
+2. Falta la III. La rapidez depende de la diferencia de energías: $15E_1$ entre los niveles 1 y 4, y $5E_1$ entre el 2 y el 3.
+3. Falta la II. Dos energías distintas dan una fase relativa que cambia con el tiempo, y la densidad oscila.
+4. La I es falsa: en un estado estacionario la densidad no cambia. Además, falta la III.
+
 # solución
 **I es falsa.** $\psi_1$ es un estado estacionario. Con el tiempo solo gana la fase $e^{-iE_1t/\hbar}$, y $|\psi|^2$ no cambia.
 

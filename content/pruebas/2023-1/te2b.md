@@ -42,6 +42,13 @@ En términos de la primera ley de la termodinámica, es correcto afirmar que, a 
 2. Usa $Q=\Delta U+W$, con $W$ el trabajo que hace el gas. En un gas ideal, $U$ depende solo de $T$.
 3. Para cada tramo, halla el signo de $\Delta U$ mirando si $PV$ sube o baja, y el signo de $W$ mirando el volumen.
 
+# errores
+
+1. En el isocórico el gas se enfría sin hacer trabajo, así que cede calor en lugar de absorberlo.
+2. En la compresión isotérmica el gas recibe trabajo y su energía no cambia, así que cede calor.
+3. Son justo los dos procesos en los que el gas cede calor.
+4. El isotérmico es una compresión. El gas recibe trabajo sin cambiar de energía, así que cede calor.
+
 # solución
 Hay que hallar el signo del calor $Q$ en cada proceso. $Q>0$ es calor que el gas absorbe, y $Q<0$ es calor que cede.
 

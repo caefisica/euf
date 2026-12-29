@@ -20,6 +20,13 @@ Un anillo circular de plástico de radio $R$ tiene una carga $q$ distribuida de 
 2. El período es $2\pi/\omega$.
 3. En el centro de una espira, todos los tramos están a la misma distancia $R$ y sus campos apuntan igual. Usa la ley de Biot-Savart.
 
+# errores
+
+1. Usa $B=\mu_0I/R$. En el centro de una espira el campo es $\mu_0I/2R$.
+2. Multiplica por $2\pi$ para hallar la corriente. La carga $q$ pasa una vez por vuelta, y la vuelta dura $2\pi/\omega$: $I=q\omega/2\pi$.
+3. Pone el $4\pi$ en el numerador. Tanto la ley de Biot y Savart como la corriente $q\omega/2\pi$ dividen entre $\pi$.
+4. Es ocho veces lo correcto. Con $I=q\omega/2\pi$, pediría un campo $4\mu_0I/R$ en lugar de $\mu_0I/2R$.
+
 # solución
 El anillo cargado que gira equivale a una espira con corriente. Hallamos esa corriente y después el campo con la ley de Biot-Savart.
 

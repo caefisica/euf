@@ -32,6 +32,13 @@ Si la gota está en reposo en el instante $t=0$, es correcto afirmar que su velo
 2. Escribe $m\dfrac{\dd v}{\dd t}=qE-mg-bv$. Es una ecuación lineal de primer orden.
 3. Llama $v_L$ a la velocidad límite. La ecuación queda $\dfrac{\dd v}{\dd t}=-\dfrac bm\,(v-v_L)$.
 
+# errores
+
+1. Es la solución para una resistencia $2bv$. Con $bv$, a esa velocidad final todavía sobra la mitad de la fuerza y la gota sigue acelerando.
+2. Es la solución para una resistencia $3bv$. Con $bv$, a esa velocidad final todavía sobran dos tercios de la fuerza.
+3. Olvida la resistencia del aire. Solo vale al comienzo, cuando $v$ es casi cero.
+4. Es constante, así que no cumple $v(0)=0$. Tampoco es la velocidad límite, porque le falta restar el peso.
+
 # solución
 La segunda ley de Newton da una ecuación diferencial para la velocidad:
 

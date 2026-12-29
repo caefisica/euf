@@ -33,6 +33,13 @@ Ayuda: como los osciladores no interactúan, la probabilidad de observar el sist
 2. Cuenta las configuraciones con total 0, 1 y 2. Los osciladores se distinguen.
 3. Si tu cuenta no coincide del todo con ninguna opción, puede que esté bien: la prueba oficial tiene un error aquí. Busca la opción que más se le parece.
 
+# errores
+
+1. Cuenta una sola configuración por cada total. El cuanto de un total 1 puede estar en cualquiera de los tres osciladores.
+2. Cuenta dos configuraciones con total 1, y son tres: $(1,0,0)$, $(0,1,0)$ y $(0,0,1)$.
+3. Es la probabilidad de que la energía sea exactamente $\hbar\omega$. Faltan los totales 0 y 2.
+4. Solo cuenta el total 2, y faltan los totales 0 y 1.
+
 # solución
 La energía total es $\hbar\omega(n_1+n_2+n_3)$. Que sea menor que $3\hbar\omega$ significa $n_1+n_2+n_3\le2$. Se suman las probabilidades de todas las configuraciones con total 0, 1 o 2.
 

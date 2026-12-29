@@ -42,6 +42,13 @@ III. $\hat J{}^2$ y $\hat J_z$ son observables compatibles.
 2. Escribe $\hat J_x$ con los operadores $\hat J_+$ y $\hat J_-$. ¿Qué hacen con $m$?
 3. El enunciado habla de autoestados comunes a dos observables. ¿Qué dice eso sobre su conmutador?
 
+# errores
+
+1. Faltan la II y la III. $\hat J_x$ cambia $m$ en una unidad, así que su valor medio en $\ket{j,m}$ es cero, y $\hat J{}^2$ conmuta con $\hat J_z$.
+2. Faltan la I y la III. Los $\ket{j,m}$ son autoestados comunes de $\hat J{}^2$ y $\hat J_z$, y por eso también de $\hat H$.
+3. Faltan la I y la II. $\hat H=\alpha\hat J{}^2+(\beta-\alpha)\hat J{}_z^2$ da esas energías, y el valor medio de $\hat J_x$ es cero.
+4. Falta la II. Un valor medio cero no dice que $J_x$ valga siempre cero: los resultados positivos y negativos se compensan.
+
 # solución
 **I es verdadera.** Como $\hat J{}_x^2+\hat J{}_y^2=\hat J{}^2-\hat J{}_z^2$,
 

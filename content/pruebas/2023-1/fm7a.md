@@ -42,6 +42,13 @@ Solo son correctas las afirmaciones
 2. La parte espacial puede ser simétrica si la de espín es antisimétrica, y al revés.
 3. En cada afirmación intercambia $x_1$ y $x_2$. ¿La función queda igual, cambia de signo o se vuelve otra?
 
+# errores
+
+1. Rechaza la III porque los electrones son antisimétricos. Lo antisimétrico es el producto de espacio por espín: esta parte espacial simétrica va con el singlete.
+2. Rechaza la II, que es correcta. Al intercambiar los electrones, $\psi_1(x_1)\psi_2(x_2)$ no queda igual ni cambia solo de signo.
+3. Rechaza la I y la III, que tienen parte espacial simétrica. Las dos son posibles con el espín en el singlete.
+4. Rechaza la I y la II. Los dos electrones caben en $\psi_1$ con espines opuestos, y $\psi_1(x_1)\psi_2(x_2)$ no tiene simetría definida.
+
 # solución
 Los electrones son fermiones idénticos: la función de onda total, espacio por espín, debe cambiar de signo al intercambiarlos.
 

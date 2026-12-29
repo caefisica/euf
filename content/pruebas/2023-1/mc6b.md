@@ -24,6 +24,13 @@ Una barra delgada, homogénea y uniforme, de masa $M$ y longitud $l$, está arti
 2. La colisión es inelástica: ahí la energía no se conserva. Busca una cantidad que sí se conserve aunque el pasador empuje a la barra.
 3. El momento angular respecto a $O$ es $I\omega$ para la barra, con $I=\frac13Ml^2$, y $mvl$ para la partícula.
 
+# errores
+
+1. Olvida el $\frac12$ de la energía de rotación. Al igualar $I\omega^2$ con $\frac12Mgl$ sale $\omega^2=\dfrac{3g}{2l}$, la mitad de lo correcto.
+2. Corresponde a $\omega^2=g/l$ al llegar abajo. La energía de la barra da el triple, $3g/l$.
+3. Usa el momento de inercia respecto al centro, $\frac1{12}Ml^2$, en la energía. La barra gira alrededor del extremo, y le toca $\frac13Ml^2$.
+4. Hace bajar el centro de masa una distancia $l$. Solo baja $l/2$.
+
 # solución
 Hay dos etapas con leyes distintas. En la caída se conserva la energía. En la colisión se pierde energía, pero se conserva el momento angular respecto a $O$.
 

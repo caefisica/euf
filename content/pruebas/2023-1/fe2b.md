@@ -28,6 +28,13 @@ donde $\theta>0$ es una constante. La expresión para la energía media $u(\beta
 2. Quédate con los dos primeros niveles y calcula la diferencia entre ellos.
 3. La probabilidad del segundo nivel, comparada con la del primero, es $e^{-\beta(E_2-E_1)}$.
 
+# errores
+
+1. Tiene el signo cambiado. La energía media no puede ser menor que la del estado fundamental, $\theta$.
+2. Usa el factor de la energía $E_1$. Lo que cuenta es la diferencia entre los dos primeros niveles, $8\theta-\theta=7\theta$.
+3. Da una energía media menor que la del estado fundamental, $\theta$, y eso es imposible.
+4. Tiene la forma de un resultado clásico. A temperatura baja tendería a cero, y la energía mínima es $\theta$.
+
 # solución
 **Energía media.** La probabilidad del nivel $n$ es proporcional a $e^{-\beta E_n}$. El promedio es
 

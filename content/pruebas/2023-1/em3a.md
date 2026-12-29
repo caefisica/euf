@@ -20,6 +20,13 @@ Un solenoide largo de $n$ vueltas por unidad de longitud conduce una corriente $
 2. El campo es paralelo al eje de la espira. ¿Cuánto vale entonces el flujo?
 3. La ley de Faraday es $\mathcal E=-\dfrac{\dd\Phi}{\dd t}$. Cuida el signo al derivar el coseno.
 
+# errores
+
+1. Deja el coseno de la corriente. La fem sigue a la rapidez con que cambia la corriente, y la derivada del coseno es un seno.
+2. La derivada de un coseno es un seno, no un seno al cuadrado. Así la fem nunca cambiaría de sentido.
+3. Deja el coseno sin derivar y escribe $n^2$. El campo tiene un solo $n$, y la espira da una sola vuelta.
+4. Un coseno al cuadrado nunca es negativo. La fem tiene que cambiar de sentido cuando la corriente pasa de bajar a subir.
+
 # solución
 La corriente del solenoide cambia, así que cambia el flujo magnético $\Phi$ por la espira. La ley de Faraday da la fem: $\mathcal E=-\dd\Phi/\dd t$.
 

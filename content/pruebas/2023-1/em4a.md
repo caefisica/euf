@@ -27,6 +27,13 @@ $$\begin{aligned}\vec B=B_0\big[&e^{-\alpha x}\cos(ky-\omega t)\,\hat x\\&+e^{-\
 1. Hay una ecuación de Maxwell que todo campo magnético cumple, con o sin corrientes.
 2. Calcula $\nabla\cdot\vec B$. ¿Depende de $z$ la componente $B_z$?
 
+# errores
+
+1. Agrega un $2\pi$, como si $k$ fuera $1/\lambda$. El número de onda ya lo incluye, y la derivada del seno solo saca $k$.
+2. El $\ln2$ sirve para hallar dónde el campo cae a la mitad. Aquí la condición es que la divergencia sea cero.
+3. Junta un $2\pi$ y un $\ln2$, y ninguno sale de derivar. Las derivadas solo sacan los factores $\alpha$ y $k$.
+4. Divide entre $2\pi$, y eso da $1/\lambda$. Con ese valor la divergencia no se anula.
+
 # solución
 No existen cargas magnéticas, así que todo campo magnético cumple la ley de Gauss del magnetismo:
 

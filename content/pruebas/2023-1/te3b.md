@@ -20,6 +20,13 @@ Considera un bloque de densidad $\rho$ y volumen $V_0$ que, al sufrir una variac
 2. El trabajo a presión constante es $P\,\Delta V$, y $\Delta V$ sale del coeficiente de dilatación.
 3. Mira qué piden arriba y qué piden abajo en la razón.
 
+# errores
+
+1. Es la razón inversa, trabajo entre calor.
+2. No depende de $P$, y el trabajo sí. El 3 relaciona el coeficiente lineal con el volumétrico, que aquí ya es el dato.
+3. La densidad va en el numerador, porque el calor es proporcional a la masa. Además, $\Delta T$ se cancela.
+4. $\Delta T$ está en el calor y en el trabajo, así que se cancela.
+
 # solución
 Se escriben el calor $Q$ y el trabajo $W$ en función de $V_0$ y $\Delta T$, que se cancelan al dividir.
 

@@ -32,6 +32,13 @@ Datos:
 2. Las dos temperaturas están en escalas distintas. Pásalas a la misma antes de restar.
 3. La densidad da el volumen en metros cúbicos. Un metro cúbico son 1000 litros.
 
+# errores
+
+1. Es el volumen en metros cúbicos. Falta multiplicar por 1000 para pasarlo a litros.
+2. Resta $31-4=27$ sin pasar los 31 °C a kelvin. La diferencia es $304-4=300\un{K}$.
+3. Resta $31-4=27$ sin pasar a kelvin, y además pierde un factor 10 al convertir a litros.
+4. 600 es el calor en kilojoules, no el volumen. Falta dividir entre el calor latente y la densidad.
+
 # solución
 La energía se conserva: el calor que cede la bobina al enfriarse es el que absorbe el helio al evaporarse. El helio ya está en su temperatura de ebullición, así que todo el calor que recibe lo convierte en vapor sin calentarlo. Se desprecia el frío que aún puede aprovecharse del vapor.
 

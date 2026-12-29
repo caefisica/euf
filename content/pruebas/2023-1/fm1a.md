@@ -20,6 +20,13 @@ En el sistema de referencia $S$, la partícula A está en reposo, mientras que l
 2. Usa la transformación relativista de velocidades, $v'=\dfrac{v-u}{1-uv/c^2}$.
 3. Queda una ecuación de segundo grado en $u/c$. Descarta la raíz mayor que 1.
 
+# errores
+
+1. Tiene el signo al revés. Si $S'$ se mueve hacia $-x$, las dos partículas avanzan hacia $+x$ en $S'$.
+2. Ningún sistema de referencia puede moverse a la velocidad de la luz respecto de otro.
+3. Es la mitad de $3c/5$, el resultado de Galileo. En ese sistema, A tendría rapidez $0{,}30c$ y B, $0{,}37c$.
+4. Toma la mitad de $3c/5$, como en Galileo, y además se mueve hacia el lado contrario al de B.
+
 # solución
 Las velocidades pasan de un sistema a otro con la transformación relativista. Si algo se mueve con velocidad $v$ en $S$, en $S'$ tiene
 

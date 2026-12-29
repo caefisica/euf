@@ -20,6 +20,13 @@ Una estrella tiene temperatura $T=2T_S$, donde $T_S$ es la temperatura del Sol. 
 2. Al duplicar $T$, ¿cuántas veces crece la potencia por unidad de área?
 3. El área de la esfera tiene que compensar ese factor, y el área va con $R^2$.
 
+# errores
+
+1. Invierte la relación. Una estrella más caliente emite más por área, así que necesita menos área, no más.
+2. Confunde los exponentes. $T$ va como $1/\sqrt R$, pero $R$ va como $1/T^2$.
+3. Confunde los exponentes y además invierte la relación. Una estrella más caliente tiene que ser más pequeña para emitir lo mismo.
+4. Con el mismo radio emitiría $2^4=16$ veces la potencia del Sol.
+
 # solución
 Tratamos a las dos estrellas como cuerpos negros. La ley de Stefan-Boltzmann dice que cada unidad de área emite una potencia $\sigma T^4$, y la superficie de una esfera es $4\pi R^2$:
 

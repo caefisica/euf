@@ -20,6 +20,13 @@ Una nave se mueve con velocidad $4c/5$ respecto de un eje $x$ fijo a la Tierra. 
 2. Puedes mirar el viaje desde la nave: la distancia se contrae y la velocidad es la misma.
 3. El factor es $\sqrt{1-v^2/c^2}$, que con $4/5$ da un número exacto.
 
+# errores
+
+1. Es el tiempo a bordo de una nave con velocidad $3c/5$. Esta va a $4c/5$.
+2. Es el tiempo que mide la Tierra. El cronómetro va en la nave y marca menos.
+3. Es el tiempo que mediría la Tierra si la nave fuera a $3c/5$. Con $4c/5$, la Tierra mide $75\un{ms}$, y a bordo pasan $45\un{ms}$.
+4. Multiplica los $75\un{ms}$ por $v/c=\frac45$ en lugar de $\sqrt{1-v^2/c^2}=\frac35$.
+
 # solución
 **En la Tierra.** La nave va a $v=\frac45c=2{,}4\times10^5\un{km/s}$, y el viaje dura
 

@@ -43,6 +43,13 @@ def electromagnetism():
     diameter = D0 - 2 * v * t / sp.pi
     same("em6", -sp.diff(B * sp.pi * diameter**2 / 4, t), B * v * diameter)
 
+    # Two mistakes, both read at t = 0: one end pulled, and the diameter shrinking at v.
+    for name, wrong, stated in (
+        ("em6 one end", D0 - v * t / sp.pi, B * v * D0 / 2),
+        ("em6 diameter at v", D0 - v * t, sp.pi * B * v * D0 / 2),
+    ):
+        same(name, -sp.diff(B * sp.pi * wrong**2 / 4, t).subs(t, 0), stated)
+
     for version, field, stated in (
         ("a", E0 * sp.exp(-t / tau), eps * rho * E0**2 * sp.exp(-2 * t / tau) / (2 * tau)),
         ("b", E0 * sp.cos(w * t), eps * w * rho * E0**2 * sp.sin(w * t) * sp.cos(w * t) / 2),
@@ -63,6 +70,13 @@ def thermal():
     helium = R(5 * 400 * 300, 20000)
     same("te1a", helium / 125 * 1000, 240)
     same("te1b", R(125 * 240, 1000) * 20000 / (400 * 300), 5)
+
+    def litres(coil, difference):
+        return R(400 * difference, 20000 * 125) * R(coil) * 1000
+
+    same("te1a without kelvin", litres("5", 31 - 4), R(216, 10))
+    for coil, stated in (("0.45", "21.6"), ("0.05", "2.4"), ("12.5", "600")):
+        same(f"te1b {coil} kg", litres(coil, 300), R(stated))
 
     # One mole in units of P0 V0: isochoric to P0/3, isobaric to 3 V0, isothermal back.
     isochoric = R(3, 2) * (R(1, 3) - 1)
@@ -139,6 +153,13 @@ def mechanics():
     spin = sp.sqrt(M * g * l / inertia)
     same("mc6a", inertia * spin / (m * l), M / m * sp.sqrt(g * l / 3))
 
+    halved = sp.sqrt(M * g * l / 2 / inertia)
+    same("mc6 without the half", inertia * halved / (m * l), M / m * sp.sqrt(g * l / 6))
+    centred = sp.sqrt(M * g * l / (M * l**2 / 12))
+    same("mc6 centred", inertia * centred / (m * l), M / m * sp.sqrt(4 * g * l / 3))
+    dropped = sp.sqrt(2 * M * g * l / inertia)
+    same("mc6 whole drop", inertia * dropped / (m * l), M / m * sp.sqrt(4 * g * l / 6))
+
     places = sp.symbols("x1:5", real=True)
     springs = sp.symbols("k1:6", positive=True)
     walls = (0, *places, 0)
@@ -151,6 +172,8 @@ def mechanics():
 def modern():
     for version, speed, u in (("a", R(3, 5), R(1, 3)), ("b", R(4, 5), R(1, 2))):
         same(f"fm1{version}", (speed - u) / (1 - speed * u), u)
+    for version, speed, stated in (("a", 0.6, 0.37), ("b", 0.8, 0.59)):
+        near(f"fm1{version} halved", (speed / 2) / (1 - speed**2 / 2), stated, tolerance=0.02)
 
     for version, energy, stated in (("a", 50, 29.6), ("b", 60, 25.5)):
         near(f"fm2{version}", R(1240, energy) + 2 * 2.4, stated)
@@ -161,6 +184,8 @@ def modern():
 
     for version, lifetime, stated in (("a", 3.29e-3, 1.00e-13), ("b", 13.2e-3, 0.25e-13)):
         near(f"fm4{version}", 6.582e-16 / (2 * lifetime), stated)
+    for version, lifetime, stated in (("a", 3.29e-3, 6.28e-13), ("b", 13.2e-3, 1.57e-13)):
+        near(f"fm4{version} with h", 4.1357e-15 / (2 * lifetime), stated)
 
     for version, beta, stated in (("a", R(3, 5), 80), ("b", R(4, 5), 45)):
         same(f"fm5{version}", R(18_000, 300_000) / beta * sp.sqrt(1 - beta**2) * 1000, stated)

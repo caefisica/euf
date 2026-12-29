@@ -24,6 +24,13 @@ Una lámpara de resistencia $R$ tiene sus terminales conectados por un cable que
 2. La longitud del lazo baja a razón de $2v$, porque se jala de los dos extremos.
 3. Relaciona el cambio de la longitud, $\pi D$, con el cambio del área, $\pi D^2/4$.
 
+# errores
+
+1. Crece con el tiempo, como si el lazo se agrandara. Al jalar los extremos el lazo se achica, y la corriente baja con él.
+2. Cuenta un solo extremo: la circunferencia pierde $2vt$, no $vt$. Además, solo valdría en $t=0$.
+3. Solo vale en $t=0$. El lazo se achica y la corriente baja con él.
+4. Supone que el diámetro se reduce con velocidad $v$. Lo que se reduce a $2v$ es la circunferencia, y el diámetro baja a $2v/\pi$.
+
 # solución
 El área del lazo se achica y con ella el flujo magnético. La ley de Faraday da la fem, $\left|\mathcal E\right|=\left|\dd\Phi/\dd t\right|$, y la ley de Ohm, la corriente.
 

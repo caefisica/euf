@@ -28,6 +28,13 @@ $$\begin{aligned}\vec B=B_0\big[&e^{-\alpha x}\cos(ky-\omega t)\,\hat x\\&+2e^{-
 2. Escribe la divergencia. Cada componente se deriva solo respecto a su propia coordenada.
 3. La suma de los términos debe anularse para todo $x$, $y$ y $t$.
 
+# errores
+
+1. El 2 está bien, pero sobra el $\pi$. La derivada del seno solo saca $k$, que ya incluye el $2\pi$ de $2\pi/\lambda$.
+2. El $\ln2$ sirve para hallar dónde el campo cae a la mitad. Aquí la condición es que la divergencia sea cero.
+3. Junta un $2\pi$ y un $\ln2$, y ninguno sale de derivar. Las derivadas solo sacan los factores $\alpha$ y $k$.
+4. Divide entre $2\pi$, y eso da $1/\lambda$. Con ese valor la divergencia no se anula.
+
 # solución
 No existen cargas magnéticas, así que todo campo magnético cumple la ley de Gauss del magnetismo:
 
