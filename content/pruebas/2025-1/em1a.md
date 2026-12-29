@@ -19,6 +19,13 @@ Considera dos espiras circulares, concéntricas y coplanares, de radios $R_1=R$ 
 1. Las corrientes van en sentidos opuestos, así que los dos campos se restan en el centro. Basta con que tengan el mismo módulo.
 2. Usa la ley de Biot-Savart en el centro de una espira: todos los trozos de corriente están a la misma distancia $R$ y aportan en la misma dirección.
 
+# errores
+
+1. Supone que el campo en el centro cae como $1/R^2$. Cae como $1/R$: la espira grande está más lejos, pero también es más larga.
+2. Invierte la razón. La espira grande produce menos campo por ampere, así que necesita más corriente, no menos.
+3. Supone que el campo cae como $1/R^2$ y además invierte la razón. La espira grande necesita más corriente, no menos.
+4. El campo en el centro de una espira es $\frac{\mu_0i}{2R}$ y no contiene logaritmos. Además, con $\ln2<1$ la espira grande llevaría menos corriente, y necesita más.
+
 # solución
 El campo total es la suma de los campos de las dos espiras. Hallamos primero el de una sola.
 

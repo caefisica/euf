@@ -34,6 +34,8 @@ def electromagnetism():
     power = E0**2 * load / (load + r) ** 2
     same("em4a", sp.solve(sp.diff(power, load), load)[0], r)
     same("em4b", power.subs(load, r), E0**2 / (4 * r))
+    for part, stated in ((2, R(2, 9)), (4, R(4, 25)), (R(1, 2), R(2, 9)), (R(1, 4), R(4, 25))):
+        same(f"em4a mistake {part} r", power.subs(load, part * r), stated * E0**2 / r)
 
     for version, center, total, wall, face in (("a", -6, 18, 6, 2), ("b", -12, 36, 12, 4)):
         same(f"em5{version} wall", -center, wall)
@@ -52,6 +54,8 @@ def electromagnetism():
     pressure = E0**2 / (2 * mu * c) / c
     for version, reflected, stated in (("a", R(8, 10), R(9, 10)), ("b", R(6, 10), R(8, 10))):
         same(f"em8{version}", (1 + reflected) * pressure, stated * E0**2 / (mu * c**2))
+    for version, absorbed, stated in (("a", R(2, 10), R(6, 10)), ("b", R(4, 10), R(7, 10))):
+        same(f"em8{version} mistake swapped", (1 + absorbed) * pressure, stated * E0**2 / (mu * c**2))
 
 
 def thermal():
@@ -78,6 +82,7 @@ def thermal():
     centre = [path for path in paths if set(path[:2]) == {"R", "U"}]
     corner_first = [path for path in paths if path[:2] == ("U", "U")]
     same("fe2a", R(len(centre), len(paths)), R(2, 3))
+    same("fe2 mistake any corner", R(len(paths) - len(centre), len(paths)), R(1, 3))
     same("fe2b", R(len(corner_first), len(paths)), R(1, 6))
 
     pairs = list(product((1, -1), repeat=2))
@@ -111,6 +116,13 @@ def mechanics():
         for found, expected in zip(sorted(sp.Matrix(matrix).eigenvals()), stated, strict=True):
             same(f"mc4{version}", found, expected)
 
+    for version, matrix, trace, determinant in (
+        ("a", [[R(5, 2), R(-3, 2)], [-2, 2]], R(9, 2), 2),
+        ("b", [[R(8, 5), R(-3, 5)], [R(-4, 5), R(4, 5)]], R(12, 5), R(4, 5)),
+    ):
+        same(f"mc4{version} trace", sp.Matrix(matrix).trace(), trace)
+        same(f"mc4{version} determinant", sp.Matrix(matrix).det(), determinant)
+
     air, gas, volume = positive("air gas volume")
     same("mc5", (air - gas) * volume * g / (gas * volume * L), (air / gas - 1) * g / L)
 
@@ -131,6 +143,18 @@ def mechanics():
     for version, inertia, stated in (("a", R(1, 2), R(1, 3)), ("b", R(2, 5), R(5, 14))):
         same(f"mc8{version}", 2 * R(1, 2) / (2 * (inertia + 1)), stated)
 
+    for name, momentum, inertia, stated in (
+        ("a mistake half the momentum", R(1, 2), 3, R(1, 6)),
+        ("a mistake one disc", 1, R(3, 2), R(2, 3)),
+        ("a mistake points", 1, 2, R(1, 2)),
+        ("a mistake other inertia", 1, R(5, 3), R(3, 5)),
+        ("b mistake one sphere", 1, R(7, 5), R(5, 7)),
+        ("b mistake own axis", 1, R(5, 2), R(2, 5)),
+        ("b mistake small inertia", 1, R(14, 9), R(9, 14)),
+        ("b mistake large inertia", 1, R(7, 2), R(2, 7)),
+    ):
+        same(f"mc8{name}", momentum / inertia, stated)
+
 
 def modern():
     c, d, E0, hbar, m, p = positive("c d E0 hbar m p")
@@ -147,6 +171,16 @@ def modern():
     for version, light_years, stated in (("a", 20, 1 / sp.sqrt(2)), ("b", 10, 1 / sp.sqrt(5))):
         found = sp.solve(beta**2 - R(light_years, 20) ** 2 * (1 - beta**2), beta)[0]
         same(f"fm5{version}", found, stated)
+
+    for version, light_years, speed, stated in (
+        ("a", 20, sp.sqrt(2) / 5, 67.8),
+        ("a", 20, R(3, 5), 26.7),
+        ("a", 20, R(4, 5), 15),
+        ("b", 10, R(3, 5), 13.3),
+        ("b", 10, R(4, 5), 7.5),
+    ):
+        aboard = light_years / speed * sp.sqrt(1 - speed**2)
+        near(f"fm5{version} mistake at {speed} c", aboard, stated)
 
     for version, speed, stated in (("a", R(3, 5), 4), ("b", R(4, 5), 6)):
         same(f"fm6{version}", 2 * (1 + speed) / sp.sqrt(1 - speed**2), stated)

@@ -31,6 +31,13 @@ Sean $\ket{\mathord{+}}$ y $\ket{\mathord{-}}$ los autoestados de $S_z$ con auto
 1. En esta base, $\ket{\mathord{+}}$ es la columna $(1,0)$ y $\ket{\mathord{-}}$ es la columna $(0,1)$.
 2. El valor esperado es $\bra{\mathord{+}}S_x\ket{\mathord{+}}$. Usa el resultado anterior y la ortogonalidad.
 
+# errores
+
+1. El estado obtenido es correcto, pero el valor esperado no. Es $\frac\hbar2\langle{\mathord{+}}|{\mathord{-}}\rangle$, y los dos estados son ortogonales.
+2. Trata $\ket{\mathord{+}}$ como autoestado de $S_x$, pero lo es de $S_z$. Además, no es coherente: con ese resultado el valor esperado sería $\hbar/2$.
+3. Es lo que ocurre con $S_z$, no con $S_x$. La matriz de $S_x$ no tiene diagonal y cambia $\ket{\mathord{+}}$ en $\ket{\mathord{-}}$.
+4. La primera columna de $S_x$ es $(0,1)$, así que solo aparece $\ket{\mathord{-}}$. No queda ninguna parte de $\ket{\mathord{+}}$.
+
 # solución
 Aplicamos la matriz:
 

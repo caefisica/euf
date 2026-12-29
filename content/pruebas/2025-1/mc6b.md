@@ -23,6 +23,13 @@ Tres bloques, de masas $M$, $m_1$ y $m_2$, están sometidos a una fuerza horizon
 1. Los tres bloques comparten la misma aceleración horizontal $a$. Para el conjunto, $F=(M+m_1+m_2)\,a$.
 2. Falta $a$. La tensión sostiene a $m_2$ en la vertical y es la única fuerza horizontal sobre $m_1$.
 
+# errores
+
+1. Suma $m_1$ en lugar de restarla. $\frac{m_1}{m_2}\frac Fg$ es la masa total, y para obtener $M$ hay que quitarle las otras dos.
+2. Suma $m_2$ en lugar de restarla. $\frac{m_1}{m_2}\frac Fg$ es la masa total, y para obtener $M$ hay que quitarle las otras dos.
+3. Suma $m_1$ y $m_2$ en lugar de restarlas. Así $M$ saldría mayor que la masa total.
+4. Es la masa total de los tres bloques, $F/a$. Falta restar $m_1$ y $m_2$.
+
 # solución
 No hay movimiento relativo, así que los tres bloques tienen la misma aceleración horizontal $a$ y ninguno se mueve en la vertical. Se aplica la segunda ley de Newton a cada parte. Suponemos una cuerda y una polea ideales, sin masa ni fricción, para que la tensión $T$ sea la misma en los dos extremos de la cuerda.
 

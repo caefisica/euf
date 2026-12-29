@@ -24,6 +24,13 @@ Una barra conductora, de longitud $a$, resistencia eléctrica $R$ y masa $m$, pu
 2. Escribe la corriente como la fem neta dividida entre $R$. La fuerza sobre la barra es $iaB$.
 3. Al inicio $v=0$, y eso da $i_0$.
 
+# errores
+
+1. Suma la fem inducida a la de la batería. Por la ley de Lenz se opone: con el signo $+$ la corriente crecería con $v$ y nunca bajaría a $i_0/4$.
+2. Olvida la fem inducida. Con esa fuerza la corriente sería siempre $i_0$. Además, la velocidad no depende de $m$.
+3. Olvida la batería. En $t=0$, con $v=0$, la fuerza sería cero y la barra no arrancaría.
+4. La fuerza es correcta, pero la velocidad no. $V_0-aBv=\frac{V_0}4$ da $aBv=\frac34V_0$, no $\frac14V_0$, y $m$ no aparece.
+
 # solución
 La batería empuja una corriente por la barra, y el campo ejerce una fuerza sobre esa corriente. Al moverse, la barra genera una fem que reduce la corriente.
 

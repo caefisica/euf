@@ -19,6 +19,13 @@ Considera un campo vectorial dado por $\mathbf G(x,y)=a\cos(bx)\,\hat{\mathbf x}
 1. ¿Qué ecuación de Maxwell cumple todo campo magnético, sin importar qué corrientes lo crean?
 2. No hay monopolos magnéticos: exige $\nabla\cdot\mathbf G=0$ en todo punto.
 
+# errores
+
+1. Intercambia $b$ y $c$, y además cambia el signo. Al derivar $a\cos(bx)$ aparece $-ab\sen(bx)$, y $c$ debe cancelarlo.
+2. Intercambia $a$ y $c$. La derivada de $\cos(bx)$ multiplica por $b$, así que el producto es $ab$, no $bc$.
+3. No contiene $a$. Si $a$ se duplica, la derivada de $G_x$ se duplica, y $c$ también tiene que duplicarse.
+4. Intercambia $b$ y $c$, y agrega un 2 que no aparece en ninguna de las dos derivadas.
+
 # solución
 Todo campo magnético cumple $\nabla\cdot\mathbf B=0$, porque no existen cargas magnéticas. $\mathbf G$ tiene que cumplir lo mismo en todos los puntos.
 

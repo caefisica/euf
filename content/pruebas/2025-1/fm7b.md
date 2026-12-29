@@ -19,6 +19,13 @@ Según el modelo de Bohr para el átomo de hidrógeno, ¿cuál es la razón entr
 1. Usa las dos ideas de Bohr: la fuerza eléctrica mantiene la órbita circular y $mvr=n\hbar$.
 2. Escribe la fuerza centrípeta con $mvr$ y el radio desaparece.
 
+# errores
+
+1. Es la razón entre las energías, $E_n\propto1/n^2$. La velocidad va como $1/n$.
+2. Sale de $v\propto1/\sqrt r$ si se toma $r\propto n$. En el modelo de Bohr el radio crece como $n^2$, y entonces $v\propto1/n$.
+3. Supone que la velocidad es igual en todas las órbitas. En la más cercana la atracción es mayor y el electrón va más rápido.
+4. Es la razón inversa, $v_3/v_1$. El electrón va más rápido en la primera órbita, así que $v_1/v_3$ es mayor que 1.
+
 # solución
 En el modelo de Bohr, el electrón gira en una órbita circular alrededor del protón, y su momento angular solo puede valer $mvr=n\hbar$, con $n=1,2,3,\ldots$
 

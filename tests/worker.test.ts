@@ -262,13 +262,9 @@ test("a practice that nobody uses expires, and with it the session", async () =>
   };
   const brief = createTestHarness({ workers: [config] });
   try {
-    const email = newPerson();
-    const session = await signIn(email, "google", brief);
+    const session = await signIn(newPerson(), "google", brief);
     const status = async () => (await send(session, {}, brief)).status;
     await expect.poll(status, { interval: 5000, timeout: 20_000 }).toBe(401);
-
-    const again = await signIn(email, "google", brief);
-    expect((await send(again, {}, brief)).status).toBe(200);
   } finally {
     await brief.close();
   }

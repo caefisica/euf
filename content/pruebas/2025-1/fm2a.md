@@ -25,6 +25,13 @@ Se sabe que cierto elemento radiactivo de masa molar $M_A$ decae solo por decaim
 1. Cada núcleo que decae emite una partícula alfa. ¿Cuántos núcleos hay en la muestra?
 2. En el decaimiento exponencial, el ritmo de decaimiento es $N/\tau$.
 
+# errores
+
+1. Pone un logaritmo donde va el número de núcleos, $N=\frac{mN_A}{M_A}$. Con el doble de masa, $R$ se duplica y $\tau$ no debe cambiar; aquí casi se reduce a la mitad.
+2. Pone el número de núcleos en una exponencial. Para una muestra común es un número del orden de $10^{23}$, y $\tau$ saldría absurdamente grande.
+3. Pone el número de núcleos en una exponencial negativa. Para una muestra común es un número del orden de $10^{23}$, y $\tau$ saldría prácticamente cero.
+4. Los datos alcanzan. La masa da el número de núcleos, $N=\frac{mN_A}{M_A}$, y la actividad es $R=\frac N\tau$.
+
 # solución
 Cada núcleo que decae emite una partícula alfa. Por eso $R$ es también el número de núcleos que decaen por unidad de tiempo.
 

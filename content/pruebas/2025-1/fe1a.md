@@ -25,6 +25,13 @@ Considera un sistema de $N$ partículas que interactúan débilmente y obedecen 
 1. No hace falta la función de partición. Piensa qué niveles se ocupan en cada límite.
 2. $S=\kB\ln\Omega$: cuenta cuántos estados son accesibles.
 
+# errores
+
+1. La energía media es $0$ cuando $T\to\infty$, no cuando $T\to0$. En frío todas las partículas bajan a $-2E$ y la entropía es cero.
+2. En $T\to0$ solo queda un estado posible, con todas las partículas en $-2E$, y la entropía es $\kB\ln1=0$. Además, falta el logaritmo en el otro límite.
+3. La entropía en frío saldría mayor que en caliente. Al calentar, la entropía solo puede crecer.
+4. Cuenta 3 niveles en lugar de 5. Cuando $T\to\infty$ los cinco son igual de probables.
+
 # solución
 La interacción es débil, así que cada partícula sigue la distribución de Boltzmann por separado. La probabilidad de que esté en el nivel $E_i$ es
 

@@ -24,6 +24,13 @@ Considera un péndulo invertido formado por un globo de volumen $V$ inmerso en e
 2. La fuerza que devuelve el globo a la vertical viene del empuje menos el peso: $(\rho_a-\rho_g)Vg$. La masa que oscila es $\rho_gV$.
 3. El gas es más liviano que el aire, así que $\rho_a/\rho_g$ tiene que ser mayor que 1 para cualquier valor de $\omega_0$.
 
+# errores
+
+1. Pasa el 1 al otro lado con el signo equivocado. Con una oscilación muy lenta daría una razón negativa.
+2. Olvida el peso del gas y cuenta solo el empuje. Con una oscilación muy lenta daría una razón menor que 1, y el gas es menos denso que el aire.
+3. Olvida el peso del gas y además invierte la fracción. La razón debe crecer con $\omega_0$: cuanto más liviano es el gas, más rápido oscila el globo.
+4. Es siempre menor que 1. El gas sería más denso que el aire y el globo no flotaría.
+
 # solución
 Es un péndulo al revés: la fuerza que lo devuelve al equilibrio apunta hacia arriba. Se halla la frecuencia en función de las densidades y luego se despeja la razón.
 

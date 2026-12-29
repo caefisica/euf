@@ -19,6 +19,13 @@ Una carga eléctrica estática está distribuida en una cáscara esférica de ra
 1. La densidad solo depende de $r$. Desde afuera, una distribución así actúa como si toda la carga estuviera en el origen.
 2. Halla la carga total sumando capas delgadas de volumen $4\pi r^2\dd r$.
 
+# errores
+
+1. Las potencias son una menos de lo debido. $a$ es carga por volumen y debe multiplicar una longitud al cubo, no al cuadrado.
+2. Las potencias son correctas, pero no los factores. Las integrales $\int r^2\,\dd r$ y $\int r^3\,\dd r$ dan $\frac13$ y $\frac14$, no $\frac12$ y $\frac13$.
+3. Integra $a$ con $r\,\dd r$, como en un cilindro. En una esfera el elemento de volumen es $4\pi r^2\,\dd r$. El factor de $b$ también está mal: es $\frac14$.
+4. Todas las potencias son 2. Al multiplicar por $r^2\,\dd r$ e integrar, el término con $a$ queda con $R^3$ y el término con $b$, con $R^4$.
+
 # solución
 La densidad depende solo de $r$, así que la carga tiene simetría esférica. El campo es radial y sale de la ley de Gauss. El potencial se obtiene integrando ese campo desde el infinito.
 

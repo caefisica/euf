@@ -35,6 +35,13 @@ La secuencia correcta es:
 1. La relación de incertidumbre es $\Delta A\,\Delta B\ge\frac12\left|\mean{[A,B]}\right|$. ¿Qué pasa si el conmutador es cero?
 2. Después de medir $A$, el sistema queda en un autoestado de $A$. ¿Sigue ahí después de medir $B$?
 
+# errores
+
+1. Falla en la segunda y la tercera. Si $B$ no conmuta con $A$, medir $B$ cambia el estado y $A$ puede dar otro valor. En el hidrógeno, las tres cantidades conmutan y no hay límite.
+2. Falla en la primera. Un límite inferior que no depende del cuidado al medir viene de un conmutador distinto de cero.
+3. Tiene las tres al revés. La primera y la tercera son verdaderas, y la segunda solo vale si $B$ conmuta con $A$.
+4. Falla en la tercera. $H$, $L^2$ y $L_z$ conmutan entre sí en el hidrógeno, y por eso sus valores se pueden conocer a la vez.
+
 # solución
 La clave es la relación
 

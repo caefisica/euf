@@ -58,6 +58,13 @@ curves: [{points: [[0, 0], [10, 0.8]]}]
 2. En el campo, la fuerza magnética hace de fuerza centrípeta: $qvB=mv^2/r$.
 3. Elimina $v$ para escribir $r^2$ como función de $\phi$. Luego usa un punto de la recta, no un punto medido.
 
+# errores
+
+1. Es la razón inversa, $m/q$, en $\mathrm{kg/C}$.
+2. Pierde un factor 2. La energía cinética es $\frac12mv^2=q\phi$, y de ahí sale $v^2=\frac{2q\phi}m$.
+3. Olvida que el eje horizontal está en unidades de $10^4\ \mathrm V$.
+4. Olvida que el eje horizontal está en unidades de $10^4\ \mathrm V$ y además pierde el factor 2 de la energía cinética.
+
 # solución
 Buscamos cómo depende $r^2$ de $\phi$ y comparamos con la recta del gráfico.
 

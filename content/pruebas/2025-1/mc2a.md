@@ -108,6 +108,13 @@ curves: [{smooth: true, points: [[0, 0], [2.5, 0.95], [5, 1.3], [7.5, 0.95], [10
 2. En la primera mitad del tiempo $F>0$ y $P$ crece. ¿Qué le pasa a $P$ justo cuando $F$ cruza el cero?
 3. Compara las áreas: la de la segunda mitad, que es negativa, es mayor que la de la primera.
 
+# errores
+
+1. Copia la forma de $F$. La fuerza es la pendiente de $P$, no su valor.
+2. No empieza en cero, y la partícula estaba en reposo. Además, baja en la primera mitad, donde $F$ es positiva.
+3. No empieza en cero, y la partícula estaba en reposo. Además, baja todo el tiempo, aunque $F$ es positiva en la primera mitad.
+4. Volvería a cero solo si las dos áreas bajo $F$ fueran iguales. La negativa es mayor, así que $P$ termina negativo.
+
 # solución
 La segunda ley de Newton dice que la fuerza resultante es la derivada del momento lineal:
 

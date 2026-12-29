@@ -24,6 +24,13 @@ Un disco homogéneo de masa $M$ y radio $R$ se desplaza sobre una superficie hor
 2. Calcula el momento angular respecto del CM del sistema. En ese marco, cada disco se mueve con velocidad $V_0/2$ y pasa a una distancia $R$ del CM.
 3. El momento de inercia final es el de los dos discos alrededor del punto de contacto: usa el teorema de los ejes paralelos.
 
+# errores
+
+1. Cuenta solo la mitad del momento angular. Visto desde el CM, cada disco se mueve con $V_0/2$, y los dos aportan: $2\cdot M\frac{V_0}2R=MV_0R$.
+2. Cuenta un solo disco en el momento de inercia, $\frac32MR^2$. Giran los dos juntos: $3MR^2$.
+3. Usa $I=2MR^2$, como si toda la masa de cada disco estuviera en su centro. Falta el $\frac12MR^2$ propio de cada uno.
+4. Exigiría $I=\frac53MR^2$. El de los dos discos respecto del CM es $3MR^2$.
+
 # solución
 La superficie no tiene fricción, y las fuerzas entre los discos son internas. No hay torque externo, y el momento angular respecto del CM se conserva. La energía no, porque los discos quedan pegados.
 

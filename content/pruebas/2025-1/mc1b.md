@@ -46,6 +46,13 @@ Marca la alternativa correcta:
 2. La velocidad no cambia, pero la masa en movimiento sí. La fuerza resultante es $\dfrac{\dd p}{\dd t}$.
 3. Para hallar $F$, suma a la fuerza resultante el peso de la parte levantada.
 
+# errores
+
+1. La II sí es correcta. En cada segundo, una masa $Mv/L$ pasa del reposo a la velocidad $v$, y eso exige una fuerza resultante $Mv^2/L$.
+2. La I es falsa. La masa que subió es $Ml/L$, no $M$, y su centro está a una altura $l/2$: el aumento es $\frac{Mgl^2}{2L}$.
+3. La I usa la masa de toda la soga, y a la III le falta el término $Mv^2/L$ que pone en movimiento la soga nueva.
+4. Las dos son falsas, y además se contradicen con la II. Si $F$ fuera solo $Mlg/L$, equilibraría el peso y la fuerza resultante sería cero.
+
 # solución
 La soga es homogénea, y cada unidad de longitud tiene masa $M/L$. En el instante $t$ se levantó una longitud $l=vt$, porque la velocidad es constante. Solo esa parte se mueve, y su masa es
 

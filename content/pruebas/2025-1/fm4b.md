@@ -43,6 +43,13 @@ Marca la alternativa correcta.
 1. ¿Qué define al estado fundamental de un sistema?
 2. $E<0$ quiere decir que la molécula está ligada. No quiere decir que esté en su estado fundamental.
 
+# errores
+
+1. $N=50$ es el primer punto con energía negativa, no el de menor energía. El estado fundamental está en el mínimo.
+2. $N=60$ es el último punto con energía negativa, no el de menor energía. El estado fundamental está en el mínimo.
+3. Entre 50 y 60 electrones la molécula está ligada, pero no todos los puntos tienen la misma energía. Para que haya degeneración deben ser iguales.
+4. La afirmación I es correcta: la menor energía del gráfico está en $N=56$.
+
 # solución
 El estado fundamental es el de menor energía. En el gráfico, el punto más bajo está en $N=56$. La afirmación I es correcta.
 

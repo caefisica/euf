@@ -19,6 +19,13 @@ Considera un sistema aislado formado por dos cuerpos idénticos, con la misma ca
 1. El sistema está aislado y no hay trabajo, así que el calor que pierde un cuerpo lo gana el otro.
 2. $C_v$ cambia con la temperatura. El calor es $\int C_v\dd T$, no $C_v\,\Delta T$.
 
+# errores
+
+1. Es el promedio de las temperaturas, que solo sirve si $C_v$ es constante. Aquí el cuerpo caliente tiene mayor capacidad y la final queda por encima del promedio.
+2. Es $0{,}71T_0$, menor que las dos temperaturas iniciales. La final debe quedar entre $T_0$ y $2T_0$.
+3. El cuerpo frío no se habría calentado, aunque el caliente le cedió energía.
+4. Los dos cuerpos habrían perdido toda su energía, pero el sistema está aislado.
+
 # solución
 El sistema está aislado, así que su energía no cambia. El volumen tampoco cambia, no hay trabajo, y cada cuerpo solo intercambia calor con el otro. La suma de los calores que reciben es cero:
 

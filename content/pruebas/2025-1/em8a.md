@@ -20,6 +20,13 @@ Una radiación electromagnética monocromática, de intensidad uniforme, incide 
 2. Una onda de intensidad $I$ lleva momento $I/c$ por unidad de área y de tiempo.
 3. La parte absorbida entrega su momento una vez. La parte reflejada lo entrega dos veces, porque la luz invierte su dirección.
 
+# errores
+
+1. Intercambia lo reflejado y lo absorbido: $\frac{1+0{,}2}2=0{,}6$. La placa refleja el 80%, así que es $\frac{1+0{,}8}2$.
+2. Es la fuerza sobre una placa que absorbe todo. La luz reflejada empuja el doble, porque invierte su momento.
+3. Corresponde a una placa que refleja el 40%: $\frac{1+0{,}4}2=0{,}7$. Esta refleja el 80%.
+4. Es menos que la fuerza sobre una placa que absorbe todo, $0{,}5$. Reflejar una parte solo puede aumentarla.
+
 # solución
 La luz lleva momento, y la placa recibe el que la luz pierde al llegar. Hallamos la intensidad, después la presión y al final la fuerza.
 

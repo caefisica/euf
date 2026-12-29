@@ -46,6 +46,13 @@ Marca la alternativa correcta:
 2. En el instante $t$ se mueve una masa $\lambda l=\lambda vt$. Su centro de masa está a la altura $l/2$.
 3. Las fuerzas externas son $F$ hacia arriba, el peso de toda la soga hacia abajo y la normal del piso, que sostiene la parte apoyada.
 
+# errores
+
+1. La II sí es correcta. En cada segundo, una masa $\lambda v$ pasa del reposo a la velocidad $v$, y eso exige una fuerza resultante $\lambda v^2$.
+2. La I es falsa. La masa que subió es $\lambda l$, no $\lambda L$, y su centro está a una altura $l/2$: el aumento es $\lambda gl^2/2$.
+3. La I usa la masa de toda la soga, y a la III le falta el término $\lambda v^2$ que pone en movimiento la soga nueva.
+4. Las dos son falsas, y además se contradicen con la II. Si $F$ fuera solo $\lambda lg$, equilibraría el peso y la fuerza resultante sería cero.
+
 # solución
 En el instante $t$ se levantó una longitud $l=vt$, porque la velocidad es constante. Solo esa parte se mueve, y su masa es $\lambda l$.
 

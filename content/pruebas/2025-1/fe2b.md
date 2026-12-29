@@ -27,6 +27,13 @@ Supón que todas las trayectorias compatibles con las reglas anteriores son igua
 1. Un trayecto es un orden de dos saltos a la derecha y dos hacia arriba. ¿Cuántos hay?
 2. ¿Cuántos trayectos van de $A$ a $Q_1$, y cuántos de $Q_1$ a $B$?
 
+# errores
+
+1. Supone que en cada sitio se elige el salto con una moneda: $\frac12\cdot\frac12$. Lo que tiene igual probabilidad es cada trayecto completo, y son 6.
+2. Es la probabilidad de pasar por alguna de las dos esquinas, $Q_1$ o $Q_2$.
+3. No todos los trayectos pasan por $Q_1$. Solo lo hace el que sube dos veces seguidas al inicio.
+4. Es la probabilidad de que el primer salto sea hacia arriba. Para llegar a $Q_1$, el segundo también debe serlo.
+
 # solución
 Todos los trayectos tienen la misma probabilidad, así que la que se pide es el número de trayectos que pasan por $Q_1$ entre el número total.
 

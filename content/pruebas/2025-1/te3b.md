@@ -33,6 +33,13 @@ El volumen $V_c$ y el calor intercambiado a lo largo de la etapa C-A valen, resp
 1. En la adiabática $PV^\gamma$ es constante, con $\gamma=C_p/C_v=5/3$. Aplícalo entre B y C.
 2. A presión constante, el calor es $C_p\,\Delta T$. Usa $PV=RT$ para no necesitar las temperaturas.
 
+# errores
+
+1. Invierte el exponente: de $rP_0V_0^{5/3}=P_0V_c^{5/3}$ sale $\frac35$, no $\frac53$. Además, $P_0(V_0-V_c)$ es el trabajo, no el calor.
+2. El exponente del volumen debe ser $\frac35$. Además, usa $C_v=\frac32R$ para el calor, y a presión constante corresponde $C_p=\frac52R$.
+3. La etapa sin calor es B-C, la adiabática. En C-A el gas se enfría a presión constante y cede calor.
+4. El volumen es correcto, pero el calor no. En C-A el gas se enfría y cede calor, así que debe ser negativo y depender de $r$.
+
 # solución
 El volumen $V_c$ sale de la etapa adiabática, que une B con C. El calor sale de la etapa isobárica, que une C con A.
 

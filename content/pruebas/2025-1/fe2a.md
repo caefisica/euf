@@ -27,6 +27,13 @@ Supón que todas las trayectorias compatibles con las reglas anteriores son igua
 1. Un trayecto es un orden de dos saltos a la derecha y dos hacia arriba. ¿Cuántos hay?
 2. ¿Cuántos trayectos van de $A$ a $C$, y cuántos de $C$ a $B$?
 
+# errores
+
+1. Es la probabilidad de no pasar por $C$. Dos de los seis trayectos van por las esquinas $Q_1$ y $Q_2$.
+2. Supone que en cada sitio se elige el salto con una moneda. Lo que tiene igual probabilidad es cada trayecto completo, y 4 de los 6 pasan por $C$.
+3. No todos los trayectos pasan por $C$. Subir dos veces seguidas al inicio, por ejemplo, lleva a $Q_1$.
+4. Hay 6 trayectos igual de probables, así que la probabilidad debe ser un número de sextos. $\frac15$ no lo es.
+
 # solución
 Todos los trayectos tienen la misma probabilidad, así que la que se pide es el número de trayectos que pasan por $C$ entre el número total.
 

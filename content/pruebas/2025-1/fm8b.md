@@ -19,6 +19,13 @@ En un experimento de efecto fotoeléctrico, los electrones salen de un metal sol
 1. La longitud de onda máxima da la función trabajo: un fotón de $400\un{nm}$ apenas alcanza a sacar un electrón.
 2. Usa $hc\approx1240\un{eV\,nm}$.
 
+# errores
+
+1. Suma la función trabajo en lugar de restarla: $5{,}0+3{,}1\approx8\un{eV}$. El electrón gasta esa energía en salir del metal.
+2. Pide electrones de $9{,}0\un{eV}$, más que los $5{,}0\un{eV}$ del fotón.
+3. Pide electrones de $10\un{eV}$, el doble de la energía del fotón. Cada electrón absorbe un solo fotón.
+4. Olvida la función trabajo. El electrón gasta $3{,}1\un{eV}$ en salir del metal y solo le queda el resto.
+
 # solución
 En el efecto fotoeléctrico, un fotón entrega toda su energía $hf$ a un solo electrón. Una parte, la función trabajo $W$, se gasta en salir del metal. El resto es, como máximo, la energía cinética del electrón:
 

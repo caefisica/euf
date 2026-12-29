@@ -28,6 +28,13 @@ con las condiciones de contorno $\psi(0)=\psi(L)=0$ para la autofunción de ener
 2. Antes de integrar, estima. La densidad es mayor en el centro del pozo. ¿La probabilidad queda por encima o por debajo de $3/4$?
 3. $\sen^2\theta=\frac12(1-\cos2\theta)$.
 
+# errores
+
+1. Vale $0{,}59$, menos de $\frac34$. Olvida que $\sen\frac{3\pi}2=-1$, y ese signo convierte la resta en suma.
+2. Vale $-0{,}59$, y una probabilidad no puede ser negativa.
+3. Vale $-0{,}91$, y una probabilidad no puede ser negativa. Es el resultado correcto con el signo cambiado.
+4. Es la probabilidad de encontrarla solo en la mitad izquierda, $0\le x\le L/2$. La región pedida es más grande.
+
 # solución
 La probabilidad de estar en una región es la integral de $|\psi|^2$ en ella.
 

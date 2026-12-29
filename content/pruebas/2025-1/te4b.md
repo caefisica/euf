@@ -19,6 +19,13 @@ Considera un sistema aislado compuesto por dos subsistemas del mismo volumen, se
 1. Halla primero la temperatura final. Las dos capacidades térmicas son iguales y constantes.
 2. A volumen constante, $\dd S=C_v\dd T/T$. Suma los cambios de los dos gases.
 
+# errores
+
+1. Solo sería cero en un proceso reversible. Aquí el calor pasa entre cuerpos con temperaturas distintas, y la entropía total aumenta.
+2. Es lo que ganaría el gas frío si llegara a $2T_0$, la temperatura inicial del caliente. La final es $\frac32T_0$.
+3. Cuenta solo el gas frío, que pasa de $T_0$ a $\frac32T_0$. Falta sumar lo que pierde el caliente, $C_v\ln\frac34$.
+4. Es lo que pierde el gas caliente, con el signo cambiado. Falta lo que gana el frío, $C_v\ln\frac32$.
+
 # solución
 Primero se halla la temperatura final con la conservación de la energía. Después se suma el cambio de entropía de cada gas.
 
