@@ -32,6 +32,13 @@ donde $J>0$ tiene dimensión de energía. La energía del estado fundamental de 
 2. Despeja $\vec S_1\cdot\vec S_2$ en función de $S^2$, $S_1^2$ y $S_2^2$.
 3. Dos espines 1/2 dan $S=0$ o $S=1$. Calcula la energía de cada caso y compara, con cuidado con el signo de $H$.
 
+# errores
+
+1. Ningún estado tiene energía cero. Los únicos niveles son $-3J/4$ y $J/4$.
+2. Trata los espines como vectores clásicos opuestos de módulo $\hbar/2$. El singlete cuántico baja más, porque las tres componentes aportan.
+3. Es la energía del triplete, que con $J>0$ es el nivel más alto.
+4. Tiene el signo cambiado. En el singlete, $\vec S_1\cdot\vec S_2=-\frac34\hbar^2$, y con $J>0$ la energía es negativa.
+
 # solución
 Escribimos el producto con el espín total, $\vec S=\vec S_1+\vec S_2$, porque sus autovalores son conocidos. Al elevar al cuadrado,
 

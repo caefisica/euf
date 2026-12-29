@@ -42,6 +42,13 @@ donde $x$ es una constante no nula. El trabajo $W$ que realiza el gas en un proc
 2. Si $Q=0$, la primera ley da $\Delta U=-W$.
 3. Escribe $\Delta U$ con $T_1-T_0$ y compáralo con $W$: aparece el mismo corchete.
 
+# errores
+
+1. Ese trabajo no depende del volumen final, y con $V_1=V_0$ tiene que ser cero. Con $x=-1$, el calor tampoco es nulo.
+2. El logaritmo solo aparece a temperatura constante, es decir, con $x=0$. Con $x=-\frac13$, el calor tampoco es nulo.
+3. El valor de $x$ es correcto, pero el exponente del trabajo no. Al integrar $V^{x-1}$ se obtiene $V^x/x$, no $V^{2x}/x$.
+4. El trabajo es correcto, pero $x=0$ es el proceso isotérmico, en el que el gas cede calor al comprimirse. Además, el enunciado dice que $x$ no es nulo.
+
 # solución
 El trabajo sale de integrar la presión. El calor sale de la primera ley, y se busca el $x$ que lo anula.
 

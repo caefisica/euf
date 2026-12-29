@@ -24,6 +24,13 @@ Una barra muy larga y de masa despreciable se mueve en el plano $xy$. La barra e
 2. La partícula también se mueve de lado, arrastrada por la barra. La energía cinética debe incluir esa velocidad.
 3. La fuerza es constante, así que viene de una energía potencial. Usa $F_y=-\dfrac{\partial U}{\partial y}$ y cuida el signo.
 
+# errores
+
+1. Es el lagrangiano de una fuerza $-b\hat x$. El coseno da la coordenada $x$, y esta fuerza actúa a lo largo de $y$.
+2. Toma $U=+by$, como con el peso, y eso corresponde a una fuerza $-b\hat y$. Con $\mathbf F=b\hat y$, la energía potencial es $-by$.
+3. Olvida el término $r^2\omega^2$, la energía cinética de girar con la barra. Además, usa $x$ en lugar de $y$.
+4. Olvida el término $r^2\omega^2$. La partícula también se mueve de lado, porque la barra la arrastra al girar.
+
 # solución
 El lagrangiano es $L=T-U$. Se escriben las dos energías con la única coordenada libre, $r$.
 

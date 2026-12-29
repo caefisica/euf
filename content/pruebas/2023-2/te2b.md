@@ -19,6 +19,13 @@ Una casa está a una temperatura absoluta de equilibrio $T$. La calienta una bom
 1. Para que $T$ no cambie, la bomba debe reponer cada segundo el calor que la casa pierde.
 2. $\eta$ es calor entregado entre trabajo consumido. También vale como cociente de potencias.
 
+# errores
+
+1. Usa $\alpha T$ como pérdida de calor. La casa pierde según la diferencia con el ambiente, $\alpha(T-T_0)$.
+2. Usa $\alpha T_0$ como pérdida de calor. No depende de $T$, y mantener la casa más caliente tiene que exigir más.
+3. Invierte el cociente: es trabajo entre calor. El enunciado define $\eta$ como calor entregado entre trabajo.
+4. Invierte el cociente y además usa $\alpha T$ como pérdida de calor, en vez de $\alpha(T-T_0)$.
+
 # solución
 La casa mantiene su temperatura cuando el calor que entra por segundo es igual al que sale por segundo.
 

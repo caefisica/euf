@@ -27,6 +27,13 @@ donde $k$ es una constante positiva. Determina la fuerza $F(x)$ en función de l
 1. La aceleración es $\dfrac{\dd v}{\dd t}$, pero aquí $v$ está dada en función de $x$.
 2. Usa la regla de la cadena: $\dfrac{\dd v}{\dd t}=\dfrac{\dd v}{\dd x}\dfrac{\dd x}{\dd t}=v\,\dfrac{\dd v}{\dd x}$.
 
+# errores
+
+1. Deriva $mv^2$ en lugar de $\frac12mv^2$, y la fuerza sale el doble.
+2. Es el triple de la fuerza correcta. Con ella, la velocidad sería $\sqrt3\,k/x$.
+3. Es la mitad de la fuerza correcta: el $\frac12$ de la energía cinética se cancela con el 2 de derivar $v^2$.
+4. Es la tercera parte de la fuerza correcta. Con ella, la velocidad sería $k/(\sqrt3\,x)$.
+
 # solución
 La segunda ley de Newton pide la derivada de $v$ en el tiempo, pero aquí se conoce $v$ en función de $x$.
 

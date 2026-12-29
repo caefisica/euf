@@ -30,6 +30,13 @@ La figura muestra un conductor cúbico, aislado y neutro, que tiene una cavidad 
 2. El metal aísla la cavidad del exterior. La pared de la cavidad solo ve la carga $q$, que está en su centro.
 3. En la superficie de afuera, la carga se acumula donde el conductor es más puntiagudo.
 
+# errores
+
+1. Reparte la carga de afuera como en una esfera. En un cubo, la densidad es mayor en las aristas y los vértices.
+2. La carga de afuera está bien, pero la de adentro no siente la forma externa. Con $q$ en el centro de una esfera, es uniforme.
+3. Junta la carga de afuera en el medio de las caras, donde la densidad es menor. Además, la de adentro tiene que ser uniforme.
+4. Junta la carga de afuera en el medio de las caras. Las cargas se repelen y se acumulan en las aristas y los vértices.
+
 # solución
 En un conductor en equilibrio el campo es cero dentro del metal, y la carga queda solo en sus superficies. Vemos cada una por separado.
 

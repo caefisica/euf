@@ -30,6 +30,13 @@ Considera la dinámica cuántica de una partícula en una dimensión. La figura 
 2. El valor esperado es el promedio de $x$ con el peso $|\Psi(x)|^2$: es el centro de masa del área bajo la curva.
 3. Si una cola es más larga que la otra, ¿hacia dónde se corre el centro de masa?
 
+# errores
+
+1. Con $a>2b$, la cola de la derecha es la más larga. Lleva el valor esperado hacia ese lado, no hacia la izquierda.
+2. Con $a=2b$, el triángulo es simétrico y el valor esperado coincide con el máximo.
+3. Con $a<2b$, el valor esperado $(a+b)/3$ es menor que $b$, así que queda a la izquierda del máximo.
+4. Solo coinciden cuando la densidad es simétrica alrededor del máximo, y eso pasa únicamente con $a=2b$.
+
 # solución
 La posición más probable es la del máximo: $x=b$. El valor esperado
 

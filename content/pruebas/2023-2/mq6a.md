@@ -34,6 +34,13 @@ donde $a$ es una constante positiva con dimensión de longitud. Las soluciones d
 2. Dibuja los tres primeros estados: el estado $n$ tiene $n-1$ ceros dentro del pozo.
 3. Una función impar se anula en el origen. Una función par tiene ahí derivada nula.
 
+# errores
+
+1. El estado fundamental es un coseno y tiene su máximo justo en el centro.
+2. Los estados con $n$ impar son cosenos, y $\cos0=1$. En el centro tienen un máximo, no un cero.
+3. Los estados con $n$ impar no se anulan en el centro. El fundamental, por ejemplo, tiene ahí su máximo.
+4. El estado $n=3$ tampoco es el fundamental y tiene un máximo en el centro.
+
 # solución
 Dentro del pozo no hay potencial, y la ecuación de Schrödinger es $\psi''=-k^2\psi$, con $k=\sqrt{2mE}/\hbar$. El pozo es simétrico, así que cada autofunción es par, $\cos kx$, o impar, $\sen kx$. Además debe anularse en $x=\pm a/2$:
 

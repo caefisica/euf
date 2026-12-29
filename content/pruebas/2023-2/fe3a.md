@@ -28,6 +28,13 @@ donde $V(q)=\frac{M\omega^2q^2}2$, si $q>0$, y $V(q)=\epsilon+\frac{M\omega^2q^2
 2. Separa la integral en $q$ en dos partes, $q>0$ y $q<0$. La constante de cada lado sale como factor.
 3. Media gaussiana: $\displaystyle\int_0^\infty e^{-\alpha q^2}\dd q=\frac12\sqrt{\frac\pi\alpha}$.
 
+# errores
+
+1. Cuenta solo la mitad $q>0$. La región $q<0$ también es accesible y aporta su propio término.
+2. Resta el peso de la región $q<0$. Los pesos se suman, y con esta resta $Z$ se anularía en $\epsilon=0$.
+3. Tiene el signo del exponente cambiado. Una región con energía $\epsilon$ más alta pesa menos: $e^{-\beta\epsilon}$.
+4. Resta los pesos y cambia el signo del exponente. Con $\epsilon>0$, $Z$ sería negativa, y una suma de exponenciales nunca lo es.
+
 # solución
 La función de partición clásica es
 

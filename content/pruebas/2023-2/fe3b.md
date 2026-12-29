@@ -28,6 +28,13 @@ donde $V(q)=-\frac\epsilon2+\frac{M\omega^2q^2}2$, si $q>0$, y $V(q)=\frac\epsil
 2. Separa la integral en $q$ en dos partes, $q>0$ y $q<0$. La constante de cada lado sale como factor.
 3. Media gaussiana: $\displaystyle\int_0^\infty e^{-\alpha q^2}\dd q=\frac12\sqrt{\frac\pi\alpha}$.
 
+# errores
+
+1. Resta los pesos de los dos lados en vez de sumarlos. Con $\sinh$, $Z$ se anularía en $\epsilon=0$.
+2. Con $\epsilon=0$ da el doble de $2\pi/(\beta h\omega)$, la función de partición del oscilador completo. Tampoco incluye el peso $e^{+\beta\epsilon/2}$ del lado $q>0$.
+3. Es la mitad del oscilador completo y no depende de $\epsilon$. Faltan los pesos de los dos lados.
+4. Se anula en $\epsilon=0$ y es negativa con $\epsilon>0$. Una suma de exponenciales siempre es positiva.
+
 # solución
 La función de partición clásica es
 

@@ -20,6 +20,13 @@ Un sistema está formado por $N$ iones magnéticos localizados e independientes,
 2. Escribe los cuatro pesos $e^{-\beta\epsilon}$. El término $DS^2$ es igual para $S$ y $-S$.
 3. Para promediar $S$, junta los estados $S$ y $-S$: aportan con signos opuestos. El momento magnético de un ion es $\mu_0S$.
 
+# errores
+
+1. Tiene cambiado el signo de los exponentes con $D$. La energía es $+DS_i^2$, así que el peso de Boltzmann lleva $e^{-\beta DS_i^2}$.
+2. Crece sin límite al aumentar el campo. La magnetización por ion nunca puede pasar de $3\mu_0$, su valor con todos los espines en $S_i=3$.
+3. Con un campo muy intenso tiende a $2\mu_0$. Todos los espines quedarían en $S_i=3$, así que el límite tiene que ser $3\mu_0$.
+4. No se anula sin campo. Con $h=0$, los valores $S_i$ y $-S_i$ son igual de probables y la magnetización es nula.
+
 # solución
 Los iones son independientes, así que cada uno sigue la distribución de Boltzmann por separado. Todos son iguales, y el promedio por ion es el de uno solo.
 

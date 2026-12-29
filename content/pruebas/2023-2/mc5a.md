@@ -28,6 +28,13 @@ donde $a$ es una constante positiva. Determina el trabajo $W$ que hace la fuerza
 2. En la primera integral reemplaza $y$ por $x^2/c$. La segunda solo tiene $y$.
 3. Tanto $x$ como $y$ van de $0$ a $c$.
 
+# errores
+
+1. Cuenta solo una de las dos integrales. La de $x$ y la de $y$ valen $ac^3$ cada una.
+2. Es el trabajo por otro camino: subir primero por el eje $y$ y avanzar después por la recta $y=c$.
+3. Olvida el $\frac13$ al integrar $3y^2$, y esa parte sale $3ac^3$ en vez de $ac^3$.
+4. Olvida el $\frac14$ al integrar $4x^3/c$, y esa parte sale $4ac^3$ en vez de $ac^3$.
+
 # solución
 El trabajo es la integral de la fuerza a lo largo del camino. Con $\dd\mathbf r=\dd x\,\hat x+\dd y\,\hat y$ se separa en dos:
 

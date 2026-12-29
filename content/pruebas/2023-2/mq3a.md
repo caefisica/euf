@@ -38,6 +38,13 @@ Considera la dinámica unidimensional de una partícula de masa $m$ que se lanza
 2. Mira las otras curvas a los dos lados de $E/V_0=1$: ¿llegan a cero a la izquierda? ¿Valen siempre 1 a la derecha?
 3. Dentro de la barrera la onda decae con $\kappa=\sqrt{2m(V_0-E)}/\hbar$. ¿Qué hace la masa con ese decaimiento?
 
+# errores
+
+1. Falla en la cuarta afirmación, que es verdadera. Con más masa, $\kappa$ crece, el efecto túnel se apaga y la curva se acerca al escalón clásico.
+2. Falla en la tercera afirmación, que es verdadera. Una partícula cuántica puede reflejarse incluso con $E>V_0$.
+3. Tiene las cuatro respuestas al revés. El escalón es el caso clásico: la partícula no pasa con $E<V_0$ y pasa siempre con $E>V_0$.
+4. Solo acierta en la tercera. El escalón es el caso clásico, y atravesar la barrera con $E<V_0$ es justo el efecto túnel.
+
 # solución
 **Primera: falsa.** El escalón es el caso clásico: no pasa nada si $E<V_0$ y pasa todo si $E>V_0$. Las curvas suaves son los casos cuánticos.
 

@@ -23,6 +23,13 @@ Un sistema formado por una masa $m$ unida a tres resortes ideales de constantes 
 1. Mueve la masa una distancia $x$ hacia la derecha. ¿Cuánto se deforma cada resorte?
 2. Mira hacia dónde empuja o jala cada resorte. ¿Alguno ayuda a alejar la masa del equilibrio?
 
+# errores
+
+1. Suma $1/k_1$ con $k_2$ y $k_3$, que tienen unidades distintas. Los inversos solo aparecen con resortes en serie, y aquí no hay ninguno.
+2. Suma $k_1$ con $1/k_2$ y $1/k_3$, que tienen unidades distintas. Además, $k_2$ y $k_3$ están en paralelo, y sus constantes se suman directamente.
+3. Trata los tres resortes como si estuvieran en serie y, aun así, olvida invertir la suma. El resultado no tiene unidades de frecuencia.
+4. Olvida los resortes de la derecha. Cuando la masa se mueve, $k_2$ y $k_3$ también la empujan hacia el equilibrio.
+
 # solución
 Se desplaza la masa una distancia $x$ desde el equilibrio, se suman las fuerzas de los resortes y se compara con el oscilador armónico.
 

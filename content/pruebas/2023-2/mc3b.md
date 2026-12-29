@@ -60,6 +60,13 @@ labels: [{at: [1, 0.1], text: "*r*_0", anchor: "start"}]
 2. Cerca del mínimo, $U(r)\approx U(r_0)+\frac12U''(r_0)(r-r_0)^2$. Compara con la energía de un resorte.
 3. $U''$ tiene dos términos, uno por cada potencia de $r$, y llevan signos opuestos.
 
+# errores
+
+1. Deriva solo el término de repulsión. El de atracción resta $7D/a^2$, y queda $13-7=6$.
+2. Busca dónde $U(r)=0$ en lugar de dónde $U'(r)=0$. En $a/\sqrt[6]2$ la curva cruza el eje, y el mínimo está más lejos.
+3. Usa el punto donde $U(r)=0$, no el mínimo. Además, a $k$ le falta el término de atracción.
+4. En $r=a/2$ la fuerza es muy repulsiva, no nula. Además, $D/a^4$ no tiene unidades de constante de resorte.
+
 # solución
 El equilibrio está donde la fuerza $-U'(r)$ es cero. La constante de resorte sale de aproximar $U$ por una parábola en ese punto.
 

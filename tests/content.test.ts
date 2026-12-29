@@ -77,8 +77,9 @@ test.each([
   ["a wrong option without its reason", ["4. Cuatro.\n", ""], /explains 3 wrong options/],
   ["no solution", ["# solución\nEs $gt$.\n", ""], /solución/],
   ["a formula that does not parse", ["Es $gt$", "Es $\\frac{1$"], /mc1a\.md/],
+  ["a display formula with text on its line", ["Es $gt$", "$$gt$$ Es"], /not on its own line/],
 ])("refuses %s", (_, [from, to], message) => {
-  expect(() => compile(QUESTION.replace(from!, to!))).toThrow(message);
+  expect(() => compile(QUESTION.replace(from!, () => to!))).toThrow(message);
 });
 
 test("a formula stays on the line of the word, bracket or punctuation that touches it", () => {

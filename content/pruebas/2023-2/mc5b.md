@@ -28,6 +28,13 @@ donde $a$ es una constante positiva. Determina el trabajo $W$ que hace la fuerza
 2. En cada integral debe quedar una sola variable. Sobre la parábola, $y^2=x^4/c^2$ y $x^2=cy$.
 3. Tanto $x$ como $y$ van de $0$ a $c$.
 
+# errores
+
+1. Cuenta solo la integral en $x$. Falta la de $y$, que vale $2ac^3$.
+2. Cuenta solo la integral en $y$. Falta la de $x$, que vale $ac^3$.
+3. Es el trabajo por otro camino: avanzar primero por el eje $x$ y subir después por la recta $x=c$.
+4. Es el trabajo por otro camino: subir primero por el eje $y$ y avanzar después por la recta $y=c$.
+
 # solución
 El trabajo es la integral de la fuerza a lo largo del camino. Con $\dd\mathbf r=\dd x\,\hat x+\dd y\,\hat y$ se separa en dos:
 

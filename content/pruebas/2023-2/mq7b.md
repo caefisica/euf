@@ -32,6 +32,13 @@ donde $J>0$ tiene dimensión de energía. La energía del estado fundamental de 
 2. Despeja $\vec S_1\cdot\vec S_2$ en función de $S^2$, $S_1^2$ y $S_2^2$.
 3. Dos espines 1/2 dan $S=0$ o $S=1$. Calcula la energía de cada caso y compara, con cuidado con el signo de $H$.
 
+# errores
+
+1. Ningún estado tiene energía cero. Los únicos niveles son $-J/4$ y $3J/4$.
+2. Olvida el signo menos del hamiltoniano. Con él, el singlete tiene energía $+3J/4$.
+3. Es la energía del triplete sin el signo menos del hamiltoniano. Con él, vale $-J/4$.
+4. Es la energía del singlete, que aquí es el nivel más alto, no el fundamental.
+
 # solución
 Escribimos el producto con el espín total, $\vec S=\vec S_1+\vec S_2$, porque sus autovalores son conocidos. Al elevar al cuadrado,
 

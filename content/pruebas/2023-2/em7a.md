@@ -24,6 +24,13 @@ La sangre que fluye por una arteria de diámetro $d=8{,}0\un{mm}$ puede alcanzar
 2. La separación se detiene cuando la fuerza eléctrica equilibra a la magnética: $qE=qvB$.
 3. La diferencia de potencial es $E\,d$. Pasa todo a metros y a metros por segundo antes de multiplicar.
 
+# errores
+
+1. Es 10 veces mayor. Sale si el diámetro se toma como $8{,}0\un{cm}$ en vez de $8{,}0\un{mm}$.
+2. Es 100 veces menor. Sale si la conversión de centímetros a metros se aplica dos veces a la velocidad.
+3. Tiene las cifras correctas, pero con microvoltios en vez de milivoltios: es 1000 veces menor.
+4. Es 10 veces menor. Sale si la velocidad se convierte con $10^{-3}$, como si estuviera en milímetros por segundo.
+
 # solución
 Es el efecto Hall. Los iones se mueven con la sangre dentro de un campo magnético, y la fuerza $q\,\vec v\times\vec B$ los desvía.
 

@@ -30,6 +30,13 @@ Un disco uniforme de momento de inercia $I_1=I$ está montado sobre un eje verti
 2. Los discos resbalan uno sobre otro hasta que igualan sus velocidades. Piensa en un choque totalmente inelástico.
 3. Al final los dos giran juntos, con momento de inercia $I_1+I_2$.
 
+# errores
+
+1. La velocidad es correcta, pero con ella la energía final es $\frac23$ de la inicial. El roce entre los discos disipa el resto.
+2. Invierte el cociente de los momentos de inercia. Al sumarse un disco en reposo, el conjunto gira más despacio, no más rápido.
+3. Invierte el cociente de los momentos de inercia. Con esa velocidad, la energía ni siquiera se conservaría: aumentaría.
+4. Sale de igualar las energías inicial y final. El roce disipa energía, y lo que se conserva es el momento angular.
+
 # solución
 Es una colisión inelástica de rotación. El momento angular da $\omega_f$, y con ella se compara la energía antes y después.
 

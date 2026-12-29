@@ -20,6 +20,13 @@ Un capacitor de capacitancia $C$ está totalmente cargado con una carga $Q_0$ y 
 2. La energía va con el cuadrado de la carga, así que decae más rápido que ella.
 3. Iguala $e^{-2t'/\tau}$ con la fracción de energía que queda y toma logaritmos.
 
+# errores
+
+1. Intercambia el 2 y el 4. En ese instante todavía queda cerca del $71\,\%$ de la energía.
+2. Pone el 4 sin el logaritmo. La energía cae de forma exponencial, y en $4\tau$ queda solo el $0{,}03\,\%$.
+3. En $2\tau$ queda cerca del $2\,\%$ de la energía, mucho menos que un cuarto.
+4. Supone que el tiempo es proporcional a la fracción de energía que queda. En $\tau/4$ todavía queda cerca del $61\,\%$.
+
 # solución
 Primero hallamos cómo decae la carga $Q(t)$ y con ella la energía $U(t)$.
 

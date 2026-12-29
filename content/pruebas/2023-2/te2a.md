@@ -19,6 +19,13 @@ Una casa está a una temperatura absoluta de equilibrio $T$. La calienta una bom
 1. En equilibrio la temperatura no cambia: el calor que entra por segundo es igual al que sale por segundo.
 2. ¿Cuánto calor por segundo entrega la bomba si consume una potencia $\lambda$ y su coeficiente es $\eta$?
 
+# errores
+
+1. A esa temperatura, la casa no perdería calor. Como la bomba sigue entregándolo, la casa se calentaría y no estaría en equilibrio.
+2. A esa temperatura, la casa perdería $2\eta\lambda$, el doble del calor que entrega la bomba, y se enfriaría.
+3. Toma $\lambda$ como el calor que entra en la casa. Esa es la potencia que consume la bomba, y el calor que entrega es $\eta\lambda$.
+4. Solo sería correcta con $\eta=2$. El calor que entrega la bomba es $\eta\lambda$, con cualquier $\eta$.
+
 # solución
 La casa está en equilibrio cuando su temperatura no cambia. Para eso, el calor que entra por segundo debe ser igual al que sale por segundo.
 

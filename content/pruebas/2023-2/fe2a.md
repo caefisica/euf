@@ -20,6 +20,13 @@ Considera un sistema de $N$ partículas independientes en contacto con un reserv
 2. La función de partición de una partícula es una serie geométrica. ¿Cuál es su razón?
 3. La energía media es $u=-\dfrac{\partial\ln z}{\partial\beta}$.
 
+# errores
+
+1. Tiene la fracción invertida. Tendería a cero al subir la temperatura, y la energía media tiene que crecer.
+2. Usa $e^{\beta\epsilon}$ en lugar de $e^{2\beta\epsilon}$. La separación entre niveles vecinos es $2\epsilon$, porque solo hay $n$ impares.
+3. Tiene la fracción invertida y usa $e^{\beta\epsilon}$ en lugar de $e^{2\beta\epsilon}$. Tendería a cero al subir la temperatura.
+4. Es la energía cuando todas las partículas están en el nivel más bajo, $n=1$. Eso solo pasa cuando $T\to0$.
+
 # solución
 Las partículas son independientes: basta la función de partición $z$ de una, su energía media $u$, y multiplicar por $N$.
 

@@ -26,6 +26,13 @@ La astronauta Aline está en reposo en un marco inercial cuando, a las 08h00 de 
 2. Para Aline, el reloj de Beto anda lento: el viaje dura $\gamma\,\Delta\tau$.
 3. La distancia según Aline es la velocidad por el tiempo que mide Aline.
 
+# errores
+
+1. Es la longitud que mide Beto: $0{,}80c$ por los 60 minutos de su reloj. Para Aline, el viaje dura 100 minutos.
+2. A $0{,}80c$, ese recorrido dura unos 69 minutos. Para Aline, el viaje dura $60/0{,}6=100$ minutos.
+3. A $0{,}80c$, ese recorrido dura unos 64 minutos. Para Aline, el viaje dura $60/0{,}6=100$ minutos.
+4. Los datos bastan. La velocidad da el factor de dilatación, y con el tiempo de Beto se obtiene el de Aline.
+
 # solución
 Beto está presente en la salida y en la llegada, así que su reloj mide el tiempo propio: $\Delta\tau=1\ \mathrm h=3600\ \mathrm s$.
 

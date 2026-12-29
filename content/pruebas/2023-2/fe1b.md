@@ -20,6 +20,13 @@ Considera un sistema de dos partículas 1 y 2 que interactúan, ambas en contact
 2. La probabilidad de un estado es $e^{-\beta E}/Z$, donde $Z$ suma sobre todos los estados.
 3. ¿Hay dos estados distintos con la misma energía? Cada uno cuenta en $Z$.
 
+# errores
+
+1. Es la probabilidad del estado $(1,1)$, de energía $2\epsilon+\Delta$. El estado de energía $\Delta$ es $(0,0)$.
+2. Cuenta una sola vez la energía $\epsilon$, que tienen dos estados, y da al estado $(1,1)$ la energía $\epsilon+\Delta$ en vez de $2\epsilon+\Delta$.
+3. Olvida $\Delta$ en la energía del estado $(1,1)$, que también tiene $n_1=n_2$.
+4. No incluye $\Delta$, es decir, supone que las partículas no interactúan.
+
 # solución
 El sistema está en contacto con un reservorio a temperatura $T$, así que vale la distribución canónica: un estado de energía $E$ tiene probabilidad $e^{-\beta E}/Z$. Las partículas interactúan, y por eso los estados son los del par, no los de cada partícula.
 

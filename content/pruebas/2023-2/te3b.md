@@ -20,6 +20,13 @@ Una cantidad de agua de masa $2{,}0\ \mathrm{kg}$ a $0\,^\circ\mathrm C$ se cali
 2. La temperatura del agua cambia, así que hay que integrar. La del reservorio no cambia.
 3. El calor que gana el agua es el que pierde el reservorio.
 
+# errores
+
+1. Divide el calor que recibe el agua entre $373\un{K}$. El agua estuvo casi todo el tiempo más fría, así que gana más entropía de la que pierde el reservorio.
+2. Las dos primeras son correctas, pero su suma es $400$, no $0$. La variación solo sería nula en un proceso reversible.
+3. Suma $2000$ en vez de restarlos. El reservorio cede calor y su entropía disminuye.
+4. El reservorio no cambia de temperatura, pero cede calor, y por eso pierde $2000\ \mathrm{J/K}$.
+
 # solución
 La entropía es función de estado. El proceso real es irreversible, pero $\Delta S$ de cada cuerpo se puede calcular por un camino reversible con los mismos estados inicial y final, con $\dd S=\delta Q/T$.
 

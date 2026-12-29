@@ -33,6 +33,13 @@ donde $\theta$ y $\varphi$ son los ángulos polar y azimutal, respectivamente. �
 1. Los autoestados de $L_z$ dependen de $\varphi$ como $e^{im\varphi}$, con autovalor $m\hbar$ y $m$ entero.
 2. Escribe el seno como suma de exponenciales. ¿Qué valores de $m$ aparecen?
 
+# errores
+
+1. Es el promedio de muchas medidas, no un resultado posible. La función no tiene componente con $m=0$.
+2. Olvida el 2 de $\sen2\varphi$. Esos resultados son los de $\sen\varphi$, formado con $e^{\pm i\varphi}$.
+3. Son los valores que permite $l=1$. Aquí la función solo contiene $e^{2i\varphi}$ y $e^{-2i\varphi}$, es decir, $m=\pm2$.
+4. Los valores semienteros son del espín. En el momento angular orbital, $m$ es entero, porque la función tiene que repetirse al dar una vuelta completa.
+
 # solución
 Los resultados posibles de una medida son los autovalores cuyas autofunciones aparecen en el estado. El operador es $L_z=-i\hbar\,\partial/\partial\varphi$, y sus autofunciones van como $e^{im\varphi}$:
 

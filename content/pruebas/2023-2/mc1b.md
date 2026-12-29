@@ -20,6 +20,13 @@ Un satélite de masa $m$ se mueve en una órbita circular de radio $r$, medido d
 2. Una energía cinética no puede ser negativa.
 3. Con $v$ conocida, $L=mvr$. Mete $m$ y $r$ dentro de la raíz.
 
+# errores
+
+1. Da la energía potencial en lugar de la cinética. Una energía cinética nunca es negativa.
+2. Intercambia las masas en $L$: con el doble de $m$, el momento angular tiene que ser el doble. Además, a $K$ le falta el $\frac12$.
+3. Intercambia las masas en $L$. Además, da una energía cinética negativa y con unidades de fuerza.
+4. A $L$ le falta un factor $\sqrt m$, y no tiene unidades de momento angular. Además, $GMm/r^2$ es una fuerza, no una energía.
+
 # solución
 La condición de órbita circular fija la velocidad $v$. Con ella se calculan $K$ y $L$.
 

@@ -42,6 +42,13 @@ el vector de estado normalizado de un oscilador armónico unidimensional, donde 
 2. La probabilidad de cada energía es el módulo al cuadrado del coeficiente. Las fases $e^{i\theta_n}$ no cuentan.
 3. El valor esperado es $\mean H=\sum_n P_nE_n$.
 
+# errores
+
+1. Toma la probabilidad $0{,}2$ como si fuera $R_2$ y la eleva otra vez al cuadrado para calcular la energía. Las probabilidades ya no suman 1.
+2. La energía es correcta, pero $0{,}2$ es la probabilidad $R_2^2$. Falta la raíz.
+3. $R_2$ es correcto, pero la energía usa $0{,}2^2=0{,}04$ como probabilidad del estado $\ket2$, en vez de $0{,}2$.
+4. Eleva $0{,}2$ al cuadrado en vez de sacarle la raíz. Con ese $R_2$, el estado $\ket2$ casi no aporta energía y las probabilidades no suman 1.
+
 # solución
 **Normalización.** Las fases tienen módulo 1, así que las probabilidades son $0{,}5$, $0{,}3$ y $R_2^2$. Suman 1:
 

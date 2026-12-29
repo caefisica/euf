@@ -38,6 +38,13 @@ III. El torque total debido a $\vec B$ sobre la barra no es cero.
 2. La barra es neutra, pero sus cargas se separan hacia los extremos. Suma las fuerzas magnéticas sobre las dos cargas.
 3. Dos fuerzas opuestas aplicadas en puntos distintos pueden hacer girar un cuerpo. Mira si son paralelas a la barra.
 
+# errores
+
+1. Da por verdadera la II. La barra es neutra, así que las fuerzas sobre las cargas positivas y negativas se cancelan.
+2. Da por verdadera la II, que es falsa, y por falsa la III. La fuerza total es cero, pero las fuerzas opuestas en los extremos hacen girar la barra.
+3. Falla en las tres. La II es falsa, porque la barra es neutra, y la I y la III son verdaderas.
+4. Da por falsa la I. El campo empuja las cargas positivas y negativas hacia extremos opuestos, y aparece una diferencia de potencial.
+
 # solución
 Las cargas de la barra se mueven con ella, así que el campo actúa sobre cada una con la fuerza $q\,\vec v\times\vec B$. Vemos qué hace esa fuerza con la barra.
 

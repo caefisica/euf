@@ -20,6 +20,13 @@ El experimento de Millikan, que permitió obtener el valor de la carga eléctric
 2. En la horizontal solo actúan la fuerza eléctrica y una componente del arrastre. El peso no aparece.
 3. El arrastre tiene módulo $bv_T$ y va a lo largo de la trayectoria. Halla su componente horizontal con el ángulo medido desde la horizontal.
 
+# errores
+
+1. Usa la componente vertical del arrastre, que equilibra el peso. Sería correcta si $\theta$ se midiera desde la vertical.
+2. Crece sin límite cuando $\theta\to90^\circ$. En ese caso, la gota cae recta y la carga tiene que ser cero.
+3. Invierte la fracción. Una fuerza entre un campo eléctrico es una carga, y aquí el campo quedó en el numerador.
+4. Es un cociente de dos fuerzas y no tiene unidades de carga. Tampoco aparece el campo eléctrico.
+
 # solución
 La gota se mueve con velocidad constante, así que su aceleración es cero y la suma de las fuerzas también:
 

@@ -56,6 +56,13 @@ curves: [{points: [[0, 0.000], [20, 0.000], [40, 0.000], [60, 0.000], [80, 0.000
 2. El máximo del espectro se corrió por el mismo factor. Halla dónde está en el marco del cuerpo.
 3. Usa la ley de Wien, $\lambda_{\text{máx}}T=2{,}9\times10^{-3}\ \mathrm{m\,K}$.
 
+# errores
+
+1. Usa el máximo observado, $600\un{nm}$. Las líneas muestran que todas las longitudes de onda llegan multiplicadas por 1,5, así que el máximo emitido está en $400\un{nm}$.
+2. Exige un máximo emitido cerca de $470\un{nm}$. Al dividir los $600\un{nm}$ observados entre 1,5 salen $400\un{nm}$.
+3. Exige un máximo emitido cerca de $970\un{nm}$. El cuerpo se aleja, así que el máximo emitido tiene que ser menor que los $600\un{nm}$ observados.
+4. Los datos bastan. Las líneas de absorción dicen cuánto se estiraron las longitudes de onda, y con eso se corrige el máximo.
+
 # solución
 La ley de Wien da la temperatura de un cuerpo negro a partir de la longitud de onda en que más emite. Pero esa longitud de onda es la que se mide en el marco del cuerpo, y la figura muestra la que llega a la Tierra. Las líneas de absorción dicen cuánto se estiró la luz.
 

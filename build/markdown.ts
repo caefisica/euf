@@ -83,7 +83,17 @@ export function markdownRenderer(figures: string): (source: string) => string {
       },
     },
   });
-  return (source) => (marked.parse(source, { async: false }) as string).trim();
+  return (source) => {
+    const html = (marked.parse(source, { async: false }) as string).trim();
+    rejectStrayDollar(html);
+    return html;
+  };
+}
+
+/** A dollar sign left in the text is a formula that was not read whole. */
+function rejectStrayDollar(html: string): void {
+  const stray = html.replace(/<[^>]+>/g, "").match(/.{0,40}\$.{0,40}/);
+  if (stray) throw new Error(`a formula is not closed or not on its own line: ${stray[0]}`);
 }
 
 /** Inlined, so that a figure takes the colour of the text around it. */
