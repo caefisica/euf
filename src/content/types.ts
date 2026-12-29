@@ -37,7 +37,12 @@ export type VideoLink = { channel: string; detail: string; href: string };
 export type AreaVideo = VideoLink & { area: AreaId };
 
 /** The text of a question as HTML. Option 0 is the official answer. */
-export type QuestionText = { statement: string; options: string[] };
+export type QuestionText = {
+  statement: string;
+  /** The figures of the statement again, to print on the sheet. Empty without any. */
+  figures: string;
+  options: string[];
+};
 
 export type QuestionBody = {
   text: Record<Language, QuestionText>;

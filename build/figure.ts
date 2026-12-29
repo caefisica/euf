@@ -6,6 +6,19 @@ export function figureHtml(svg: string, alt: string): string {
   return `<span class="figure" role="img" aria-label="${escapeText(alt)}">${svg}</span>`;
 }
 
+/**
+ * The figures in a page's HTML, to show a second time on the same page. Their
+ * ids change, because a browser does not draw an arrowhead whose first copy is
+ * hidden.
+ */
+export function figureCopies(html: string): string {
+  const figures = html.match(/<span class="figure".*?<\/svg><\/span>/gs) ?? [];
+  return figures
+    .join("")
+    .replaceAll(/\bid="/g, 'id="copy-')
+    .replaceAll("url(#", "url(#copy-");
+}
+
 /** Prepares a drawing made by hand: sets its width and letters its `<text>`. */
 export function drawingFromFile(svg: string, scope: string): string {
   const width = /viewBox="0 0 ([\d.]+) /.exec(svg)?.[1];

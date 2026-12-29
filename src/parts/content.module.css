@@ -4,24 +4,21 @@
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
-  font-family: var(--font-text);
-  font-size: 1.125rem;
-  line-height: 1.45;
+  font-size: 1.0625rem;
+  line-height: 1.55;
   overflow-wrap: break-word;
 }
 
-.content[data-size="large"] {
-  font-size: 1.1875rem;
+@media (min-width: 40rem) {
+  .content[data-size="large"] {
+    font-size: 1.125rem;
+  }
 }
 
-@media (min-width: 40rem) {
-  .content {
-    font-size: 1.25rem;
-  }
-
-  .content[data-size="large"] {
-    font-size: 1.375rem;
-  }
+/* Whoever shows the figures of a statement somewhere else hides them here with
+   `--statement-figure`. */
+.content[data-size="large"] :is(p:has(> :global(.figure)), :global(.figure)) {
+  display: var(--statement-figure, block);
 }
 
 .content :is(h2, h3) {
@@ -80,24 +77,34 @@
   text-align: var(--table-first-align, var(--table-align, center));
 }
 
+/* Its small letters are lower than the text font's, so it is set larger. */
 .content math {
   font-family: var(--font-math);
+  font-size: 1.125em;
 }
 
 /* The space TeX leaves at the sides of a fraction. MathML leaves none. */
 .content mfrac {
-  padding-inline: 0.12em;
+  padding-inline: 0.1em;
 }
 
 .content msqrt > mrow {
   padding-block-start: 0.12em;
 }
 
-/* Firefox makes room for a leaning letter by itself. */
-@supports not (-moz-appearance: none) {
-  .content mi {
-    padding-inline-end: var(--lean, 0);
-  }
+/* A subscript goes to the foot of a leaning letter, by what the math font says
+   the letter leans. */
+.content :global(.tuck) > :nth-child(2) {
+  margin-inline-start: -0.16em;
+}
+
+.content :global(.tuck-far) > :nth-child(2) {
+  margin-inline-start: -0.3em;
+}
+
+/* Chrome sets an accent right on its letter, without the gap the font asks for. */
+.content mover[accent="true" i] > mo[stretchy="false" i] {
+  padding-block-end: 0.1em;
 }
 
 .content :global(.tied) {
@@ -118,10 +125,12 @@
   display: block;
 }
 
+/* A long label may stick out of its drawing. */
 .content :global(.figure) svg {
   display: block;
   max-width: 100%;
   height: auto;
+  overflow: visible;
 }
 
 .content :global(.figure) text {

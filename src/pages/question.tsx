@@ -77,10 +77,12 @@ function Practice(props: { question: QuestionSummary }) {
         <QuestionPlace
           name={areaById(props.question.area)!.name}
           href={paths.areas(props.question.area)}
+          nameOn="wide"
           detail={<PaperDrawer question={props.question} />}
         />
       }
       sheet={props.question.id}
+      figures={text().figures}
       outcome={outcome()}
       onSubmit={answer}
       links={

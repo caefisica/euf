@@ -11,7 +11,7 @@ alt: "R_T em função do comprimento de onda. A curva parte de perto de zero em 
 x: "*λ*"
 xunit: "nm"
 y: "*R_T*(*λ*)"
-yunit: "10⁵ J/s m²"
+yunit: "10^5 J/s m²"
 xs: [0, 2100]
 ys: [0, 15]
 xticks: {500: "500", 1000: "1000", 1500: "1500", 2000: "2000"}
@@ -36,7 +36,7 @@ alt: "R_T en función de la longitud de onda. La curva parte de cerca de cero en
 x: "*λ*"
 xunit: "nm"
 y: "*R_T*(*λ*)"
-yunit: "10⁵ J/s m²"
+yunit: "10^5 J/s m²"
 xs: [0, 2100]
 ys: [0, 15]
 xticks: {500: "500", 1000: "1000", 1500: "1500", 2000: "2000"}

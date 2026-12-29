@@ -2,7 +2,7 @@
 @import "@risinghq/ui/theme/components.css";
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/archivo/wdth-italic.css";
-@import "./fonts/newcm.css";
+@import "./fonts/math.css";
 @import "./areas.css";
 
 /* Black on white, or white on black. Colour comes only from the spectrum and
@@ -22,8 +22,7 @@
 
     --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-sans);
-    --font-text: "New Computer Modern", ui-serif, Georgia, serif;
-    --font-math: "New Computer Modern Math", "Cambria Math", math;
+    --font-math: "caefisica Math", "Cambria Math", math;
     --text-display: clamp(2.75rem, 1rem + 6.4vw, 6.625rem);
   }
 }

@@ -1,7 +1,6 @@
 import temml from "temml";
 
 import { chainLinks } from "./chain.ts";
-import { withLeans } from "./italic.ts";
 
 /** One notation for the whole site, whatever each paper prints. */
 const MACROS = {
@@ -30,7 +29,7 @@ export function toMathML(tex: string): string {
     strict: true,
     macros: { ...MACROS },
   });
-  return withLevelExponents(withLeans(withRootStruts(math)));
+  return withLevelExponents(withTuckedSubscripts(withRootStruts(withFontSigns(math))));
 }
 
 /**
@@ -43,6 +42,10 @@ export function displayFormula(tex: string): string {
   return `<div class="formula" tabindex="0">${links.join("<wbr>")}</div>`;
 }
 
+/** Writes a hat and "perpendicular" as the characters that the math font has. */
+const withFontSigns = (math: string) =>
+  math.replaceAll("\u02C6", "\u0302").replaceAll("\u27C2", "\u22A5");
+
 /**
  * Gives every square root the height of a full line. Chrome hangs the root sign
  * from its bar, so over a short letter the sign drops below the text. The row
@@ -53,8 +56,21 @@ const withRootStruts = (math: string) =>
     .replaceAll("<msqrt>", '<msqrt><mrow><mspace height="0.8em" depth="0.2em"></mspace>')
     .replaceAll("</msqrt>", "</mrow></msqrt>");
 
+/** An italic letter that leans over its subscript, V and Y the most. */
+const LEANING_BASE = /<(msub|msubsup)>(?=<mi>(?:([VY])|[TPFWJNUMIHfτΓΨ])<\/mi>)/g;
+
+/**
+ * Marks the subscripts that go under a leaning letter. The font gives the letter
+ * the width of its top. TeX moves the subscript back to its foot, and MathML
+ * does not, so the stylesheet of the content does.
+ */
+const withTuckedSubscripts = (math: string) =>
+  math.replaceAll(LEANING_BASE, (_, tag: string, steep?: string) =>
+    steep ? `<${tag} class="tuck-far">` : `<${tag} class="tuck">`,
+  );
+
 /** A single letter or digit with an exponent. */
-const EXPONENT_BASE = /(?<=<(?:msup|msubsup)>)<(mi|mn)([^>]*)>.<\/\1>/gu;
+const EXPONENT_BASE = /(?<=<(?:msup|msubsup)(?: class="[\w-]+")?>)<(mi|mn)([^>]*)>.<\/\1>/gu;
 
 /**
  * Puts the exponent of "M" as high as that of "m". TeX does so when the base is

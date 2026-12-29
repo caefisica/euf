@@ -61,6 +61,7 @@ export function MockQuestion(props: MockQuestionProps) {
         />
       }
       sheet={sitting}
+      figures={text().figures}
       links={
         <>
           <FormulasDrawer area={props.question.area} />

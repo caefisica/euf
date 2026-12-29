@@ -5,6 +5,6 @@ The questions and their figures belong to the Exame Unificado de Pós-Graduaçõ
 em Física (EUF) and its authors. This licence does not cover them. The
 translations, hints and solutions belong to the project.
 
-src/fonts/ holds reduced copies of four New Computer Modern fonts by Antonis
-Tsolomitis: Book, Book Italic, Bold and Math Book. They keep their own licence,
-the GUST Font License: https://www.gust.org.pl/projects/e-foundry/licenses
+src/fonts/ holds "caefisica Math", a reduced and modified copy of New Computer
+Modern Math by Antonis Tsolomitis. It keeps the licence of the original, the
+GUST Font License: https://www.gust.org.pl/projects/e-foundry/licenses

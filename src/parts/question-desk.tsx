@@ -12,6 +12,8 @@ type QuestionDeskProps = {
   place: JSX.Element;
   /** The name that the working is saved under. */
   sheet: string;
+  /** The figures of the statement, printed on the sheet. */
+  figures: string;
   /** What can be opened or done beside the question. A phone puts it at the end. */
   links: JSX.Element;
   /** What a thumb needs at hand while solving. */
@@ -65,7 +67,7 @@ export function QuestionDesk(props: QuestionDeskProps) {
         </div>
       </form>
       <aside class={styles.sheet}>
-        <Sheet question={props.sheet} />
+        <Sheet question={props.sheet} figures={props.figures} />
       </aside>
     </div>
   );

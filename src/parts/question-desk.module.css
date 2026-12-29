@@ -145,6 +145,8 @@
 @media (min-width: 60rem), (min-width: 40rem) and (min-height: 40rem) {
   .desk {
     --_edge: 2.5rem;
+    /* The sheet is always in view here, and it has the figure. */
+    --statement-figure: none;
     display: grid;
     grid-template: auto minmax(0, 7fr) minmax(0, 4fr) / minmax(0, 1fr);
     height: 100dvh;

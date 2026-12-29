@@ -11,6 +11,7 @@ import type {
   QuestionSummary,
   QuestionText,
 } from "../src/content/types.ts";
+import { figureCopies } from "./figure.ts";
 import { naming, splitFront } from "./front.ts";
 import { markdownRenderer } from "./markdown.ts";
 import { areaVideos, questionVideos, readVideos } from "./videos.ts";
@@ -128,7 +129,7 @@ function compileText(source: string, render: Render, original?: string[]): Quest
   const start = source.search(/^- \[[ x]\] /m);
   if (start < 0) {
     if (!original) throw new Error("has no options");
-    return { statement: render(source), options: original };
+    return { ...compileStatement(source, render), options: original };
   }
 
   const list = source.slice(start);
@@ -137,7 +138,12 @@ function compileText(source: string, render: Render, original?: string[]): Quest
   if (list.match(/^- \[x\] /gm)?.length !== 1 || !list.startsWith("- [x] ")) {
     throw new Error("marks the official answer first, and only that one");
   }
-  return { statement: render(source.slice(0, start)), options };
+  return { ...compileStatement(source.slice(0, start), render), options };
+}
+
+function compileStatement(source: string, render: Render): Omit<QuestionText, "options"> {
+  const statement = render(source);
+  return { statement, figures: figureCopies(statement) };
 }
 
 /** The items of a list, each with its indentation removed. */

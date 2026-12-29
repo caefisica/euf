@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 
-import { paths } from "../router.ts";
 import { LanguageToggle } from "./language-toggle.tsx";
+import { Logo } from "./logo.tsx";
 import styles from "./question-place.module.css";
 
 type Href = JSX.IntrinsicElements["a"]["href"];
@@ -10,6 +10,8 @@ type QuestionPlaceProps = {
   /** What the question belongs to, and where to see the rest of it. */
   name: string;
   href: Href;
+  /** `wide` leaves the name out on a phone, where the detail says enough. */
+  nameOn?: "wide";
   /** Where it is in that, or a button that shows it. */
   detail: JSX.Element;
 };
@@ -21,10 +23,8 @@ type QuestionPlaceProps = {
 export function QuestionPlace(props: QuestionPlaceProps) {
   return (
     <div class={styles.place}>
-      <a class={styles.home} href={paths()}>
-        EUF
-      </a>
-      <a class={styles.name} href={props.href}>
+      <Logo />
+      <a class={styles.name} data-on={props.nameOn} href={props.href}>
         {props.name}
       </a>
       <div class={styles.detail}>{props.detail}</div>
