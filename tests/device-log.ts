@@ -33,5 +33,4 @@ export async function savedRecords(page: Page): Promise<ProgressRecord[]> {
 export const savedAnswers = async (page: Page) =>
   (await savedRecords(page)).filter((record) => record.kind === "answer");
 
-export const savedDrawings = async (page: Page) =>
-  (await valuesIn(page, { name: "euf", store: "sheets" })).length;
+export const savedDrawings = (page: Page) => valuesIn(page, { name: "euf", store: "sheets" });

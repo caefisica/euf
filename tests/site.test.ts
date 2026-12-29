@@ -73,22 +73,71 @@ test("the reviews that are due count down to an end", async () => {
   await page.getByRole("button", { name: "No sé" }).waitFor();
 });
 
+/** Draws a line on the empty sheet of the open question, and waits until it is saved. */
+const draw = async (page: Page, width: number) => {
+  const sheet = (await page.getByRole("img", { name: "Hoja para resolver" }).boundingBox())!;
+  await page.mouse.move(sheet.x + 40, sheet.y + 40);
+  await page.mouse.down();
+  await page.mouse.move(sheet.x + 40 + width, sheet.y + 120, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => (await savedDrawings(page)).length).toBe(1);
+};
+
 test("the working on the sheet is there when the question is opened again", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
   const clear = page.getByRole("button", { name: "Borrar todo" });
-  const sheet = (await page.getByRole("img", { name: "Hoja para resolver" }).boundingBox())!;
   expect(await clear.isEnabled()).toBe(false);
 
-  await page.mouse.move(sheet.x + 40, sheet.y + 40);
-  await page.mouse.down();
-  await page.mouse.move(sheet.x + 160, sheet.y + 120, { steps: 5 });
-  await page.mouse.up();
+  await draw(page, 120);
   await expect.poll(() => clear.isEnabled()).toBe(true);
-  // The save runs on after the line shows, and a reload can cut it short.
-  await expect.poll(() => savedDrawings(page)).toBe(1);
 
   await page.reload();
   await expect.poll(() => clear.isEnabled()).toBe(true);
+});
+
+const load = async (page: Page, buffer: Buffer) => {
+  await page.goto("/cuenta");
+  const file = { name: "progreso.euf", mimeType: "", buffer };
+  await page.getByLabel("Archivo de la copia").setInputFiles(file);
+};
+
+test("a copy carries the progress to another browser, and only adds to it", async () => {
+  const giveUpOn = async (code: string, width: number) => {
+    const page = await open(`/pruebas/2025-1/${code}`);
+    await draw(page, width);
+    await page.getByRole("button", { name: "No sé" }).click();
+    await expect.poll(async () => (await savedRecords(page)).length).toBe(1);
+    return page;
+  };
+  const old = await giveUpOn("mc1a", 80);
+  const used = await giveUpOn("mc1a", 160);
+  const fresh = await open("/");
+
+  await old.goto("/cuenta");
+  const [download] = await Promise.all([
+    old.waitForEvent("download"),
+    old.getByRole("button", { name: "Guardar una copia" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^progreso-\d{4}-\d\d-\d\d\.euf$/);
+  const copy = readFileSync(await download.path());
+
+  await load(fresh, copy);
+  await fresh.getByText("Se agregó: 1 respuesta y 1 hoja.").waitFor();
+  expect(await savedRecords(fresh)).toEqual(await savedRecords(old));
+  expect(await savedDrawings(fresh)).toEqual(await savedDrawings(old));
+  await load(fresh, copy);
+  await fresh.getByText("Ya tenías todo lo que trae esa copia.").waitFor();
+
+  // The drawing made later on the same sheet stays.
+  const newer = await savedDrawings(used);
+  await load(used, copy);
+  await used.getByText("Se agregó: 1 respuesta.").waitFor();
+  expect(await savedRecords(used)).toHaveLength(2);
+  expect(await savedDrawings(used)).toEqual(newer);
+
+  await load(used, copy.subarray(0, 60));
+  await used.getByText("Ese archivo no es una copia del EUF o está dañado.").waitFor();
+  expect(await savedRecords(used)).toHaveLength(2);
 });
 
 test("a device that refuses to save says so, and keeps every answer until it can", async () => {
