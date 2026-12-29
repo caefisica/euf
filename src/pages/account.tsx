@@ -77,7 +77,7 @@ export default function AccountPage() {
           <ConfirmDialog
             trigger="Salir"
             title="¿Salir de tu cuenta?"
-            description="Tus respuestas quedan en tu cuenta y se quitan de este dispositivo. Tus hojas y simulacros se quedan aquí."
+            description="Tus respuestas y resultados quedan en tu cuenta y se quitan de este dispositivo. Tus hojas y el simulacro en curso se quedan aquí."
             confirm="Salir"
             onConfirm={() => run(signOut, SIGN_OUT)}
           />

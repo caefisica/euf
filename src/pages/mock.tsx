@@ -10,24 +10,23 @@ import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
 import { Lead } from "../parts/lead.tsx";
 import { MockIndex } from "../parts/mock-index.tsx";
 import { MockQuestion } from "../parts/mock-question.tsx";
+import { MockResult } from "../parts/mock-result.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
 import { SpectrumRow } from "../parts/spectrum.tsx";
-import { mockHref, questionHref, roundNamed } from "../practice/links.ts";
+import { mockHref, roundNamed } from "../practice/links.ts";
 import {
   deadline,
   formatMinutes,
   isAnswered,
   isExpired,
+  isFinished,
   isPending,
   isSeen,
-  markOf,
   mockQuestions,
   type MockRun,
 } from "../practice/mock.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
-import { missesIn } from "../practice/progress.ts";
-import { latest } from "../store/attempts.ts";
-import { discardMock, finishMock, mockRuns, startMock } from "../store/mocks.ts";
+import { discardMock, finishMock, openRun, resultsOf, startMock } from "../store/mocks.ts";
 import NotFound from "./not-found.tsx";
 
 export default function MockPage() {
@@ -46,13 +45,19 @@ export default function MockPage() {
 function Mock(props: { paper: Paper }) {
   const [search] = useSearchParams();
   const questions = createMemo(() => mockQuestions(props.paper));
-  const run = () => mockRuns()[props.paper.id];
-  const opened = createMemo(() => questions()[Number(search["pregunta"]) - 1]);
+  const open = () => openRun(props.paper.id);
   const now = createClock();
+
+  /** The result that the address names, or else the run under way, or the last result. */
+  const run = (): MockRun | undefined => {
+    const results = resultsOf(props.paper.id);
+    const named = results.find(({ startedAt }) => startedAt === Number(search["intento"]));
+    return named ?? open() ?? results[0];
+  };
 
   createEffect(
     () => {
-      const current = run();
+      const current = open();
       return current && isExpired(current, now()) ? deadline(current) : undefined;
     },
     (expiredAt) => {
@@ -60,44 +65,57 @@ function Mock(props: { paper: Paper }) {
     },
   );
 
+  // Each run has its own order of options and its own sheets, so another one starts afresh.
   return (
-    <Show when={run()} fallback={<Start paper={props.paper} />}>
-      {(current) => (
-        <Show
-          when={opened()}
-          keyed
-          fallback={
-            <PageLayout
-              title={`Simulacro ${props.paper.id}`}
-              light={<SpectrumRow areas={AREA_IDS} questions={props.paper.questions} />}
-            >
-              <Show
-                when={current().finishedAt}
-                fallback={
-                  <Progress
-                    paper={props.paper}
-                    questions={questions()}
-                    run={current()}
-                    now={now()}
-                  />
-                }
-              >
-                <Result paper={props.paper} questions={questions()} run={current()} />
-              </Show>
-              <MockIndex class="page" questions={questions()} run={current()} />
-            </PageLayout>
-          }
+    <Show when={run()?.startedAt} keyed fallback={<Start paper={props.paper} />}>
+      <Show when={run()}>
+        {(current) => (
+          <Run paper={props.paper} questions={questions()} run={current()} now={now()} />
+        )}
+      </Show>
+    </Show>
+  );
+}
+
+type RunProps = { paper: Paper; questions: QuestionSummary[]; run: MockRun };
+
+/** A question of the run, or how the run goes with an index of its questions. */
+function Run(props: RunProps & { now: number }) {
+  const [search] = useSearchParams();
+  const opened = createMemo(() => props.questions[Number(search["pregunta"]) - 1]);
+  return (
+    <Show
+      when={opened()}
+      keyed
+      fallback={
+        <PageLayout
+          title={`Simulacro ${props.paper.id}`}
+          light={<SpectrumRow areas={AREA_IDS} questions={props.paper.questions} />}
         >
-          {(question) => (
-            <MockQuestion
-              question={question}
-              questions={questions()}
-              run={current()}
-              timeLeft={timeLeft(current(), now())}
-              round={roundNamed(search["ronda"])}
-            />
-          )}
-        </Show>
+          <Show
+            when={isFinished(props.run) && props.run}
+            fallback={
+              <>
+                <Progress {...props} />
+                <MockIndex class="page" questions={props.questions} run={props.run} />
+              </>
+            }
+          >
+            {(result) => (
+              <MockResult paper={props.paper} questions={props.questions} run={result()} />
+            )}
+          </Show>
+        </PageLayout>
+      }
+    >
+      {(question) => (
+        <MockQuestion
+          question={question}
+          questions={props.questions}
+          run={props.run}
+          timeLeft={timeLeft(props.run, props.now)}
+          round={roundNamed(search["ronda"])}
+        />
       )}
     </Show>
   );
@@ -136,7 +154,7 @@ function Start(props: { paper: Paper }) {
           variant="primary"
           onClick={() => {
             startMock(props.paper.id);
-            navigate(mockHref(props.paper.id, 1));
+            navigate(mockHref(props.paper.id, { number: 1 }));
           }}
         >
           Empezar
@@ -145,8 +163,6 @@ function Start(props: { paper: Paper }) {
     </PageLayout>
   );
 }
-
-type RunProps = { paper: Paper; questions: QuestionSummary[]; run: MockRun };
 
 /** The time left, what is still blank, and the ways to go on or to end it. */
 function Progress(props: RunProps & { now: number }) {
@@ -165,7 +181,10 @@ function Progress(props: RunProps & { now: number }) {
       <Actions class="page">
         <Show when={unseen()[0]}>
           {(next) => (
-            <LinkButton variant="primary" href={mockHref(props.paper.id, numberOf(next()))}>
+            <LinkButton
+              variant="primary"
+              href={mockHref(props.paper.id, { number: numberOf(next()) })}
+            >
               Seguir
             </LinkButton>
           )}
@@ -174,7 +193,7 @@ function Progress(props: RunProps & { now: number }) {
           {(first) => (
             <LinkButton
               variant={unseen().length ? "secondary" : "primary"}
-              href={mockHref(props.paper.id, numberOf(first()), "pending")}
+              href={mockHref(props.paper.id, { number: numberOf(first()), round: "pending" })}
             >
               {pending().length === 1
                 ? "Volver a la pendiente"
@@ -194,7 +213,7 @@ function Progress(props: RunProps & { now: number }) {
           trigger="Descartar"
           variant="ghost"
           title="¿Descartar el simulacro?"
-          description="Se borran tus respuestas y el tiempo. No cuenta en tu progreso."
+          description="Se borran las respuestas y el tiempo de este intento. No cuenta en tu progreso."
           confirm="Descartar"
           danger
           onConfirm={() => discardMock(props.paper.id)}
@@ -207,51 +226,4 @@ function Progress(props: RunProps & { now: number }) {
 function blankText(count: number): string {
   if (!count) return "Respondiste todas las preguntas.";
   return count === 1 ? "Queda 1 pregunta en blanco." : `Quedan ${count} preguntas en blanco.`;
-}
-
-/** The mark as the exam gives it, from 0 to 10. */
-const gradeOf = (questions: QuestionSummary[], run: MockRun) =>
-  ((10 * markOf(questions, run)) / questions.length).toLocaleString("es");
-
-function Result(props: RunProps) {
-  const annulled = () => props.questions.filter((question) => question.annulled).length;
-  const firstMiss = () => missesIn(props.paper.questions, latest())[0];
-  return (
-    <>
-      <Lead
-        title={`${markOf(props.questions, props.run)} de ${props.questions.length}`}
-        rest={`en el simulacro ${props.paper.id}`}
-      >
-        <p>
-          Tu nota sería {gradeOf(props.questions, props.run)} sobre 10. Terminaste en{" "}
-          {formatMinutes(props.run.finishedAt! - props.run.startedAt)}.
-        </p>
-        <Show when={annulled()}>
-          {(count) => (
-            <p>
-              {count() === 1
-                ? "Una pregunta fue anulada y cuenta como correcta."
-                : `${count()} preguntas fueron anuladas y cuentan como correctas.`}
-            </p>
-          )}
-        </Show>
-      </Lead>
-      <Actions class="page">
-        <Show when={firstMiss()}>
-          {(question) => (
-            <LinkButton variant="primary" href={questionHref(question(), "malas")}>
-              Repasar las malas
-            </LinkButton>
-          )}
-        </Show>
-        <ConfirmDialog
-          trigger="Repetir"
-          title="¿Repetir el simulacro?"
-          description="Se borra este resultado. Tus respuestas siguen contando en tu progreso."
-          confirm="Repetir"
-          onConfirm={() => discardMock(props.paper.id)}
-        />
-      </Actions>
-    </>
-  );
 }

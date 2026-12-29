@@ -6,7 +6,7 @@ import { preview, type PreviewServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 
 import type { MockRun } from "../src/practice/mock.ts";
-import { savedRecords } from "./device-log.ts";
+import { savedAnswers, savedRecords } from "./device-log.ts";
 
 const HOUR = 60 * 60 * 1000;
 const PAPER = "2026-1";
@@ -74,7 +74,7 @@ test("the mark counts annulled questions, and practice learns every answer", asy
   await handIn(page);
   await page.getByRole("heading", { name: /^2 de 40/ }).waitFor();
 
-  const attempts = await savedRecords(page);
+  const attempts = await savedAnswers(page);
   expect(attempts).toHaveLength(40);
   expect(attempts.filter(({ right }) => right).map(({ question }) => question)).toEqual([
     "2026-1/mc1a",
@@ -116,9 +116,50 @@ test("a run left open is handed in at its four hours, once", async () => {
   await page.reload();
   await page.getByText("Terminaste en 4 h 00 min").waitFor();
 
-  const attempts = await savedRecords(page);
+  const attempts = await savedAnswers(page);
   expect(attempts).toHaveLength(40);
   expect(attempts[0]?.at).toBe(startedAt + 4 * HOUR);
+  expect(await page.evaluate(() => localStorage.getItem("euf:mocks"))).toBe("{}");
+});
+
+test("the time runs out on a question, and its seconds up to then count", async () => {
+  const page = await openMock({
+    startedAt: Date.now() - 4 * HOUR + 4000,
+    answers: {},
+    seconds: { "2026-1/mc1a": 100 },
+  });
+  await page.goto(`/simulacros/${PAPER}?pregunta=1`);
+  await page.getByRole("heading", { name: "Solución" }).waitFor({ timeout: 8000 });
+
+  const seconds = (await savedAnswers(page)).find(({ question }) =>
+    question.endsWith("/mc1a"),
+  )!.seconds!;
+  expect(seconds).toBeGreaterThan(100);
+  expect(seconds).toBeLessThanOrEqual(104);
+});
+
+test("a repeated mock keeps the earlier result, which opens with its own answers", async () => {
+  const page = await openMock({
+    startedAt: Date.now() - HOUR,
+    answers: { "2026-1/mc1a": 0 },
+    seconds: {},
+  });
+  await handIn(page);
+  await page.getByRole("heading", { name: /^2 de 40/ }).waitFor();
+
+  await page.getByRole("button", { name: "Repetir" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Empezar" }).click();
+  await heading(page, 1).waitFor({ state: "attached" });
+  expect(await optionsOf(page).getByRole("radio", { checked: true }).count()).toBe(0);
+  await page.getByRole("link", { name: "1 de 40", exact: true }).click();
+  await handIn(page);
+  await page.getByRole("heading", { name: /^1 de 40/ }).waitFor();
+
+  await page.getByRole("link", { name: "1 h 00 min 2 de 40" }).click();
+  await page.getByRole("heading", { name: /^2 de 40/ }).waitFor();
+  await page.getByRole("link", { name: "Pregunta 1, correcta" }).click();
+  await heading(page, 1).waitFor({ state: "attached" });
+  expect(await optionsOf(page).getByRole("radio", { checked: true }).count()).toBe(1);
 });
 
 test("a discarded run leaves nothing in the progress", async () => {

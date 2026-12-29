@@ -7,8 +7,7 @@ import type { QuestionSummary } from "../content/types.ts";
 import { mockHref, type Round } from "../practice/links.ts";
 import { earnsMark, isAnswered, isPending, type MockRun } from "../practice/mock.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
-import { startStopwatch } from "../practice/stopwatch.ts";
-import { addMockSeconds, answerMock } from "../store/mocks.ts";
+import { answerMock, timeVisit } from "../store/mocks.ts";
 import { language } from "../store/preferences.ts";
 import { ActionIcon } from "./action-icon.tsx";
 import { Content } from "./content.tsx";
@@ -42,7 +41,11 @@ export function MockQuestion(props: MockQuestionProps) {
   const isInRound = (question: QuestionSummary) =>
     props.round === "all" || isPending(question, props.run);
   const hrefOf = (question: QuestionSummary) =>
-    mockHref(question.paper, props.questions.indexOf(question) + 1, props.round);
+    mockHref(question.paper, {
+      run: props.run,
+      number: props.questions.indexOf(question) + 1,
+      round: props.round,
+    });
   const previous = () => props.questions.slice(0, number() - 1).findLast(isInRound);
   const next = () => props.questions.slice(number()).find(isInRound);
   const skips = () => !finished() && !isAnswered(props.question, props.run);
@@ -52,7 +55,8 @@ export function MockQuestion(props: MockQuestionProps) {
   const order = shuffledOrder(5, sitting);
 
   const { paper, id } = untrack(() => props.question);
-  timeVisit((seconds) => addMockSeconds(paper, id, seconds));
+  // Reading an old result must not add to the time of a run under way.
+  onSettled(() => (untrack(finished) ? undefined : timeVisit(paper, id)));
 
   return (
     <QuestionDesk
@@ -60,7 +64,7 @@ export function MockQuestion(props: MockQuestionProps) {
       place={
         <QuestionPlace
           position={
-            <LinkButton href={mockHref(paper)}>
+            <LinkButton href={mockHref(paper, { run: props.run })}>
               <ActionIcon icon={List} />
               {number()} de {props.questions.length}
             </LinkButton>
@@ -92,7 +96,7 @@ export function MockQuestion(props: MockQuestionProps) {
         <Show
           when={next()}
           fallback={
-            <LinkButton variant="primary" size="lg" href={mockHref(paper)}>
+            <LinkButton variant="primary" size="lg" href={mockHref(paper, { run: props.run })}>
               {finished() ? "Resultado" : "Revisar"}
             </LinkButton>
           }
@@ -137,29 +141,4 @@ function verdict(question: QuestionSummary, run: MockRun): string {
   if (question.annulled) return "Anulada";
   if (earnsMark(question, run)) return "Correcta";
   return isAnswered(question, run) ? "Incorrecta" : "En blanco";
-}
-
-/**
- * Reports the seconds that the question was on screen, when the reader leaves
- * it. A page that is hidden may never come back, so that counts as leaving.
- */
-function timeVisit(report: (seconds: number) => void) {
-  onSettled(() => {
-    let stopwatch = startStopwatch();
-    const leave = () => {
-      stopwatch.stop();
-      report(stopwatch.seconds());
-    };
-    const onVisibility = () => {
-      if (!document.hidden) return;
-      leave();
-      stopwatch = startStopwatch();
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      leave();
-    };
-  });
 }

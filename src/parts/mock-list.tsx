@@ -3,7 +3,7 @@ import { For } from "solid-js";
 import type { Paper } from "../content/types.ts";
 import { markOf, mockQuestions } from "../practice/mock.ts";
 import { paths } from "../router.ts";
-import { mockRuns } from "../store/mocks.ts";
+import { openRun, resultsOf } from "../store/mocks.ts";
 import styles from "./mock-list.module.css";
 
 /** The papers to sit as a mock exam, with how each one went. */
@@ -28,8 +28,7 @@ export function MockList(props: { papers: Paper[] }) {
 }
 
 function statusOf(paper: Paper): string {
-  const run = mockRuns()[paper.id];
-  if (!run) return "Sin empezar";
-  if (!run.finishedAt) return "En curso";
-  return `${markOf(mockQuestions(paper), run)} de 40`;
+  if (openRun(paper.id)) return "En curso";
+  const last = resultsOf(paper.id)[0];
+  return last ? `${markOf(mockQuestions(paper), last)} de 40` : "Sin empezar";
 }

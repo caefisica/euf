@@ -87,7 +87,7 @@ function Cell(props: { question: QuestionSummary; number: number; run: MockRun }
       class={styles.cell}
       data-state={state()}
       data-marked={marked() ? "" : undefined}
-      href={mockHref(props.question.paper, props.number)}
+      href={mockHref(props.question.paper, { run: props.run, number: props.number })}
       aria-label={label()}
     >
       {props.number}

@@ -12,6 +12,11 @@ export type MockRun = {
   finishedAt?: number;
 };
 
+/** A run that was handed in. */
+export type FinishedRun = MockRun & { paper: string; finishedAt: number };
+
+export const isFinished = (run: MockRun): run is FinishedRun => run.finishedAt !== undefined;
+
 export const MOCK_DURATION = 4 * 60 * 60 * 1000;
 
 const OFFICIAL = 0;
@@ -45,6 +50,10 @@ export const isSeen = (question: QuestionSummary, run: MockRun) =>
 /** Whether the question waits for a second round: it was skipped, or marked to come back to. */
 export const isPending = (question: QuestionSummary, run: MockRun) =>
   isMarked(question, run) || (isSeen(question, run) && !isAnswered(question, run));
+
+/** The mark as the exam gives it, from 0 to 10. */
+export const gradeOf = (questions: QuestionSummary[], run: MockRun) =>
+  ((10 * markOf(questions, run)) / questions.length).toLocaleString("es");
 
 export type AreaPart = { area: Area; questions: QuestionSummary[] };
 

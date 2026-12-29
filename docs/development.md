@@ -53,6 +53,12 @@ A record is only ever added, never changed, and its id comes from what it says.
 Two devices, two tabs or an account can therefore join their logs in any order,
 any number of times, and end with the same one.
 
+There are two kinds: an answer to a question, and a mock exam that was handed
+in, with its answers, times and marks. A mock under way still changes, so
+[mocks.ts](../src/store/mocks.ts) keeps it in `localStorage`, on its device
+only. Handing it in adds the mock and an answer for each of its questions to the
+log, and the local copy goes once the log has saved them.
+
 [log.ts](../src/store/log.ts) owns the log on a device, and is the only module
 that touches the `euf-log` database:
 
