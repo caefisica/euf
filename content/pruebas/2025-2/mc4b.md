@@ -20,6 +20,13 @@ Algunas nebulosas brillan a costa de la energía de rotación de su estrella de 
 2. Escribe la energía de rotación solo con $M$, $R$ y $T$. Para una esfera homogénea, $I=\frac25MR^2$.
 3. Deriva respecto del tiempo sin olvidar que $T$ cambia, y despeja $\dfrac{\dd T}{\dd t}$.
 
+# errores
+
+1. Usa $I=\frac23MR^2$, el momento de inercia de una cáscara hueca. El de una esfera homogénea es $\frac25MR^2$.
+2. Sale de suponer que $P$ es proporcional a $(\dd T/\dd t)^2$. La potencia es $-\dd E/\dd t$ y contiene $\dd T/\dd t$ una sola vez, sin raíces.
+3. Pone toda la masa a la velocidad del ecuador, $2\pi R/T$, en lugar de usar el momento de inercia. Además, falta el factor 2 que sale al derivar $1/T^2$.
+4. Supone que $P$ es proporcional a $(\dd T/\dd t)^2$ y olvida el $2\pi$ de $\omega=2\pi/T$.
+
 # solución
 La nebulosa brilla con la energía de rotación que pierde la estrella. Se escribe esa energía en función del período y se deriva en el tiempo.
 

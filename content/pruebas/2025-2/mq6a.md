@@ -46,6 +46,13 @@ Sobre estas afirmaciones:
 2. Dentro de la barrera, $\psi''=\kappa^2\psi$, con $\kappa$ real.
 3. La transmisión compara la onda que sale con la que llega. ¿Qué amplitud tiene la onda que llega?
 
+# errores
+
+1. La III es falsa: la transmisión se compara con la onda incidente, $T=|F/A|^2$, sin restar la reflejada. Además, falta la II.
+2. La III es falsa: la transmisión se compara con la onda incidente, $T=|F/A|^2$. Además, falta la I, que tiene la onda incidente y la reflejada.
+3. La I y la II son las soluciones de la ecuación de Schrödinger en cada región: ondas donde $E>V$ y exponenciales reales donde $E<V$.
+4. La III es falsa. $B$ es la amplitud de la onda reflejada y no se resta de la incidente: $T=|F/A|^2$.
+
 # solución
 **I es verdadera.** Donde $V=0$ queda $\psi''=-k^2\psi$. La solución general es una onda que avanza, de amplitud $A$, más una reflejada, de amplitud $B$.
 

@@ -20,6 +20,13 @@ La densidad de estados electrónicos en un metal en función de la energía $E$ 
 2. Escribe $N$ como la integral de $g(E)$ entre $0$ y $E_F$.
 3. Despeja $E_F$ al final. Cuida la fracción y el exponente.
 
+# errores
+
+1. Sale de $N=A\sqrt{E_F}$, que es la densidad de estados en el nivel de Fermi. Falta integrarla desde cero.
+2. Sale de derivar $g(E)$ en lugar de integrarla. Así, la energía de Fermi bajaría al aumentar $N$.
+3. El exponente es correcto, pero la fracción está invertida. De $N=\frac23AE_F^{3/2}$ se despeja $E_F^{3/2}=\frac{3N}{2A}$.
+4. Sale de $N=AE_F$, como si $g$ fuera la constante $A$. Al integrar $\sqrt E$ queda $E_F^{3/2}$.
+
 # solución
 La densidad de estados dice cuántos hay por unidad de energía: entre $E$ y $E+\dd E$ hay $g(E)\,\dd E$ estados. Los electrones son fermiones y no comparten estado, así que llenan los niveles desde abajo. A $T=0$ están llenos todos los estados con $E<E_F$ y vacíos los demás.
 

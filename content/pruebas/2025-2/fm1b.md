@@ -26,6 +26,13 @@ Un acelerador produce un haz colimado de partículas con velocidad $v=\frac27c$.
 2. El tiempo propio del viaje es $t'=\dfrac{L}{\gamma v}$. Debe ser el mismo en los dos casos.
 3. Entonces $\gamma v$ tiene que multiplicarse por 3. Con $\beta=v/c$, trabaja con $\gamma\beta=\dfrac{\beta}{\sqrt{1-\beta^2}}$.
 
+# errores
+
+1. Triplica la velocidad. Eso deja igual el tiempo de viaje en el laboratorio, pero olvida que la vida media se dilata con $\gamma$.
+2. No hay que combinar nada: son el mismo efecto visto desde dos marcos. Basta usar la dilatación de la vida media en el laboratorio.
+3. No alcanza. La distancia recorrida en una vida media es proporcional a $\gamma\beta$, que debe triplicarse, y con $\frac35c$ solo crece unas 2,5 veces.
+4. Es solo el doble de la velocidad inicial. Con ella, $\gamma\beta$ crece unas 2,3 veces, y la distancia se triplicó.
+
 # solución
 Las partículas decaen durante el viaje. De $N_0$ quedan $N=N_0\,\ee^{-t'/\tau}$, donde $t'$ es el tiempo que pasa en el reloj de las partículas, porque $\tau$ se mide en su propio marco.
 

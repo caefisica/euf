@@ -46,6 +46,13 @@ Sobre estas afirmaciones:
 2. Dentro de la barrera, $\psi''=\kappa^2\psi$, con $\kappa$ real.
 3. La transmisión compara la onda que sale con la que llega. ¿Qué amplitud tiene la onda que llega?
 
+# errores
+
+1. La II es falsa: dentro de la barrera $E<V_0$ y las exponenciales son reales, $e^{\pm\kappa x}$. Además, falta la III.
+2. La II es falsa: las exponenciales $e^{\pm i\kappa x}$ oscilan, y eso ocurre cuando $E>V_0$. Además, falta la I.
+3. La I tiene la onda incidente y la reflejada, y la III compara la transmitida con la incidente. Las dos son correctas.
+4. La II es falsa. Dentro de la barrera $E<V_0$ y las exponenciales son reales, $e^{\pm\kappa x}$, sin la $i$.
+
 # solución
 **I es verdadera.** Donde $V=0$ queda $\psi''=-k^2\psi$. La solución general es una onda que avanza, de amplitud $A$, más una reflejada, de amplitud $B$.
 

@@ -36,6 +36,13 @@ donde $\lambda$ es una constante. Marca la alternativa que da, a primer orden en
 2. La delta solo mira un punto: $\int f(x)\,\delta(x)\,\dd x=f(0)$.
 3. ¿Cuánto vale $C\cos(n\pi x/a)$ en el centro del pozo?
 
+# errores
+
+1. Es la corrección de los estados con $n$ par, donde el seno se anula en el centro. Con $n$ impar el coseno vale 1 ahí.
+2. La corrección depende solo de $|\psi_n(0)|^2$, que vale $2/a$ para todos los $n$ impares. No crece con $n$.
+3. Lo que crece como $n^2$ es la energía sin perturbar. La corrección es la misma para todos los $n$ impares.
+4. Invierte el 2 de la normalización. $C^2$ es $2/a$, no $\frac{1}{2a}$.
+
 # solución
 La corrección a primer orden es el valor medio de la perturbación en el estado sin perturbar:
 

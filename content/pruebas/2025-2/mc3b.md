@@ -116,6 +116,13 @@ curves: [{smooth: true, points: [[0, 0], [0.94, 1.5], [1.39, 2.18], [1.84, 2.82]
 2. Al llegar al máximo de (a), el resorte ya no puede equilibrar una fuerza mayor en la primera rama. Salta a la otra rama con la misma $F$.
 3. Compara el tamaño de los dos saltos: uno sale del máximo de (a) y el otro sale del mínimo.
 
+# errores
+
+1. El primer salto es demasiado pequeño. En (a) el máximo está a un $\Delta x$ muy pequeño, así que casi toda la deformación llega con el salto. Además, los dos saltos ocurren a la misma fuerza.
+2. Al bajar la fuerza, $\Delta x$ casi no disminuye. Después del mínimo, la curva (a) tiene poca pendiente, así que $\Delta x$ baja bastante antes del segundo salto, y ese salto es el menor.
+3. Es una curva continua. Entre el máximo y el mínimo de (a) la pendiente es negativa: con la fuerza impuesta ese tramo es inestable y el resorte lo salta.
+4. Es una curva continua, sin los dos saltos. El resorte no puede quedarse en el tramo de (a) con pendiente negativa.
+
 # solución
 Sigue la fuerza de la figura (b) sobre la curva de la figura (a).
 

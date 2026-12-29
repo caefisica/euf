@@ -20,6 +20,10 @@
   align-items: baseline;
 }
 
+.item:has(:global(.figure)) {
+  align-items: start;
+}
+
 .letter {
   color: var(--fg-muted);
   font-weight: var(--weight-strong);

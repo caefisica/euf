@@ -20,6 +20,13 @@ El desplazamiento de un oscilador armónico simple clásico es $x(t)=A\cos(\omeg
 2. En una vuelta completa, ¿cuánto vale el promedio de $\cos\theta$? ¿Y el de $\cos^2\theta$?
 3. Usa que $\sen^2\theta$ y $\cos^2\theta$ tienen el mismo promedio y suman 1.
 
+# errores
+
+1. Le sobra un factor $\frac12$. El promedio de $\cos^2$ en una vuelta completa es $\frac12$, no $\frac14$.
+2. Es el valor máximo de $x^2$, no su promedio. Solo se alcanza en los extremos.
+3. Es el cuadrado de la distancia entre los extremos, $(2A)^2$. La varianza no puede pasar de $A^2$, porque ningún oscilador se aleja más de $A$ del promedio.
+4. Lo que vale cero es el promedio de la posición. Los osciladores están repartidos entre $-A$ y $A$, y eso da una varianza positiva.
+
 # solución
 El promedio es sobre los osciladores de la colección, en un instante fijo. Lo único que cambia de uno a otro es la fase $\phi$.
 

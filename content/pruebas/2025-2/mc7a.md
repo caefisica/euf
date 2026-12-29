@@ -24,6 +24,13 @@ Un resorte de masa despreciable y constante elástica $k$ está sujeto por un ex
 2. Si el disco gira un ángulo pequeño $\theta$, el punto de contacto se mueve $b\theta$ en horizontal. Eso es lo que se estira el resorte.
 3. La distancia $b$ entra dos veces: en el estiramiento y en el brazo de la fuerza.
 
+# errores
+
+1. Usa $I=MR^2$, el momento de inercia de un aro. El del disco es $\frac12MR^2$.
+2. Cuenta $b$ una sola vez. El estiramiento es $b\theta$ y el brazo también es $b$, así que el torque lleva $b^2$.
+3. Pone el $\frac12$ del momento de inercia en el lugar equivocado. Como $I$ divide, ese $\frac12$ pasa como un 2 al numerador.
+4. Es la frecuencia de un bloque que se traslada sujeto al resorte. No depende de $b$, y con $b=0$ el resorte no haría torque ni habría oscilación.
+
 # solución
 El disco solo puede girar, así que se usa la segunda ley para la rotación alrededor del centro: $I\ddot\theta$ es igual a la suma de los torques.
 

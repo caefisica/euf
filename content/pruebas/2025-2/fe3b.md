@@ -20,6 +20,13 @@ El desplazamiento de un oscilador armónico simple clásico es $x(t)=A\cos(\omeg
 2. En una vuelta completa, ¿cuánto vale el promedio de $\cos\theta$? ¿Y el de $\cos^2\theta$?
 3. No olvides la raíz cuadrada al final.
 
+# errores
+
+1. Saca la raíz de $A^2$ y olvida la del 2. La raíz de $\frac{A^2}{2}$ es $\frac{A}{\sqrt2}$.
+2. Es la distancia máxima al centro. La desviación estándar promedia todas las posiciones y es menor.
+3. Es la distancia entre los dos extremos. La desviación estándar no puede pasar de $A$, porque ningún oscilador se aleja más que eso del promedio.
+4. Lo que vale cero es el promedio de la posición. Los osciladores están repartidos entre $-A$ y $A$, y eso da una desviación positiva.
+
 # solución
 El promedio es sobre los osciladores del conjunto, en un instante fijo. Lo único que cambia de uno a otro es la fase $\phi$.
 

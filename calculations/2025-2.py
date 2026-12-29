@@ -60,6 +60,10 @@ def thermal():
         work = sum(sp.integrate(1 / V, (V, start, end)) for start, end in (first, second))
         same(f"te1{version}", sp.expand_log(work), sp.expand_log(sp.log(stated)))
 
+    same("te1a mistake only expansion", R(6, 2), 3)
+    same("te1a mistake only compression", R(12, 8), R(3, 2))
+    same("te1b mistake only compression", R(16, 8), 2)
+
     # The signs of te2, on an ideal gas: f and g have the curvatures the statement gives.
     free = -T * sp.log(v) - R(3, 2) * T * sp.log(T)
     pressure = -sp.diff(free, v)
@@ -76,6 +80,8 @@ def thermal():
 
     same("te3a first", shares(2100, R(5, 2))[0], 600)
     same("te3a second", shares(2100, R(5, 2))[1], 1500)
+    same("te3a mistake 900 temperature", 900 / (R(3, 2) * 2), 300)
+    same("te3a mistake 1200 temperature", 1200 / (R(5, 2) * 3), 160)
     near("te3b printed first", shares(1800, R(5, 2))[0], 514)
     near("te3b printed second", shares(1800, R(5, 2))[1], 1286)
     same("te3b official first", shares(1800, R(7, 2))[0], 400)
@@ -85,6 +91,10 @@ def thermal():
         balance = sp.solve((final - T0) + (final - hot * T0), final)[0]
         entropy = sum(sp.integrate(1 / t, (t, start, balance)) for start in (T0, hot * T0))
         near(f"te4{version}", entropy.subs(T0, 1), float(sp.log(stated)), tolerance=1e-12)
+
+        hot_part, cold_part = {"a": (R(3, 4), R(3, 2)), "b": (R(5, 8), R(5, 2))}[version]
+        same(f"te4{version} hot part", balance / (hot * T0), hot_part)
+        same(f"te4{version} cold part", balance / T0, cold_part)
 
     for version, copies in (("a", 3), ("b", 2)):
         states = [(0, 0)] + [(1, 1)] * copies
@@ -112,10 +122,11 @@ def thermal():
 def mechanics():
     b, g, G, h, H, k, L, m, M, t, density, radius = positive("b g G h H k L m M t density radius")
 
-    for version, friction, stated in (("a", 2, R(1, 3)), ("b", R(3, 2), R(1, 5))):
+    for version, friction, stated, weightless in (("a", 2, R(1, 3), R(1, 2)), ("b", R(3, 2), R(1, 5), R(1, 3))):
         down = friction * sp.cos(sp.pi / 4) - sp.sin(sp.pi / 4)
         up = friction * sp.cos(sp.pi / 4) + sp.sin(sp.pi / 4)
         same(f"mc1{version}", down / up, stated)
+        same(f"mc1{version} mistake no weight going up", down / (friction * sp.cos(sp.pi / 4)), weightless)
 
     mass = 4 * sp.pi * radius**3 * density / 3
     same("mc2a", G * mass / radius**3, 4 * sp.pi * density * G / 3)
@@ -125,6 +136,7 @@ def mechanics():
     energy = R(2, 5) * M * radius**2 * (2 * sp.pi / period) ** 2 / 2
     power = -sp.diff(energy, t).subs(sp.diff(period, t), rate)
     same("mc4a", power, 8 * sp.pi**2 * rate * M * radius**2 / (5 * period**3))
+    same("mc4 mistake hollow sphere", power * R(2, 3) / R(2, 5), 8 * sp.pi**2 * rate * M * radius**2 / (3 * period**3))
 
     along, down = sp.sqrt(2 * g * (H - h)), sp.sqrt(2 * g * h)
     same("mc5a", (along * down / g) ** 2, 4 * (H - h) * h)
@@ -132,6 +144,9 @@ def mechanics():
 
     same("mc7a", k * b**2 / (M * radius**2 / 2), 2 * k * b**2 / (M * radius**2))
     same("mc7b", k * (L / 2) ** 2 / (M * L**2 / 12), 3 * k / M)
+    same("mc7b mistake whole length", k * L**2 / (M * L**2 / 12), 12 * k / M)
+    same("mc7b mistake 4k/M", k * (L / 2) ** 2 / (M * L**2 / 16), 4 * k / M)
+    same("mc7b mistake mass at the end", k * (L / 2) ** 2 / (M * L**2), k / (4 * M))
 
     field = sp.Function("field")(t)
     x, y = sp.Function("x")(t), sp.Function("y")(t)
@@ -148,6 +163,15 @@ def modern():
     for version, start, farther, stated in (("a", R(1, 3), 2, 1 / sp.sqrt(3)), ("b", R(2, 7), 3, R(2, 3))):
         needed = farther**2 * start**2 / (1 - start**2)
         same(f"fm1{version}", sp.solve(beta**2 - needed * (1 - beta**2), beta)[0], stated)
+
+    def reach(speed):
+        return speed / sp.sqrt(1 - speed**2)
+
+    same("fm1a mistake 1/sqrt2", 2 * reach(R(1, 3)), 1 / sp.sqrt(2))
+    near("fm1a mistake 1/2", reach(R(1, 2)) / reach(R(1, 3)), 1.63, tolerance=0.01)
+    same("fm1a mistake 1/sqrt5", reach(1 / sp.sqrt(5)) / reach(R(1, 3)), sp.sqrt(2))
+    near("fm1b mistake 3/5", reach(R(3, 5)) / reach(R(2, 7)), 2.5, tolerance=0.05)
+    near("fm1b mistake 4/7", reach(R(4, 7)) / reach(R(2, 7)), 2.3, tolerance=0.05)
 
     A, E, fermi, N = positive("A E fermi N")
     occupied = sp.integrate(A * sp.sqrt(E), (E, 0, fermi))

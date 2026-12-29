@@ -116,6 +116,13 @@ curves: [{smooth: true, points: [[0, 0], [0.94, 1.5], [1.39, 2.18], [1.84, 2.82]
 2. La curva (a) tiene un máximo. Cuando $F$ lo supera, ya no hay ninguna deformación cercana que sirva: el resorte tiene que saltar a la otra rama.
 3. Al bajar la fuerza, el resorte se queda en la rama de la derecha hasta el mínimo de (a). ¿Cuánto cambia $\Delta x$ a lo largo de esa rama casi vertical?
 
+# errores
+
+1. Al bajar la fuerza, $\Delta x$ disminuye demasiado. Después del mínimo, la curva (a) es casi vertical, así que $\Delta x$ apenas cambia hasta el salto. Además, los dos saltos ocurren a la misma fuerza.
+2. El primer salto es demasiado grande. En (a) el resorte ya se deformó mucho cuando llega al máximo. Además, los dos saltos ocurren a la misma fuerza, y el de bajada debe ocurrir a una fuerza menor.
+3. Es una curva continua. Entre el máximo y el mínimo de (a) la pendiente es negativa: con la fuerza impuesta ese tramo es inestable y el resorte lo salta.
+4. Es una curva continua, sin los dos saltos. El resorte no puede quedarse en el tramo de (a) con pendiente negativa.
+
 # solución
 Sigue la fuerza de la figura (b) sobre la curva de la figura (a).
 

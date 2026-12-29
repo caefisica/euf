@@ -26,6 +26,13 @@ Una partícula de prueba está en reposo sobre la superficie de un astro de dens
 2. La normal solo puede empujar hacia afuera. ¿Cuánto vale en el instante en que la partícula está por despegar?
 3. En el ecuador la gravedad ya apunta hacia el centro del círculo. La fricción es tangente a la superficie, y solo hace falta para acelerar la partícula muy de a poco.
 
+# errores
+
+1. La partícula acompaña al astro solo mientras lo toca. Cuando la gravedad ya no alcanza como fuerza centrípeta, la normal se anula, no hay fricción y la partícula se despega.
+2. Pone la fricción como fuerza centrípeta. Eso vale en un disco horizontal. En el ecuador, la fricción es tangente a la superficie y la que apunta al centro es la gravedad.
+3. Suma la normal y la fricción como si juntas apuntaran al centro. En el ecuador la normal apunta hacia afuera y la fricción es tangente: ninguna de las dos atrae a la partícula.
+4. Mezcla la fricción con la gravedad, pero la fricción es tangente a la superficie y no cambia la fuerza hacia el centro. Con $\mu=1$ esta opción da cero, como si la partícula se soltara con cualquier giro.
+
 # solución
 La partícula gira con el astro en un círculo de radio $R$. Se busca hasta qué $\omega$ la gravedad alcanza para mantenerla en ese círculo.
 

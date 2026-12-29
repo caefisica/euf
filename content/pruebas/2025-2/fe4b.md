@@ -34,6 +34,13 @@ donde $s_i=0,\pm1$, $J>0$ es el acoplamiento ferromagnético y $D>0$ es el pará
 2. El término con $J$ favorece espines iguales y no nulos. El término con $D$ favorece espines nulos.
 3. Compara la energía de los dos espines alineados con la de los dos espines nulos.
 
+# errores
+
+1. Alinear los espines gana $J$, pero cuesta $2D$. Con $D>J/2$ la energía $2D-J$ es positiva, y la de los espines nulos es cero.
+2. Con espines opuestos la energía es $J+2D$, la más alta de todas. El acoplamiento con $J>0$ favorece que estén alineados.
+3. Con un solo espín encendido se paga $D$ y no se gana nada del acoplamiento. Su energía es $D>0$, mayor que la de los dos apagados.
+4. Con un solo espín encendido se paga $D$ y no se gana nada del acoplamiento. Es el mismo caso que $s_1=0$ y $s_2=\pm1$, con los átomos intercambiados.
+
 # solución
 El estado fundamental es la configuración de menor energía. Cada espín tiene 3 valores, así que hay $3\cdot3=9$ configuraciones, y basta comparar sus energías.
 

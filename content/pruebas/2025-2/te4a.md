@@ -20,6 +20,13 @@ Considera un sistema aislado formado por dos cuerpos idénticos, con la misma ca
 2. Un cuerpo que pasa de $T_i$ a $T_f$ a volumen constante cambia su entropía en $\displaystyle\int_{T_i}^{T_f}\frac{C_v\,\dd T}{T}$.
 3. Suma las dos variaciones. Una es positiva y la otra negativa.
 
+# errores
+
+1. Usa el cociente de las temperaturas iniciales. Es lo que ganaría un solo cuerpo al pasar de $T_0$ a $2T_0$, y aquí los dos terminan en $\frac32T_0$.
+2. Eso valdría en un proceso reversible. El calor pasa solo del cuerpo caliente al frío, y la entropía total aumenta.
+3. Es solo la parte del cuerpo caliente. Es negativa, y la entropía de un sistema aislado no puede disminuir.
+4. Es la parte del cuerpo caliente con el signo cambiado. Falta sumar los dos cuerpos: $\ln\frac32+\ln\frac34$.
+
 # solución
 Primero se halla la temperatura final con la conservación de la energía. Después se suma el cambio de entropía de cada cuerpo.
 

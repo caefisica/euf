@@ -25,6 +25,13 @@ Un bloque de masa $M$ se suelta del reposo en el punto $A$, en lo alto de una pl
 2. La velocidad horizontal es la que el bloque ganó al bajar de $A$ a $B$. La vertical es la que gana al caer de $B$ a $C$.
 3. Mira qué pasa con el ángulo cuando $h$ es casi cero y cuando $h$ es casi $H$. Eso descarta casi todas las opciones.
 
+# errores
+
+1. Usa toda la altura $H$ para la velocidad horizontal. Con $h=H$ el bloque cae casi en vertical y el ángulo debería ser $90°$, pero esta opción da $45°$.
+2. Invierte la fracción. Con $h\to0$ el bloque sale casi a ras del suelo y el ángulo debería ser cero, pero esta opción da $90°$.
+3. Invierte la fracción y usa toda la altura $H$. Con $h\to0$ da $90°$ en lugar de cero.
+4. Suma las alturas en lugar de restarlas. Con $h=H$ el ángulo debería ser $90°$, y esta opción da unos $27°$.
+
 # solución
 El ángulo de la velocidad en $C$ sale de sus dos componentes. Cada una se gana en una etapa distinta.
 

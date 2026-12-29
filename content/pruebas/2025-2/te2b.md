@@ -42,6 +42,13 @@ con $s$ la entropía por partícula y $v$ el volumen molar, es correcto afirmar 
 2. Deriva otra vez. Cuida los signos: $s$ lleva un signo menos y $v$ no.
 3. En $\kappa_T$, el signo menos ya está en la definición.
 
+# errores
+
+1. Olvida el signo menos de $s=-\left(\frac{\partial g}{\partial T}\right)_p$. Con él, $c_p=-T\,\partial^2g/\partial T^2$ es positivo.
+2. Olvida el signo menos de la definición de $\kappa_T$. Con $\kappa_T<0$ el volumen crecería al aumentar la presión, y el sistema sería inestable.
+3. Copia los signos de las derivadas segundas de $g$. Tanto $c_p$ como $\kappa_T$ llevan un signo menos delante de esas derivadas.
+4. Las condiciones son desigualdades y no obligan a que las dos cantidades sean cero. Un gas ideal es estable y tiene $c_p>0$ y $\kappa_T=1/p$.
+
 # solución
 La idea es escribir $c_p$ y $\kappa_T$ con las segundas derivadas de $g$, cuyos signos da el enunciado.
 

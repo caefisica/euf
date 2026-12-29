@@ -41,6 +41,13 @@ V. Espectro de radiación del cuerpo negro.
 1. En cada caso pregúntate dos cosas: ¿participa la luz? ¿Hace falta el fotón para explicar el resultado?
 2. Un experimento de esta lista se explica con la luz como onda clásica, y otro estudia partículas con masa y carga.
 
+# errores
+
+1. Incluye la doble rendija de Young, que se explica con la luz como onda. No necesita cuantos.
+2. Son justo los dos que no sirven. La doble rendija muestra que la luz es una onda, y los rayos catódicos son electrones, no luz.
+3. Incluye la doble rendija de Young, que se explica con la luz como onda. Además, falta el cuerpo negro, donde Planck introdujo los cuantos de energía.
+4. Incluye los rayos catódicos, que son electrones, no luz. Además, falta la dispersión Compton, donde el fotón choca como una partícula.
+
 # solución
 Dan evidencia de cuantización:
 

@@ -24,6 +24,13 @@ Un bloque de masa $M$ se suelta del reposo en el punto $A$, en lo alto de una pl
 2. Entre $A$ y $B$ el bloque baja $H-h$, no $H$.
 3. El tiempo de caída desde $B$ depende solo de la altura $h$.
 
+# errores
+
+1. Usa $v=\sqrt{2gH}$, como si el bloque hubiera bajado toda la altura. Hasta $B$ solo baja $H-h$.
+2. Pierde un factor $\sqrt2$. Tanto la velocidad, $\sqrt{2g(H-h)}$, como el tiempo de caída, $\sqrt{2h/g}$, llevan un 2 dentro de la raíz.
+3. Usa $H$ en lugar de $H-h$ para la velocidad y además pierde un factor $\sqrt2$. Con $h=H$ el bloque no baja, y $d$ debería ser cero.
+4. Suma las alturas. Con $h=H$ el bloque no gana velocidad y $d$ debería ser cero, pero esta opción da $\sqrt2H$.
+
 # solución
 El movimiento tiene dos etapas: el deslizamiento de $A$ a $B$ da la velocidad, y la caída de $B$ a $C$ da el tiempo.
 

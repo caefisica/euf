@@ -35,6 +35,13 @@ donde $U_i$ y $N_i$ son la energía interna y el número de moles del subsistema
 2. En el equilibrio $T_1=T_2=T$. Divide una ecuación de estado entre la otra para hallar $U_1/U_2$.
 3. Falta una condición: $U_1+U_2$ es la energía total.
 
+# errores
+
+1. Suman $1800\un{J}$, pero iguala las energías. En el equilibrio se igualan las temperaturas, y el subsistema 2 necesita más energía para llegar a la misma.
+2. Intercambia los subsistemas. El 2 tiene más moles y más energía por mol a la misma temperatura, así que le toca la mayor parte.
+3. Suman $1800\un{J}$, pero las temperaturas no quedan iguales, ni con el $5R/2$ impreso ni con el $7R/2$ que lleva a la respuesta oficial.
+4. Iguala las energías, pero en el equilibrio se igualan las temperaturas. Además, suman $2000\un{J}$ y no $1800\un{J}$.
+
 # solución
 Dos condiciones fijan el estado final: las temperaturas se igualan y la energía total se conserva.
 

@@ -50,6 +50,13 @@ III. El estado fundamental es degenerado.
 2. Dos espines 1/2 se combinan en espín total $0$ o $1$. ¿Cuántos estados tiene cada uno?
 3. Mira el signo delante del producto para saber cuál de los dos queda abajo.
 
+# errores
+
+1. La III es falsa: el estado fundamental es el singlete, que es un solo estado. Además, falta la II.
+2. La III es falsa: el degenerado es el nivel excitado, el triplete. Además, falta la I.
+3. Con $J>0$ el singlete tiene energía $-\frac34J\hbar^2$ y el triplete $+\frac14J\hbar^2$. Eso hace correctas la I y la II.
+4. La III es falsa. El estado fundamental es el singlete, que es un solo estado. El triplete, con tres, es el nivel excitado.
+
 # solución
 Con $\vec S=\vec S_1+\vec S_2$ se tiene $S^2=S_1^2+S_2^2+2\vec S_1\cdot\vec S_2$, de donde
 

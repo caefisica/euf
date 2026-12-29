@@ -50,6 +50,13 @@ III. El estado fundamental es degenerado.
 2. Dos espines 1/2 se combinan en espín total $0$ o $1$. ¿Cuántos estados tiene cada uno?
 3. Mira el signo delante del producto para saber cuál de los dos queda abajo.
 
+# errores
+
+1. Falta la II. Dos espines 1/2 solo dan espín total 1 o 0, y si el fundamental es el triplete, el excitado es el singlete.
+2. Falta la I. Con el signo menos, el triplete tiene la energía más baja, $-\frac14J\hbar^2$.
+3. Olvida el signo menos del hamiltoniano. Con él, el triplete queda abajo, y las tres afirmaciones son correctas.
+4. Falta la III. El estado fundamental es el triplete, que tiene tres estados con la misma energía.
+
 # solución
 Con $\vec S=\vec S_1+\vec S_2$ se tiene $S^2=S_1^2+S_2^2+2\vec S_1\cdot\vec S_2$, de donde
 

@@ -20,6 +20,13 @@ Considera un campo eléctrico dado por $\mathbf E=(k/r)\hat r$, donde $k$ es con
 2. El campo es radial. Solo cuenta el desplazamiento radial: $W=q\displaystyle\int E\,\dd r'$.
 3. ¿Qué función tiene como derivada $1/r'$?
 
+# errores
+
+1. Le sobra un $2\pi$. El trabajo es la integral de $qE$ a lo largo de una línea radial, no sobre una circunferencia.
+2. Toma la fuerza constante e igual a la inicial, $kq/r$, por la distancia $r$. La fuerza baja mientras la carga se aleja.
+3. Multiplica la fuerza inicial, $kq/r$, por la circunferencia $2\pi r$. La carga se mueve en línea radial, y el campo no trabaja sobre una circunferencia.
+4. Toma la fuerza constante e igual a la final, $kq/2r$, por la distancia $r$. Es demasiado poco: antes de llegar la fuerza era mayor.
+
 # solución
 El trabajo es la integral de la fuerza $q\mathbf E$ a lo largo del camino:
 

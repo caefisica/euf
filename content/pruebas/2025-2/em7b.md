@@ -34,6 +34,13 @@ donde $Q(t)$ es la carga sobre las placas en el instante $t$. Durante la descarg
 2. Usa la ley de Ampère con el término de Maxwell: $\nabla\times\mathbf B=\mu_0\epsilon_0\dfrac{\partial\mathbf E}{\partial t}$.
 3. $\partial\mathbf E/\partial t$ va a lo largo de $\hat z$, como la corriente de un cable recto. ¿Qué forma tienen las líneas de $\mathbf B$ alrededor de un cable?
 
+# errores
+
+1. La dirección es correcta, pero lo que crea $\mathbf B$ es el cambio de $\mathbf E$. Con $Q$ constante no habría campo magnético.
+2. Lo que crea $\mathbf B$ es el cambio de $Q$, no su valor. Además, las líneas de $\mathbf B$ rodean la corriente de desplazamiento: van en $\hat\varphi$, no en $\hat\rho$.
+3. $\mathbf E$ sí varía: es proporcional a $Q(t)$, que baja durante la descarga.
+4. Que $\mathbf B$ sea cero al principio no impide que cambie. Mientras $\mathbf E$ varía, la corriente de desplazamiento crea un campo magnético.
+
 # solución
 Entre las placas no hay cargas en movimiento, pero $\mathbf E$ cambia con el tiempo. Ese cambio equivale a una densidad de corriente, la **corriente de desplazamiento**:
 

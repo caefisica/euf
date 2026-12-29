@@ -30,6 +30,13 @@ Dos partículas que no interactúan van a ocupar un conjunto de cuatro estados d
 2. Dos fermiones idénticos no pueden ocupar el mismo estado, e intercambiarlos no da un estado nuevo.
 3. Cuenta primero todos los estados de dos partículas y después los que tienen energía $-t$.
 
+# errores
+
+1. Son los resultados de otros casos: $\frac15$ es el de bosones idénticos y $\frac14$ es el de partículas distinguibles.
+2. Cuenta un solo caso favorable en los dos conteos. El nivel $\varepsilon_2$ tiene dos estados: hay 4 casos de 16 con partículas distinguibles y 2 de 6 con fermiones.
+3. Con partículas distinguibles hay 4 casos favorables de 16, no de 6: las dos pueden estar en el mismo estado. Y con fermiones son 2 de 6.
+4. La primera es correcta. Para fermiones cuenta $\varepsilon_2$ como un solo estado, pero son dos, y cada uno da una pareja distinta.
+
 # solución
 La energía total es $-t$ cuando una partícula está en $\varepsilon_1$ y la otra en uno de los dos estados de energía cero.
 

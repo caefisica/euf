@@ -30,6 +30,13 @@ $$V(x)=\begin{cases}\dfrac{m\omega^2x^2}{2},&x>0\\[6pt]\infty,&x<0\end{cases}$$
 2. Donde $x>0$, la ecuación es la del oscilador armónico completo. ¿Cuáles de sus soluciones cumplen la condición en la pared?
 3. Al subir de un nivel al siguiente, la función de onda gana un nodo.
 
+# errores
+
+1. Son las funciones pares del oscilador completo. No se anulan en $x=0$, y ahí hay una pared infinita.
+2. Son todas las funciones del oscilador completo, pares e impares. Las pares no se anulan en la pared, así que solo sirven las impares.
+3. Parecen las de un oscilador con el centro lejos de la pared. Aquí el mínimo del potencial está justo en $x=0$, y las funciones empiezan a crecer desde la pared.
+4. Se anulan en la pared, pero están en desorden. Cada nivel tiene un extremo más que el anterior: 1, 2, 3 y 4.
+
 # solución
 Donde $x<0$ el potencial es infinito, así que $\psi=0$ ahí. Por continuidad,
 

@@ -30,6 +30,13 @@ Dos partículas que no interactúan van a ocupar un conjunto de cuatro estados d
 2. Dos bosones idénticos sí pueden ocupar el mismo estado, e intercambiarlos no da un estado nuevo.
 3. Cuenta primero todos los estados de dos partículas y después los que tienen energía $-t$.
 
+# errores
+
+1. $\frac13$ es el resultado para fermiones: deja fuera los 4 estados con las dos partículas juntas. Con bosones hay 10 estados, no 6.
+2. $\frac13$ es el resultado para fermiones, y aquí aparece en los dos casos. Tanto las partículas distinguibles como los bosones pueden compartir estado.
+3. $\frac15$ es el resultado para bosones, y aquí está en el lugar de las distinguibles. Con bosones los casos favorables son 2 de 10, no $\frac23$.
+4. Con partículas distinguibles hay 4 casos favorables de 16, no de 6. Y $\frac13$ es el resultado para fermiones, no para bosones.
+
 # solución
 La energía total es $-t$ cuando una partícula está en $\varepsilon_1$ y la otra en uno de los dos estados de energía cero.
 
