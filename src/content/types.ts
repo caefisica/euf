@@ -20,6 +20,8 @@ export type QuestionSummary = {
   needsPaper: boolean;
   /** The exam board annulled it, so everyone gets its mark. */
   annulled: true | undefined;
+  /** How many more times it can be asked, each with other values. */
+  otherValues: number;
 };
 
 export type Paper = {
@@ -51,8 +53,8 @@ export type QuestionBody = {
   videos: VideoLink[];
 };
 
-/** The bodies of one paper, by question code. */
-export type PaperBodies = Record<string, QuestionBody>;
+/** The bodies of one paper, by question code: as printed, and then with each of its other values. */
+export type PaperBodies = Record<string, QuestionBody[]>;
 
 export type PageLink = { title: string; href: string };
 

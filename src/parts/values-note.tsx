@@ -1,0 +1,12 @@
+import type { QuestionSummary } from "../content/types.ts";
+import { questionHref } from "../practice/links.ts";
+import styles from "./values-note.module.css";
+
+/** Says that the exam did not ask the question with these values, and leads to what it asked. */
+export function ValuesNote(props: { question: QuestionSummary }) {
+  return (
+    <p class={styles.note}>
+      Con otros valores. <a href={questionHref(props.question)}>Ver la original</a>
+    </p>
+  );
+}

@@ -6,11 +6,11 @@ import { MOCK_PAPERS } from "./mocks.ts";
 import { countDue, pickNext, type Practice } from "./picker.ts";
 import { missesIn } from "./progress.ts";
 
-const SERIES = ["practica", "sin-papel", "malas"] as const;
+const SERIES = ["practica", "sin-papel", "repaso", "malas"] as const;
 
 /**
- * A run of questions: all of them or those that need no paper, in the order the
- * app chooses, or the ones missed in one paper.
+ * A run of questions: all of them, those that need no paper or those that have
+ * other values, in the order the app chooses, or the ones missed in one paper.
  */
 export type Series = (typeof SERIES)[number];
 
@@ -19,9 +19,33 @@ type PickedSeries = Exclude<Series, "malas">;
 /** The series that an address names in `?serie=`. */
 export const seriesNamed = (name: unknown) => SERIES.find((series) => series === name);
 
-export function questionHref(question: QuestionSummary, series?: Series): string {
+/** A question as printed, or with one of its other values, from 1. */
+export function questionHref(question: QuestionSummary, series?: Series, values = 0): string {
+  const search = new URLSearchParams();
+  if (series) search.set("serie", series);
+  if (values) search.set("valores", String(values));
+
   const address = String(paths.pruebas(question.paper, question.code));
-  return series ? `${address}?serie=${series}` : address;
+  return search.size ? `${address}?${search}` : address;
+}
+
+/** The values that an address names in `?valores=`, or 0 for the printed ones. */
+export function valuesNamed(name: unknown, { otherValues }: QuestionSummary): number {
+  const values = Number(name);
+  return Number.isInteger(values) && values > 0 && values <= otherValues ? values : 0;
+}
+
+/** The other values that come after these, round and round. */
+export const followingValues = (values: number, { otherValues }: QuestionSummary): number =>
+  (values % otherValues) + 1;
+
+/**
+ * The values to ask a question with next, so that nobody answers from memory:
+ * the printed ones the first time, and then each of the others in turn.
+ */
+function valuesToServe({ id, otherValues }: QuestionSummary, series: PickedSeries): number {
+  const tries = attempts().filter(({ question }) => question === id).length;
+  return series === "repaso" ? (tries % otherValues) + 1 : tries % (otherValues + 1);
 }
 
 /** The way through a mock exam: every question in order, or only those left for later. */
@@ -46,12 +70,19 @@ const practiceNow = (): Practice => ({
   reserved: MOCK_PAPERS,
 });
 
+const WITH_OTHER_VALUES = QUESTIONS.filter(({ otherValues }) => otherValues);
+
 export const dueReviews = () => countDue(practiceNow());
 
 /** Where a series goes on from here. */
 export function practiceHref(series: PickedSeries, current?: string): string | undefined {
-  const next = pickNext({ ...practiceNow(), current, withoutPaper: series === "sin-papel" });
-  return next && questionHref(next, series);
+  const next = pickNext({
+    ...practiceNow(),
+    ...(series === "repaso" && { questions: WITH_OTHER_VALUES }),
+    current,
+    withoutPaper: series === "sin-papel",
+  });
+  return next && questionHref(next, series, valuesToServe(next, series));
 }
 
 /** The next question of the series, or of the paper when there is no series. */

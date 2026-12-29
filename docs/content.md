@@ -64,6 +64,41 @@ The steps to the official answer.
 - A `plot` block draws a graph from its points. `build/plot.ts` describes its
   fields.
 
+## A question with other values
+
+A calculation can come back with other numbers, so that nobody answers it from
+memory. Each area has a file in `content/valores/`, and each question in it is a
+family:
+
+```ts
+family({
+  question: "2022-1/mc1a",
+  printed: { n: 2 },
+  others: [{ n: 3 }, { n: 4 }],
+  write({ n }) {
+    return {
+      pt: [`r=${n}R`],
+      answer: `$${n ** 2}$`,
+      mistakes: [[`$${n}$`, "olvida que la distancia va al cuadrado."] /* three more */],
+      solution: `The steps, with the values of this set.`,
+    };
+  },
+});
+```
+
+- `pt` lists the phrases of the statement that hold a value. Each one appears
+  once in the statement. Add `es` when the translation words them differently,
+  and `hints` when a hint names a value.
+- `printed` holds the exam's own values. The build stops if they do not give the
+  official answer, or if two options of another set are equal.
+- `mistakes` holds the four wrong options. Each one comes from a real mistake,
+  and the solution tells the reader which.
+- Choose values that keep the numbers easy without a calculator, as the exam
+  does.
+- A figure stays as printed, so leave out a question whose figure shows a value.
+- Practice asks the printed question first and other values after that. The
+  "Repaso final" series starts with other values.
+
 ## Solutions on YouTube
 
 A paper's `videos.json` lists the videos that solve it. The paper page links to

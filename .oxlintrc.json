@@ -16,6 +16,12 @@
   "ignorePatterns": ["dist/**"],
   "overrides": [
     {
+      "files": ["content/valores/**"],
+      "rules": {
+        "unicorn/consistent-function-scoping": "off"
+      }
+    },
+    {
       "files": ["src/**/*.tsx"],
       "jsPlugins": ["eslint-plugin-solid"],
       "rules": {

@@ -10,10 +10,12 @@ import type {
   QuestionBody,
   QuestionSummary,
   QuestionText,
+  VideoLink,
 } from "../src/content/types.ts";
 import { figureCopies } from "./figure.ts";
 import { naming, splitFront } from "./front.ts";
 import { markdownRenderer } from "./markdown.ts";
+import { type Family, withOtherValues } from "./values.ts";
 import { areaVideos, questionVideos, readVideos } from "./videos.ts";
 
 type Render = (source: string) => string;
@@ -36,7 +38,7 @@ export function paperIds(root: string): string[] {
   return names.toSorted().toReversed();
 }
 
-export function compilePaper(root: string, id: string): CompiledPaper {
+export function compilePaper(root: string, id: string, families: Family[] = []): CompiledPaper {
   const folder = join(root, id);
   const file = JSON.parse(readFileSync(join(folder, "paper.json"), "utf8")) as PaperFile;
   const render = markdownRenderer(join(folder, "figures"));
@@ -49,17 +51,28 @@ export function compilePaper(root: string, id: string): CompiledPaper {
     naming(path, () => {
       const { front, text } = splitFront<Front>(readFileSync(path, "utf8"));
       const label = file.unnumbered ? code.toUpperCase() : String(index + 1);
+      const sections = splitSections(text);
+      const family = families.find(({ question }) => question === `${id}/${code}`);
+      const others = family ? withOtherValues(sections, family) : [];
+
       questions.push({
         ...summarize(id, code, front, file.questions),
         number: index + 1,
         label,
+        otherValues: others.length,
       });
-      bodies[code] = {
-        ...compileBody(splitSections(text), render),
-        videos: questionVideos(videos, code),
-      };
+      bodies[code] = [
+        compileBody(sections, render, questionVideos(videos, code)),
+        ...others.map((other) => compileBody(other, render, [])),
+      ];
     });
   }
+
+  const lost = families.find(({ question }) => {
+    const [paper, code] = question.split("/") as [string, string];
+    return paper === id && !(code in bodies);
+  });
+  if (lost) throw new Error(`content/valores: there is no question ${lost.question}`);
 
   const { title, source } = file;
   return { paper: { id, title, source, questions, videos: areaVideos(videos) }, bodies };
@@ -83,7 +96,7 @@ function summarize(
   code: string,
   front: Front,
   codes: string[],
-): Omit<QuestionSummary, "number" | "label"> {
+): Omit<QuestionSummary, "number" | "label" | "otherValues"> {
   const area = areaOfCode(code);
   if (!area) throw new Error(`no area has questions like ${code}`);
   if (!front.title) throw new Error("has no title");
@@ -107,12 +120,12 @@ function summarize(
   };
 }
 
-function compileBody(sections: Sections, render: Render): Omit<QuestionBody, "videos"> {
+function compileBody(sections: Sections, render: Render, videos: VideoLink[]): QuestionBody {
   const pt = compileText(section(sections, "pt"), render);
   const es = compileText(section(sections, "es"), render, pt.options);
   const hints = splitItems(section(sections, "pistas"), /^\d+\. /m).map(render);
   if (hints.length === 0) throw new Error("has no hints");
-  return { text: { pt, es }, hints, solution: render(section(sections, "solución")) };
+  return { text: { pt, es }, hints, solution: render(section(sections, "solución")), videos };
 }
 
 function section(sections: Sections, name: string): string {
