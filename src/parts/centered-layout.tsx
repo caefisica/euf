@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 
 import styles from "./centered-layout.module.css";
+import { PageTitle } from "./page-title.tsx";
 
 type CenteredLayoutProps = {
   /** The name of the page, in the browser's tab and over what it holds. */
@@ -16,7 +17,7 @@ type CenteredLayoutProps = {
 export function CenteredLayout(props: CenteredLayoutProps) {
   return (
     <div class={styles.layout}>
-      <title>{`${props.title}: EUF`}</title>
+      <PageTitle>{`${props.title}: EUF`}</PageTitle>
       {props.light}
       <div class={styles.column}>
         <h1 ref={(title) => props.titleRef?.(title)} tabindex="-1" class={styles.title}>

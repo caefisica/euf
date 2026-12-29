@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 
 import styles from "./page-layout.module.css";
+import { PageTitle } from "./page-title.tsx";
 
 type PageLayoutProps = {
   /** The name of the page in the browser's tab. */
@@ -13,7 +14,7 @@ type PageLayoutProps = {
 export function PageLayout(props: PageLayoutProps) {
   return (
     <div class={styles.layout}>
-      <title>{`${props.title}: EUF`}</title>
+      <PageTitle>{`${props.title}: EUF`}</PageTitle>
       <div class={styles.light}>{props.light}</div>
       {props.children}
     </div>

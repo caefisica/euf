@@ -25,12 +25,8 @@ export function outcomeOf(latest: Map<string, Attempt>, question: string): Outco
   return attempt.right ? "right" : "wrong";
 }
 
-/** Where to go on: the first question still unseen, or else the first one missed. */
-export function questionToResume(questions: QuestionSummary[], latest: Map<string, Attempt>) {
-  const first = (outcome: Outcome) =>
-    questions.find((question) => outcomeOf(latest, question.id) === outcome);
-  return first("unseen") ?? first("wrong");
-}
+export const missesIn = (questions: QuestionSummary[], latest: Map<string, Attempt>) =>
+  questions.filter((question) => outcomeOf(latest, question.id) === "wrong");
 
 export function tally(questions: QuestionSummary[], latest: Map<string, Attempt>): Tally {
   const counts: Tally = { unseen: 0, right: 0, wrong: 0 };

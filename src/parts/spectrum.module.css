@@ -29,14 +29,15 @@
   }
 }
 
-/* The line of the question on screen goes on below the light. */
+/* An arrow under the light points at the line of the question on screen. */
 .pointer {
   position: absolute;
-  top: 100%;
-  min-width: 0.25rem;
-  height: 0.625rem;
+  top: calc(100% + 1px);
+  width: 0.625rem;
+  height: 0.375rem;
   translate: -50% 0;
   background: var(--fg);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .row {

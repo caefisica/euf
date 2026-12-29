@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import type { AreaId, QuestionSummary } from "../src/content/types.ts";
-import { pickNext, type Practice } from "../src/practice/picker.ts";
+import { countDue, pickNext, type Practice } from "../src/practice/picker.ts";
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24;
@@ -38,15 +38,15 @@ const QUESTIONS = [
   ...pair("em1", "electromagnetismo"),
 ];
 
-const pick = (given: Partial<Practice>) =>
-  pickNext({
-    questions: QUESTIONS,
-    attempts: [],
-    now: NOW,
-    withoutPaper: false,
-    reserved: new Set(),
-    ...given,
-  })?.id;
+const PRACTICE: Practice = {
+  questions: QUESTIONS,
+  attempts: [],
+  now: NOW,
+  withoutPaper: false,
+  reserved: new Set(),
+};
+
+const pick = (given: Partial<Practice>) => pickNext({ ...PRACTICE, ...given })?.id;
 
 const attempt = (code: string, right: boolean, hoursAgo: number, hints = 0) => ({
   question: `p/${code}`,
@@ -63,6 +63,12 @@ test.each([
   const after = (time: number) => pick({ attempts: [answered], now: NOW + time * HOUR });
   expect(after((days - 0.5) * DAY)).toBe("p/em1a");
   expect(after(days * DAY)).toBe("p/mc1b");
+});
+
+test("the due count takes a pair once, by its last try", () => {
+  const missed = [attempt("mc1a", false, 60), attempt("mc1b", false, 50)];
+  expect(countDue({ ...PRACTICE, attempts: missed })).toBe(1);
+  expect(countDue({ ...PRACTICE, attempts: [...missed, attempt("mc1a", true, 1)] })).toBe(0);
 });
 
 test("reviews and new questions take turns while there are both", () => {

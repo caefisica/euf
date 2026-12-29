@@ -1,36 +1,53 @@
 .place {
+  --control: 2.25rem;
   display: flex;
+  gap: var(--space-2);
   align-items: center;
   min-width: 0;
-  color: var(--fg-muted);
 }
 
-/* The space around the links belongs to them, so a finger can press it. */
-.name {
+/* A finger needs more height than a mouse. */
+@media (pointer: coarse) {
+  .place {
+    --control: 2.75rem;
+  }
+}
+
+/* The space around the link belongs to it, so it is easy to press. */
+.parent {
   overflow: hidden;
-  padding: var(--space-3) var(--space-2);
-  color: inherit;
+  padding-block: var(--space-3);
+  padding-inline-end: var(--space-2);
+  color: var(--fg-muted);
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.name:hover {
+.parent::before {
+  margin-inline-end: var(--space-3);
+  content: "/" / "";
+}
+
+.parent:hover {
   color: var(--fg);
 }
 
 @media (max-width: 39.99rem) {
-  .name[data-on="wide"] {
+  .parent {
     display: none;
   }
 }
 
-.detail {
-  flex: none;
-  padding-inline: var(--space-2);
+/* The smallest phones put the language on a line of its own. */
+@media (max-width: 21.99rem) {
+  .place {
+    flex-wrap: wrap;
+  }
 }
 
-/* Its label ends where the text under it does. */
-.language {
-  margin-inline: auto calc(-1 * var(--space-2));
+.detail {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }

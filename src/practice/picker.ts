@@ -52,6 +52,10 @@ export function pickNext(practice: Practice): QuestionSummary | undefined {
   return next && versionToServe(next, practice);
 }
 
+/** How many pairs have waited long enough to come back. */
+export const countDue = (practice: Practice): number =>
+  pairUp(practice).filter((pair) => pair.tries.length && isDue(pair, practice.now)).length;
+
 function pairUp({ questions, attempts }: Practice): Pair[] {
   const pairOf = new Map<string, Pair>();
 
@@ -84,15 +88,19 @@ function resultOf({ right, hints }: Attempt): keyof typeof WAIT {
   return hints ? "helped" : "alone";
 }
 
-/** The pair that has let its wait pass the most times, or undefined when none is due. */
-function mostOverdue(seen: Pair[], now: number): Pair | undefined {
-  const waits = ({ tries }: Pair) => {
-    const last = tries.at(-1)!;
-    return (now - last.at) / WAIT[resultOf(last)];
-  };
-  const due = seen.filter((pair) => waits(pair) >= 1);
-  return due.toSorted((a, b) => waits(b) - waits(a))[0];
+/** How many times over a seen pair has waited what its last try asks for. */
+function waitsPassed({ tries }: Pair, now: number): number {
+  const last = tries.at(-1)!;
+  return (now - last.at) / WAIT[resultOf(last)];
 }
+
+const isDue = (pair: Pair, now: number) => waitsPassed(pair, now) >= 1;
+
+/** The pair that has let its wait pass the most times, or undefined when none is due. */
+const mostOverdue = (seen: Pair[], now: number): Pair | undefined =>
+  seen
+    .filter((pair) => isDue(pair, now))
+    .toSorted((a, b) => waitsPassed(b, now) - waitsPassed(a, now))[0];
 
 const longestUnpractised = (seen: Pair[]): Pair | undefined =>
   seen.toSorted((a, b) => a.tries.at(-1)!.at - b.tries.at(-1)!.at)[0];

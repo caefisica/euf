@@ -1,0 +1,13 @@
+.hint {
+  display: none;
+}
+
+/* Only a wide screen with a mouse is sure to have a keyboard and room for this. */
+@media (min-width: 80rem) and (hover: hover) and (pointer: fine) {
+  .hint {
+    display: inline-flex;
+    border-color: color-mix(in oklch, currentcolor 35%, transparent);
+    background: transparent;
+    color: inherit;
+  }
+}
