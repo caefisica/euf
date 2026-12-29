@@ -26,6 +26,13 @@ Sean $\{\ket{A},\ket{B}\}$ y $\{\ket1,\ket2\}$ dos bases ortonormales del espaci
 2. Para $\ket1$ y $\ket2$, escribe $\ket\Psi$ en esa base: sustituye $\ket{A}$ y $\ket{B}$.
 3. El estado está normalizado: $a^2+b^2=1$.
 
+# errores
+
+1. Las probabilidades de $\ket1$ y $\ket2$ sumarían $1+2ab$, y tienen que sumar 1. La amplitud de $\ket1$ es $(a-b)/\sqrt2$, con signo menos.
+2. Deja solo el término cruzado y pierde el $\frac12(a^2+b^2)=\frac12$. Una de las dos probabilidades saldría negativa.
+3. Las probabilidades de $\ket A$ y $\ket B$ valdrían 1 cada una, porque $a^2+b^2=1$. Entre las dos tienen que sumar 1.
+4. Suma probabilidades en lugar de amplitudes, y así pierde el término de interferencia $ab$.
+
 # solución
 En la base $\{\ket{A},\ket{B}\}$ las amplitudes son $a$ y $b$, así que las probabilidades son $a^2$ y $b^2$.
 

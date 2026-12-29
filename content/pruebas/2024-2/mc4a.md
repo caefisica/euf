@@ -42,6 +42,13 @@ III. La frecuencia de oscilación es $\omega=\sqrt{\dfrac gL+\dfrac{k}{9M}}$.
 2. El punto donde se une el resorte se mueve una distancia $L/3\cdot\sen\theta$.
 3. Si la energía tiene la forma $A\dot\theta^2+B\theta^2$, el movimiento es armónico con $\omega^2=B/A$.
 
+# errores
+
+1. Las afirmaciones II y III son verdaderas, y hay una alternativa que dice justo eso.
+2. La energía potencial gravitatoria cambia con la altura de la masa. Lo que se conserva es la energía mecánica total.
+3. Acierta con la III, pero acepta la I, que es falsa. También deja fuera la II, de donde sale esa misma frecuencia.
+4. Es al revés: la I es falsa y la II es verdadera.
+
 # solución
 **I es falsa.** Se conserva la energía mecánica total. La energía potencial gravitatoria cambia todo el tiempo: es cero en $\theta=0$ y máxima en los extremos.
 

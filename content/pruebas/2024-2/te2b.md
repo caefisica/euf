@@ -34,6 +34,13 @@ donde $R$, $a$ y $c$ son constantes. El gas realiza una **expansión libre** ent
 2. Las paredes son adiabáticas. Con la primera ley, mira qué cantidad se conserva.
 3. Iguala $u(T_0,v_0)$ con $u(T_f,3v_0)$ y despeja $T_f$. Aquí $u$ depende también del volumen, a diferencia del gas ideal.
 
+# errores
+
+1. Tiene el signo cambiado. Al expandirse, $-a/v$ aumenta, y como $u$ no cambia, el término $RcT$ tiene que bajar.
+2. Trata el proceso como una isoterma cuasiestática. En una expansión libre el gas no empuja nada, así que $W=0$.
+3. Vale para un gas ideal, cuya energía solo depende de $T$. Aquí la energía también depende de $v$, por el término $-a/v$.
+4. La temperatura es correcta, pero el trabajo no. En una expansión libre el gas no empuja nada, así que $W=0$.
+
 # solución
 La primera ley dice qué pasa con la energía interna. Con la expresión de $u$, eso fija la temperatura final.
 

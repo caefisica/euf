@@ -40,6 +40,13 @@ Una partícula cuántica está sometida a un pozo de potencial unidimensional $V
 2. Fuera del pozo, $\psi''=-\dfrac{2mE}{\hbar^2}\psi$. ¿Qué forma tiene la solución con cada signo de $E$?
 3. ¿En qué se diferencia un pozo de paredes finitas de uno de paredes infinitas?
 
+# errores
+
+1. Falla en la cuarta. Con $E>0$ la función de onda oscila también fuera del pozo y se extiende por todo el eje.
+2. Tiene las cuatro respuestas al revés. Los estados ligados, con $E<0$, son los discretos.
+3. Falla en las tres primeras. La tercera pide $\psi=0$ en los bordes, que solo vale para un pozo infinito.
+4. Falla en las dos primeras. Los estados ligados, con $E<0$, son los discretos, y fuera del pozo decaen de forma exponencial.
+
 # solución
 Fuera del pozo $V(x)=0$ y la ecuación de Schrödinger es
 

@@ -20,6 +20,13 @@ Un aislante cilíndrico de radio $R$, infinitamente largo, tiene una distribuci�
 2. Toma una superficie gaussiana cilíndrica de radio $\rho$ y longitud $\ell$, con el mismo eje.
 3. El punto está fuera del aislante. ¿Hasta qué radio hay carga dentro de la superficie?
 
+# errores
+
+1. Usa $4\pi\rho$ como perímetro de la superficie gaussiana. El perímetro de un círculo es $2\pi\rho$.
+2. Crece con $\rho$, como el campo de adentro. Afuera la carga encerrada ya no aumenta y el campo tiene que disminuir.
+3. Coincide con el valor correcto en $\rho=R$, pero después crece. Lejos del cilindro el campo tiene que disminuir como $1/\rho$.
+4. Crece con $\rho$, y en la superficie vale la mitad de lo que debe, $\frac{\nu R}{2\epsilon_0}$.
+
 # solución
 El cilindro es infinito y la carga es uniforme, así que nada distingue un ángulo de otro ni una altura de otra. El campo es entonces radial, y su módulo depende solo de $\rho$. Esa simetría permite usar la ley de Gauss.
 

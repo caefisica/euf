@@ -34,6 +34,13 @@ donde $s$ es una constante. Si en cierto instante el sistema se encuentra en el 
 2. Aplica la matriz al vector de $\ket\psi$. ¿Qué relación tiene el resultado con el vector inicial?
 3. Si el estado es un autoestado del observable, la medida tiene un solo resultado posible.
 
+# errores
+
+1. Da las probabilidades de $\ket1$ y $\ket2$, que no son autoestados de $\hat O$. El estado $\ket\psi$ sí lo es, y por eso el resultado es seguro.
+2. Reparte la probabilidad entre dos resultados. Como $\hat O\ket\psi=-2s\ket\psi$, la probabilidad de $2s$ es cero.
+3. Es el autovalor de $\sqrt{\frac12}(\ket1+\ket2)$. Con el signo menos, el autovalor es $-2s$.
+4. Reparte la probabilidad entre dos resultados. El autoestado de $2s$ es ortogonal a $\ket\psi$, así que $2s$ nunca sale.
+
 # solución
 Aplica el observable al estado:
 

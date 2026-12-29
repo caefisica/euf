@@ -20,6 +20,13 @@ Un átomo de hidrógeno emite un fotón de longitud de onda $121{,}6\ \mathrm{nm
 2. Compara esa energía con $3{,}4\ \mathrm{eV}$, la máxima que puede liberar una transición que termina en $n=2$. ¿En qué nivel terminó el electrón?
 3. Escribe la energía del fotón como $E_n-E_1$ y despeja $n$.
 
+# errores
+
+1. Desde $n=3$ hasta el estado fundamental, el fotón tendría $102{,}6\ \mathrm{nm}$.
+2. Desde $n=4$ hasta el estado fundamental, el fotón tendría $97{,}2\ \mathrm{nm}$.
+3. Es el estado final. Desde $n=1$ el átomo no puede emitir, porque no hay un nivel más bajo.
+4. Desde $n=5$ hasta el estado fundamental, el fotón tendría $95{,}0\ \mathrm{nm}$.
+
 # solución
 La energía del fotón es
 

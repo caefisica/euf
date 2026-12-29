@@ -28,6 +28,13 @@ Un péndulo simple de masa $m_1=2M$ se suelta desde el reposo a una altura $H$ d
 2. En el choque las masas quedan pegadas. Se conserva el momento lineal, pero no la energía mecánica.
 3. En la subida, la altura es proporcional al cuadrado de la velocidad.
 
+# errores
+
+1. Iguala la energía del inicio con la del final, $2MgH=3Mgh$. En un choque en que las masas quedan unidas se pierde energía.
+2. Usa la fracción de masa de $m_2$, $\frac13$, y no la eleva al cuadrado. La que llega con velocidad es $m_1$, y la altura depende de $v'^2$.
+3. Eleva al cuadrado $\frac13$, la fracción de masa de $m_2$. La que llega con velocidad es $m_1$, y su fracción es $\frac23$.
+4. Es el doble de lo correcto: sale de escribir $h=v'^2/g$, sin el $\frac12$ de la energía cinética.
+
 # solución
 El movimiento tiene tres etapas, y en cada una se conserva algo distinto.
 

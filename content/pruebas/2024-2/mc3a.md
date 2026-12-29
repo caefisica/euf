@@ -79,6 +79,13 @@ Una persona que sostiene una barra con pesas está sobre el plato de una balanza
 2. La normal difiere del peso total solo cuando la barra acelera.
 3. Al inicio la barra gana velocidad y al final la pierde. ¿Hacia dónde apunta la aceleración en cada caso?
 
+# errores
+
+1. Es el caso contrario, el de bajar las pesas: primero aceleran hacia abajo y luego frenan.
+2. Supone que las pesas nunca aceleran. Parten del reposo y terminan en reposo, así que tienen que acelerar y frenar.
+3. Con la normal siempre por debajo del peso, las pesas acelerarían hacia abajo todo el tiempo. No podrían subir.
+4. Con la normal siempre por encima del peso, las pesas llegarían a $t_1$ con velocidad hacia arriba. Falta el tramo en que frenan.
+
 # solución
 Sobre el sistema formado por la persona y la barra actúan dos fuerzas externas: el peso total $W$ hacia abajo y la normal $N$ hacia arriba. La fuerza de los brazos sobre la barra es interna y no cuenta. La segunda ley de Newton para el sistema es
 

@@ -34,6 +34,13 @@ Supón que el centro de masa del sistema "barra + proyectil" después del choque
 2. El momento lineal da $V_f$, sin importar dónde pegue el proyectil.
 3. Antes del choque, el momento angular respecto al centro es $mv_0$ por la distancia entre el centro y la recta en que viaja el proyectil.
 
+# errores
+
+1. Toma $L$ como distancia al centro en el momento angular. El proyectil pega a $L/4$.
+2. Toma $L/2$ como distancia al centro, como si el proyectil pegara en la punta. Pega a $L/4$.
+3. Acierta con $\omega$, pero reduce $V_f$ a la mitad. La conservación del momento, $mv_0=MV_f$, no lleva ese factor.
+4. Obtiene $\omega$ igualando energías, $\frac12mv_0^2=\frac12I\omega^2$. El choque es inelástico, así que la energía cinética no se conserva. También sobra el $\frac12$ de $V_f$.
+
 # solución
 La superficie no tiene fricción y no hay fuerzas externas en el plano. La fuerza entre el proyectil y la barra es interna. Por eso se conservan el momento lineal y el momento angular del sistema. La energía cinética no, porque el choque es inelástico.
 

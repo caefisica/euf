@@ -24,6 +24,13 @@ Una espira está en el plano $xy$ y está formada por dos arcos de circunferenci
 2. Los segmentos rectos apuntan hacia $C$. ¿Qué dice la ley de Biot-Savart cuando $\dd\boldsymbol\ell$ es paralelo a $\hat r$?
 3. Una espira circular completa da $\mu_0I/2R$ en su centro. Usa la regla de la mano derecha para el sentido de cada arco.
 
+# errores
+
+1. Los dos arcos rodean a $C$ en el mismo sentido, así que sus campos se suman y no pueden anularse.
+2. Tiene el signo de una corriente horaria. La corriente es antihoraria, y la regla de la mano derecha da $+\hat z$.
+3. Resta los campos porque un arco está arriba y el otro abajo. Los dos llevan la corriente en sentido antihorario alrededor de $C$.
+4. Resta los campos, cuando los dos apuntan hacia $+\hat z$. Además daría un campo negativo, porque $R_2>R_1$.
+
 # solución
 La ley de Biot-Savart da el campo de cada tramo $\dd\boldsymbol\ell$ de la espira. Con $r$ la distancia del tramo a $C$ y $\hat r$ el vector unitario que va del tramo a $C$,
 

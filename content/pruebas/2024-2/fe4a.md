@@ -36,6 +36,13 @@ $$\int_0^\infty e^{-ax}\dd x=\frac1a,\qquad\int_0^\infty xe^{-ax}\dd x=\frac1{a^
 2. La altura media es $\mean z=\dfrac{\int_0^\infty z\,\ee^{-az}\dd z}{\int_0^\infty\ee^{-az}\dd z}$. ¿Cuánto vale $a$?
 3. Usa las dos integrales del enunciado.
 
+# errores
+
+1. Aplica la equipartición, $mg\mean z=\frac12\kB T$. Ese valor es para energías cuadráticas en la coordenada, y $mgz$ es lineal.
+2. Cuenta tres coordenadas. La energía potencial solo depende de $z$, que aporta un único $\kB T$.
+3. Iguala $mg\mean z$ a $\frac32\kB T$, que es la energía cinética media.
+4. Las partículas solo están en $z\ge0$, así que la media es positiva. Solo sería cero con $T=0$.
+
 # solución
 El gas está en equilibrio a temperatura $T$, así que vale la distribución de Boltzmann: la probabilidad de un estado de energía $E$ es proporcional a $\ee^{-E/\kB T}$, donde $\kB$ es la constante de Boltzmann.
 

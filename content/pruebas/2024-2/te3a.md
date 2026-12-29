@@ -24,6 +24,13 @@ Considera un mol de un gas ideal monoatómico $(C_V=\tfrac{3R}{2})$ que realiza 
 2. En la isoterma $PV$ es constante, y su valor se lee en el punto B.
 3. En la isobárica el gas se comprime de $2V_0$ a $V_0$: ese trabajo es negativo.
 
+# errores
+
+1. Suma el trabajo de la etapa C-A. En ella el gas se comprime, así que su trabajo es negativo.
+2. Toma $P_0\cdot2V_0$ como trabajo de la etapa C-A. El volumen solo cambia de $2V_0$ a $V_0$, y el trabajo es $-P_0V_0$.
+3. Es el tamaño del trabajo en la etapa C-A, con el signo cambiado. Falta el de la isoterma B-C, $P_0V_0\ln4$.
+4. Es solo el trabajo de la etapa C-A. Además, el ciclo va en sentido horario, así que el trabajo total es positivo.
+
 # solución
 El proceso es cuasiestático, así que el trabajo que hace el gas en cada etapa es $W=\int P\dd V$. El del ciclo es la suma de las tres etapas.
 

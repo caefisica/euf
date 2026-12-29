@@ -30,6 +30,13 @@ La figura muestra una balanza de brazos de longitud $L=30\ \mathrm{cm}$, una bar
 2. El agua empuja la barra hacia arriba con una fuerza igual al peso del agua desplazada.
 3. Piensa en los dos extremos: la barra toda fuera del agua y la barra toda sumergida.
 
+# errores
+
+1. Para llegar a cero, el empuje tendría que anular todo el peso de la barra. Como la barra es cinco veces más densa que el agua, el empuje solo quita la quinta parte.
+2. Con brazos iguales, la barra nunca equilibra más que su propia masa, $5{,}0\ \mathrm{kg}$. Además, el mínimo no puede ser cero.
+3. Toma como mínimo la masa del agua desplazada, $1{,}0\ \mathrm{kg}$. El mínimo es lo que queda al restarla: $5{,}0-1{,}0=4{,}0\ \mathrm{kg}$.
+4. La longitud de la barra haría falta para graduar la escala de $h$. En los extremos, con la barra toda fuera o toda dentro del agua, no interviene.
+
 # solución
 Se busca qué masa $m$ equilibra la balanza en los dos casos extremos: la barra toda fuera y toda dentro del agua.
 

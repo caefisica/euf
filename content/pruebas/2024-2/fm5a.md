@@ -34,6 +34,13 @@ III. La bomba en $x=+a$ explota antes que la bomba en $x=-a$.
 2. Usa $t'=\gamma\left(t-vx/c^2\right)$ para cada explosión y compara los tiempos.
 3. Las bombas están en reposo en $S$. ¿Quién mide la distancia propia entre ellas?
 
+# errores
+
+1. Acepta la II, que divide entre $\sqrt{1-v^2/c^2}$ y daría una distancia mayor que $2a$. Las bombas se mueven respecto a $S'$, así que su distancia se contrae.
+2. El intervalo entre las explosiones es $2\gamma va/c^2$: depende de la velocidad de $S'$, no de su posición. Además, la III es correcta.
+3. La distancia entre las bombas se contrae a $2a\sqrt{1-v^2/c^2}$, y la II la alarga. Además, la III es correcta.
+4. Las dos son falsas: el intervalo no depende de la posición de $S'$, y la distancia se contrae en lugar de alargarse.
+
 # solución
 Dos eventos simultáneos en un referencial no lo son en otro que se mueve. El instante de cada explosión en $S'$ sale de la transformación de Lorentz, con $\gamma=1/\sqrt{1-v^2/c^2}$:
 

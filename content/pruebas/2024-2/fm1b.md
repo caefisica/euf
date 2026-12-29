@@ -160,6 +160,13 @@ La figura muestra un circuito RC en el vacío conectado a una batería de difere
 2. Un electrón absorbe un solo fotón. ¿Qué pasa si la energía de ese fotón es menor que la función trabajo? ¿Ayuda aumentar $V$?
 3. Con $f_1$, los electrones salen con energía cinética. Piensa qué ocurre con un $V$ negativo que los frena y con un $V$ positivo que ya los recoge a todos.
 
+# errores
+
+1. Trata el capacitor como una resistencia que cumple la ley de Ohm. La corriente que mide $V'=RI$ la llevan los electrones que arranca la luz, y con $f_2$ no hay ninguno.
+2. $V'=RI$ no puede crecer sin límite, porque llegan $N$ fotones por segundo y arrancan un número fijo de electrones. Además, con $f_2$ siempre es cero.
+3. La curva 1 es correcta, pero la 2 se enciende a partir de cierto voltaje. Si $hf_2<\phi$, ningún electrón sale de la placa, y $V$ no cambia eso.
+4. Supone que $f_2$ también arranca electrones, con un potencial de frenado menor. Para eso haría falta $hf_2>\phi$. Tampoco satura $V'$.
+
 # solución
 El voltímetro está en paralelo con la resistencia, así que $V'=RI$. El gráfico de $V'$ tiene la misma forma que el de la corriente.
 

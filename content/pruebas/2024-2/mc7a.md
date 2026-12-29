@@ -25,6 +25,13 @@ La figura muestra un sistema formado por un resorte de masa despreciable, consta
 2. La energía cinética tiene dos partes: la traslación del centro y el giro. Rodar sin resbalar las une con $\dot x=R\omega$.
 3. Escribe la energía como $\frac12M_{\text{ef}}\,\dot x^2+\frac12kx^2$ y compárala con la de una masa en un resorte.
 
+# errores
+
+1. Es la frecuencia de un bloque que desliza sin fricción. Le falta la energía de rotación del disco.
+2. Invierte la fracción. La rotación agrega inercia, así que la frecuencia tiene que ser menor que $\sqrt{k/M}$.
+3. Olvida el $\frac12$ de la energía cinética: toma $\frac32M\dot x^2$ donde va $\frac34M\dot x^2$.
+4. Solo cuenta la rotación, con inercia $\frac12M$. El centro del disco también se traslada.
+
 # solución
 Se escribe la energía con una sola coordenada y se compara con la de una masa unida a un resorte.
 

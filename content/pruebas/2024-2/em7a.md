@@ -20,6 +20,13 @@ Una onda electromagnética plana se propaga en la dirección $\hat z$ en un medi
 2. La ley de Faraday para una onda plana da $\mathbf B=\dfrac1\omega\,\mathbf k\times\mathbf E$.
 3. Usa $\hat z\times\hat x=\hat y$ y $\hat z\times\hat y=-\hat x$.
 
+# errores
+
+1. El campo magnético no es perpendicular al eléctrico: $(\hat x+3\hat y)\cdot(3\hat x+\hat y)=6$.
+2. El 5,0 sale de dividir al revés, $k/\omega$. Esa velocidad sería mayor que $c$ y no corresponde a $n=6{,}0$.
+3. Divide al revés, $k/\omega$, y obtiene una velocidad mayor que $c$. Además, su campo magnético no es perpendicular al eléctrico.
+4. Intercambia las cifras de $v_f$ y de $n$: $\omega/k$ da $2{,}0\times10^8\ \mathrm{m/s}$. Además, su campo magnético no es perpendicular al eléctrico.
+
 # solución
 **Velocidad de fase.** La fase de la onda es $kz-\omega t$. Un punto de fase constante cumple $kz-\omega t=\text{cte}$, y al derivar respecto del tiempo queda $\dd z/\dd t=\omega/k$:
 

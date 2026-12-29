@@ -20,6 +20,13 @@ Un aislante cilíndrico de radio $R$, infinitamente largo, tiene una distribuci�
 2. Toma una superficie gaussiana cilíndrica de radio $\rho$ y longitud $\ell$, con el mismo eje.
 3. El punto está dentro del aislante, así que la superficie solo encierra una parte de la carga.
 
+# errores
+
+1. Usa $4\pi\rho$ como perímetro de la superficie gaussiana. El perímetro de un círculo es $2\pi\rho$.
+2. El 2 del perímetro $2\pi\rho$ quedó multiplicando. Al despejar $E$ pasa dividiendo.
+3. Usa toda la carga del cilindro, así que el campo se hace infinito en el eje. También pierde el 2 del perímetro.
+4. Usa toda la carga del cilindro. A una distancia $\rho<R$ solo cuenta la carga encerrada, $\nu\pi\rho^2\ell$, y en el eje el campo es cero.
+
 # solución
 El cilindro es infinito y la carga es uniforme, así que nada distingue un ángulo de otro ni una altura de otra. El campo es entonces radial, y su módulo depende solo de $\rho$. Esa simetría permite usar la ley de Gauss.
 
