@@ -1,14 +1,25 @@
+import { useLocation } from "@solidjs/router";
 import type { QuestionSummary } from "../content/types.ts";
 import styles from "./report-link.module.css";
 
-const NEW_ISSUE = "https://github.com/caefisica/euf/issues/new";
+const REPORTS = "david@rising.sh";
 
-/** Reports an error in a question, with the question already named in the title. */
+/**
+ * Reports an error in a question by email, with the question and its address already written.
+ * The address is in the text because a computer without a mail program ignores the link.
+ */
 export function ReportLink(props: { question: QuestionSummary }) {
-  const href = () => `${NEW_ISSUE}?title=${encodeURIComponent(`${props.question.id}: `)}`;
+  const page = useLocation();
+
+  const href = () => {
+    const subject = `Error en ${props.question.id}`;
+    const body = `${window.location.origin}${page.pathname}${page.search}\n\n`;
+    return `mailto:${REPORTS}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
     <a class={styles.report} href={href()}>
-      ¿Viste un error? Avísanos
+      ¿Viste un error? Escribe a {REPORTS}
     </a>
   );
 }
