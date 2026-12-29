@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
 
 import { compilePaper } from "../build/content.ts";
+import { family } from "../build/values.ts";
 
 const QUESTION = `---
 title: Una caída
@@ -49,7 +50,7 @@ const compile = (source: string) => {
 
 test("a question becomes HTML, and the translation shares options that are formulas", () => {
   const { paper, bodies } = compile(QUESTION);
-  const { text, hints, solution } = bodies["mc1a"]!;
+  const { text, hints, solution } = bodies["mc1a"]![0]!;
 
   expect(paper.questions[0]).toMatchObject({ id: "p/mc1a", number: 1, area: "mecanica" });
   expect(text.es.statement).toContain("Una piedra cae");
@@ -76,7 +77,7 @@ test.each([
 test("a formula stays on the line of the bracket, punctuation or suffix that touches it", () => {
   const sentence = "cae de $h$, en el $i$-ésimo piso ($i>1$).";
   const { bodies } = compile(QUESTION.replace("cae de $h$.", sentence));
-  const { statement } = bodies["mc1a"]!.text.es;
+  const { statement } = bodies["mc1a"]![0]!.text.es;
 
   expect(statement).toMatch(/piso <span class="tied">\(<math.*?<\/math>\)\.<\/span>/s);
   expect(statement).toMatch(/<span class="tied"><math.*?<\/math>,<\/span> en el/s);
@@ -93,7 +94,7 @@ test("a question links to its solution on YouTube, and an unknown question is re
   const { paper, bodies } = compileWithVideo({ mc1: 253 });
 
   expect(paper.videos).toMatchObject([{ area: "mecanica", channel: "Canal" }]);
-  expect(bodies["mc1a"]!.videos).toEqual([
+  expect(bodies["mc1a"]![0]!.videos).toEqual([
     {
       channel: "Canal",
       detail: "desde 4:13",
@@ -108,11 +109,71 @@ test("a drawing is lettered and its ids belong to it", () => {
     '<svg viewBox="0 0 90 40"><defs><marker id="tip"/></defs><path marker-end="url(#tip)"/><text x="1">*F*_1</text></svg>';
   writeFileSync(join(root, "p", "figures", "caja.svg"), drawing);
   const { bodies } = compile(QUESTION.replace("Uma pedra", "![Uma caixa](caja.svg)\n\nUma pedra"));
-  const { statement, figures } = bodies["mc1a"]!.text.pt;
+  const { statement, figures } = bodies["mc1a"]![0]!.text.pt;
 
   expect(figures).toMatch(/^<span class="figure".*id="copy-caja-tip".*url\(#copy-caja-tip\)/);
   expect(statement).toContain('aria-label="Uma caixa"');
   expect(statement).toContain('id="caja-tip"');
   expect(statement).toContain("url(#caja-tip)");
   expect(statement).toContain("𝐹");
+});
+
+const NUMERIC = QUESTION.replaceAll("de $h$", "de 5 m")
+  .replace("- [x] $gt$", "- [x] 10 m/s.")
+  .replace("# pistas\n1. Primera.", "# pistas\n1. Son 5 m.");
+
+type Fall = { height: number; speed: number };
+
+const fall = ({ height, speed }: Fall) => ({
+  pt: [`${height} m`],
+  hints: [`${height} m`],
+  answer: `${speed} m/s`,
+  mistakes: [1, 2, 3, 4].map((extra): [string, string] => [
+    `${speed + extra} m/s`,
+    `suma ${extra}`,
+  ]),
+  solution: `Llega a ${speed} m/s.`,
+});
+
+const compileWithValues = (printed: Fall, others: Fall[], write = fall, id = "p/mc1a") => {
+  writeFileSync(join(root, "p", "mc1a.md"), NUMERIC);
+  return compilePaper(root, "p", [family({ question: id, printed, others, write })]);
+};
+
+test("a question is asked again with other values, and says why each wrong option is wrong", () => {
+  const { paper, bodies } = compileWithValues({ height: 5, speed: 10 }, [
+    { height: 20, speed: 20 },
+  ]);
+  const [printed, other] = bodies["mc1a"]!;
+
+  expect(paper.questions[0]!.otherValues).toBe(1);
+  expect(printed!.text.es.statement).toContain("cae de 5 m");
+  expect(other!.text.es.statement).toContain("cae de 20 m");
+  expect(other!.text.pt.statement).toContain("cai de 20 m");
+  expect(other!.hints[0]).toContain("Son 20 m");
+  expect(other!.text.es.options[0]).toContain("20 m/s");
+  expect(other!.solution).toContain("Llega a 20 m/s");
+  expect(other!.solution).toContain("23 m/s: suma 3");
+});
+
+test.each([
+  ["whose official answer it does not reach", { height: 5, speed: 11 }, fall, /answer is 11 m\/s/],
+  ["that does not state the value", { height: 6, speed: 10 }, fall, /does not say "6 m"/],
+  [
+    "with a repeated option",
+    { height: 5, speed: 10 },
+    (values: Fall) => ({
+      ...fall(values),
+      answer: "10 m/s",
+      mistakes: fall(values).mistakes.map(() => fall(values).mistakes[0]!),
+    }),
+    /five different options/,
+  ],
+])("refuses other values for a question %s", (_, printed, write, message) => {
+  expect(() => compileWithValues(printed, [printed], write)).toThrow(message);
+});
+
+test("refuses other values for a question that the paper does not have", () => {
+  const values = { height: 5, speed: 10 };
+  expect(() => compileWithValues(values, [values], fall, "p/mc9a")).toThrow(/no question p\/mc9a/);
 });

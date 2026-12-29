@@ -10,9 +10,10 @@ export const paperById = (id: string) => PAPERS.find((paper) => paper.id === id)
 
 export const questionById = (id: string) => QUESTIONS.find((question) => question.id === id);
 
-export async function loadBody(question: QuestionSummary): Promise<QuestionBody> {
+/** The question as printed, or with one of its other values, from 1. */
+export async function loadBody(question: QuestionSummary, values = 0): Promise<QuestionBody> {
   const bodies = await BODIES[question.paper]!();
-  return bodies[question.code]!;
+  return bodies[question.code]![values]!;
 }
 
 /** The question printed after this one in its paper. */

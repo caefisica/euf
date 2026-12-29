@@ -6,6 +6,7 @@ import { join, sep } from "node:path";
 
 import type { Plugin } from "vite";
 
+import { FAMILIES } from "../content/valores/index.ts";
 import { compilePaper, paperIds } from "./content.ts";
 import { compileFormulas } from "./formulas.ts";
 import { markdownRenderer } from "./markdown.ts";
@@ -23,13 +24,13 @@ export function content(root: string): Plugin {
   const modules: Record<string, (id: string) => string> = {
     "virtual:papers": () => {
       const ids = paperIds(papers);
-      const summaries = ids.map((id) => compilePaper(papers, id).paper);
+      const summaries = ids.map((id) => compilePaper(papers, id, FAMILIES).paper);
       return [
         `export const PAPERS = ${JSON.stringify(summaries)};`,
         `export const BODIES = ${loaders("virtual:paper/", ids)};`,
       ].join("\n");
     },
-    "virtual:paper/": (id) => defaultExport(compilePaper(papers, id).bodies),
+    "virtual:paper/": (id) => defaultExport(compilePaper(papers, id, FAMILIES).bodies),
     "virtual:theory": () =>
       `export const SHEETS = ${loaders("virtual:sheet/", sheetTopics(theory))};`,
     "virtual:sheet/": (topic) => defaultExport(compileSheet(theory, topic)),

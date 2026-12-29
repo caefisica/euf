@@ -7,6 +7,7 @@ import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { ActionIcon } from "../parts/action-icon.tsx";
+import { Actions } from "../parts/actions.tsx";
 import { Content } from "../parts/content.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
 import { Hints } from "../parts/hints.tsx";
@@ -22,8 +23,15 @@ import { ReportLink } from "../parts/report-link.tsx";
 import { onPageKey } from "../parts/shortcuts.ts";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
+import { ValuesNote } from "../parts/values-note.tsx";
 import { VideoLinks } from "../parts/video-links.tsx";
-import { nextHref, seriesNamed } from "../practice/links.ts";
+import {
+  followingValues,
+  nextHref,
+  questionHref,
+  seriesNamed,
+  valuesNamed,
+} from "../practice/links.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
 import { paths } from "../router.ts";
@@ -33,18 +41,27 @@ import NotFound from "./not-found.tsx";
 
 export default function QuestionPage() {
   const params = useParams<{ paper: string; code: string }>();
+  const [search] = useSearchParams();
   const question = createMemo(() => questionById(`${params.paper}/${params.code}`));
+  const values = createMemo(() => question() && valuesNamed(search["valores"], question()!));
+
+  // Other values are another question: they start a new try.
+  const shown = createMemo(() => {
+    const asked = question();
+    return asked && { question: asked, values: values()! };
+  });
   return (
-    <Show when={question()} keyed fallback={<NotFound />}>
-      {(shown) => <Practice question={shown} />}
+    <Show when={shown()} keyed fallback={<NotFound />}>
+      {(asked) => <Practice question={asked.question} values={asked.values} />}
     </Show>
   );
 }
 
 /** One question from its statement to its solution. Each visit is a new try. */
-function Practice(props: { question: QuestionSummary }) {
+function Practice(props: { question: QuestionSummary; values: number }) {
   const [search] = useSearchParams();
-  const body = createMemo(() => loadBody(props.question));
+  const series = () => seriesNamed(search["serie"]);
+  const body = createMemo(() => loadBody(props.question, props.values));
   const text = () => body().text[language()];
   const order = untrack(() => shuffledOrder(5, visitSeed(props.question.id)));
 
@@ -87,7 +104,7 @@ function Practice(props: { question: QuestionSummary }) {
           position={<PaperDrawer question={props.question} />}
         />
       }
-      sheet={props.question.id}
+      sheet={props.values ? `${props.question.id}#${props.values}` : props.question.id}
       figures={text().figures}
       outcome={outcome()}
       onSubmit={answer}
@@ -120,12 +137,15 @@ function Practice(props: { question: QuestionSummary }) {
           when={outcome()}
           fallback={<AnswerButton blank={chosen() === undefined} onBlank={answer} />}
         >
-          <NextLink href={nextHref(props.question, seriesNamed(search["serie"]))} />
+          <NextLink href={nextHref(props.question, series())} />
         </Show>
       }
     >
       <PageTitle>{`${props.question.title}: EUF`}</PageTitle>
       <h1 class="visually-hidden">{props.question.title}</h1>
+      <Show when={props.values}>
+        <ValuesNote question={props.question} />
+      </Show>
       <Content size="large" html={text().statement} />
       <Options
         options={text().options}
@@ -142,6 +162,19 @@ function Practice(props: { question: QuestionSummary }) {
         <QuestionHelp ref={setSolution} title="Solución">
           <Pace seconds={latest().get(props.question.id)?.seconds ?? 0} />
           <Content html={body().solution} />
+          <Show when={props.question.otherValues}>
+            <Actions>
+              <LinkButton
+                href={questionHref(
+                  props.question,
+                  series(),
+                  followingValues(props.values, props.question),
+                )}
+              >
+                Repetir con otros valores
+              </LinkButton>
+            </Actions>
+          </Show>
           <VideoLinks videos={body().videos} />
           <ReportLink question={props.question} />
         </QuestionHelp>
