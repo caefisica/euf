@@ -46,13 +46,41 @@ To list it:
 3. Set `IS_LISTED` to `true`. The build then drops `noindex`, adds canonical
    addresses and writes `sitemap.xml`. The account and mock exam pages stay out.
 
+## Progress
+
+What someone does is a log of records ([records.ts](../src/practice/records.ts)).
+A record is only ever added, never changed, and its id comes from what it says.
+Two devices, two tabs or an account can therefore join their logs in any order,
+any number of times, and end with the same one.
+
+[log.ts](../src/store/log.ts) owns the log on a device, and is the only module
+that touches the `euf-log` database:
+
+- Pages read the log from memory. The first render waits for it to load.
+- A new record shows at once and is saved behind. If the browser refuses, the
+  page warns, keeps the record in memory and tries again with the next one.
+- Each tab tells the others when it has saved, and they read the log again.
+- `syncedIn` marks the records that the account already has. Its value is the
+  `epoch` of the account, so the marks stop counting if the account is deleted.
+
+[sync.ts](../src/store/sync.ts) trades records with the server. Signing in,
+signing out and each sync hold the same lock, so only one of them runs at a time
+across all tabs. When someone signs out or another person signs in, the records
+leave the log. Those that the account still lacks are parked under its address
+until that person returns.
+
+[old-progress.ts](../src/store/old-progress.ts) brings in the answers that older
+versions kept in `localStorage`, and deletes them there once they are saved.
+`worker/practice.ts` converts an older account the first time it syncs.
+
+Drawings are in the `euf` database and stay on their device.
+
 ## Accounts
 
 An account is an email address that Google or GitHub has already verified. The
 same address on both opens the same account. `worker/` stores each account's
-attempts in Cloudflare, and pages use them through `src/store/sync.ts`. The
-server does not store the address. It exists only in a signed browser cookie,
-and the attempts are stored under its SHA-256.
+records in Cloudflare. The server does not store the address. It exists only in
+a signed browser cookie, and the records are stored under its SHA-256.
 
 The Worker needs these secrets, set with `wrangler secret put`:
 

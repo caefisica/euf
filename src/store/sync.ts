@@ -1,15 +1,14 @@
 // Shares the progress between the devices where someone signed in to the same
-// account. The attempts on the device stay the source of truth, and a sync only
-// adds to them.
+// account. The log on the device stays the source of truth, and a sync only adds
+// to it.
 
 import { createEffect, createRoot, createSignal } from "solid-js";
 
 import {
-  isAttempt,
-  MAX_ATTEMPTS,
   MAX_BATCH,
+  MAX_RECORDS,
+  nextBatch,
   parseAnswer,
-  plainAttempt,
   SYNC_PATH,
   type SyncError,
   type SyncRequest,
@@ -24,18 +23,11 @@ import {
   type Provider,
   type SignInRequest,
 } from "../sync/sign-in.ts";
-import {
-  attempts,
-  forgetSynced,
-  mergeSynced,
-  parkAttempts,
-  unparkAttempts,
-  unsyncedAttempts,
-} from "./attempts.ts";
+import { countUnsynced, mergeSynced, parkRecords, unparkRecords, unsyncedRecords } from "./log.ts";
 import { savedSignal } from "./saved.ts";
 
 export type SyncFailure =
-  /** The practice holds as many attempts as the server takes. */
+  /** The practice holds as many records as the server takes. */
   | "full"
   /** Too many requests from this network. A later sync may pass. */
   | "busy"
@@ -64,10 +56,10 @@ type Answer = { error?: undefined; body: unknown } | { error: SyncError | "offli
 
 const ANSWER_DELAY = 2000;
 const PATIENCE = 15_000;
-/** One sync at a time in all the tabs, so that they do not send the same attempts. */
+/** One sync at a time in all the tabs, and none while the account changes. */
 const LOCK = "euf:sync";
 /** Enough to send a full practice and read it whole. */
-const MAX_ROUNDS = (2 * MAX_ATTEMPTS) / MAX_BATCH;
+const MAX_ROUNDS = (2 * MAX_RECORDS) / MAX_BATCH;
 
 const ERRORS: Record<number, SyncError> = { 401: "signed-out", 409: "full", 429: "busy" };
 
@@ -109,24 +101,25 @@ export async function finishSignIn(wanted: FinishRequest): Promise<AccountResult
 
   const email = textField(answer.body, "email");
   if (!email) return "unavailable";
-  if (!takeOver(email)) return "unavailable";
-  if (updateAccount(() => ({ email, after: 0 }))) syncNow();
-  else setActivity("storage");
-  return "done";
+  return navigator.locks.request(LOCK, () => takeOver(email));
 }
 
 /**
- * Leaves on the device only what this account may have: its own attempts, and
- * those made before anyone signed in. Returns false when there is no room.
+ * Gives the device to this account, with only what it may have: its own records,
+ * and those made before anyone signed in.
  */
-function takeOver(email: string): boolean {
-  const previous = readAccount()?.email ?? readOwner();
-  if (previous && previous !== email && !parkAttempts(previous)) return false;
+async function takeOver(email: string): Promise<AccountResult> {
+  const current = readAccount();
+  const previous = current?.email ?? readOwner();
+  if (previous && previous !== email && !(await parkRecords(previous, current?.epoch))) {
+    return "unavailable";
+  }
 
+  await unparkRecords(email);
   updateOwner(() => null);
-  forgetSynced();
-  unparkAttempts(email);
-  return true;
+  if (updateAccount(() => ({ email, after: 0 }))) syncNow();
+  else setActivity("storage");
+  return "done";
 }
 
 /**
@@ -144,7 +137,7 @@ export const signOut = (): Promise<AccountResult> =>
       return resultOf(answer.error);
     }
 
-    const isClear = !email || parkAttempts(email);
+    const isClear = !email || (await parkRecords(email, readAccount()?.epoch));
     forgetAccount();
     updateOwner(() => (isClear ? null : email));
     return "done";
@@ -164,7 +157,7 @@ export const deleteAccount = (): Promise<AccountResult> =>
 export function startSync(): void {
   createRoot(() => {
     createEffect(
-      () => (account() ? attempts().filter(({ synced }) => !synced).length : 0),
+      () => (account() ? countUnsynced(account()?.epoch) : 0),
       (unsynced) => {
         if (!unsynced) return undefined;
         const timer = setTimeout(syncNow, ANSWER_DELAY);
@@ -188,7 +181,7 @@ async function sync(): Promise<void> {
   setActivity(await catchUp());
 }
 
-/** Trades attempts until neither side lacks any. */
+/** Trades records until neither side lacks any. */
 async function catchUp(roundsLeft = MAX_ROUNDS): Promise<Activity> {
   if (!roundsLeft) return "unavailable";
   const outcome = await trade();
@@ -200,12 +193,9 @@ async function trade(): Promise<Activity | "unfinished"> {
   if (!current) return "idle";
 
   const { email, epoch, after } = current;
-  const sent = unsyncedAttempts().filter(isAttempt).slice(0, MAX_BATCH).map(plainAttempt);
-  const request: SyncRequest = { epoch, after, attempts: sent };
+  const sent = nextBatch(unsyncedRecords(epoch));
+  const request: SyncRequest = { epoch, after, records: sent };
   const reply = await post(SYNC_PATH, request);
-
-  // The reader may have signed in to another account during the exchange.
-  if (readAccount()?.email !== email) return "unfinished";
 
   if (reply.error === "signed-out") {
     updateOwner(() => email);
@@ -216,11 +206,10 @@ async function trade(): Promise<Activity | "unfinished"> {
 
   const answer = parseAnswer(reply.body);
   if (!answer) return "unavailable";
-  if (answer.epoch !== epoch) forgetSynced();
   // The place read so far moves only once what came before it is saved.
-  if (!mergeSynced([...sent, ...answer.attempts])) return "storage";
+  if (!(await mergeSynced([...sent, ...answer.records], answer.epoch))) return "storage";
 
-  const done = !answer.more && !unsyncedAttempts().some(isAttempt);
+  const done = !answer.more && !unsyncedRecords(answer.epoch).length;
   updateAccount(() => ({
     email,
     epoch: answer.epoch,
@@ -232,7 +221,6 @@ async function trade(): Promise<Activity | "unfinished"> {
 
 function forgetAccount(): void {
   updateAccount(() => null);
-  forgetSynced();
   setActivity("idle");
 }
 

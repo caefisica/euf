@@ -1,12 +1,14 @@
 import { DurableObject } from "cloudflare:workers";
 
-import type { Attempt } from "../src/practice/progress.ts";
-import { MAX_ATTEMPTS, MAX_PAGE, type SyncAnswer, type SyncRequest } from "../src/sync/protocol.ts";
+import { idOf, type ProgressRecord } from "../src/practice/records.ts";
+import { MAX_PAGE, MAX_RECORDS, type SyncAnswer, type SyncRequest } from "../src/sync/protocol.ts";
 import type { Env } from "./env.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
 
-type Row = {
+type Row = { seq: number; body: string };
+
+type OldRow = {
   seq: number;
   question: string;
   right: number;
@@ -15,7 +17,7 @@ type Row = {
   seconds: number | null;
 };
 
-/** The attempts of one practice, in the order in which they reached the server. */
+/** The records of one practice, in the order in which they reached the server. */
 export class Practice extends DurableObject<Env> {
   /** Starts the practice if it is not there. Returns the epoch that a session carries. */
   async open(): Promise<string> {
@@ -31,10 +33,11 @@ export class Practice extends DurableObject<Env> {
 
   async sync(epoch: string, request: SyncRequest): Promise<SyncAnswer | "signed-out" | "full"> {
     if (epoch !== this.epoch()) return "signed-out";
+    this.convert();
 
     const after = request.epoch === epoch ? request.after : 0;
     const page = this.read(after);
-    if (!this.add(request.attempts)) return "full";
+    if (!this.add(request.records)) return "full";
     await this.keep();
 
     const more = page.length === MAX_PAGE;
@@ -42,7 +45,7 @@ export class Practice extends DurableObject<Env> {
       epoch,
       after: more ? page.at(-1)!.seq : this.last(),
       more,
-      attempts: page.map(toAttempt),
+      records: page.map(({ body }) => JSON.parse(body) as ProgressRecord),
     };
   }
 
@@ -56,50 +59,68 @@ export class Practice extends DurableObject<Env> {
 
   private start(): string {
     const epoch = crypto.randomUUID();
-    this.ctx.storage.sql.exec(`
-      CREATE TABLE attempts (
-        seq INTEGER PRIMARY KEY,
-        question TEXT NOT NULL,
-        right INTEGER NOT NULL,
-        at INTEGER NOT NULL,
-        hints INTEGER,
-        seconds INTEGER,
-        UNIQUE (at, question, right)
-      )
-    `);
+    this.createRecords();
     this.ctx.storage.kv.put("epoch", epoch);
     return epoch;
   }
 
+  private createRecords(): void {
+    this.ctx.storage.sql.exec(`
+      CREATE TABLE records (
+        seq INTEGER PRIMARY KEY,
+        id TEXT NOT NULL UNIQUE,
+        body TEXT NOT NULL
+      )
+    `);
+  }
+
+  /**
+   * Turns a practice saved before there were records into them, all or nothing.
+   * Each keeps its place, so no device has to read the practice again.
+   */
+  private convert(): void {
+    const { sql } = this.ctx.storage;
+    const query = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'attempts'";
+    if (!sql.exec(query).toArray().length) return;
+
+    this.ctx.storage.transactionSync(() => {
+      this.createRecords();
+      const rows = sql
+        .exec<OldRow>("SELECT seq, question, right, at, hints, seconds FROM attempts ORDER BY seq")
+        .toArray();
+      for (const row of rows) this.insert(toRecord(row), row.seq);
+      sql.exec("DROP TABLE attempts");
+    });
+  }
+
   private read(after: number): Row[] {
-    const query =
-      "SELECT seq, question, right, at, hints, seconds FROM attempts WHERE seq > ? ORDER BY seq LIMIT ?";
+    const query = "SELECT seq, body FROM records WHERE seq > ? ORDER BY seq LIMIT ?";
     return this.ctx.storage.sql.exec<Row>(query, after, MAX_PAGE).toArray();
   }
 
-  /** Adds the attempts that are new, or none of them when they do not fit. */
-  private add(attempts: Attempt[]): boolean {
-    const unseen = attempts.filter((attempt) => !this.has(attempt));
-    if (unseen.length && this.last() + unseen.length > MAX_ATTEMPTS) return false;
+  /** Adds the records that are new, or none of them when they do not fit. */
+  private add(records: ProgressRecord[]): boolean {
+    const unseen = records.filter((record) => !this.has(record));
+    if (unseen.length && this.last() + unseen.length > MAX_RECORDS) return false;
 
-    // A batch may repeat an attempt within itself.
-    const insert =
-      "INSERT OR IGNORE INTO attempts (question, right, at, hints, seconds) VALUES (?, ?, ?, ?, ?)";
-    for (const { question, right, at, hints, seconds } of unseen) {
-      const values = [question, Number(right), at, hints ?? null, seconds ?? null];
-      this.ctx.storage.sql.exec(insert, ...values);
-    }
+    for (const record of unseen) this.insert(record);
     return true;
   }
 
-  private has({ question, right, at }: Attempt): boolean {
-    const query = "SELECT 1 FROM attempts WHERE at = ? AND question = ? AND right = ?";
-    return this.ctx.storage.sql.exec(query, at, question, Number(right)).toArray().length > 0;
+  /** A batch may repeat a record within itself, and the second one is dropped. */
+  private insert(record: ProgressRecord, seq: number | null = null): void {
+    const insert = "INSERT OR IGNORE INTO records (seq, id, body) VALUES (?, ?, ?)";
+    this.ctx.storage.sql.exec(insert, seq, idOf(record), JSON.stringify(record));
+  }
+
+  private has(record: ProgressRecord): boolean {
+    const query = "SELECT 1 FROM records WHERE id = ?";
+    return this.ctx.storage.sql.exec(query, idOf(record)).toArray().length > 0;
   }
 
   /** Rows are never deleted one by one, so this is also how many there are. */
   private last(): number {
-    const query = "SELECT coalesce(max(seq), 0) AS last FROM attempts";
+    const query = "SELECT coalesce(max(seq), 0) AS last FROM records";
     return this.ctx.storage.sql.exec<{ last: number }>(query).one().last;
   }
 
@@ -113,7 +134,8 @@ export class Practice extends DurableObject<Env> {
   }
 }
 
-const toAttempt = ({ question, right, at, hints, seconds }: Row): Attempt => ({
+const toRecord = ({ question, right, at, hints, seconds }: OldRow): ProgressRecord => ({
+  kind: "answer",
   question,
   right: right === 1,
   at,

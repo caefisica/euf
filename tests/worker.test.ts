@@ -3,11 +3,13 @@
 import { afterAll, beforeAll, expect, test } from "vitest";
 import { createTestHarness } from "wrangler";
 
-import type { Attempt } from "../src/practice/progress.ts";
+import type { AnswerRecord } from "../src/practice/records.ts";
 import {
-  MAX_ATTEMPTS,
   MAX_BATCH,
+  MAX_BYTES,
   MAX_PAGE,
+  MAX_RECORDS,
+  SYNC_PATH,
   type SyncAnswer,
   type SyncRequest,
 } from "../src/sync/protocol.ts";
@@ -81,7 +83,7 @@ let people = 0;
 const newPerson = () => `person${++people}@example.com`;
 
 const send = (cookie: string, request: Partial<SyncRequest> = {}, to?: Harness) =>
-  post("/api/sync", { after: 0, attempts: [], ...request }, { cookie, to });
+  post(SYNC_PATH, { after: 0, records: [], ...request }, { cookie, to });
 
 const sync = async (cookie: string, request?: Partial<SyncRequest>) => {
   const response = await send(cookie, request);
@@ -89,32 +91,33 @@ const sync = async (cookie: string, request?: Partial<SyncRequest>) => {
   return (await response.json()) as SyncAnswer;
 };
 
-const attempt = (code: string, minute: number, right = true): Attempt => ({
+const answer = (code: string, minute: number, right = true): AnswerRecord => ({
+  kind: "answer",
   question: `2025-1/${code}`,
   right,
   at: NOW + minute * 60_000,
 });
 
-const batch = (size: number) => Array.from({ length: size }, (_, i) => attempt("mc1a", i));
+const batch = (size: number) => Array.from({ length: size }, (_, i) => answer("mc1a", i));
 
-test("two devices end with the attempts of both, and a repeat changes nothing", async () => {
+test("two devices end with the records of both, and a repeat changes nothing", async () => {
   const email = newPerson();
-  const [mine, other] = [attempt("mc1a", 1), attempt("em2b", 0, false)];
+  const [mine, other] = [answer("mc1a", 1), answer("em2b", 0, false)];
 
   const phone = await signIn(email, "google");
-  const first = await sync(phone, { attempts: [mine] });
-  expect(first.attempts).toEqual([]);
+  const first = await sync(phone, { records: [mine] });
+  expect(first.records).toEqual([]);
 
   const laptop = await signIn(email.toUpperCase(), "github");
-  const second = await sync(laptop, { attempts: [other] });
-  expect(second.attempts).toEqual([mine]);
+  const second = await sync(laptop, { records: [other] });
+  expect(second.records).toEqual([mine]);
 
   const { epoch, after } = first;
-  const caughtUp = await sync(phone, { epoch, after, attempts: [mine] });
-  expect(caughtUp).toEqual({ epoch, after: second.after, more: false, attempts: [other] });
+  const caughtUp = await sync(phone, { epoch, after, records: [mine] });
+  expect(caughtUp).toEqual({ epoch, after: second.after, more: false, records: [other] });
 
-  expect((await sync(laptop)).attempts).toEqual([mine, other]);
-  expect((await sync(await signIn(newPerson()))).attempts).toEqual([]);
+  expect((await sync(laptop)).records).toEqual([mine, other]);
+  expect((await sync(await signIn(newPerson()))).records).toEqual([]);
 });
 
 test.each(["google", "github"] as const)(
@@ -163,18 +166,18 @@ test("scripts cannot read the session, and nobody can write one", async () => {
   expect((await send("")).status).toBe(401);
 });
 
-test("deleting the account deletes its attempts and ends its other sessions", async () => {
+test("deleting the account deletes its records and ends its other sessions", async () => {
   const email = newPerson();
   const phone = await signIn(email);
   const laptop = await signIn(email);
-  await sync(phone, { attempts: batch(1) });
+  await sync(phone, { records: batch(1) });
 
   const deleted = await post("/api/delete-account", {}, { cookie: laptop });
   expect(deleted.status).toBe(200);
   expect(deleted.headers.getSetCookie()[0]).toContain("Max-Age=0");
-  expect((await send(phone, { attempts: batch(1) })).status).toBe(401);
+  expect((await send(phone, { records: batch(1) })).status).toBe(401);
 
-  expect((await sync(await signIn(email))).attempts).toEqual([]);
+  expect((await sync(await signIn(email))).records).toEqual([]);
   expect((await send(phone)).status).toBe(401);
 });
 
@@ -186,27 +189,57 @@ test("signing out removes the session from the browser", async () => {
 
 test("a long practice comes in pages, and what is sent meanwhile is not skipped", async () => {
   const session = await signIn(newPerson());
-  const attempts = batch(MAX_PAGE + 1);
-  await sync(session, { attempts: attempts.slice(0, MAX_BATCH) });
-  await sync(session, { attempts: attempts.slice(MAX_BATCH, 2 * MAX_BATCH) });
+  const records = batch(MAX_PAGE + 1);
+  await sync(session, { records: records.slice(0, MAX_BATCH) });
+  await sync(session, { records: records.slice(MAX_BATCH, 2 * MAX_BATCH) });
 
-  const first = await sync(session, { attempts: attempts.slice(2 * MAX_BATCH) });
-  expect(first).toMatchObject({ more: true, attempts: attempts.slice(0, MAX_PAGE) });
+  const first = await sync(session, { records: records.slice(2 * MAX_BATCH) });
+  expect(first).toMatchObject({ more: true, records: records.slice(0, MAX_PAGE) });
 
   const { epoch, after } = first;
   const second = await sync(session, { epoch, after });
-  expect(second).toMatchObject({ more: false, attempts: attempts.slice(MAX_PAGE) });
+  expect(second).toMatchObject({ more: false, records: records.slice(MAX_PAGE) });
 });
 
-test("a full practice refuses new attempts and still answers with its own", async () => {
+test("a full practice refuses new records and still answers with its own", async () => {
   const email = newPerson();
   const session = await signIn(email);
-  const { epoch } = await sync(session, { attempts: batch(1) });
+  const { epoch } = await sync(session, { records: batch(1) });
   const storage = await practiceStorage(email);
-  await storage.exec("UPDATE attempts SET seq = ?", MAX_ATTEMPTS);
+  await storage.exec("UPDATE records SET seq = ?", MAX_RECORDS);
 
-  expect((await send(session, { attempts: [attempt("em1a", 1)] })).status).toBe(409);
-  expect((await sync(session, { epoch, attempts: batch(1) })).attempts).toEqual(batch(1));
+  expect((await send(session, { records: [answer("em1a", 1)] })).status).toBe(409);
+  expect((await sync(session, { epoch, records: batch(1) })).records).toEqual(batch(1));
+});
+
+test("a practice saved before the records keeps its answers, each in its place", async () => {
+  const email = newPerson();
+  const session = await signIn(email);
+  const storage = await practiceStorage(email);
+  await storage.exec("DROP TABLE records");
+  await storage.exec(`
+    CREATE TABLE attempts (
+      seq INTEGER PRIMARY KEY,
+      question TEXT NOT NULL,
+      right INTEGER NOT NULL,
+      at INTEGER NOT NULL,
+      hints INTEGER,
+      seconds INTEGER,
+      UNIQUE (at, question, right)
+    )
+  `);
+  const [read, unread] = [
+    answer("mc1a", 0),
+    { ...answer("em1a", 1, false), hints: 2, seconds: 90 },
+  ];
+  const insert = "INSERT INTO attempts VALUES (?, ?, ?, ?, ?, ?)";
+  await storage.exec(insert, 4, read.question, 1, read.at, null, null);
+  await storage.exec(insert, 7, unread.question, 0, unread.at, unread.hints, unread.seconds);
+
+  const { epoch } = await sync(session, { after: 7 });
+  const caughtUp = await sync(session, { epoch, after: 4, records: [read] });
+  expect(caughtUp).toEqual({ epoch, after: 7, more: false, records: [unread] });
+  expect((await sync(session)).records).toEqual([read, unread]);
 });
 
 test("a practice that nobody uses expires, and with it the session", async () => {
@@ -230,20 +263,21 @@ test("a practice that nobody uses expires, and with it the session", async () =>
   }
 }, 30_000);
 
-const valid = { after: 0, attempts: batch(1) };
+const valid = { after: 0, records: batch(1) };
 
 test.each([
   ["no JSON", "{"],
   ["a place that is not a count", { ...valid, after: -1 }],
   ["an epoch that is not one", { ...valid, epoch: "mine" }],
-  ["a question that is not an id", { ...valid, attempts: [{ ...batch(1)[0], question: "Ana" }] }],
-  ["an outcome that is not one", { ...valid, attempts: [{ ...batch(1)[0], right: "yes" }] }],
-  ["a time that is not one", { ...valid, attempts: [{ ...batch(1)[0], at: 1.5 }] }],
-  ["hints that are not a count", { ...valid, attempts: [{ ...batch(1)[0], hints: -1 }] }],
-  ["a batch that is too long", { ...valid, attempts: batch(MAX_BATCH + 1) }],
-  ["a body that is too long", { ...valid, padding: " ".repeat(80 * 1024) }],
+  ["a record of no known kind", { ...valid, records: [{ ...batch(1)[0], kind: "other" }] }],
+  ["a question that is not an id", { ...valid, records: [{ ...batch(1)[0], question: "Ana" }] }],
+  ["an outcome that is not one", { ...valid, records: [{ ...batch(1)[0], right: "yes" }] }],
+  ["a time that is not one", { ...valid, records: [{ ...batch(1)[0], at: 1.5 }] }],
+  ["hints that are not a count", { ...valid, records: [{ ...batch(1)[0], hints: -1 }] }],
+  ["a batch that is too long", { ...valid, records: batch(MAX_BATCH + 1) }],
+  ["a body that is too long", { ...valid, padding: " ".repeat(MAX_BYTES) }],
 ])("refuses %s", async (_, body) => {
-  expect((await post("/api/sync", body)).status).toBe(400);
+  expect((await post(SYNC_PATH, body)).status).toBe(400);
 });
 
 test.each([
@@ -253,21 +287,22 @@ test.each([
   expect((await post(path, body)).status).toBe(400);
 });
 
-test("a full batch of the longest attempts fits in a body", async () => {
+test("a full batch of the longest records fits in a body", async () => {
   const question = `${"a".repeat(16)}/${"b".repeat(8)}`;
-  const attempts = batch(MAX_BATCH).map(({ at }) => ({
+  const records = batch(MAX_BATCH).map(({ at }) => ({
+    kind: "answer" as const,
     question,
     right: false,
     at,
     hints: 9,
     seconds: 24 * 60 * 60,
   }));
-  await sync(await signIn(newPerson()), { attempts });
+  await sync(await signIn(newPerson()), { records });
 });
 
 test("another site cannot use the API", async () => {
   const headers = { Origin: "https://example.com" };
-  expect((await post("/api/sync", valid, { headers })).status).toBe(403);
+  expect((await post(SYNC_PATH, valid, { headers })).status).toBe(403);
 });
 
 const askFrom = async (network: string) => {

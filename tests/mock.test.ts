@@ -6,7 +6,7 @@ import { preview, type PreviewServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
 
 import type { MockRun } from "../src/practice/mock.ts";
-import type { Attempt } from "../src/practice/progress.ts";
+import { savedRecords } from "./device-log.ts";
 
 const HOUR = 60 * 60 * 1000;
 const PAPER = "2026-1";
@@ -39,9 +39,6 @@ async function openMock(run?: MockRun): Promise<Page> {
   await page.goto(`/simulacros/${PAPER}`);
   return page;
 }
-
-const savedAttempts = (page: Page): Promise<Attempt[]> =>
-  page.evaluate(() => JSON.parse(localStorage.getItem("euf:attempts") ?? "[]"));
 
 const heading = (page: Page, number: number) =>
   page.getByRole("heading", { name: `Pregunta ${number}`, exact: true });
@@ -77,7 +74,7 @@ test("the mark counts annulled questions, and practice learns every answer", asy
   await handIn(page);
   await page.getByRole("heading", { name: /^2 de 40/ }).waitFor();
 
-  const attempts = await savedAttempts(page);
+  const attempts = await savedRecords(page);
   expect(attempts).toHaveLength(40);
   expect(attempts.filter(({ right }) => right).map(({ question }) => question)).toEqual([
     "2026-1/mc1a",
@@ -119,7 +116,7 @@ test("a run left open is handed in at its four hours, once", async () => {
   await page.reload();
   await page.getByText("Terminaste en 4 h 00 min").waitFor();
 
-  const attempts = await savedAttempts(page);
+  const attempts = await savedRecords(page);
   expect(attempts).toHaveLength(40);
   expect(attempts[0]?.at).toBe(startedAt + 4 * HOUR);
 });
@@ -133,7 +130,7 @@ test("a discarded run leaves nothing in the progress", async () => {
   await page.getByRole("button", { name: "Descartar" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Descartar" }).click();
   await page.getByRole("button", { name: "Empezar" }).waitFor();
-  expect(await savedAttempts(page)).toHaveLength(0);
+  expect(await savedRecords(page)).toHaveLength(0);
 });
 
 test("the formula sheet opens at the question's area, and the question can still be answered", async () => {

@@ -4,12 +4,17 @@ import { render } from "@solidjs/web";
 
 import { App } from "./app.tsx";
 import { reloadWhenStale } from "./stale.ts";
+import { openLog } from "./store/log.ts";
 import { startSync } from "./store/sync.ts";
 
 reloadWhenStale();
-render(() => <App />, document.body);
-// At the foot it would cover the buttons of a question.
-toastRegion({ side: "top", align: "center" });
-startSync();
+
+// Pages choose what to show from the progress, so it has to be there first.
+void openLog().then(() => {
+  render(() => <App />, document.body);
+  // At the foot it would cover the buttons of a question.
+  toastRegion({ side: "top", align: "center" });
+  startSync();
+});
 
 if (import.meta.env.PROD) void navigator.serviceWorker?.register("/sw.js");
