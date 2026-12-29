@@ -1,16 +1,18 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
-import { EmptyState } from "@risinghq/ui/solid/elements";
 
+import { ButtonStack } from "../parts/button-stack.tsx";
+import { CenteredLayout } from "../parts/centered-layout.tsx";
+import { CenteredText } from "../parts/centered-text.tsx";
+import { WholeSpectrum } from "../parts/live-spectrum.tsx";
 import { paths } from "../router.ts";
 
 export default function NotFound() {
   return (
-    <div class="page">
-      <EmptyState
-        title="Esta página no existe"
-        description="La dirección puede estar mal escrita."
-        actions={<LinkButton href={paths()}>Ir al inicio</LinkButton>}
-      />
-    </div>
+    <CenteredLayout title="Esta página no existe" light={<WholeSpectrum />}>
+      <CenteredText>La dirección puede estar mal escrita.</CenteredText>
+      <ButtonStack>
+        <LinkButton href={paths()}>Ir al inicio</LinkButton>
+      </ButtonStack>
+    </CenteredLayout>
   );
 }

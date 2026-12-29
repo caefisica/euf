@@ -2,6 +2,7 @@ import { createMemo } from "solid-js";
 
 import { Content } from "../parts/content.tsx";
 import { Lead } from "../parts/lead.tsx";
+import { WholeSpectrum } from "../parts/live-spectrum.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
 import styles from "./exam.module.css";
 
@@ -11,7 +12,7 @@ const loadExam = (): Promise<string> => import("virtual:exam").then((module) => 
 export default function ExamPage() {
   const html = createMemo(() => loadExam());
   return (
-    <PageLayout title="El examen">
+    <PageLayout title="El examen" light={<WholeSpectrum />}>
       <Lead title="El examen">
         <p>
           Unos 40 posgrados de Física de Brasil usan el EUF para elegir a sus estudiantes. Se toma

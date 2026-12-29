@@ -1,14 +1,12 @@
 import { useLocation, useNavigate } from "@solidjs/router";
 import { createSignal, onSettled, Show } from "solid-js";
 
-import { AREA_IDS } from "../content/areas.ts";
-import { QUESTIONS } from "../content/papers.ts";
-import { AccountText } from "../parts/account-text.tsx";
 import { ButtonStack } from "../parts/button-stack.tsx";
 import { CenteredLayout } from "../parts/centered-layout.tsx";
+import { CenteredText } from "../parts/centered-text.tsx";
 import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
 import { Failure } from "../parts/failure.tsx";
-import { LiveSpectrum } from "../parts/live-spectrum.tsx";
+import { WholeSpectrum } from "../parts/live-spectrum.tsx";
 import { ProviderButton } from "../parts/provider-button.tsx";
 import { paths } from "../router.ts";
 import {
@@ -58,14 +56,14 @@ export default function AccountPage() {
     <CenteredLayout
       title={accountEmail() ? "Tu cuenta" : "Entrar"}
       titleRef={setHeading}
-      light={<LiveSpectrum areas={AREA_IDS} questions={QUESTIONS} />}
+      light={<WholeSpectrum />}
     >
       <Show when={accountEmail()}>
-        {(email) => <AccountText look="strong">{email()}</AccountText>}
+        {(email) => <CenteredText look="strong">{email()}</CenteredText>}
       </Show>
-      <AccountText role="status">
+      <CenteredText role="status">
         {busy() && !accountEmail() ? "Entrando…" : stateText()}
-      </AccountText>
+      </CenteredText>
       <ButtonStack>
         <Show
           when={accountEmail()}
@@ -96,9 +94,9 @@ export default function AccountPage() {
       </ButtonStack>
       <Failure message={failure()} />
       <Show when={!accountEmail()}>
-        <AccountText look="note">
+        <CenteredText look="note">
           Puedes practicar sin cuenta. Si entras, el servidor guarda tus respuestas, no tu correo.
-        </AccountText>
+        </CenteredText>
       </Show>
     </CenteredLayout>
   );

@@ -22,7 +22,7 @@ test.each([
   expect(toMathML(tex)).not.toContain("<mspace width");
 });
 
-test("the exponents of a tall and a short letter are at the same height", async () => {
+test("the exponents of a tall, a short and a dotted letter are at the same height", async () => {
   const font = readFileSync("src/fonts/math-regular.woff2", "base64");
   const browser = await chromium.launch();
   const page = await browser.newPage();
@@ -31,12 +31,13 @@ test("the exponents of a tall and a short letter are at the same height", async 
       @font-face { font-family: M; src: url(data:font/woff2;base64,${font}) }
       math { font: 100px M }
     </style>
-    ${toMathML("\\sqrt{M^2m^2}")}`);
+    ${toMathML("\\sqrt{M^2m^2\\dot\\theta^2}")}`);
   const tops = await page.evaluate(async () => {
     await document.fonts.load("100px M");
     return [...document.querySelectorAll("mn")].map((mn) => mn.getBoundingClientRect().top);
   });
   await browser.close();
-  expect(tops).toHaveLength(2);
-  expect(tops[0]).toBeCloseTo(tops[1]!, 0);
+  expect(tops).toHaveLength(3);
+  expect(tops[1]).toBeCloseTo(tops[0]!, 0);
+  expect(tops[2]).toBeCloseTo(tops[0]!, 0);
 });

@@ -1,8 +1,10 @@
 /* The ui library takes no class for the panel, so it is found by what it holds.
    It fills a phone. Anywhere wider, half the screen stays with the question. */
 [data-slot="drawer-content"]:has(.scroll) {
+  --_edge: var(--space-6);
   width: 100vw;
   max-width: none;
+  padding-inline: var(--_edge);
   padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom));
   font-size: inherit;
 }
@@ -12,11 +14,15 @@
   font-size: var(--text-xl);
 }
 
+/* It reaches both sides of the panel, so its scrollbar is at the edge. */
 .scroll {
   flex: 1;
   min-height: 0;
+  margin-inline: calc(-1 * var(--_edge));
+  padding-inline: var(--_edge);
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 @media (min-width: 40rem) {

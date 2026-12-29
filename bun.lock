@@ -5,7 +5,7 @@
     "": {
       "name": "euf",
       "dependencies": {
-        "@fontsource-variable/archivo": "^6.0.0",
+        "@fontsource-variable/inter": "^6.0.1",
         "@fontsource/ibm-plex-mono": "^6.0.0",
         "@risinghq/ui": "0.0.48",
         "@solidjs/router": "^2",
@@ -114,7 +114,7 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
-    "@fontsource-variable/archivo": ["@fontsource-variable/archivo@6.0.0", "", {}, "sha512-dWLt400bTsv722kvSHbtY82TljY6zreUEJijKQtJfbrR3hv9jO/xknO0wrYQegcWAe0Ymf3HGjjJ6cuAb01QyA=="],
+    "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.1", "", {}, "sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw=="],
 
     "@fontsource/ibm-plex-mono": ["@fontsource/ibm-plex-mono@6.0.0", "", {}, "sha512-tx9ksbWJzCJLroqro+mscU1O82pkhY1EnMmzToY6GPJ+wmVPYiQfgykYzzk/XX59PP0PexpbpDZANHbidMAsQw=="],
 
