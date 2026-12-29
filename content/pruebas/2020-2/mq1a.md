@@ -2,6 +2,7 @@
 title: Oscilador armónico y oscilador desplazado
 topics: [oscilador, formalismo]
 paper: true
+flawed: true
 ---
 # pt
 Considere dois sistemas físicos, A e B, cujos operadores hamiltonianos sejam dados por

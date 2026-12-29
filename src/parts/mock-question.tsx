@@ -12,6 +12,7 @@ import { addMockSeconds, answerMock } from "../store/mocks.ts";
 import { language } from "../store/preferences.ts";
 import { ActionIcon } from "./action-icon.tsx";
 import { Content } from "./content.tsx";
+import { FlawNote } from "./flaw-note.tsx";
 import { FormulasDrawer } from "./formulas.tsx";
 import { MockMark } from "./mock-mark.tsx";
 import { MockStrip } from "./mock-strip.tsx";
@@ -110,6 +111,9 @@ export function MockQuestion(props: MockQuestionProps) {
     >
       <PageTitle>{`Simulacro ${paper}, pregunta ${number()}: EUF`}</PageTitle>
       <h1 class="visually-hidden">Pregunta {number()}</h1>
+      <Show when={finished() && props.question.flawed}>
+        <FlawNote />
+      </Show>
       <Content size="large" html={text().statement} />
       <Options
         options={text().options}

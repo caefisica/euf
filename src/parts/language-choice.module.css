@@ -1,7 +1,6 @@
 /* As tall as the buttons beside it. */
 .choice {
   flex: none;
-  margin-inline-start: auto;
 }
 
 .choice [data-slot="segmented-control-item"] {

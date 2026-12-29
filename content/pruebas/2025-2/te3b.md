@@ -2,6 +2,7 @@
 title: Reparto de la energía en el equilibrio térmico
 topics: [procesos]
 paper: true
+flawed: true
 ---
 # pt
 Considere um sistema isolado, formado por duas partes 1 e 2 separadas por uma parede impermeável e fixa. As partes 1 e 2 têm temperaturas iniciais $T_1$ e $T_2$ diferentes e satisfazem as equações de estado

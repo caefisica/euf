@@ -39,7 +39,13 @@
   }
 }
 
-/* The smallest phones put the language on a line of its own. */
+.choices {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+/* The smallest phones put these on a line of their own. */
 @media (max-width: 21.99rem) {
   .place {
     flex-wrap: wrap;

@@ -1,6 +1,8 @@
 import { createSignal } from "solid-js";
 
-/** A signal kept in localStorage. Private windows may refuse to save: the app goes on without. */
+import { warnUnsaved } from "./unsaved.ts";
+
+/** A signal kept in localStorage. When the browser refuses to save, the app says so and goes on. */
 export function savedSignal<T>(key: string, initial: T) {
   /** What is saved now, which another tab may have changed. */
   const read = (): T => {
@@ -25,6 +27,7 @@ export function savedSignal<T>(key: string, initial: T) {
       localStorage.setItem(key, JSON.stringify(next));
       return true;
     } catch {
+      warnUnsaved();
       return false;
     }
   };

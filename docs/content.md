@@ -44,6 +44,10 @@ The steps to the official answer.
   not need it appear in the paper-free mode.
 - `annulled: true` marks a question that the exam annulled. It counts as correct
   in a mock exam.
+- `flawed: true` marks a question whose official answer does not follow from the
+  statement. Its page says so before the statement, and practice never picks it.
+  A mock exam still scores the official answer, as the real one does. The
+  solution explains the error.
 - The site shuffles the options, so a solution never refers to one by its
   letter.
 - A solution shows the whole path. It names the principle and says why it
@@ -102,7 +106,7 @@ family({
   does.
 - A figure stays as printed, so leave out a question whose figure shows a value.
 - Practice asks the printed question first and other values after that. The
-  "Repaso final" series starts with other values.
+  "Con otros valores" series starts with other values.
 
 ## Solutions on YouTube
 

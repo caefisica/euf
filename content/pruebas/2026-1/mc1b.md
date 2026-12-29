@@ -2,6 +2,7 @@
 title: Recipiente que pierde líquido mientras avanza
 topics: [muchas-particulas, newton]
 paper: true
+flawed: true
 ---
 # pt
 Um recipiente de massa $m_0$ move-se sobre um plano horizontal sem atrito com velocidade constante $v_0$ quando, no instante $t=0$, o líquido nele contido começa a vazar, perdendo massa a uma taxa constante $-\gamma<0$ (massa por unidade de tempo), como ilustra a figura. Considere que o líquido sai do recipiente com velocidade puramente vertical no referencial do recipiente. Sendo $x$ a posição do recipiente e $\dot x$ sua velocidade, indique a alternativa que contém a equação correta do movimento.

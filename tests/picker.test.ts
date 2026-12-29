@@ -7,10 +7,10 @@ const HOUR = 60 * 60 * 1000;
 const DAY = 24;
 const NOW = Date.UTC(2027, 0, 10, 12);
 
-type Given = { topic?: string; paper?: string; needsPaper?: boolean };
+type Given = { topic?: string; paper?: string; needsPaper?: boolean; flawed?: true };
 
 const question = (code: string, area: AreaId, given: Given = {}): QuestionSummary => {
-  const { topic, paper = "p", needsPaper = false } = given;
+  const { topic, paper = "p", needsPaper = false, flawed } = given;
   const twin = code.slice(0, -1) + (code.endsWith("a") ? "b" : "a");
   return {
     id: `${paper}/${code}`,
@@ -24,6 +24,7 @@ const question = (code: string, area: AreaId, given: Given = {}): QuestionSummar
     sibling: `${paper}/${twin}`,
     needsPaper,
     annulled: undefined,
+    flawed,
     otherValues: 0,
   };
 };
@@ -111,6 +112,15 @@ test("a reserved paper brings nothing new, only what was answered in it", () => 
 
   const missed = { ...attempt("", false, DAY), question: "mock/fm1a" };
   expect(pick({ ...given, attempts: [missed] })).toBe("mock/fm1b");
+});
+
+test("a flawed question is never served nor due, even after a miss", () => {
+  const questions = [question("mc1a", "mecanica", { flawed: true }), question("mc1b", "mecanica")];
+  expect(pick({ questions })).toBe("p/mc1b");
+
+  const attempts = [attempt("mc1a", false, 2 * DAY)];
+  expect(countDue({ ...PRACTICE, questions, attempts })).toBe(1);
+  expect(countDue({ ...PRACTICE, questions: questions.slice(0, 1), attempts })).toBe(0);
 });
 
 test("without paper, only questions that need none come up", () => {
