@@ -7,6 +7,7 @@ import { CenteredText } from "../parts/centered-text.tsx";
 import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
 import { Failure } from "../parts/failure.tsx";
 import { WholeSpectrum } from "../parts/live-spectrum.tsx";
+import { ProgressCopy } from "../parts/progress-copy.tsx";
 import { ProviderButton } from "../parts/provider-button.tsx";
 import { paths } from "../router.ts";
 import {
@@ -98,6 +99,7 @@ export default function AccountPage() {
           Puedes practicar sin cuenta. Si entras, el servidor guarda tus respuestas, no tu correo.
         </CenteredText>
       </Show>
+      <ProgressCopy />
     </CenteredLayout>
   );
 }

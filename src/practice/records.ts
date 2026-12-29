@@ -112,7 +112,7 @@ const isQuestion = (value: unknown): value is string =>
 const isQuestionList = (value: unknown): value is string[] =>
   Array.isArray(value) && value.length <= MAX_QUESTIONS && value.every(isQuestion);
 
-const isTime = (value: unknown): value is number => isCount(value) && value < YEAR_2100;
+export const isTime = (value: unknown): value is number => isCount(value) && value < YEAR_2100;
 
 const isOptionalCount = (value: unknown): value is number | undefined =>
   value === undefined || isCount(value);

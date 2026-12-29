@@ -79,7 +79,14 @@ until that person returns.
 versions kept in `localStorage`, and deletes them there once they are saved.
 `worker/practice.ts` converts an older account the first time it syncs.
 
-Drawings are in the `euf` database and stay on their device.
+Drawings are in the `euf` database, each with the time it last changed. They do
+not sync: they are far larger than the records.
+
+The account page saves everything in a browser to a file, and loads one, without
+an account ([copy.ts](../src/practice/copy.ts) has the format). Loading joins
+the records like a sync does. On a sheet with a drawing on both sides the newer
+one stays, or the one in the browser when either has no date. A file with
+anything the site cannot read is refused whole. A mock under way is not in it.
 
 ## Accounts
 
