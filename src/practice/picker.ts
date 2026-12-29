@@ -54,7 +54,9 @@ export function pickNext(practice: Practice): QuestionSummary | undefined {
 
 /** How many pairs have waited long enough to come back. */
 export const countDue = (practice: Practice): number =>
-  pairUp(practice).filter((pair) => pair.tries.length && isDue(pair, practice.now)).length;
+  pairUp(practice).filter(
+    (pair) => pair.tries.length && servable(pair, practice).length > 0 && isDue(pair, practice.now),
+  ).length;
 
 function pairUp({ questions, attempts }: Practice): Pair[] {
   const pairOf = new Map<string, Pair>();
@@ -70,7 +72,9 @@ function pairUp({ questions, attempts }: Practice): Pair[] {
 }
 
 const servable = ({ versions }: Pair, { current, withoutPaper }: Practice) =>
-  versions.filter(({ id, needsPaper }) => id !== current && !(withoutPaper && needsPaper));
+  versions.filter(
+    ({ id, needsPaper, flawed }) => id !== current && !flawed && !(withoutPaper && needsPaper),
+  );
 
 /** The version that the reader did not see last, when there is a choice. */
 function versionToServe(pair: Pair, practice: Practice): QuestionSummary {

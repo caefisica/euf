@@ -59,6 +59,20 @@ test("the working on the sheet is there when the question is opened again", asyn
   await expect.poll(() => clear.isEnabled()).toBe(true);
 });
 
+test("a device that refuses to save says so when a question is answered", async () => {
+  const page = await open("/pruebas/2025-1/mc1a");
+  await page.evaluate(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("full", "QuotaExceededError");
+    };
+  });
+  await page.getByRole("button", { name: "No sé" }).click();
+  await page.getByText("No se pudo guardar", { exact: true }).waitFor();
+
+  await page.getByRole("button", { name: "Entendido" }).click();
+  await page.getByText("No se pudo guardar", { exact: true }).waitFor({ state: "hidden" });
+});
+
 test("the theory opens beside a question, which can still be answered", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
   const theory = page.getByRole("dialog", { name: "Teoría" });

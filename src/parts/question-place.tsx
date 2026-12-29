@@ -4,6 +4,7 @@ import { Show } from "solid-js";
 import { LanguageChoice } from "./language-choice.tsx";
 import { Logo } from "./logo.tsx";
 import styles from "./question-place.module.css";
+import { SchemeSwitch } from "./scheme-switch.tsx";
 
 type QuestionPlaceProps = {
   /** The page that the question belongs to. A phone has no room for it. */
@@ -16,7 +17,7 @@ type QuestionPlaceProps = {
 
 /**
  * The line over a question: the way home, where the question comes from, and
- * the language to read it in.
+ * the colours and the language to read it in.
  */
 export function QuestionPlace(props: QuestionPlaceProps) {
   return (
@@ -33,7 +34,10 @@ export function QuestionPlace(props: QuestionPlaceProps) {
       <Show when={props.detail}>
         <span class={styles.detail}>{props.detail}</span>
       </Show>
-      <LanguageChoice />
+      <div class={styles.choices}>
+        <SchemeSwitch />
+        <LanguageChoice />
+      </div>
     </div>
   );
 }

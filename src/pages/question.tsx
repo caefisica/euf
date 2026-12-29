@@ -9,6 +9,7 @@ import type { QuestionSummary } from "../content/types.ts";
 import { ActionIcon } from "../parts/action-icon.tsx";
 import { Actions } from "../parts/actions.tsx";
 import { Content } from "../parts/content.tsx";
+import { FlawNote } from "../parts/flaw-note.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
 import { Hints } from "../parts/hints.tsx";
 import { KeyHint } from "../parts/key-hint.tsx";
@@ -145,6 +146,9 @@ function Practice(props: { question: QuestionSummary; values: number }) {
       <h1 class="visually-hidden">{props.question.title}</h1>
       <Show when={props.values}>
         <ValuesNote question={props.question} />
+      </Show>
+      <Show when={props.question.flawed}>
+        <FlawNote />
       </Show>
       <Content size="large" html={text().statement} />
       <Options

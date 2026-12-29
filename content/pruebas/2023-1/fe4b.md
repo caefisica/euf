@@ -2,6 +2,7 @@
 title: Energía total de tres osciladores cuánticos
 topics: [ensembles, probabilidad]
 paper: false
+flawed: true
 ---
 # pt
 Considere um sistema formado por três osciladores harmônicos quânticos, localizados e não interagentes, cada um vibrando com frequência $\omega$, em contato com um reservatório térmico à temperatura $T$ ($\beta=1/\kB T$). A energia de cada oscilador é dada por

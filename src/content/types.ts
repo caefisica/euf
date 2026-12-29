@@ -20,6 +20,8 @@ export type QuestionSummary = {
   needsPaper: boolean;
   /** The exam board annulled it, so everyone gets its mark. */
   annulled: true | undefined;
+  /** A correct solution does not reach the official answer, so practice leaves it out. */
+  flawed: true | undefined;
   /** How many more times it can be asked, each with other values. */
   otherValues: number;
 };

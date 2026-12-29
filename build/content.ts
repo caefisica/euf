@@ -78,7 +78,7 @@ export function compilePaper(root: string, id: string, families: Family[] = []):
   return { paper: { id, title, source, questions, videos: areaVideos(videos) }, bodies };
 }
 
-type Front = { title: string; topics: string[]; paper: boolean; annulled?: true };
+type Front = { title: string; topics: string[]; paper: boolean; annulled?: true; flawed?: true };
 
 type Sections = Record<string, string>;
 
@@ -117,6 +117,7 @@ function summarize(
     sibling: codes.includes(twin) ? `${paper}/${twin}` : undefined,
     needsPaper: front.paper,
     annulled: front.annulled,
+    flawed: front.flawed,
   };
 }
 

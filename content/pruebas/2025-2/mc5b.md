@@ -2,6 +2,7 @@
 title: Con qué ángulo llega al suelo
 topics: [newton]
 paper: true
+flawed: true
 ---
 # pt
 Um bloco de massa $M$ é liberado do repouso no ponto $A$, localizado no topo de uma plataforma com altura $H$. Sob ação da gravidade, o bloco desliza sem atrito ao longo da superfície da plataforma até ser lançado horizontalmente a partir do ponto $B$, situado a uma altura $h$, conforme ilustrado na figura. O bloco então atinge o solo no ponto $C$, com o vetor velocidade fazendo um ângulo $\theta$ com a horizontal. Despreze o atrito com o ar. Com base nessas informações, determine o ângulo $\theta$ como função de $H$ e $h$.

@@ -6,7 +6,7 @@ import { MOCK_PAPERS } from "./mocks.ts";
 import { countDue, pickNext, type Practice } from "./picker.ts";
 import { missesIn } from "./progress.ts";
 
-const SERIES = ["practica", "sin-papel", "repaso", "malas"] as const;
+const SERIES = ["practica", "sin-papel", "otros-valores", "malas"] as const;
 
 /**
  * A run of questions: all of them, those that need no paper or those that have
@@ -45,7 +45,7 @@ export const followingValues = (values: number, { otherValues }: QuestionSummary
  */
 function valuesToServe({ id, otherValues }: QuestionSummary, series: PickedSeries): number {
   const tries = attempts().filter(({ question }) => question === id).length;
-  return series === "repaso" ? (tries % otherValues) + 1 : tries % (otherValues + 1);
+  return series === "otros-valores" ? (tries % otherValues) + 1 : tries % (otherValues + 1);
 }
 
 /** The way through a mock exam: every question in order, or only those left for later. */
@@ -78,7 +78,7 @@ export const dueReviews = () => countDue(practiceNow());
 export function practiceHref(series: PickedSeries, current?: string): string | undefined {
   const next = pickNext({
     ...practiceNow(),
-    ...(series === "repaso" && { questions: WITH_OTHER_VALUES }),
+    ...(series === "otros-valores" && { questions: WITH_OTHER_VALUES }),
     current,
     withoutPaper: series === "sin-papel",
   });

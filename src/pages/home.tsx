@@ -59,7 +59,7 @@ function Progress() {
           Practicar
         </LinkButton>
         <LinkButton href={practiceHref("sin-papel")}>Practicar sin papel</LinkButton>
-        <LinkButton href={practiceHref("repaso")}>Repaso final</LinkButton>
+        <LinkButton href={practiceHref("otros-valores")}>Con otros valores</LinkButton>
       </Actions>
     </Lead>
   );

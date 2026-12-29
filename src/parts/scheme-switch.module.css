@@ -1,0 +1,10 @@
+.switch {
+  flex: none;
+}
+
+/* As tall as the controls beside it, and square. */
+.switch [data-scheme-toggle] {
+  width: var(--control, 2.75rem);
+  height: var(--control, 2.75rem);
+  padding: 0;
+}

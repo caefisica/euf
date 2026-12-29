@@ -2,6 +2,7 @@
 title: Un pozo infinito que se ensancha de golpe hasta 3a
 topics: [potenciales-1d, formalismo]
 paper: true
+flawed: true
 ---
 # pt
 Considere uma partícula de massa $m$ movendo-se em uma dimensão sob a ação de um potencial do tipo poço infinito,

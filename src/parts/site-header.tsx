@@ -1,6 +1,7 @@
 import { paths } from "../router.ts";
 import { accountEmail } from "../store/sync.ts";
 import { Logo } from "./logo.tsx";
+import { SchemeSwitch } from "./scheme-switch.tsx";
 import styles from "./site-header.module.css";
 
 export function SiteHeader() {
@@ -11,6 +12,7 @@ export function SiteHeader() {
         <a class={styles.link} href={paths.examen()}>
           El examen
         </a>
+        <SchemeSwitch />
         <a class={styles.link} href={paths.cuenta()}>
           {accountEmail() ? "Cuenta" : "Entrar"}
         </a>
