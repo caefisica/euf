@@ -3,11 +3,11 @@ import styles from "./content.module.css";
 
 type ContentProps = {
   html: string;
-  /** Large is for the statement of a question. */
-  size?: "large";
+  /** What it is in a question: both are large, and only a statement hides its figures. */
+  part?: "statement" | "option";
 };
 
 /** Text from content/, which the build turned into HTML. */
 export function Content(props: ContentProps) {
-  return <div class={styles.content} data-size={props.size} innerHTML={props.html} />;
+  return <div class={styles.content} data-part={props.part} innerHTML={props.html} />;
 }

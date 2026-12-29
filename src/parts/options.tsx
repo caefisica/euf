@@ -61,7 +61,7 @@ export function Options(props: OptionsProps) {
                 onChange={() => props.onChoose(option)}
               />
               <span class={styles.letter}>{LETTERS[place()]}</span>
-              <Content size="large" html={props.options[option]!} />
+              <Content part="option" html={props.options[option]!} />
               <Show when={mark(option)}>{(shown) => <Verdict mark={shown()} />}</Show>
             </label>
             <Show when={reason(option)}>

@@ -154,7 +154,7 @@ function Practice(props: { question: QuestionSummary; values: number }) {
       <Show when={props.question.flawed}>
         <FlawNote />
       </Show>
-      <Content size="large" html={text().statement} />
+      <Content part="statement" html={text().statement} />
       <Options
         options={text().options}
         order={order}
