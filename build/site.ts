@@ -1,0 +1,8 @@
+/** Where the site is published. Search engines and shared links need whole addresses. */
+export const ORIGIN = "https://euf.caefisica.workers.dev";
+
+/**
+ * Whether search engines may list the site. docs/development.md says what has to
+ * be settled before this becomes true.
+ */
+export const IS_LISTED = false;

@@ -289,7 +289,16 @@ test.each([
 ])("the site opens at the address of a question in %s", async (_, headers) => {
   const page = await server.fetch("/pruebas/2025-1/mc1a", { headers });
   expect(page.status).toBe(200);
-  expect(await page.text()).toContain("<title>EUF");
+  expect(await page.text()).toContain("pregunta 1 del EUF 2025-1</title>");
+});
+
+test.each([
+  ["a browser that says so", { "Sec-Fetch-Mode": "navigate" }],
+  ["an old browser", {}],
+])("an address without a page gets the app, and is reported missing to %s", async (_, headers) => {
+  const page = await server.fetch("/pruebas/2025-1/zz9", { headers });
+  expect(page.status).toBe(404);
+  expect(await page.text()).toContain('<script type="module"');
 });
 
 test.each(["/api/other", "/files/2025-1-removed.js", "/assets/2025-1-removed.js"])(

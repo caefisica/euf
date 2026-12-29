@@ -24,6 +24,28 @@ copies: `scripts/math-font.py` in the website's repository builds them. If a
 character shows in another typeface, add it there, build the files again and copy
 them here with the `unicode-range` of each one.
 
+## Search and shared links
+
+The build writes one HTML document for each address of the site, with its title,
+description, preview image and text ([build/pages.ts](../build/pages.ts)). The
+app replaces the text when it opens. The text shows only if the app takes more
+than a second, or if the browser runs no scripts. An address without a document
+answers 404.
+
+The preview images are drawn in the build too, from the colours in
+`src/areas.css` ([build/preview-image.ts](../build/preview-image.ts)). A question
+shares the image of its paper.
+
+Search engines are asked not to list the site: every document carries `noindex`.
+To list it:
+
+1. Move the site to its permanent address. Answers and drawings saved in a
+   browser stay with the old address, so list the site only after the move.
+2. Set `ORIGIN` in [build/site.ts](../build/site.ts) to that address, and add its
+   `/cuenta` to both OAuth clients.
+3. Set `IS_LISTED` to `true`. The build then drops `noindex`, adds canonical
+   addresses and writes `sitemap.xml`. The account and mock exam pages stay out.
+
 ## Accounts
 
 An account is an email address that Google or GitHub has already verified. The

@@ -5,6 +5,7 @@ import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from
 
 import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
+import { questionTitle } from "../content/titles.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { ActionIcon } from "../parts/action-icon.tsx";
 import { Actions } from "../parts/actions.tsx";
@@ -142,7 +143,7 @@ function Practice(props: { question: QuestionSummary; values: number }) {
         </Show>
       }
     >
-      <PageTitle>{`${props.question.title}: EUF`}</PageTitle>
+      <PageTitle>{questionTitle(props.question)}</PageTitle>
       <h1 class="visually-hidden">{props.question.title}</h1>
       <Show when={props.values}>
         <ValuesNote question={props.question} />
