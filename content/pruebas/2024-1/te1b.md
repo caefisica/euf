@@ -28,6 +28,13 @@ En el estado estacionario se sabe que, en este caso, la tasa de transferencia de
 2. Una recta queda fijada por dos puntos. ¿Cuánto vale $T$ en $x=0$ y en $x=L$?
 3. Mira en la figura desde qué reservorio se mide $x$.
 
+# errores
+
+1. Suma los factores de la presión y del volumen, $4+2=6$, en vez de multiplicarlos. La temperatura en $x=0$ es $p_2V_2/R=8\,p_0V_0/R$.
+2. Crece con $x$, pero el reservorio más caliente está en $x=0$. Además, suma una longitud y un número, porque falta dividir $x$ entre $L$.
+3. Da temperatura cero en $x=0$, donde está el reservorio más caliente. Tampoco divide $x$ entre $L$.
+4. Pone en $x=0$ la diferencia de temperaturas, $7\,p_0V_0/R$, en vez de la temperatura. En $x=L$ daría cero.
+
 # solución
 Primero se hallan las temperaturas de los extremos con la ecuación del gas ideal. Después, la ley de Fourier dice cómo varía la temperatura entre ellos.
 

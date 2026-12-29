@@ -19,6 +19,13 @@ El ojo humano es un sensor óptico extremadamente sensible a los fotones de la r
 1. La potencia es la energía de un fotón por el número de fotones que llegan en cada segundo.
 2. Cada fotón lleva $E=\dfrac{hc}{\lambda}$, con $hc\approx2{,}0\times10^{-25}\un{J\,m}$.
 
+# errores
+
+1. Tiene las cifras correctas, pero falla la potencia de diez. Harían falta $5\times10^{12}$ fotones por segundo.
+2. Es la potencia de una lámpara muy fuerte. Cincuenta fotones de $4{,}4\times10^{-19}\un{J}$ por segundo suman muchísimo menos.
+3. Harían falta unos 9000 fotones por segundo, no 50.
+4. Harían falta unos 180 fotones por segundo, no 50.
+
 # solución
 La luz se absorbe en fotones enteros, cada uno con la misma energía $E$. Si llegan $n$ fotones por segundo, la potencia absorbida es $P=nE$. Falta hallar $E$.
 

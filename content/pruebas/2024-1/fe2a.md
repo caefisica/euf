@@ -20,6 +20,13 @@ Considera un sistema formado por 5 partículas localizadas que no interactúan, 
 2. ¿Qué energías cumplen la condición? La energía del sistema solo puede ser $0,\epsilon,\dots,5\epsilon$.
 3. ¿De cuántas maneras se consigue cada una de esas energías?
 
+# errores
+
+1. Incluye también los 10 estados de energía $3\epsilon$, que es menor que $4\epsilon$.
+2. Cuenta un solo estado de energía $4\epsilon$, cuando hay 5, uno por cada partícula que queda en 0. También olvida el estado de energía $5\epsilon$.
+3. No depende de la temperatura. Cuando $T\to0$, todas las partículas van a $n_i=0$, y esta probabilidad tiene que anularse.
+4. Es la probabilidad de que la energía sea menor o igual a $2\epsilon$.
+
 # solución
 El sistema sigue la distribución canónica: un estado de energía $E$ tiene probabilidad $\ee^{-\beta E}/Z$. La probabilidad pedida es la suma sobre todos los estados con $E\ge4\epsilon$.
 

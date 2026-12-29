@@ -20,6 +20,13 @@ En un marco inercial, la fuerza resultante sobre una partícula de masa en repos
 2. Integra la fuerza para hallar $p(t)$.
 3. Despeja $v$ de $p=\dfrac{mv}{\sqrt{1-v^2/c^2}}$.
 
+# errores
+
+1. Para $t$ pequeño da $v\approx At^2/(\sqrt2\,m)$. El resultado de Newton es $At^2/(2m)$.
+2. Olvida el factor $1/2$ de la integral de la fuerza y toma $p=At^2$.
+3. Multiplica por 2 en vez de dividir: toma $p=2At^2$, cuando la integral da $p=At^2/2$.
+4. Para $t\to\infty$ da $v\to c/\sqrt2$. Con una fuerza que no deja de crecer, la velocidad se acerca a $c$.
+
 # solución
 En relatividad la segunda ley se escribe con el momento lineal, $\mathbf F=\dd\mathbf p/\dd t$, y el momento es $p=\gamma mv$ con $\gamma=1/\sqrt{1-v^2/c^2}$. Primero hallamos $p(t)$ y después despejamos $v$.
 

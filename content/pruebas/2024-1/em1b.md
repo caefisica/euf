@@ -28,6 +28,13 @@ donde $\mathbf k=k\hat x$ es el vector de onda. Determina el campo magnético $\
 2. La ley de Faraday, $\nabla\times\mathbf E=-\partial\mathbf B/\partial t$, se reduce a $\mathbf k\times\mathbf E=\omega\mathbf B$.
 3. Los productos que necesitas son $\hat x\times\hat y$ y $\hat x\times\hat z$. Cuida el signo de cada uno con el ciclo $x\to y\to z\to x$.
 
+# errores
+
+1. Es paralelo a $\mathbf E$. En una onda plana, los dos campos son perpendiculares entre sí.
+2. Tiene una componente en $\hat x$, la dirección en que se propaga la onda. En el vacío, $\mathbf B$ es perpendicular a esa dirección.
+3. No es perpendicular a $\mathbf E$, porque $(\hat y+\hat z)\cdot\hat y=1$. Además, la fase $\omega t+kx$ es la de una onda que viaja en sentido contrario.
+4. Apunta en $\hat x$, la dirección de propagación. Además, la fase $\omega t+kx$ es la de una onda que viaja en sentido contrario.
+
 # solución
 La ley de Faraday relaciona los dos campos de la onda:
 

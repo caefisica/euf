@@ -42,6 +42,13 @@ son los autoestados de $S_z$ con autovalores $\pm\hbar/2$, respectivamente. Si $
 2. La fila es $\begin{bmatrix}a^*&b^*\end{bmatrix}$ y la columna tiene $a$ y $b$.
 3. Para un complejo $w$, $w-w^*=2i\,\mathrm{Im}(w)$. Usa $w=ab^*$.
 
+# errores
+
+1. Suma las dos probabilidades, cuando el estado $\ket{\mathord{\downarrow}}$ aporta $-\hbar/2$. Además, cambia el signo de $\mean{S_y}$.
+2. Pierde el signo de $i\cdot i=-1$ en $\mean{S_y}$. El signo sería positivo con $a^*b$ en lugar de $ab^*$.
+3. Cambia los dos signos. Con $a=1$ y $b=0$ daría $\mean{S_z}=-\hbar/2$ para el estado $\ket{\mathord{\uparrow}}$.
+4. Acierta en $\mean{S_y}$, pero cambia el signo de $\mean{S_z}$. Con $a=1$ y $b=0$, el valor tiene que ser $+\hbar/2$.
+
 # solución
 El valor esperado de un operador $S$ es $\bra{\chi}S\ket{\chi}$. El estado está normalizado: $|a|^2+|b|^2=1$.
 

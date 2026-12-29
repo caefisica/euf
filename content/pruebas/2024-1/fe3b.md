@@ -20,6 +20,13 @@ Considera un sistema formado por **2 fermiones** idénticos sin espín que no in
 2. Como son idénticas, intercambiar las dos partículas no da un estado nuevo.
 3. $U=\dfrac1Z\displaystyle\sum_sE_s\,\ee^{-\beta E_s}$, con la suma sobre los estados del par.
 
+# errores
+
+1. Se anula cuando $T\to0$, como si los dos fermiones cupieran en el nivel de energía 0. Por el principio de Pauli, la energía mínima es $\epsilon$.
+2. También se anula cuando $T\to0$. Cuenta estados de energía 0, $\epsilon$ y $\epsilon$, y los de dos fermiones tienen $\epsilon$, $2\epsilon$ y $3\epsilon$.
+3. Se anula cuando $T\to0$ y crece sin límite con la temperatura. Aquí la energía está siempre entre $\epsilon$ y $3\epsilon$.
+4. Cuando $T\to\infty$ da $\frac38\epsilon$, menos que la energía mínima del sistema, que es $\epsilon$.
+
 # solución
 Las partículas son idénticas, así que no se puede decir cuál está en cada nivel. Un estado del par queda definido solo por qué niveles están ocupados.
 

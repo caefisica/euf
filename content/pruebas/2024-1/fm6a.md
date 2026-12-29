@@ -19,6 +19,13 @@ Considera que el objetivo de cierto microscopio es alcanzar una resolución sufi
 1. La relación de De Broglie, $p=h/\lambda$, vale para los electrones y para los fotones.
 2. Con el mismo $p$, las energías son distintas: una es $pc$ y la otra es $\dfrac{p^2}{2m_e}$. ¿Cuál es de quién?
 
+# errores
+
+1. Olvida el 2 de la energía cinética, $p^2/2m_e$.
+2. Un cociente de energías no tiene unidades, y este sí. Además, crece con $\lambda$, y el correcto disminuye.
+3. Multiplica por $c$ en vez de dividir. El resultado tiene unidades de velocidad al cuadrado, y un cociente de energías no tiene unidades.
+4. Tiene unidades, y un cociente de energías no las tiene. Además, crece con $\lambda$, y el correcto disminuye.
+
 # solución
 La relación de De Broglie, $p=h/\lambda$, vale para fotones y para electrones. La misma $\lambda$ quiere decir el mismo momento lineal, pero la energía depende de $p$ de forma distinta en cada caso.
 

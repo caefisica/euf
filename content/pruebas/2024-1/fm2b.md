@@ -20,6 +20,13 @@ Una molécula diatómica está compuesta por dos átomos iguales, cada uno de ma
 2. Los niveles son $E_\ell=\dfrac{\ell(\ell+1)\hbar^2}{2I}$. La transición va de $\ell=0$ a $\ell=1$.
 3. Cada átomo gira alrededor del centro de masa, a una distancia $d/2$.
 
+# errores
+
+1. Toma $I=md^2$, como si un átomo estuviera quieto. Los dos giran alrededor del centro, a $d/2$, y el momento de inercia es $md^2/2$.
+2. Toma $I=md^2$ y, además, olvida el factor $l(l+1)=2$ del primer estado excitado.
+3. El $\pi^2$ es propio de una partícula encerrada entre paredes. La energía de un rotor es $\hbar^2l(l+1)/2I$, sin $\pi$.
+4. También lleva el $\pi^2$ de una partícula encerrada entre paredes, que no aparece en un rotor.
+
 # solución
 **Momento de inercia.** Sea $d$ la distancia entre los núcleos. Cada átomo gira a una distancia $d/2$ del centro de masa:
 

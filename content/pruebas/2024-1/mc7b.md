@@ -24,6 +24,13 @@ Un bloque de masa $M$ está en reposo sobre un plano inclinado sin fricción, de
 2. La tensión sale del equilibrio del bloque en la dirección del plano.
 3. El extremo fijo es un nodo y el extremo libre es un vientre. ¿Qué parte de una longitud de onda hay entre un nodo y el vientre más cercano?
 
+# errores
+
+1. Usa $\lambda=2L$, que vale para dos extremos fijos. Con un extremo libre, la cuerda contiene un cuarto de onda y $\lambda=4L$.
+2. Es el tercer modo de una cuerda con los dos extremos fijos. Aquí un extremo es libre, y se pide el modo más grave.
+3. Es el segundo modo de esta cuerda, no el más grave. Además, toma como tensión la fuerza normal, $Mg\cos\theta$.
+4. Usa $\lambda=L$, que exige dos extremos iguales, y toma como tensión la fuerza normal, $Mg\cos\theta$.
+
 # solución
 La frecuencia de una onda es $f=v/\lambda$. La tensión da la velocidad $v$, y los extremos de la cuerda dan la mayor longitud de onda $\lambda$ posible.
 

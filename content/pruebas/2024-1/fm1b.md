@@ -20,6 +20,13 @@ En un marco inercial, la fuerza resultante sobre una partícula de masa en repos
 2. Integra la fuerza para hallar $p(t)$.
 3. Despeja $v$ de $p=\dfrac{mv}{\sqrt{1-v^2/c^2}}$.
 
+# errores
+
+1. Para $t\to\infty$ da $v\to c/\sqrt3$. Con una fuerza que no deja de crecer, la velocidad se acerca a $c$.
+2. Multiplica por 3 en vez de dividir: toma $p=3At^3$, cuando la integral da $p=At^3/3$.
+3. Falla en los dos límites. Para $t$ pequeño da $At^3/m$ en vez de $At^3/(3m)$, y para $t\to\infty$ da $c/\sqrt3$ en vez de $c$.
+4. Olvida el factor $1/3$ de la integral de la fuerza y toma $p=At^3$.
+
 # solución
 En relatividad la segunda ley se escribe con el momento lineal, $\mathbf F=\dd\mathbf p/\dd t$, y el momento es $p=\gamma mv$ con $\gamma=1/\sqrt{1-v^2/c^2}$. Primero hallamos $p(t)$ y después despejamos $v$.
 

@@ -33,6 +33,13 @@ donde $b=-\hbar\gamma B/2$, $\gamma$ es la razón giromagnética del electrón y
 1. La matriz ya es diagonal. ¿Dónde se leen los autovalores?
 2. La matriz es $\sigma_z$, con $z$ en la dirección del campo. ¿Qué espín tienen sus autoestados?
 
+# errores
+
+1. Divide otra vez entre 2. El $1/2$ del espín ya está dentro de $b$, y los autovalores de la matriz son $\pm b$.
+2. Los dos autoestados son de $S_z$: uno apunta a favor del campo y el otro en contra. Ninguno es perpendicular al campo.
+3. Divide otra vez entre 2 y, además, toma como perpendicular al campo un estado que apunta en contra.
+4. Los elementos de la diagonal son $b$ y $-b$, dos energías distintas. No hay degeneración mientras $B\neq0$.
+
 # solución
 La matriz es diagonal, así que los autovalores están en la diagonal: $+b$ y $-b$. Los autoestados son las columnas $(1,0)$ y $(0,1)$.
 

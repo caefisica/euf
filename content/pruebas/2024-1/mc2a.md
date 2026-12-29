@@ -42,6 +42,13 @@ III. El bloque desliza solo después de que la capa de líquido sumerge $1/2$ de
 2. El peso y el empuje son verticales. Júntalos en un peso aparente $P-E$ y descomponlo en las direcciones del plano.
 3. Compara la fricción que hace falta para sostener el bloque con la máxima disponible, $\mu N$. ¿Depende esa comparación de $P-E$?
 
+# errores
+
+1. El bloque no desliza: el empuje reduce la fricción máxima y la componente del peso en la misma proporción. Además, la I es verdadera.
+2. La condición $\tan\alpha\le\mu$ no depende de cuánto se sumerge el bloque, así que no hay una fracción a partir de la cual deslice. Además, la I es verdadera.
+3. Acierta con la I, pero que baje la normal no basta para deslizar. También baja la fuerza que tira del bloque por el plano.
+4. Acierta con la I, pero sumergir la mitad no cambia nada: la condición para no deslizar sigue siendo $\tan\alpha\le\mu$.
+
 # solución
 Sea $P$ el peso y $E$ el empuje, que crece con la fracción sumergida. Los dos son verticales y de sentido opuesto, así que el bloque se comporta como si pesara $P-E$.
 

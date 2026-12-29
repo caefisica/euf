@@ -20,6 +20,13 @@ Considera un conjunto de dos capacitores en serie, con capacitancias $C_1=C$ y $
 2. Con la misma carga, la tensión de cada uno es $Q/C_i$. ¿Cuál de los dos llega primero a $V_0$?
 3. La tensión del conjunto es la suma de las dos tensiones en el caso límite.
 
+# errores
+
+1. Invierte la fracción. Con esa tensión, el capacitor $C$ tendría solo $\frac49V_0$, y todavía se puede subir.
+2. Pone $V_0$ en los dos capacitores. Tienen la misma carga, así que el capacitor $C$ tendría $\frac43V_0$ y se rompería.
+3. Está lejos del límite: el capacitor $C$ tendría solo $\frac29V_0$.
+4. Es la mitad del máximo: el capacitor $C$ tendría solo $\frac12V_0$.
+
 # solución
 Subimos la tensión del conjunto hasta que uno de los dos capacitores llegue a $V_0$. Hace falta saber cómo se reparte la tensión entre ellos.
 

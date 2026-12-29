@@ -28,6 +28,13 @@ donde $\hat S_x$ es la componente $x$ del operador de espín y $\omega=Bgq/2m$, 
 2. Pasar de $+z$ a $-z$ es girar cierto ángulo alrededor de $x$. ¿Cuánto?
 3. Para el cálculo completo, escribe el estado inicial en la base de $S_x$ y agrega la fase $\ee^{-iEt/\hbar}$ a cada parte.
 
+# errores
+
+1. En ese tiempo, el espín da una vuelta completa y vuelve a apuntar hacia arriba.
+2. El espín solo se quedaría quieto si apuntara en la dirección del campo, $\hat x$. Aquí apunta en $\hat z$ y gira.
+3. En ese tiempo, el espín gira solo $90°$. Para invertirse necesita $180°$.
+4. En ese tiempo, el espín gira solo $45°$. Para invertirse necesita $180°$.
+
 # solución
 $H$ no depende del tiempo, así que el estado evoluciona con $U(t)=\ee^{-iHt/\hbar}$. Escribimos $\hat S_x=\frac\hbar2\sigma_x$, con $\sigma_x$ la matriz de Pauli:
 

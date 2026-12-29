@@ -20,6 +20,13 @@ Un sistema está formado por $N$ iones magnéticos localizados que no interactú
 2. Calcula $\mean{S_i}$ con los factores de Boltzmann de $S_i=+1$ y $S_i=-1$.
 3. El cociente de exponenciales que sale es una función hiperbólica de $\beta\mu_0h$.
 
+# errores
+
+1. Olvida dividir entre la función de partición, $2\cosh(\beta\mu_0h)$. El cociente $\sinh/\cosh$ es la tangente hiperbólica.
+2. No existe: el coseno hiperbólico nunca es menor que 1. Además, es una función par y no distinguiría el sentido del campo.
+3. Con ese signo, el campo es positivo y la magnetización vale $+0{,}2\mu_0$. Los espines se alinean a favor del campo.
+4. Olvida dividir entre la función de partición y, además, tiene el signo contrario.
+
 # solución
 Los iones no interactúan, así que cada uno sigue la distribución de Boltzmann por separado. Basta hallar el promedio $\mean{S_i}$ de uno.
 

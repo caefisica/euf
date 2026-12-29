@@ -19,6 +19,13 @@ Una bola de hierro cae desde una altura $h$, a partir del reposo, sobre una supe
 1. Compara la energía mecánica al inicio y en el punto más alto del rebote. En los dos casos la bola está en reposo.
 2. La energía perdida calienta la bola: $\Delta E=mc_F\,\Delta T$. ¿Importa la masa?
 
+# errores
+
+1. Corresponde a perder un tercio de la energía, con un rebote hasta $2h/3$. Aquí se pierde la mitad.
+2. Corresponde a perder dos tercios de la energía, con un rebote hasta $h/3$. Aquí se pierde la mitad.
+3. Está invertida y no tiene unidades de temperatura. Además, la bola se calentaría menos al caer de más alto.
+4. Convierte en calor toda la energía inicial, $mgh$. La bola rebota y conserva la mitad.
+
 # solución
 La energía total se conserva: la mecánica que se pierde en el choque aparece como energía interna de la bola. Sea $m$ la masa de la bola, y midamos la altura desde el piso.
 

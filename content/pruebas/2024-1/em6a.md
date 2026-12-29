@@ -20,6 +20,13 @@ Dos cáscaras esféricas concéntricas, la primera con densidad superficial de c
 2. Aplica la ley de Gauss a una esfera de radio $r$, concéntrica con las cáscaras. Solo cuenta la carga encerrada.
 3. La carga de una cáscara es su densidad superficial por su área, $4\pi r_i^2$.
 
+# errores
+
+1. Suma también la carga de la segunda cáscara. El punto está dentro de ella, y una cáscara uniforme no produce campo en su interior.
+2. El campo es cero solo dentro de la primera cáscara, en $r<r_1$. En $r=2r_1$, la carga de esa cáscara sí produce campo.
+3. Depende de $\sigma_2$, pero la segunda cáscara no produce campo en su interior. Además, suma densidades como si fueran cargas.
+4. Depende de $\sigma_2$, igual que si el punto estuviera fuera de las dos cáscaras, y está entre ellas.
+
 # solución
 La carga tiene simetría esférica, así que el campo es radial y su módulo depende solo de $r$. Conviene la ley de Gauss con una esfera de radio $r$ concéntrica.
 

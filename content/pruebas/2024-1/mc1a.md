@@ -38,6 +38,13 @@ III. La fuerza de arrastre es proporcional al radio del cono.
 2. Los conos son láminas del mismo material y semejantes entre sí. ¿Cómo crece su masa cuando crece el radio $R$?
 3. Escribe el arrastre como $F=C\,g(R)\,f(v)$, sin suponer nada de $f(v)$. ¿Qué debe cumplir $g(R)$ para que $R$ desaparezca del equilibrio?
 
+# errores
+
+1. La III haría que el cono grande cayera más rápido: el peso crece con $R^2$ y el arrastre solo con $R$. La I no es necesaria.
+2. La II sí es necesaria, pero la I no. Con cualquier otra dependencia de la velocidad, las velocidades terminales también serían iguales.
+3. La I puede ser cierta, pero no dice nada sobre el tamaño del cono. Falta la II, que cancela el $R^2$ del peso.
+4. Con un arrastre proporcional al radio, el peso crecería más que el arrastre y el cono grande caería más rápido.
+
 # solución
 A la velocidad terminal la aceleración es cero, y el arrastre equilibra al peso. Se busca qué debe cumplir el arrastre para que esa velocidad no dependa del tamaño.
 

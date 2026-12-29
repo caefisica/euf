@@ -20,6 +20,13 @@ Considera un sistema formado por 2 **bosones** idénticos de espín cero que no 
 2. Como son idénticas, intercambiar las dos partículas no da un estado nuevo.
 3. $U=\dfrac1Z\displaystyle\sum_sE_s\,\ee^{-\beta E_s}$, con la suma sobre los estados del par.
 
+# errores
+
+1. Trata los bosones como distinguibles y cuenta dos veces el estado con una partícula en cada nivel.
+2. Da energía $\epsilon$ al estado con los dos bosones excitados. Su energía es $2\epsilon$.
+3. Es la energía media clásica de dos grados de libertad continuos. Aquí la energía no puede pasar de $2\epsilon$, y $\kB T$ crece sin límite.
+4. Da energía $\epsilon$ al estado con los dos bosones excitados y, además, divide entre la función de partición de partículas distinguibles.
+
 # solución
 Las partículas son idénticas, así que no se puede decir cuál está en cada nivel. Un estado del par queda definido solo por cuántas partículas hay en cada uno.
 

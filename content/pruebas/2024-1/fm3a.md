@@ -48,6 +48,13 @@ Una partícula de masa $m$ está sometida al potencial unidimensional $V(x)=V_0\
 2. Desarrolla $V(x)$ hasta el orden $x^2$. Usa $\tanh u\approx u$ para $u$ pequeño.
 3. Compara con $\frac12m\omega^2x^2$. ¿Cuánto separa dos niveles vecinos de un oscilador?
 
+# errores
+
+1. Olvida el $\frac12$ de la energía potencial del oscilador y toma $m\omega^2=V_0/d^2$ en vez de $2V_0/d^2$.
+2. Es $\hbar\omega/2$, la energía del estado fundamental medida desde el fondo del pozo, no la separación entre los dos niveles.
+3. Necesita $m\omega^2=4V_0/d^2$, el doble de la curvatura que tiene el pozo en $x=0$.
+4. Junta dos errores: toma $m\omega^2=V_0/d^2$ y da $\hbar\omega/2$ en vez de $\hbar\omega$.
+
 # solución
 Cerca de su mínimo, un potencial suave se parece a una parábola, que es el potencial de un oscilador armónico. Con $V_0$ grande el pozo es profundo, y los estados de menor energía quedan concentrados cerca de $x=0$, donde ese parecido vale.
 

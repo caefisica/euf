@@ -20,6 +20,13 @@ El potencial eléctrico $V$ en la superficie de una cáscara esférica de radio 
 2. En la superficie solo aparece $\cos\theta=P_1(\cos\theta)$. Basta el término $l=1$.
 3. Dentro de la esfera, el potencial debe ser finito en $r=0$. Eso elimina una de las dos soluciones.
 
+# errores
+
+1. Pierde el $\cos\theta$. A un radio fijo, el potencial sigue variando con el ángulo como en la superficie.
+2. Es el potencial en $r=R/3$, no en $r=R/2$.
+3. Es el valor en $r=R/3$ y, además, pierde el $\cos\theta$.
+4. El seno se anula en $\theta=0$, donde el potencial de la superficie es máximo. Además, multiplica por 2 en vez de dividir: dentro, el potencial no puede superar el máximo de la superficie.
+
 # solución
 Dentro de la esfera no hay carga, así que el potencial cumple la ecuación de Laplace, $\nabla^2V=0$. El potencial del borde determina la solución de manera única.
 

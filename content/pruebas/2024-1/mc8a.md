@@ -24,6 +24,13 @@ Un disco homogéneo de masa $M$ y radio $R$ está unido al techo por una cuerda 
 2. La energía cinética tiene dos partes: la traslación del centro de masa y la rotación alrededor de él.
 3. La cuerda está quieta, así que el punto del disco que la toca tiene velocidad cero. De ahí sale la relación entre $V$ y $\omega$.
 
+# errores
+
+1. Usa $I=MR^2$, el momento de inercia de un aro. El del disco es la mitad.
+2. Es menor que la velocidad angular de un aro, $\sqrt{gH/R^2}$. El disco tiene menos inercia que el aro y tiene que girar más rápido.
+3. Olvida la energía de rotación, como si el disco cayera libre.
+4. Invierte la fracción. De $MgH=\frac34MR^2\omega^2$ sale $\omega^2=\frac{4gH}{3R^2}$.
+
 # solución
 Se usa la conservación de la energía, con la condición que une el giro y la bajada.
 

@@ -49,6 +49,10 @@ def electromagnetism():
         kept = m * v0**2 / 2 * (energy_growth - 1) - e**2 / (4 * sp.pi * eps * r)
         same(f"em5{version}", sp.solve(kept, r)[0], e**2 / (factor * sp.pi * eps * m * v0**2))
 
+    for name, factor, growth in (("em5a 1", 8, 5), ("em5a 4", 4, 3), ("em5b 4", 48, 25)):
+        gained = e**2 / (4 * sp.pi * eps) / (e**2 / (factor * sp.pi * eps * m * v0**2))
+        same(name, 1 + gained / (m * v0**2 / 2), growth)
+
     same("em6a", s1 * 4 * sp.pi * radius**2 / (4 * sp.pi * eps * (2 * radius) ** 2), s1 / (4 * eps))
     shells = s1 * 4 * sp.pi * radius**2 + s2 * 4 * sp.pi * (2 * radius) ** 2
     same("em6b", shells / (4 * sp.pi * eps * (3 * radius) ** 2), (s1 + 4 * s2) / (9 * eps))
@@ -57,9 +61,23 @@ def electromagnetism():
     same("em7a", charge**2 / (2 * C) + charge**2 / (4 * C), R(3, 4) * C * V0**2)
     same("em7b", charge / C + charge / (2 * C), R(3, 2) * V0)
 
+    together = C * 2 * C / (C + 2 * C)
+    same("em7a 1", together * (2 * V0) ** 2 / 2, R(4, 3) * C * V0**2)
+    for name, coefficient, on_first in (("em7a 2", R(5, 6), 1.05), ("em7a 4", R(6, 5), 1.26)):
+        near(name, sp.sqrt(coefficient / R(3, 4)), on_first)
+    for name, whole, on_first in (
+        ("em7b 1", R(2, 3), R(4, 9)),
+        ("em7b 2", 2, R(4, 3)),
+        ("em7b 3", R(1, 3), R(2, 9)),
+        ("em7b 4", R(3, 4), R(1, 2)),
+    ):
+        same(name, together * whole / C, on_first)
+
     left = sp.exp(-t / (ohms * C))
     for version, part, stated in (("a", R(1, 2), sp.log(R(3, 2))), ("b", 1, sp.log(2))):
         same(f"em8{version}", (1 - left - part * left).subs(t, stated * ohms * C), 0)
+    same("em8 ln 4", ((1 - left) / left).subs(t, sp.log(4) * ohms * C), 3)
+    near("em8b 3", (1 - left).subs(t, ohms * C), 0.63)
 
 
 def thermal():
@@ -75,12 +93,23 @@ def thermal():
 
     for version, watts, stated in (("a", 100, 540000), ("b", 50, 270000)):
         same(f"te3{version}", R(270, 300 - 270) * watts * 600, stated)
+    for name, heat, watts, performance in (
+        ("te3a 1", 2.6e7, 100, 433),
+        ("te3a 2", 1.6e5, 100, 2.67),
+        ("te3a 4", 5.2e6, 100, 87),
+        ("te3b 1", 1.3e7, 50, 433),
+        ("te3b 2", 8.0e6, 50, 267),
+        ("te3b 4", 2.4e6, 50, 80),
+    ):
+        near(name, heat / (watts * 600), performance)
 
     final, t = positive("final t")
     for version, hot, stated in (("a", 2, R(9, 8)), ("b", 3, R(4, 3))):
         balance = sp.solve((final - T) + (final - hot * T), final)[0]
         entropy = sum(sp.integrate(1 / t, (t, start, balance)) for start in (T, hot * T))
         same(f"te4{version}", sp.expand_log(entropy, force=True), sp.expand_log(sp.log(stated)))
+    for name, hot, inside_log, ending in (("te4a 3", 2, R(5, 4), 1.58), ("te4a 4", 2, 2, 2), ("te4b 3", 3, R(5, 4), 1.94)):
+        near(name, sp.sqrt(hot * inside_log), ending)
 
     for version, parts in (("a", 3), ("b", 4)):
         molecules = 2 * parts
@@ -98,6 +127,10 @@ def thermal():
     low = average([(energy, int(energy <= 1)) for energy in five], beta)
     same("fe2a", high, (5 * fall**4 + fall**5) / (1 + fall) ** 5)
     same("fe2b", low, (1 + 5 * fall) / (1 + fall) ** 5)
+    up_to_two = average([(energy, int(energy <= 2)) for energy in five], beta)
+    from_three = average([(energy, int(energy >= 3)) for energy in five], beta)
+    same("fe2a 4", up_to_two, (1 + 5 * fall + 10 * fall**2) / (1 + fall) ** 5)
+    same("fe2b 4", from_three, (10 * fall**3 + 5 * fall**4 + fall**5) / (1 + fall) ** 5)
 
     bosons = [sum(pair) for pair in combinations_with_replacement((0, 1), 2)]
     fermions = [sum(pair) for pair in combinations((0, 1, 2), 2)]
@@ -105,6 +138,9 @@ def thermal():
     same("fe3a", average([(energy, energy) for energy in bosons], beta), (fall + 2 * fall**2) / total)
     same("fe3b", average([(energy, energy) for energy in fermions], beta), (1 + 2 * fall + 3 * fall**2) / total)
     same("fe3b partition", partition([(energy, 1) for energy in fermions], beta), fall * total)
+    distinguishable = [sum(pair) for pair in product((0, 1), repeat=2)]
+    same("fe3a 1", average([(energy, energy) for energy in distinguishable], beta), 2 * fall / (1 + fall))
+    same("fe3b 4", (total / (1 + fall) ** 3).subs(beta, 0), R(3, 8))
 
     spin = average([(-1, 1), (1, -1)], beta)
     near("fe4a", spin.subs(beta, sp.atanh(R(4, 5))), 0.8, tolerance=1e-9)
@@ -116,6 +152,8 @@ def mechanics():
 
     for version, inertia, stated in (("a", R(2, 3), R(3, 5)), ("b", R(2, 5), R(5, 7))):
         same(f"mc3{version}", 1 / (1 + inertia), stated)
+        kept_energy = sp.solve(v0**2 - x**2 * (1 + inertia), x)[0]
+        same(f"mc3{version} 2", kept_energy, sp.sqrt(stated) * v0)
 
     frequency = 2 * sp.pi / 8
     same("mc4a", 4 / frequency, 16 / sp.pi)
@@ -141,6 +179,8 @@ def mechanics():
     found = sp.solve(energy, spin)[0]
     same("mc8a", found, sp.sqrt(4 * g * H / (3 * radius**2)))
     same("mc8b", found * radius, sp.sqrt(4 * g * H / 3))
+    hoop = M * (spin * radius) ** 2 / 2 + M * radius**2 * spin**2 / 2 - M * g * H
+    same("mc8 1", sp.solve(hoop, spin)[0], sp.sqrt(g * H / radius**2))
 
 
 def modern():
@@ -172,16 +212,24 @@ def modern():
     work = R(1240, 500) - R(48, 100)
     for version, light, stated in (("a", 400, 1.1), ("b", 600, 0.07)):
         near(f"fm5{version}", R(1240, light) - work, stated, tolerance=0.06)
+    near("fm5a 4", R(1240, 400) - R(1240, 500), 0.62)
+    near("fm5b 4", R(1240, 500) - R(1240, 600), 0.41)
 
     photon, electron = h * c / wavelength, (h / wavelength) ** 2 / (2 * m)
     same("fm6a", electron / photon, h / (2 * m * c * wavelength))
 
     for version, speed, stated in (("a", 0.5, 0.80), ("b", 0.3, 0.55)):
         near(f"fm7{version}", 2 * speed / (1 + speed**2), stated)
+    for speed, stated in ((0.2, 0.38), (0.4, 0.69), (0.6, 0.88)):
+        near(f"fm7 {speed}", 2 * speed / (1 + speed**2), stated, tolerance=0.02)
 
     planck_light = 6.63e-34 * 3.0e8
     near("fm8a", 4e-17 * 500e-9 / planck_light, 100)
     near("fm8b", 50 * planck_light / 450e-9, 2.2e-17)
+    for photons, watts in ((1e13, 4e-6), (6e20, 240), (6000, 2.4e-15)):
+        near(f"fm8a {photons}", photons * planck_light / 500e-9, watts)
+    for watts, photons in ((2.2e-6, 5e12), (4.0e-15, 9000), (7.8e-17, 180)):
+        near(f"fm8b {watts}", watts * 450e-9 / planck_light, photons, tolerance=0.03)
 
 
 def quantum():
@@ -206,9 +254,14 @@ def quantum():
     for version, width, stated in (("a", 2, 8 / (3 * sp.pi)), ("b", 3, 9 / (4 * sp.pi))):
         overlap = sp.integrate(sp.cos(u) * sp.cos(u / width), (u, -sp.pi / 2, sp.pi / 2))
         same(f"mq6{version}", 2 / (sp.pi * sp.sqrt(width)) * overlap, stated)
+        if version == "a":
+            same("mq6a 1", overlap / sp.pi, 4 * sp.sqrt(2) / (3 * sp.pi))
         if version == "b":
             printed = 9 * sp.sqrt(6) / (8 * sp.pi)
             same("mq6b printed", 2 / (sp.pi * sp.sqrt(2)) * overlap, printed)
+            second_term = 2 * R(3, 8) * sp.sin(R(4, 3) * sp.pi / 2)
+            same("mq6b 1", 2 / (sp.pi * sp.sqrt(2)) * second_term, 3 * sp.sqrt(6) / (8 * sp.pi))
+            near("mq6b 4", 6 / (8 * sp.pi) ** 2, 0.0095)
 
     half_turn = (-sp.I * x * sp.pi).exp()
     whole_turn = (-sp.I * x * 2 * sp.pi).exp()

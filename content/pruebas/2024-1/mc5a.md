@@ -28,6 +28,13 @@ El bloque $B$ lleva sujeto un resorte de constante elástica $k$ y masa despreci
 2. Sin fricción, durante la colisión se conservan el momento lineal y la energía mecánica, contando la del resorte.
 3. Halla primero la velocidad común de los bloques. La energía cinética que falta está en el resorte.
 
+# errores
+
+1. Pasa toda la energía inicial al resorte, como si los bloques quedaran quietos. En la compresión máxima los dos se mueven con $v_0/2$.
+2. Olvida el $\frac12$ de la energía del resorte: escribe $k\,\Delta x_\text{max}^2=\frac14mv_0^2$.
+3. El resorte guardaría $mv_0^2$, el doble de la energía inicial.
+4. El resorte guardaría $\frac34mv_0^2$, más que la energía inicial, $\frac12mv_0^2$.
+
 # solución
 Se comparan dos instantes: antes de que $A$ toque el resorte y cuando la compresión es máxima.
 

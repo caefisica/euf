@@ -19,6 +19,13 @@ En un acelerador de partículas se estudia el choque frontal de dos partículas 
 1. No basta sumar las velocidades: hay que cambiar del marco del laboratorio al de una partícula.
 2. Usa $u'=\dfrac{u-v}{1-uv/c^2}$, con cuidado con el signo de cada velocidad.
 
+# errores
+
+1. Supera $0{,}60c$, la suma simple de las dos velocidades. La fórmula relativista siempre da menos que esa suma.
+2. Supera $0{,}60c$, la suma simple. Es el resultado si cada partícula se mueve a $0{,}50c$.
+3. Es el resultado si cada partícula se mueve a $0{,}20c$, no a $0{,}30c$.
+4. Supera $0{,}60c$, la suma simple. Es el resultado si cada partícula se mueve a $0{,}60c$.
+
 # solución
 Las velocidades pasan de un marco a otro con la transformación relativista. Si el nuevo marco se mueve con velocidad $v$ respecto del laboratorio, algo que en el laboratorio va a $u$ tiene en el nuevo marco
 
