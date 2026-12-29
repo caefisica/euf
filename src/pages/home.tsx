@@ -50,13 +50,18 @@ function Progress() {
       }
       rest={started() ? "bien respondidas" : undefined}
     >
-      <Show when={started()} fallback={<p>Con pistas y solución paso a paso</p>}>
-        <Show when={dueReviews()}>
-          {(count) => <p>{count() === 1 ? "Te toca 1 repaso" : `Te tocan ${count()} repasos`}</p>}
-        </Show>
+      <Show when={!started()}>
+        <p>Con pistas y solución paso a paso</p>
       </Show>
       <Actions size="display">
-        <LinkButton variant="primary" href={practiceHref("practica")}>
+        <Show when={dueReviews()}>
+          {(count) => (
+            <LinkButton variant="primary" href={practiceHref("repaso")}>
+              {count() === 1 ? "Hacer 1 repaso" : `Hacer ${count()} repasos`}
+            </LinkButton>
+          )}
+        </Show>
+        <LinkButton variant={dueReviews() ? undefined : "primary"} href={practiceHref("practica")}>
           Practicar
         </LinkButton>
         <LinkButton href={practiceHref("sin-papel")}>Practicar sin papel</LinkButton>

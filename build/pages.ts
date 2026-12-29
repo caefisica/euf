@@ -65,6 +65,7 @@ export function sitePages(root: string): Page[] {
     ...TOPICS.map((topic) => topicPage(root, topic, questions)),
     ...papers.flatMap(paperPages),
     ...mocks.map(({ paper }) => mockPage(paper)),
+    reviewPage(home),
     accountPage(home),
   ];
 }
@@ -254,6 +255,16 @@ function mockPage(paper: Paper): Page {
     isPrivate: true,
   };
 }
+
+const reviewPage = (home: Page): Page => ({
+  path: "/repaso",
+  title: pageTitle("Repaso"),
+  description: "Las preguntas que ya respondiste y toca repasar hoy.",
+  preview: home.preview,
+  above: [HOME],
+  html: heading("Repaso"),
+  isPrivate: true,
+});
 
 const accountPage = (home: Page): Page => ({
   path: "/cuenta",

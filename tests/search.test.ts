@@ -52,7 +52,7 @@ test("a listed site announces its pages, except those that are only for the read
   expect(robots(true)).toContain("/sitemap.xml");
   const announced = sitemap(pages);
   expect(announced).toContain("/pruebas/2025-1/mc1a</loc>");
-  expect(announced).not.toMatch(/\/(cuenta|simulacros)/);
+  expect(announced).not.toMatch(/\/(cuenta|repaso|simulacros)/);
 });
 
 test("the picture of a page has the size that its document promises", () => {

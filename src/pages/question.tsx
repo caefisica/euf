@@ -28,6 +28,7 @@ import { TheoryDrawer } from "../parts/theory.tsx";
 import { ValuesNote } from "../parts/values-note.tsx";
 import { VideoLinks } from "../parts/video-links.tsx";
 import {
+  dueReviews,
   followingValues,
   nextHref,
   questionHref,
@@ -104,6 +105,7 @@ function Practice(props: { question: QuestionSummary; values: number }) {
             href: paths.areas(props.question.area),
           }}
           position={<PaperDrawer question={props.question} />}
+          detail={series() === "repaso" ? reviewsLeft() : undefined}
         />
       }
       sheet={props.values ? `${props.question.id}#${props.values}` : props.question.id}
@@ -186,6 +188,13 @@ function Practice(props: { question: QuestionSummary; values: number }) {
       </Show>
     </QuestionDesk>
   );
+}
+
+/** Counts the question on screen until it is answered. */
+function reviewsLeft(): string {
+  const count = dueReviews();
+  if (!count) return "Era el último";
+  return count === 1 ? "Queda 1" : `Quedan ${count}`;
 }
 
 /** The questions of the same area in the same paper. */

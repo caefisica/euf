@@ -52,11 +52,24 @@ export function pickNext(practice: Practice): QuestionSummary | undefined {
   return next && versionToServe(next, practice);
 }
 
+/** The review that has waited longest for its turn, or undefined when none is due. */
+export function pickDue(practice: Practice): QuestionSummary | undefined {
+  const review = mostOverdue(seenPairs(practice), practice.now);
+  return review && versionToServe(review, practice);
+}
+
 /** How many pairs have waited long enough to come back. */
 export const countDue = (practice: Practice): number =>
-  pairUp(practice).filter(
-    (pair) => pair.tries.length && servable(pair, practice).length > 0 && isDue(pair, practice.now),
-  ).length;
+  seenPairs(practice).filter((pair) => isDue(pair, practice.now)).length;
+
+/** When the first review falls due, in the past if one already did. Undefined before any answer. */
+export function firstDueAt(practice: Practice): number | undefined {
+  const times = seenPairs(practice).map(dueAt);
+  return times.length ? Math.min(...times) : undefined;
+}
+
+const seenPairs = (practice: Practice): Pair[] =>
+  pairUp(practice).filter((pair) => pair.tries.length && servable(pair, practice).length);
 
 function pairUp({ questions, attempts }: Practice): Pair[] {
   const pairOf = new Map<string, Pair>();
@@ -98,7 +111,12 @@ function waitsPassed({ tries }: Pair, now: number): number {
   return (now - last.at) / WAIT[resultOf(last)];
 }
 
-const isDue = (pair: Pair, now: number) => waitsPassed(pair, now) >= 1;
+function dueAt({ tries }: Pair): number {
+  const last = tries.at(-1)!;
+  return last.at + WAIT[resultOf(last)];
+}
+
+const isDue = (pair: Pair, now: number) => dueAt(pair) <= now;
 
 /** The pair that has let its wait pass the most times, or undefined when none is due. */
 const mostOverdue = (seen: Pair[], now: number): Pair | undefined =>
