@@ -29,7 +29,7 @@ export function toMathML(tex: string): string {
     strict: true,
     macros: { ...MACROS },
   });
-  return withLevelExponents(withTuckedSubscripts(withRootStruts(withFontSigns(math))));
+  return withLevelExponents(withTuckedSubscripts(withRootStruts(withAccents(withFontSigns(math)))));
 }
 
 /**
@@ -45,6 +45,16 @@ export function displayFormula(tex: string): string {
 /** Writes a hat and "perpendicular" as the characters that the math font has. */
 const withFontSigns = (math: string) =>
   math.replaceAll("\u02C6", "\u0302").replaceAll("\u27C2", "\u22A5");
+
+/** An arrow, a hat, dots, a bar or a ring over something, up to its closing tag. */
+const ACCENTED =
+  /<mover>(?=(?:(?!<\/?mover).|<mover>.*?<\/mover>)*<mo stretchy="false"[^>]*>(?:\u0302|[→¨˙‾˚])<\/mo><\/mover>)/gu;
+
+/**
+ * Says which marks are accents. Without it a browser draws them small and far
+ * from their letter, as it does with a limit over a sum.
+ */
+const withAccents = (math: string) => math.replaceAll(ACCENTED, '<mover accent="true">');
 
 /**
  * Gives every square root the height of a full line. Chrome hangs the root sign
@@ -69,8 +79,9 @@ const withTuckedSubscripts = (math: string) =>
     steep ? `<${tag} class="tuck-far">` : `<${tag} class="tuck">`,
   );
 
-/** A single letter or digit with an exponent. */
-const EXPONENT_BASE = /(?<=<(?:msup|msubsup)(?: class="[\w-]+")?>)<(mi|mn)([^>]*)>.<\/\1>/gu;
+/** A single letter or digit with an exponent, and the accent it may carry. */
+const EXPONENT_BASE =
+  /(?<=<(?:msup|msubsup)(?: class="[\w-]+")?>)(?:<(mi|mn)[^>]*>.<\/\1>|<mover accent="true"><mi[^>]*>.<\/mi><mo[^>]*>.<\/mo><\/mover>)/gu;
 
 /**
  * Puts the exponent of "M" as high as that of "m". TeX does so when the base is

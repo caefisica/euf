@@ -1,7 +1,7 @@
 @import "@risinghq/ui/theme.css";
 @import "@risinghq/ui/theme/components.css";
-@import "@fontsource-variable/archivo/wdth.css";
-@import "@fontsource-variable/archivo/wdth-italic.css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/inter/opsz-italic.css";
 @import "./fonts/math.css";
 @import "./areas.css";
 
@@ -20,20 +20,21 @@
     --control-lg-base: 3rem;
     --scrollbar-gutter: auto;
 
-    --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
     --font-display: var(--font-sans);
+    /* Tabular digits widen the hyphen of "2023-2", so only counts use them. */
+    --font-features: normal;
     --font-math: "caefisica Math", "Cambria Math", math;
     --text-display: clamp(2.75rem, 1rem + 6.4vw, 6.625rem);
   }
 }
 
-h1,
 h2 {
-  font-stretch: 112%;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
 }
 
 h1 {
-  line-height: 0.98;
+  letter-spacing: -0.03em;
+  line-height: 1;
   text-wrap: balance;
 }

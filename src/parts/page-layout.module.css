@@ -12,7 +12,3 @@
 .light {
   margin-block-start: calc(-1 * var(--space-8));
 }
-
-.light:empty {
-  display: none;
-}

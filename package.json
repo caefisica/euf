@@ -17,7 +17,7 @@
     "look": "bun scripts/look.ts"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.0",
     "@risinghq/ui": "0.0.48",
     "@solidjs/router": "^2",

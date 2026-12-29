@@ -6,7 +6,7 @@ type PageLayoutProps = {
   /** The name of the page in the browser's tab. */
   title: string;
   /** The spectrum that runs across the top. */
-  light?: JSX.Element;
+  light: JSX.Element;
   children: JSX.Element;
 };
 

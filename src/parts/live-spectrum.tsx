@@ -1,8 +1,8 @@
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 
-import { topicById } from "../content/areas.ts";
-import { questionById } from "../content/papers.ts";
+import { AREA_IDS, topicById } from "../content/areas.ts";
+import { questionById, QUESTIONS } from "../content/papers.ts";
 import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { questionHref } from "../practice/links.ts";
 import { outcomeOf, type Outcome } from "../practice/progress.ts";
@@ -17,6 +17,11 @@ type LiveSpectrumProps = {
   questions: QuestionSummary[];
   class?: string;
 };
+
+/** The spectrum of the whole site, for a page about no question in particular. */
+export function WholeSpectrum() {
+  return <LiveSpectrum areas={AREA_IDS} questions={QUESTIONS} />;
+}
 
 type LinkEvent = PointerEvent & { currentTarget: HTMLAnchorElement };
 
