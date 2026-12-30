@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 170" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M20.0 130.0L240.0 130.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M240.0 130.0L232.0 133.5L232.0 126.5Z"/>
+  <path d="M124.0 154.0L124.0 12.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M124.0 12.0L127.5 20.0L120.5 20.0Z"/>
+  <text x="248" y="122" text-anchor="middle">*x*</text>
+  <text x="110" y="22" text-anchor="middle">*y*</text>
+  <path d="M124.0 130.0L124.0 78.0" stroke-width="3"/>
+  <path d="M124.0 130.0L180.0 130.0" stroke-width="3"/>
+  <path d="M124.0 130.0L68.0 130.0" stroke-width="3"/>
+  <path fill="currentColor" stroke="none" d="M124.0 70.0L127.5 78.0L120.5 78.0Z"/>
+  <path fill="currentColor" stroke="none" d="M188.0 130.0L180.0 133.5L180.0 126.5Z"/>
+  <path fill="currentColor" stroke="none" d="M60.0 130.0L68.0 126.5L68.0 133.5Z"/>
+  <text x="142" y="84" text-anchor="middle">*μ*_0</text>
+  <text x="180" y="154" text-anchor="middle">*μ*_1</text>
+  <text x="68" y="154" text-anchor="middle">*μ*_2</text>
+  <path d="M214.0 80.0L214.0 38.0" stroke-width="3"/>
+  <path fill="currentColor" stroke="none" d="M214.0 30.0L217.5 38.0L210.5 38.0Z"/>
+  <text x="234" y="60" text-anchor="middle">*H*</text>
+</svg>
