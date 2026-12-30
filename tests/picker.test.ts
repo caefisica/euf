@@ -7,10 +7,10 @@ const HOUR = 60 * 60 * 1000;
 const DAY = 24;
 const NOW = Date.UTC(2027, 0, 10, 12);
 
-type Given = { topic?: string; paper?: string; needsPaper?: boolean; flawed?: true };
+type Given = { topic?: string; paper?: string; flawed?: true };
 
 const question = (code: string, area: AreaId, given: Given = {}): QuestionSummary => {
-  const { topic, paper = "p", needsPaper = false, flawed } = given;
+  const { topic, paper = "p", flawed } = given;
   const twin = code.slice(0, -1) + (code.endsWith("a") ? "b" : "a");
   return {
     id: `${paper}/${code}`,
@@ -22,7 +22,7 @@ const question = (code: string, area: AreaId, given: Given = {}): QuestionSummar
     topics: topic ? [topic] : [],
     title: code,
     sibling: `${paper}/${twin}`,
-    needsPaper,
+    needsPaper: false,
     annulled: undefined,
     flawed,
     otherValues: 0,
@@ -36,7 +36,7 @@ const pair = (idea: string, area: AreaId, given?: Given) => [
 
 const QUESTIONS = [
   ...pair("mc1", "mecanica"),
-  ...pair("mc2", "mecanica", { needsPaper: true }),
+  ...pair("mc2", "mecanica"),
   ...pair("em1", "electromagnetismo"),
 ];
 
@@ -44,7 +44,6 @@ const PRACTICE: Practice = {
   questions: QUESTIONS,
   attempts: [],
   now: NOW,
-  withoutPaper: false,
   reserved: new Set(),
 };
 
@@ -136,11 +135,6 @@ test("a flawed question is never served nor due, even after a miss", () => {
   const attempts = [attempt("mc1a", false, 2 * DAY)];
   expect(countDue({ ...PRACTICE, questions, attempts })).toBe(1);
   expect(countDue({ ...PRACTICE, questions: questions.slice(0, 1), attempts })).toBe(0);
-});
-
-test("without paper, only questions that need none come up", () => {
-  const attempts = [attempt("mc1a", true, 2)];
-  expect(pick({ attempts, withoutPaper: true })).toBe("p/em1a");
 });
 
 test("once every pair is seen and none is due, the one left alone longest comes back", () => {

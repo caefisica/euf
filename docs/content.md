@@ -44,8 +44,8 @@ The steps to the official answer.
 ```
 
 - `topics` uses the identifiers in `src/content/areas.ts`.
-- `paper` says whether the question needs pencil and paper. Questions that do
-  not need it appear in the paper-free mode.
+- `paper` says whether the question needs pencil and paper. The list of
+  a paper marks the questions that do not.
 - `annulled: true` marks a question that the exam annulled. It counts as correct
   in a mock exam.
 - `flawed: true` marks a question whose official answer does not follow from the
