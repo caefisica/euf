@@ -160,6 +160,17 @@ test("a phone shows the question alone until the sheet is asked for", async () =
   await sheetOf(page).waitFor({ state: "hidden" });
 });
 
+test("the button to go on stays inside a phone's screen", async () => {
+  const page = await open("/pruebas/2025-1/mc1a");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "No sé" }).click();
+
+  const next = page.getByRole("link", { name: "Siguiente" });
+  await next.waitFor();
+  const box = (await next.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+});
+
 const load = async (page: Page, buffer: Buffer) => {
   await page.goto("/cuenta");
   const file = { name: "progreso.euf", mimeType: "", buffer };

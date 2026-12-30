@@ -146,9 +146,14 @@
   margin-block-end: var(--_docked-sheet);
 }
 
-@media (max-width: 23.99rem) {
+/* Three buttons with their icons need 26rem at the usual padding. */
+@media (max-width: 25.99rem) {
   .main {
     min-width: 6.5rem;
+  }
+
+  .bar :is(a, button) {
+    padding-inline: var(--space-4);
   }
 }
 
