@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M164.0 236.0L164.0 14.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M164.0 14.0L167.5 22.0L160.5 22.0Z"/>
+  <path d="M164.0 158.0L24.0 214.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M24.0 214.0L30.1 207.8L32.7 214.3Z"/>
+  <path d="M164.0 158.0L296.0 224.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M296.0 224.0L287.3 223.6L290.4 217.3Z"/>
+  <path d="M106.0 28.0L106.0 246.0" stroke-width="2.6"/>
+  <circle cx="106.0" cy="181.0" r="3.5" fill="currentColor" stroke="none"/>
+  <text x="150" y="26" text-anchor="middle">*z*</text>
+  <text x="38" y="230" text-anchor="middle">*x*</text>
+  <text x="284" y="240" text-anchor="middle">*y*</text>
+  <text x="122" y="200" text-anchor="middle">*a*</text>
+</svg>
