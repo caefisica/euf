@@ -8,3 +8,6 @@ translations, hints and solutions belong to the project.
 src/fonts/ holds "caefisica Math", a reduced and modified copy of New Computer
 Modern Math by Antonis Tsolomitis. It keeps the licence of the original, the
 GUST Font License: https://www.gust.org.pl/projects/e-foundry/licenses
+
+The icons are from Tabler Icons, copyright Paweł Kuna, under the MIT licence:
+https://github.com/tabler/tabler-icons/blob/main/LICENSE

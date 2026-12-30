@@ -16,6 +16,14 @@ takes a `class` that places it or a property that it reads, such as
 own layout. `src/theme.css` and `src/areas.css` hold the colours and sizes that
 everything shares.
 
+## Icons
+
+Icons come from [Tabler](https://tabler.io/icons), by name:
+`import check from "tabler:check"`. The build puts only the imported ones in the
+site ([build/icons.ts](../build/icons.ts)). An icon goes beside its text, and
+stands alone only where there is no room for words. Those of the drawing tools
+come with `@risinghq/ui`.
+
 ## Fonts
 
 All text uses Inter. Formulas and the lettering of figures use caefisica Math,

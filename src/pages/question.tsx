@@ -1,7 +1,9 @@
 import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useParams, useSearchParams } from "@solidjs/router";
-import { ArrowDown, Lightbulb } from "lucide";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
+import arrowRight from "tabler:arrow-right";
+import bulb from "tabler:bulb";
+import enter from "tabler:corner-down-left";
 
 import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
@@ -14,20 +16,18 @@ import { FlawNote } from "../parts/flaw-note.tsx";
 import { FormulasDrawer } from "../parts/formulas.tsx";
 import { Hints } from "../parts/hints.tsx";
 import { KeyHint } from "../parts/key-hint.tsx";
-import { Options } from "../parts/options.tsx";
-import { OtherOptions } from "../parts/other-options.tsx";
+import { OFFICIAL, officialLetter, Options } from "../parts/options.tsx";
 import { Pace } from "../parts/pace.tsx";
 import { PageTitle } from "../parts/page-title.tsx";
 import { PaperDrawer } from "../parts/paper-drawer.tsx";
 import { QuestionDesk } from "../parts/question-desk.tsx";
-import { QuestionHelp } from "../parts/question-help.tsx";
 import { QuestionPlace } from "../parts/question-place.tsx";
-import { ReportLink } from "../parts/report-link.tsx";
 import { onPageKey } from "../parts/shortcuts.ts";
+import { SolutionDrawer } from "../parts/solution-drawer.tsx";
 import { Spectrum } from "../parts/spectrum.tsx";
 import { TheoryDrawer } from "../parts/theory.tsx";
 import { ValuesNote } from "../parts/values-note.tsx";
-import { VideoLinks } from "../parts/video-links.tsx";
+import type { Outcome } from "../parts/verdict.tsx";
 import {
   dueReviews,
   followingValues,
@@ -61,7 +61,7 @@ export default function QuestionPage() {
   );
 }
 
-/** One question from its statement to its solution. Each visit is a new try. */
+/** One question, and its solution once it is answered.Each visit is a new try. */
 function Practice(props: { question: QuestionSummary; values: number }) {
   const [search] = useSearchParams();
   const series = () => seriesNamed(search["serie"]);
@@ -70,20 +70,18 @@ function Practice(props: { question: QuestionSummary; values: number }) {
   const order = untrack(() => shuffledOrder(5, visitSeed(props.question.id)));
 
   const [chosen, setChosen] = createSignal<number>();
-  const [outcome, setOutcome] = createSignal<"right" | "wrong">();
+  const [outcome, setOutcome] = createSignal<Outcome>();
   const [hintsShown, setHintsShown] = createSignal(0);
-  const [solution, setSolution] = createSignal<HTMLElement>();
 
   const stopwatch = startStopwatch();
   onSettled(() => stopwatch.stop);
 
   const answer = () => {
     if (outcome()) return;
-    const right = chosen() === 0;
-    setOutcome(right ? "right" : "wrong");
+    setOutcome(outcomeOf(props.question, chosen()));
     recordAttempt({
       question: props.question.id,
-      right,
+      right: chosen() === OFFICIAL,
       at: Date.now(),
       hints: hintsShown(),
       seconds: stopwatch.seconds(),
@@ -112,6 +110,7 @@ function Practice(props: { question: QuestionSummary; values: number }) {
       sheet={props.values ? `${props.question.id}#${props.values}` : props.question.id}
       figures={text().figures}
       outcome={outcome()}
+      official={officialLetter(order)}
       onSubmit={answer}
       links={
         <>
@@ -125,16 +124,34 @@ function Practice(props: { question: QuestionSummary; values: number }) {
           fallback={
             <Show when={hintsShown() < body().hints.length}>
               <Button type="button" onClick={() => setHintsShown((shown) => shown + 1)}>
-                <ActionIcon icon={Lightbulb} />
+                <ActionIcon icon={bulb} />
                 {hintsShown() ? `Pista ${hintsShown() + 1}` : "Pista"}
               </Button>
             </Show>
           }
         >
-          <Button type="button" onClick={() => solution()?.scrollIntoView()}>
-            <ActionIcon icon={ArrowDown} />
-            Solución
-          </Button>
+          <SolutionDrawer
+            question={props.question}
+            body={body()}
+            order={order}
+            chosen={chosen()}
+            next={nextHref(props.question, series())}
+          >
+            <Pace seconds={latest().get(props.question.id)?.seconds ?? 0} />
+            <Show when={props.question.otherValues}>
+              <Actions>
+                <LinkButton
+                  href={questionHref(
+                    props.question,
+                    series(),
+                    followingValues(props.values, props.question),
+                  )}
+                >
+                  Repetir con otros valores
+                </LinkButton>
+              </Actions>
+            </Show>
+          </SolutionDrawer>
         </Show>
       }
       main={
@@ -161,41 +178,19 @@ function Practice(props: { question: QuestionSummary; values: number }) {
         chosen={chosen()}
         onChoose={setChosen}
         checked={outcome() !== undefined}
-        reasons={body().reasons}
       />
 
       <Show when={hintsShown() > 0}>
         <Hints hints={body().hints.slice(0, hintsShown())} />
       </Show>
-      <Show when={outcome()}>
-        <QuestionHelp ref={setSolution} title="Solución">
-          <Pace seconds={latest().get(props.question.id)?.seconds ?? 0} />
-          <Content html={body().solution} />
-          <OtherOptions
-            options={text().options}
-            order={order}
-            chosen={chosen()}
-            reasons={body().reasons}
-          />
-          <Show when={props.question.otherValues}>
-            <Actions>
-              <LinkButton
-                href={questionHref(
-                  props.question,
-                  series(),
-                  followingValues(props.values, props.question),
-                )}
-              >
-                Repetir con otros valores
-              </LinkButton>
-            </Actions>
-          </Show>
-          <VideoLinks videos={body().videos} />
-          <ReportLink question={props.question} />
-        </QuestionHelp>
-      </Show>
     </QuestionDesk>
   );
+}
+
+function outcomeOf(question: QuestionSummary, chosen: number | undefined): Outcome {
+  if (question.flawed) return "flawed";
+  if (chosen === undefined) return "blank";
+  return chosen === OFFICIAL ? "right" : "wrong";
 }
 
 /** Counts the question on screen until it is answered. */
@@ -221,7 +216,7 @@ function AnswerButton(props: { blank: boolean; onBlank: () => void }) {
       fallback={
         <Button type="submit" size="lg" variant="primary">
           Comprobar
-          <KeyHint>↵</KeyHint>
+          <KeyHint icon={enter} />
         </Button>
       }
     >
@@ -244,7 +239,7 @@ function NextLink(props: { href: string }) {
   return (
     <LinkButton ref={setLink} size="lg" variant="primary" href={props.href}>
       Siguiente
-      <KeyHint>→</KeyHint>
+      <KeyHint icon={arrowRight} />
     </LinkButton>
   );
 }

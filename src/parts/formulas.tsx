@@ -1,6 +1,6 @@
 import { Accordion } from "@risinghq/ui/solid/accordion";
-import { Sigma } from "lucide";
 import { createMemo, untrack } from "solid-js";
+import mathFunction from "tabler:math-function";
 
 import { areaById } from "../content/areas.ts";
 import type { AreaId, FormulaSheet } from "../content/types.ts";
@@ -37,7 +37,7 @@ export function FormulaSections(props: FormulaSectionsProps) {
 export function FormulasDrawer(props: { area: AreaId }) {
   return (
     <SideDrawer
-      icon={Sigma}
+      icon={mathFunction}
       trigger="Formulario"
       title="Formulario de 2017-2"
       href={paths.formulario()}

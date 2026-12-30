@@ -78,12 +78,3 @@
   background: var(--danger-soft);
   color: var(--danger);
 }
-
-/* The colours alone would not tell the two apart for everyone. */
-.cell[data-state="right"]::after {
-  content: "✓" / "";
-}
-
-.cell[data-state="wrong"]::after {
-  content: "✗" / "";
-}

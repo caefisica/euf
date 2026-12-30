@@ -129,7 +129,7 @@ test("the time runs out on a question, and its seconds up to then count", async 
     seconds: { "2026-1/mc1a": 100 },
   });
   await page.goto(`/simulacros/${PAPER}?pregunta=1`);
-  await page.getByRole("heading", { name: "Solución" }).waitFor();
+  await page.getByRole("button", { name: "Solución" }).waitFor();
 
   const seconds = (await savedAnswers(page)).find(({ question }) =>
     question.endsWith("/mc1a"),

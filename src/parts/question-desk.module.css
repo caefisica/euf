@@ -9,9 +9,14 @@
   --_edge: var(--space-5);
   --_bar: calc(4.5rem + env(safe-area-inset-bottom));
   --_docked-sheet: 22.5rem;
+  --_verdict: 0rem;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+}
+
+.desk[data-checked] {
+  --_verdict: 3rem;
 }
 
 /* The light stays in view, so a line is seen to go out. */
@@ -63,11 +68,23 @@
 }
 
 .links {
+  margin-block-end: auto;
   padding: 0 var(--_edge) var(--space-4);
+}
+
+/* How it went stays over the buttons, whatever part of the question is in view. */
+.verdict {
+  --verdict-height: var(--_verdict);
+  --verdict-edge: var(--_edge);
+  position: sticky;
+  bottom: var(--_bar);
+  z-index: var(--z-sticky);
+  order: 1;
 }
 
 /* The answer stays under the thumb however long the question is. */
 .bar {
+  order: 2;
   position: sticky;
   bottom: 0;
   z-index: var(--z-sticky);
@@ -75,7 +92,6 @@
   align-items: center;
   gap: var(--space-2);
   height: var(--_bar);
-  margin-block-start: auto;
   padding-inline: var(--_edge);
   padding-block-end: env(safe-area-inset-bottom);
   border-block-start: 1px solid var(--border);
@@ -99,7 +115,7 @@
 .sheet {
   --ink-height: var(--_docked-sheet);
   position: fixed;
-  inset: auto 0 var(--_bar);
+  inset: auto 0 calc(var(--_bar) + var(--_verdict));
   z-index: var(--z-sticky);
   border-block-start: 1px solid var(--border);
 }
@@ -110,17 +126,6 @@
 
 .desk[data-sheet-open] .links {
   margin-block-end: var(--_docked-sheet);
-}
-
-/* With the verdict there is no room for more. */
-@media (max-width: 39.99rem) {
-  .bar[data-outcome] .start {
-    display: none;
-  }
-
-  .bar[data-outcome] .toggle {
-    margin-inline-end: auto;
-  }
 }
 
 @media (max-width: 23.99rem) {
@@ -143,13 +148,20 @@
 
   .form {
     display: grid;
-    grid-template: 3.5rem minmax(0, 1fr) auto / auto minmax(0, 1fr);
+    grid-template: 3.5rem minmax(0, 1fr) auto auto / auto minmax(0, 1fr);
     min-height: 0;
   }
 
   .place,
-  .read {
+  .read,
+  .verdict {
     grid-column: 1 / -1;
+  }
+
+  .verdict,
+  .bar {
+    position: static;
+    order: 0;
   }
 
   /* The line at the foot shows only while there is more to read under it: the
@@ -164,12 +176,11 @@
   }
 
   .links {
+    margin: 0;
     padding: 0 0 0 var(--_edge);
   }
 
   .bar {
-    position: static;
-    margin: 0;
     padding-inline-start: var(--space-2);
     border: 0;
   }
@@ -207,11 +218,6 @@
     grid-column: 1 / -1;
   }
 
-  /* Every button fits under the question, beside the verdict too. */
-  .form {
-    --button-padding: var(--space-2);
-  }
-
   .sheet {
     border-block-start: 0;
     border-inline-start: 1px solid var(--border);
@@ -230,6 +236,10 @@
 }
 
 @media (min-width: 60rem) and (max-width: 79.99rem) {
+  .form {
+    --button-padding: var(--space-2);
+  }
+
   .links,
   .bar {
     gap: var(--space-1);

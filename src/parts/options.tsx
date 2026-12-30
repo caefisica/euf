@@ -1,4 +1,7 @@
+import { Icon } from "@risinghq/ui/solid/icon";
 import { createSignal, For, Show } from "solid-js";
+import check from "tabler:check";
+import x from "tabler:x";
 
 import { Content } from "./content.tsx";
 import styles from "./options.module.css";
@@ -12,15 +15,16 @@ type OptionsProps = {
   onChoose: (option: number) => void;
   /** Shows which one was right, and lets nobody change the choice. */
   checked: boolean;
-  /** Why each option after the official one is wrong, for the one chosen. */
-  reasons: string[];
 };
 
 type Mark = "right" | "wrong";
 
-const OFFICIAL = 0;
+/** The number of the official answer, whatever its place. */
+export const OFFICIAL = 0;
 
 export const LETTERS = ["A", "B", "C", "D", "E"];
+
+export const officialLetter = (order: number[]) => LETTERS[order.indexOf(OFFICIAL)]!;
 
 export function Options(props: OptionsProps) {
   const mark = (option: number): Mark | undefined => {
@@ -28,8 +32,6 @@ export function Options(props: OptionsProps) {
     if (option === OFFICIAL) return "right";
     return option === props.chosen ? "wrong" : undefined;
   };
-  const reason = (option: number) =>
-    mark(option) === "wrong" ? props.reasons[option - 1] : undefined;
 
   const [fieldset, setFieldset] = createSignal<HTMLFieldSetElement>();
   // The option takes the focus with its letter, so Enter then checks the answer.
@@ -46,53 +48,41 @@ export function Options(props: OptionsProps) {
       <legend class="visually-hidden">Opciones</legend>
       <For each={props.order}>
         {(option, place) => (
-          <div>
-            <label
-              class={styles.option}
-              data-checked={props.checked ? "" : undefined}
-              data-mark={mark(option)}
-            >
-              <input
-                class={styles.input}
-                type="radio"
-                name="option"
-                value={option}
-                checked={props.chosen === option}
-                onChange={() => props.onChoose(option)}
-              />
-              <span class={styles.letter}>
-                <Show when={mark(option)} fallback={LETTERS[place()]}>
-                  {(shown) => <Verdict mark={shown()} />}
-                </Show>
-              </span>
-              <Content part="option" html={props.options[option]!} />
-            </label>
-            <Show when={reason(option)}>
-              {(html) => (
-                <div class={styles.reason}>
-                  <Content html={html()} />
-                </div>
-              )}
-            </Show>
-          </div>
+          <label
+            class={styles.option}
+            data-checked={props.checked ? "" : undefined}
+            data-mark={mark(option)}
+          >
+            <input
+              class={styles.input}
+              type="radio"
+              name="option"
+              value={option}
+              checked={props.chosen === option}
+              onChange={() => props.onChoose(option)}
+            />
+            <span class={styles.letter}>
+              {LETTERS[place()]}
+              <Show when={mark(option)}>{(shown) => <Badge mark={shown()} />}</Show>
+            </span>
+            <Content part="option" html={props.options[option]!} />
+          </label>
         )}
       </For>
     </fieldset>
   );
 }
 
-const VERDICT: Record<Mark, { text: string; shape: string }> = {
-  right: { text: "Correcta", shape: "M3 11l5 5L17 5" },
-  wrong: { text: "Tu respuesta", shape: "M4 4l12 12M16 4L4 16" },
+const BADGES = {
+  right: { icon: check, text: "Correcta" },
+  wrong: { icon: x, text: "Tu respuesta" },
 };
 
-function Verdict(props: { mark: Mark }) {
+function Badge(props: { mark: Mark }) {
   return (
-    <span class={styles.verdict}>
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <path d={VERDICT[props.mark].shape} />
-      </svg>
-      <span class="visually-hidden">{VERDICT[props.mark].text}</span>
+    <span class={styles.badge}>
+      <Icon icon={BADGES[props.mark].icon} />
+      <span class="visually-hidden">{BADGES[props.mark].text}</span>
     </span>
   );
 }

@@ -4,6 +4,7 @@ import { ui } from "@risinghq/ui/vite";
 import solid from "@solidjs/vite-plugin";
 import { defineConfig } from "vite";
 
+import { icons } from "./build/icons.ts";
 import { offline } from "./build/offline.ts";
 import { content } from "./build/plugin.ts";
 import { searchPages } from "./build/search.ts";
@@ -24,6 +25,7 @@ export default defineConfig({
   server: { proxy: { "/api": { target: "http://localhost:8787", changeOrigin: false } } },
   plugins: [
     content(CONTENT),
+    icons(),
     solid(),
     ui({ theme: "ledger", prefs: true, content: ["content/**/*.md"] }),
     searchPages({ content: CONTENT, isListed: IS_LISTED }),

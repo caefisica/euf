@@ -1,6 +1,7 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
-import { ArrowLeft, List } from "lucide";
 import { createMemo, onSettled, Show, untrack } from "solid-js";
+import arrowLeft from "tabler:arrow-left";
+import list from "tabler:list";
 
 import { loadBody } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
@@ -15,14 +16,12 @@ import { FlawNote } from "./flaw-note.tsx";
 import { FormulasDrawer } from "./formulas.tsx";
 import { MockMark } from "./mock-mark.tsx";
 import { MockStrip } from "./mock-strip.tsx";
-import { Options } from "./options.tsx";
-import { OtherOptions } from "./other-options.tsx";
+import { officialLetter, Options } from "./options.tsx";
 import { PageTitle } from "./page-title.tsx";
 import { QuestionDesk } from "./question-desk.tsx";
-import { QuestionHelp } from "./question-help.tsx";
 import { QuestionPlace } from "./question-place.tsx";
-import { ReportLink } from "./report-link.tsx";
-import { VideoLinks } from "./video-links.tsx";
+import { SolutionDrawer } from "./solution-drawer.tsx";
+import type { Outcome } from "./verdict.tsx";
 
 type MockQuestionProps = {
   question: QuestionSummary;
@@ -59,6 +58,17 @@ export function MockQuestion(props: MockQuestionProps) {
   // Reading an old result must not add to the time of a run under way.
   onSettled(() => (untrack(finished) ? undefined : timeVisit(paper, id)));
 
+  const previousLink = () => (
+    <Show when={previous()}>
+      {(question) => (
+        <LinkButton href={hrefOf(question())}>
+          <ActionIcon icon={arrowLeft} />
+          Anterior
+        </LinkButton>
+      )}
+    </Show>
+  );
+
   return (
     <QuestionDesk
       light={<MockStrip questions={props.questions} run={props.run} current={props.question} />}
@@ -66,31 +76,34 @@ export function MockQuestion(props: MockQuestionProps) {
         <QuestionPlace
           position={
             <LinkButton href={mockHref(paper, { run: props.run })}>
-              <ActionIcon icon={List} />
+              <ActionIcon icon={list} />
               {number()} de {props.questions.length}
             </LinkButton>
           }
-          detail={finished() ? verdict(props.question, props.run) : props.timeLeft}
+          detail={finished() ? undefined : props.timeLeft}
         />
       }
+      outcome={finished() ? outcomeOf(props.question, props.run) : undefined}
+      official={officialLetter(order)}
       sheet={sitting}
       figures={text().figures}
       links={
         <>
           <FormulasDrawer area={props.question.area} />
-          <Show when={!finished()}>
-            <MockMark question={props.question} run={props.run} />
+          <Show when={finished()} fallback={<MockMark question={props.question} run={props.run} />}>
+            {previousLink()}
           </Show>
         </>
       }
       start={
-        <Show when={previous()}>
-          {(question) => (
-            <LinkButton href={hrefOf(question())}>
-              <ActionIcon icon={ArrowLeft} />
-              Anterior
-            </LinkButton>
-          )}
+        <Show when={finished()} fallback={previousLink()}>
+          <SolutionDrawer
+            question={props.question}
+            body={body()}
+            order={order}
+            chosen={props.run.answers[id]}
+            next={next() && hrefOf(next()!)}
+          />
         </Show>
       }
       main={
@@ -126,27 +139,14 @@ export function MockQuestion(props: MockQuestionProps) {
         chosen={props.run.answers[id]}
         onChoose={(option) => answerMock(paper, id, option)}
         checked={finished()}
-        reasons={body().reasons}
       />
-      <Show when={finished()}>
-        <QuestionHelp title="Solución">
-          <Content html={body().solution} />
-          <OtherOptions
-            options={text().options}
-            order={order}
-            chosen={props.run.answers[id]}
-            reasons={body().reasons}
-          />
-          <VideoLinks videos={body().videos} />
-          <ReportLink question={props.question} />
-        </QuestionHelp>
-      </Show>
     </QuestionDesk>
   );
 }
 
-function verdict(question: QuestionSummary, run: MockRun): string {
-  if (question.annulled) return "Anulada";
-  if (earnsMark(question, run)) return "Correcta";
-  return isAnswered(question, run) ? "Incorrecta" : "En blanco";
+function outcomeOf(question: QuestionSummary, run: MockRun): Outcome {
+  if (question.annulled) return "annulled";
+  if (question.flawed) return "flawed";
+  if (earnsMark(question, run)) return "right";
+  return isAnswered(question, run) ? "wrong" : "blank";
 }
