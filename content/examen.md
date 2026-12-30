@@ -57,7 +57,7 @@ Emanuel Pinheiro cuenta [su experiencia con el examen](https://www.youtube.com/w
 
 Eran problemas para desarrollar, sin opciones, en dos días de 4 horas. Sirven para repasar la física, no para practicar el formato actual.
 
-- [El 2016-1](/pruebas/2016-1) está aquí, con pistas y solución paso a paso.
+- [El 2016-1](/pruebas/2016-1) y [el 2016-2](/pruebas/2016-2) están aquí, con pistas y solución paso a paso.
 - [Los 21 exámenes, de 2009-2 a 2019-2](https://drive.caefisica.workers.dev/0/%5B%F0%9F%93%9A%5D%20Biblioteca/%F0%9F%94%AC%20Cursos%2FPosgrado/Examen%20Unificado%20de%20F%C3%ADsica%20%28Brasil%29/), en PDF y en portugués. Los que terminan en "en" están en inglés.
 - Soluciones oficiales del [2016-1](https://portal.ifi.unicamp.br/images/files/pos/admissao/Gabarito2016-2_pt.pdf) y del [2016-2](https://portal.ifi.unicamp.br/images/files/pos/admissao/Gabarito.pdf). De los demás no encontramos.
 
