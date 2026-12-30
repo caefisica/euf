@@ -23,6 +23,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
+  outline-offset: -2px;
 }
 
 @media (min-width: 40rem) {
