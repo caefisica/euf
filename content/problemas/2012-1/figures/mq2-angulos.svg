@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 236" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M130.0 146.0L130.0 14.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M130.0 14.0L133.5 22.0L126.5 22.0Z"/>
+  <path d="M130.0 146.0L280.0 146.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M280.0 146.0L272.0 149.5L272.0 142.5Z"/>
+  <path d="M130.0 146.0L48.0 222.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M48.0 222.0L51.5 214.0L56.2 219.1Z"/>
+  <path d="M130.0 146.0L210.0 78.0" stroke-width="2.4"/><path fill="currentColor" stroke="none" d="M210.0 78.0L206.2 85.8L201.6 80.5Z"/>
+  <path d="M130.0 146.0L210.0 186.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M210.0 186.0L210.0 78.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M163.7 117.7L162.7 116.5L161.6 115.3L160.4 114.2L159.3 113.1L158.0 112.1L156.8 111.1L155.5 110.1L154.2 109.2L152.8 108.4L151.4 107.6L150.0 106.8L148.6 106.1L147.1 105.5L145.6 104.9L144.1 104.3L142.6 103.8L141.1 103.4L139.5 103.0L138.0 102.7L136.4 102.5L134.8 102.3L133.2 102.1L131.6 102.0L130.0 102.0" stroke-width="1"/>
+  <path d="M162.1 157.8L161.6 158.4L161.1 159.1L160.6 159.7L160.1 160.3L159.5 160.9L158.9 161.5L158.3 162.0L157.7 162.6L157.1 163.1L156.4 163.7L155.7 164.2L155.0 164.7L154.3 165.2L153.5 165.7L152.8 166.1L152.0 166.6L151.2 167.0L150.4 167.4L149.6 167.8L148.7 168.2L147.9 168.6L147.0 168.9L146.1 169.3L145.2 169.6L144.3 169.9L143.4 170.1L142.5 170.4L141.5 170.6L140.6 170.9L139.6 171.1L138.7 171.2L137.7 171.4L136.7 171.5L135.7 171.7L134.8 171.8L133.8 171.9L132.8 171.9L131.8 172.0L130.8 172.0L129.8 172.0L128.8 172.0L127.8 172.0L126.8 171.9L125.8 171.8L124.8 171.7L123.9 171.6L122.9 171.5L121.9 171.3L120.9 171.2L120.0 171.0L119.0 170.8L118.1 170.5L117.1 170.3L116.2 170.0L115.3 169.7L114.4 169.4L113.5 169.1L112.6 168.8L111.8 168.4L110.9 168.0" stroke-width="1"/>
+  <text x="144" y="24" text-anchor="middle">*z*</text>
+  <text x="272" y="164" text-anchor="middle">*y*</text>
+  <text x="66" y="226" text-anchor="middle">*x*</text>
+  <text x="222" y="74" text-anchor="middle">*n̂*</text>
+  <text x="158" y="90" text-anchor="middle">*θ*</text>
+  <text x="138" y="190" text-anchor="middle">*φ*</text>
+</svg>
