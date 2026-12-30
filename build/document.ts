@@ -2,7 +2,7 @@
 
 import { escapeText } from "./figure.ts";
 import type { Page } from "./pages.ts";
-import { ORIGIN } from "./site.ts";
+import { ORIGIN } from "../src/site.ts";
 
 export const previewPath = ({ preview }: Page) => `/og/${preview.name}.png`;
 

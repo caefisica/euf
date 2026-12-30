@@ -2,7 +2,7 @@
 
 import type { InkStroke } from "@risinghq/ui/solid/ink";
 
-import type { Drawing } from "../practice/copy.ts";
+import type { Drawing } from "../practice/progress-file.ts";
 import { databaseNamed, settled } from "./database.ts";
 import { warnUnsaved } from "./unsaved.ts";
 

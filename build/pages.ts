@@ -14,7 +14,7 @@ import type {
   QuestionBody,
   QuestionSummary,
 } from "../src/content/types.ts";
-import { MOCK_PAPERS } from "../src/practice/mocks.ts";
+import { MOCK_PAPERS } from "../src/practice/mock-papers.ts";
 import { shuffledOrder } from "../src/practice/shuffle.ts";
 import { type CompiledPaper, compilePaper, paperIds } from "./content.ts";
 import { escapeText } from "./figure.ts";

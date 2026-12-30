@@ -1,12 +1,12 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
 import { Show } from "solid-js";
 
-import { ButtonStack } from "../parts/button-stack.tsx";
-import { CenteredLayout } from "../parts/centered-layout.tsx";
-import { CenteredText } from "../parts/centered-text.tsx";
+import { dueReviews, firstReviewAt, practiceHref } from "../navigation/next.ts";
 import { daysUntil } from "../practice/days.ts";
-import { dueReviews, firstReviewAt, practiceHref } from "../practice/links.ts";
 import { paths } from "../router.ts";
+import { CenteredLayout } from "../shell/centered-layout.tsx";
+import { ButtonStack } from "../ui/button-stack.tsx";
+import { CenteredText } from "../ui/centered-text.tsx";
 
 const isDone = () => !dueReviews() && firstReviewAt() !== undefined;
 

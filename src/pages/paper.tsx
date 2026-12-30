@@ -3,11 +3,11 @@ import { Show } from "solid-js";
 
 import { AREA_IDS } from "../content/areas.ts";
 import { paperById } from "../content/papers.ts";
-import { LiveSpectrum } from "../parts/live-spectrum.tsx";
-import { PageLayout } from "../parts/page-layout.tsx";
-import { PaperHeader } from "../parts/paper-header.tsx";
-import { PaperQuestions } from "../parts/paper-questions.tsx";
+import { PaperHeader } from "../papers/paper-header.tsx";
+import { PaperQuestions } from "../papers/paper-questions.tsx";
 import { paths } from "../router.ts";
+import { PageLayout } from "../shell/page-layout.tsx";
+import { LiveSpectrum } from "../spectrum/live-spectrum.tsx";
 import NotFound from "./not-found.tsx";
 
 export default function PaperPage() {

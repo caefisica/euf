@@ -75,7 +75,7 @@ The steps to the official answer.
   up in three days, and after a right answer without help, in three weeks.
 - Practice alternates these reviews with new questions and never ends. A review
   session (`/repaso`) gives only the reviews that are due, and then ends.
-- Practice never gives new questions from the papers in `src/practice/mocks.ts`,
+- Practice never gives new questions from the papers in `src/practice/mock-papers.ts`,
   which are kept for mock exams.
 - A `plot` block draws a graph from its points. `build/plot.ts` describes its
   fields.

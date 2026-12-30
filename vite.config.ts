@@ -8,7 +8,7 @@ import { icons } from "./build/icons.ts";
 import { offline } from "./build/offline.ts";
 import { content } from "./build/plugin.ts";
 import { searchPages } from "./build/search.ts";
-import { IS_LISTED } from "./build/site.ts";
+import { IS_LISTED } from "./src/site.ts";
 
 const CONTENT = resolve(import.meta.dirname, "content");
 

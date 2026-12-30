@@ -6,7 +6,7 @@ import type { Plugin } from "vite";
 import { appDocument, pageDocument, previewPath } from "./document.ts";
 import { type Page, sitePages } from "./pages.ts";
 import { drawPreview } from "./preview-image.ts";
-import { ORIGIN } from "./site.ts";
+import { ORIGIN } from "../src/site.ts";
 
 /** The app alone, which the service worker opens every address with. */
 export const APP_FILE = "app.html";

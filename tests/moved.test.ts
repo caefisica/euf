@@ -13,7 +13,7 @@ const addresses: Plugin = {
   name: "test-addresses",
   enforce: "pre",
   load(id) {
-    if (!id.endsWith("/build/site.ts")) return;
+    if (!id.endsWith("/src/site.ts")) return;
     const old = new URL(site.resolvedUrls!.local[0]!).origin;
     return `export const ORIGIN = "${NEW}"; export const OLD_ORIGIN = "${old}";`;
   },

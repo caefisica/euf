@@ -4,16 +4,17 @@ import { createMemo, Show } from "solid-js";
 
 import { topicById, type Topic } from "../content/areas.ts";
 import { questionsOn } from "../content/papers.ts";
-import { Actions } from "../parts/actions.tsx";
-import { Columns } from "../parts/columns.tsx";
-import { Lead } from "../parts/lead.tsx";
-import { LiveSpectrum } from "../parts/live-spectrum.tsx";
-import { PageLayout } from "../parts/page-layout.tsx";
-import { QuestionList } from "../parts/question-list.tsx";
-import { Section } from "../parts/section.tsx";
-import { Theory } from "../parts/theory.tsx";
-import { practiceHref, topicSeries } from "../practice/links.ts";
+import { topicSeries } from "../navigation/addresses.ts";
+import { practiceHref } from "../navigation/next.ts";
+import { QuestionList } from "../papers/question-list.tsx";
 import { paths } from "../router.ts";
+import { PageLayout } from "../shell/page-layout.tsx";
+import { LiveSpectrum } from "../spectrum/live-spectrum.tsx";
+import { Theory } from "../theory/theory.tsx";
+import { Actions } from "../ui/actions.tsx";
+import { Columns } from "../ui/columns.tsx";
+import { Lead } from "../ui/lead.tsx";
+import { Section } from "../ui/section.tsx";
 import NotFound from "./not-found.tsx";
 
 export default function TheoryPage() {

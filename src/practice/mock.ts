@@ -1,5 +1,6 @@
 import { areaById, type Area } from "../content/areas.ts";
 import type { Paper, QuestionSummary } from "../content/types.ts";
+import { judge, OFFICIAL, type Judgement } from "./answers.ts";
 import type { Attempt } from "./progress.ts";
 
 /** One sitting of a paper. The options and the seconds are kept by question id. */
@@ -19,8 +20,6 @@ export const isFinished = (run: MockRun): run is FinishedRun => run.finishedAt !
 
 export const MOCK_DURATION = 4 * 60 * 60 * 1000;
 
-const OFFICIAL = 0;
-
 /** The exam hands out one of its two versions. This is the first one. */
 export const mockQuestions = (paper: Paper): QuestionSummary[] =>
   paper.questions.filter(({ code }) => code.endsWith("a"));
@@ -33,6 +32,9 @@ export const isExpired = (run: MockRun, now: number) => !run.finishedAt && now >
 /** An annulled question gives its mark to everyone. */
 export const earnsMark = (question: QuestionSummary, run: MockRun) =>
   question.annulled === true || run.answers[question.id] === OFFICIAL;
+
+export const judgeMock = (question: QuestionSummary, run: MockRun): Judgement =>
+  question.annulled ? "annulled" : judge(question, run.answers[question.id]);
 
 export const markOf = (questions: QuestionSummary[], run: MockRun) =>
   questions.filter((question) => earnsMark(question, run)).length;

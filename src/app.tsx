@@ -1,12 +1,12 @@
 import { Errored, Loading } from "solid-js";
 
-import { Broken } from "./parts/broken.tsx";
-import { Footer } from "./parts/footer.tsx";
-import { MovedNotice } from "./parts/moved-notice.tsx";
-import { SiteHeader } from "./parts/site-header.tsx";
-import { SkipLink } from "./parts/skip-link.tsx";
-import { StaticPage } from "./parts/static-page.tsx";
 import { Router } from "./router.ts";
+import { Broken } from "./shell/broken.tsx";
+import { Footer } from "./shell/footer.tsx";
+import { MovedNotice } from "./shell/moved-notice.tsx";
+import { SiteHeader } from "./shell/site-header.tsx";
+import { SkipLink } from "./shell/skip-link.tsx";
+import { StaticPage } from "./shell/static-page.tsx";
 
 export function App() {
   return (

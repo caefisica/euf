@@ -3,11 +3,11 @@ import { Show } from "solid-js";
 
 import { areaById, TOPICS } from "../content/areas.ts";
 import { QUESTIONS } from "../content/papers.ts";
-import { Lead } from "../parts/lead.tsx";
-import { LiveSpectrum } from "../parts/live-spectrum.tsx";
-import { PageLayout } from "../parts/page-layout.tsx";
-import { TopicList } from "../parts/topic-list.tsx";
 import { paths } from "../router.ts";
+import { PageLayout } from "../shell/page-layout.tsx";
+import { LiveSpectrum } from "../spectrum/live-spectrum.tsx";
+import { TopicList } from "../theory/topic-list.tsx";
+import { Lead } from "../ui/lead.tsx";
 import NotFound from "./not-found.tsx";
 
 export default function AreaPage() {

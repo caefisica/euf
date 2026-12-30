@@ -1,14 +1,10 @@
 import { useLocation, useNavigate } from "@solidjs/router";
 import { createSignal, onSettled, Show } from "solid-js";
 
-import { ButtonStack } from "../parts/button-stack.tsx";
-import { CenteredLayout } from "../parts/centered-layout.tsx";
-import { CenteredText } from "../parts/centered-text.tsx";
-import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
-import { Failure } from "../parts/failure.tsx";
-import { ProgressCopy } from "../parts/progress-copy.tsx";
-import { ProviderButton } from "../parts/provider-button.tsx";
+import { ProgressCopy } from "../account/progress-copy.tsx";
+import { ProviderButton } from "../account/provider-button.tsx";
 import { paths } from "../router.ts";
+import { CenteredLayout } from "../shell/centered-layout.tsx";
 import {
   accountEmail,
   deleteAccount,
@@ -19,6 +15,10 @@ import {
   type AccountResult,
   type SyncFailure,
 } from "../store/sync.ts";
+import { ButtonStack } from "../ui/button-stack.tsx";
+import { CenteredText } from "../ui/centered-text.tsx";
+import { ConfirmDialog } from "../ui/confirm-dialog.tsx";
+import { Failure } from "../ui/failure.tsx";
 
 /** Signing in joins the devices. The spectrum fills as their answers arrive. */
 export default function AccountPage() {
