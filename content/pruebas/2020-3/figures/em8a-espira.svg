@@ -1,0 +1,21 @@
+<svg viewBox="0 0 250 262" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M80 50H170V150H80Z" stroke-width="2"/>
+  <path d="M125.0 32.0L80.0 32.0M87.0 28.0L80.0 32.0L87.0 36.0" stroke-width="1.2"/>
+  <path d="M125.0 32.0L170.0 32.0M163.0 36.0L170.0 32.0L163.0 28.0" stroke-width="1.2"/>
+  <text x="125" y="22" text-anchor="middle" font-size="14">*d*</text>
+  <path d="M60.0 100.0L60.0 50.0M64.0 57.0L60.0 50.0L56.0 57.0" stroke-width="1.2"/>
+  <path d="M60.0 100.0L60.0 150.0M56.0 143.0L60.0 150.0L64.0 143.0" stroke-width="1.2"/>
+  <text x="44" y="105" text-anchor="middle" font-size="14">*L*</text>
+  <path d="M200.0 75.0L200.0 125.0M196.0 118.0L200.0 125.0L204.0 118.0" stroke-width="1.2"/>
+  <text x="216" y="105" text-anchor="middle" font-size="14">*g*</text>
+  <circle cx="80" cy="168" r="8" stroke-width="1.3"/><path d="M74.4 162.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="125" cy="168" r="8" stroke-width="1.3"/><path d="M119.4 162.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="170" cy="168" r="8" stroke-width="1.3"/><path d="M164.4 162.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="80" cy="206" r="8" stroke-width="1.3"/><path d="M74.4 200.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="125" cy="206" r="8" stroke-width="1.3"/><path d="M119.4 200.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="170" cy="206" r="8" stroke-width="1.3"/><path d="M164.4 200.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="80" cy="244" r="8" stroke-width="1.3"/><path d="M74.4 238.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="125" cy="244" r="8" stroke-width="1.3"/><path d="M119.4 238.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <circle cx="170" cy="244" r="8" stroke-width="1.3"/><path d="M164.4 238.4l11.2 11.2m0 -11.2l-11.2 11.2" stroke-width="1.3"/>
+  <text x="204" y="211" text-anchor="middle" font-size="14">*B*</text>
+</svg>

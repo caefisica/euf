@@ -22,6 +22,7 @@ const questionsOn = (
       area: "mecanica",
       topics: [topic],
       title: "",
+      originalLanguage: "pt",
       sibling: undefined,
       needsPaper: false,
       annulled: undefined,

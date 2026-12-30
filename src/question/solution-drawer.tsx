@@ -8,7 +8,7 @@ import type { QuestionBody, QuestionSummary } from "../content/types.ts";
 import { VideoLinks } from "../papers/video-links.tsx";
 import { OFFICIAL } from "../practice/answers.ts";
 import { paths } from "../router.ts";
-import { language } from "../store/preferences.ts";
+import { reading } from "../store/preferences.ts";
 import { Content } from "../ui/content.tsx";
 import { LabelledLinks } from "../ui/labelled-links.tsx";
 import { createRoomy } from "../ui/roomy.ts";
@@ -40,7 +40,7 @@ export function SolutionDrawer(props: SolutionDrawerProps) {
   const reasons = (shown: number[]) => (
     <OptionReasons
       shown={shown}
-      options={props.body.text[language()].options}
+      options={props.body.text[reading()].options}
       order={props.order}
       reasons={props.body.reasons}
     />

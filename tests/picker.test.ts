@@ -21,6 +21,7 @@ const question = (code: string, area: AreaId, given: Given = {}): QuestionSummar
     area,
     topics: topic ? [topic] : [],
     title: code,
+    originalLanguage: "pt",
     sibling: `${paper}/${twin}`,
     needsPaper: false,
     annulled: undefined,

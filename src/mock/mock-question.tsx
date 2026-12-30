@@ -15,7 +15,7 @@ import { QuestionDesk } from "../question/question-desk.tsx";
 import { QuestionPlace } from "../question/question-place.tsx";
 import { SolutionDrawer } from "../question/solution-drawer.tsx";
 import { answerMock, timeVisit } from "../store/mocks.ts";
-import { language } from "../store/preferences.ts";
+import { reading } from "../store/preferences.ts";
 import { FormulasDrawer } from "../theory/formulas.tsx";
 import { ActionIcon } from "../ui/action-icon.tsx";
 import { Content } from "../ui/content.tsx";
@@ -34,7 +34,7 @@ type MockQuestionProps = {
 /** A question as the exam shows it. Once the mock is handed in, its solution too. */
 export function MockQuestion(props: MockQuestionProps) {
   const body = createMemo(() => loadBody(props.question));
-  const text = () => body().text[language()];
+  const text = () => body().text[reading()];
   const number = () => props.questions.indexOf(props.question) + 1;
   const finished = () => props.run.finishedAt !== undefined;
 
@@ -73,6 +73,7 @@ export function MockQuestion(props: MockQuestionProps) {
     <QuestionDesk
       place={
         <QuestionPlace
+          original={props.question.originalLanguage}
           position={
             <LinkButton href={mockHref(paper, { run: props.run })}>
               <ActionIcon icon={list} />

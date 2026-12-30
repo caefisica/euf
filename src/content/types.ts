@@ -1,6 +1,10 @@
 export type AreaId = "mecanica" | "electromagnetismo" | "moderna" | "cuantica" | "termica";
 
-export type Language = "pt" | "es";
+/** The language a paper was printed in, or the only one we have it in. */
+export type OriginalLanguage = "pt" | "en";
+
+/** Which text of a question to read: as printed, or translated to Spanish. */
+export type Reading = "original" | "es";
 
 /** What the app knows about every question before it opens one. */
 export type QuestionSummary = {
@@ -15,6 +19,7 @@ export type QuestionSummary = {
   area: AreaId;
   topics: string[];
   title: string;
+  originalLanguage: OriginalLanguage;
   /** The id of the other version of this question, on the same idea. */
   sibling: string | undefined;
   needsPaper: boolean;
@@ -49,7 +54,7 @@ export type QuestionText = {
 };
 
 export type QuestionBody = {
-  text: Record<Language, QuestionText>;
+  text: Record<Reading, QuestionText>;
   hints: string[];
   /** Why each option after the official one is wrong. */
   reasons: string[];

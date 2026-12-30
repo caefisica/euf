@@ -1,26 +1,29 @@
 import { Button } from "@risinghq/ui/solid/button";
 
-import type { Language } from "../content/types.ts";
-import { language, setLanguage } from "../store/preferences.ts";
+import type { OriginalLanguage, Reading } from "../content/types.ts";
+import { reading, setReading } from "../store/preferences.ts";
 
-const LANGUAGES: Record<Language, { label: string; action: string }> = {
+const LANGUAGES: Record<OriginalLanguage | "es", { label: string; action: string }> = {
   es: { label: "ES", action: "Leer en español" },
   pt: { label: "PT", action: "Leer en portugués" },
+  en: { label: "EN", action: "Leer en inglés" },
 };
 
-const other = (): Language => (language() === "es" ? "pt" : "es");
+const otherReading = (): Reading => (reading() === "es" ? "original" : "es");
 
 /** Changes the language to read a question in. It names the other one. */
-export function LanguageChoice() {
+export function LanguageChoice(props: { original: OriginalLanguage }) {
+  const other = () => LANGUAGES[otherReading() === "es" ? "es" : props.original];
+
   return (
     <Button
       type="button"
       variant="ghost"
-      aria-label={LANGUAGES[other()].action}
-      title={LANGUAGES[other()].action}
-      onClick={() => setLanguage(other())}
+      aria-label={other().action}
+      title={other().action}
+      onClick={() => setReading(otherReading())}
     >
-      {LANGUAGES[other()].label}
+      {other().label}
     </Button>
   );
 }
