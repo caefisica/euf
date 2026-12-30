@@ -1,0 +1,41 @@
+<svg viewBox="0 0 330 172" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M20 150H310" stroke-width="2"/>
+  <path d="M30 150L300 70" stroke-width="1.8"/>
+  <path d="M20 160l10 -10" stroke-width="0.8"/>
+  <path d="M30 160l10 -10" stroke-width="0.8"/>
+  <path d="M40 160l10 -10" stroke-width="0.8"/>
+  <path d="M50 160l10 -10" stroke-width="0.8"/>
+  <path d="M60 160l10 -10" stroke-width="0.8"/>
+  <path d="M70 160l10 -10" stroke-width="0.8"/>
+  <path d="M80 160l10 -10" stroke-width="0.8"/>
+  <path d="M90 160l10 -10" stroke-width="0.8"/>
+  <path d="M100 160l10 -10" stroke-width="0.8"/>
+  <path d="M110 160l10 -10" stroke-width="0.8"/>
+  <path d="M120 160l10 -10" stroke-width="0.8"/>
+  <path d="M130 160l10 -10" stroke-width="0.8"/>
+  <path d="M140 160l10 -10" stroke-width="0.8"/>
+  <path d="M150 160l10 -10" stroke-width="0.8"/>
+  <path d="M160 160l10 -10" stroke-width="0.8"/>
+  <path d="M170 160l10 -10" stroke-width="0.8"/>
+  <path d="M180 160l10 -10" stroke-width="0.8"/>
+  <path d="M190 160l10 -10" stroke-width="0.8"/>
+  <path d="M200 160l10 -10" stroke-width="0.8"/>
+  <path d="M210 160l10 -10" stroke-width="0.8"/>
+  <path d="M220 160l10 -10" stroke-width="0.8"/>
+  <path d="M230 160l10 -10" stroke-width="0.8"/>
+  <path d="M240 160l10 -10" stroke-width="0.8"/>
+  <path d="M250 160l10 -10" stroke-width="0.8"/>
+  <path d="M260 160l10 -10" stroke-width="0.8"/>
+  <path d="M270 160l10 -10" stroke-width="0.8"/>
+  <path d="M280 160l10 -10" stroke-width="0.8"/>
+  <path d="M290 160l10 -10" stroke-width="0.8"/>
+  <path d="M300 160l10 -10" stroke-width="0.8"/>
+  <path d="M120.0 14.0L120.0 62.0M116.0 55.0L120.0 62.0L124.0 55.0" stroke-width="1.2"/>
+  <path d="M140.0 14.0L140.0 62.0M136.0 55.0L140.0 62.0L144.0 55.0" stroke-width="1.2"/>
+  <path d="M160.0 14.0L160.0 62.0M156.0 55.0L160.0 62.0L164.0 55.0" stroke-width="1.2"/>
+  <path d="M180.0 14.0L180.0 62.0M176.0 55.0L180.0 62.0L184.0 55.0" stroke-width="1.2"/>
+  <path d="M37.0 135.9L105.0 115.8M99.4 121.6L105.0 115.8L97.2 113.9" stroke-width="1.2"/>
+  <text x="62" y="114" text-anchor="middle" font-size="14">*d*_n</text>
+  <path d="M110 150A80 80 0 0 0 106.7 127.3" stroke-width="1.2"/>
+  <text x="126" y="143" text-anchor="middle" font-size="14">*α*</text>
+</svg>

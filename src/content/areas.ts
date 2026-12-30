@@ -14,7 +14,7 @@ export const AREAS: Area[] = [
   {
     id: "termica",
     name: "Termodinámica y estadística",
-    prefixes: ["te", "fe"],
+    prefixes: ["te", "fe", "est"],
     topics: {
       procesos: "Primera ley y procesos",
       ciclos: "Ciclos y segunda ley",
