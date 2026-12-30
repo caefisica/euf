@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 140" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M10.0 108.0L200.0 108.0"/>
+  <path fill="currentColor" fill-opacity="0.12" d="M72 32h24v46h36v-46h24v76h-84Z"/>
+  <path d="M26.0 60.0L70.0 60.0"/><path fill="currentColor" stroke="none" d="M70.0 60.0L62.0 63.5L62.0 56.5Z"/>
+  <text x="46" y="52" text-anchor="middle">*F*</text>
+  <text x="114" y="98" text-anchor="middle">*m*_1</text>
+  <path d="M16.0 96.0L16.0 108.0"/>
+  <path d="M16.0 102.0L68.0 102.0" stroke-dasharray="4 4" stroke-width="1"/><path fill="currentColor" stroke="none" d="M68.0 102.0L60.0 105.5L60.0 98.5Z"/>
+  <text x="16" y="91" text-anchor="middle">*O*</text>
+  <text x="58" y="96" text-anchor="middle">*x*</text>
+  <text x="105" y="130" text-anchor="middle">Fig. 1</text>
+  <path fill="currentColor" fill-opacity="0.35" d="M156 62h34v46h-34Z"/>
+  <text x="173" y="90" text-anchor="middle">*m*_2</text>
+  <path d="M230.0 108.0L420.0 108.0"/>
+  <path fill="currentColor" fill-opacity="0.12" d="M292 32h24v46h36v-46h24v76h-84Z"/>
+  <path d="M246.0 60.0L290.0 60.0"/><path fill="currentColor" stroke="none" d="M290.0 60.0L282.0 63.5L282.0 56.5Z"/>
+  <text x="266" y="52" text-anchor="middle">*f*</text>
+  <text x="334" y="98" text-anchor="middle">*m*_1</text>
+  <path d="M236.0 96.0L236.0 108.0"/>
+  <path d="M236.0 102.0L288.0 102.0" stroke-dasharray="4 4" stroke-width="1"/><path fill="currentColor" stroke="none" d="M288.0 102.0L280.0 105.5L280.0 98.5Z"/>
+  <text x="236" y="91" text-anchor="middle">*O*</text>
+  <text x="278" y="96" text-anchor="middle">*x*</text>
+  <text x="325" y="130" text-anchor="middle">Fig. 2</text>
+  <path fill="currentColor" fill-opacity="0.35" d="M317 32h34v45h-34Z"/>
+  <text x="334" y="60" text-anchor="middle">*m*_2</text>
+  <path d="M402.0 30.0L402.0 66.0"/><path fill="currentColor" stroke="none" d="M402.0 66.0L398.5 58.0L405.5 58.0Z"/>
+  <text x="414" y="52" text-anchor="middle">*g*</text>
+</svg>
