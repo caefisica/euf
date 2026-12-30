@@ -20,6 +20,13 @@ Una partícula se mueve con velocidad constante. Su energía cinética es igual 
 2. La energía total también es $\gamma mc^2$. Compara y halla $\gamma$.
 3. Despeja $v/c$ de $\gamma=1/\sqrt{1-v^2/c^2}$.
 
+# errores
+
+1. Toma $v^2/c^2=\frac14$. El $\frac14$ es la razón entre energías: $\gamma-1=\frac14$.
+2. A $0{,}67c$ la energía cinética ya es el $35\%$ de la energía de reposo, no el $25\%$.
+3. Usa $K=\frac12mv^2$, que da $v^2=\frac12c^2$. A esa rapidez la fórmula clásica ya no vale.
+4. A $0{,}80c$, $\gamma=\frac53$ y la energía cinética es $\frac23$ de la energía de reposo, no $\frac14$.
+
 # solución
 La energía cinética es comparable con la de reposo, así que hay que usar la relatividad.
 

@@ -20,6 +20,13 @@ Un electrón de carga $-e$ y masa $m_e$ se coloca en un punto del eje central de
 2. Para $z\ll R$ la fuerza debe quedar en la forma $F=-kz$.
 3. La carga total del anillo es $2\pi R\lambda$, y $\omega=\sqrt{k/m_e}$.
 
+# errores
+
+1. Depende de $z$. En una oscilación armónica la frecuencia no cambia con la posición, y esta se haría infinita en el centro.
+2. Depende de $z$. La fuerza ya es proporcional a $z$, y al dividirla entre $z$ para obtener $K$ no debe quedar ninguna.
+3. Pierde el $\frac12$. La carga del anillo es $2\pi R\lambda$, y al dividirla entre $4\pi\epsilon_0$ queda $\frac{R\lambda}{2\epsilon_0}$.
+4. Tiene dos errores: depende de $z$, que no debe aparecer en una oscilación armónica, y pierde el $\frac12$ de $\frac{2\pi}{4\pi}$.
+
 # solución
 **El campo en el eje.** Cada elemento de carga $\dd q$ del anillo está a la misma distancia del electrón, $s=\sqrt{z^2+R^2}$, y produce un campo $\frac{\dd q}{4\pi\epsilon_0s^2}$. Las componentes perpendiculares al eje de dos elementos opuestos se cancelan. Solo suma la componente a lo largo del eje, que lleva el factor $\frac zs$:
 

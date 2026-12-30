@@ -28,6 +28,13 @@ donde $\mathcal A$ es una constante real y positiva e $i=\sqrt{-1}$. Determina e
 2. Escribe la matriz: el coeficiente de $\ket{\alpha_i}\bra{\alpha_j}$ va en la fila $i$, columna $j$.
 3. Resuelve $\det(\hat A-a)=0$ y toma la raíz menor.
 
+# errores
+
+1. Es el valor de la diagonal. Los términos fuera de ella separan los autovalores: $1-2$ y $1+2$.
+2. Solo cuenta los términos fuera de la diagonal, que dan $\pm2\mathcal A$. Falta sumar el $\mathcal A$ de la diagonal.
+3. Tiene el signo cambiado. Los autovalores son $-\mathcal A$ y $3\mathcal A$, no $\mathcal A$ y $-3\mathcal A$.
+4. Los autovalores deben sumar $2\mathcal A$ y tener producto $-3\mathcal A^2$. Con $-4\mathcal A$ el otro sería $6\mathcal A$, y el producto no coincide.
+
 # solución
 Al medir un observable solo se pueden encontrar sus autovalores. Se escribe la matriz de $\hat A$ y se halla el menor.
 

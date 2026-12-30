@@ -24,6 +24,13 @@ Indica, entre las opciones, el orden de magnitud del volumen de agua que una de 
 2. En una caminata aleatoria la distancia típica al punto de partida no crece como $N$, sino como $\sqrt N$.
 3. El volumen explorado es del orden del cubo de esa distancia.
 
+# errores
+
+1. Exige un alcance de $10\un{cm}$. En diez minutos la bacteria solo nada $6\un{cm}$, aunque fuera en línea recta.
+2. Exige un alcance de $1\un{cm}$. Con pasos al azar es $\ell\sqrt N\approx0{,}8\un{mm}$, unas diez veces menor.
+3. Exige un alcance de $1\un m$. En diez minutos la bacteria solo nada $6\un{cm}$, aunque fuera en línea recta.
+4. Corresponde a un alcance de $0{,}1\un{mm}$, solo diez pasos. Con $6000$ pasos al azar el alcance es de unos $\sqrt{6000}\approx77$ pasos.
+
 # solución
 La bacteria da pasos rectos y después de cada uno elige una dirección al azar. Es una caminata aleatoria: hay que hallar el largo del paso, el número de pasos y la distancia típica que alcanza.
 

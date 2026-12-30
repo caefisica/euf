@@ -19,6 +19,13 @@ Una cantidad de carga $Q$ se divide en dos partes, $q$ y $Q-q$, que luego se sep
 1. Escribe la fuerza de Coulomb entre las dos partes. La distancia $d$ y la carga total $Q$ están fijas.
 2. Solo cambia el producto $q(Q-q)$. Busca su máximo como función de $q$.
 
+# errores
+
+1. El producto $q(Q-q)$ vale $\frac3{16}Q^2$, menos que el $\frac14Q^2$ del reparto por igual.
+2. No es una carga: dentro del logaritmo se suma $Q$, que tiene unidades, con un número.
+3. $\ln2\approx0{,}69$ es un reparto desigual. El producto $q(Q-q)$ baja a $0{,}21Q^2$, y su máximo es $0{,}25Q^2$.
+4. $\frac{\ln2}2\approx0{,}35$ es un reparto desigual. El producto $q(Q-q)$ baja a $0{,}23Q^2$, y su máximo es $0{,}25Q^2$.
+
 # solución
 **La fuerza.** Las dos partes están a la distancia $d$. Se tratan como cargas puntuales y se usa la ley de Coulomb:
 

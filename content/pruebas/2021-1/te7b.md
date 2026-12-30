@@ -32,6 +32,13 @@ Con $\beta=1/(\kB T)$, donde $\kB$ es la constante de Boltzmann, la elongación 
 2. Lo que queda es una gaussiana en $x$. ¿Dónde está su centro?
 3. El teorema de equipartición da el valor medio de cada término cuadrático: $\frac12\kB T$. Luego usa $\langle x^2\rangle=\langle x\rangle^2+\langle(x-\langle x\rangle)^2\rangle$.
 
+# errores
+
+1. Da $\langle x\rangle^2$ en lugar de $\langle x^2\rangle$. Falta sumar la dispersión térmica, $\frac1{\alpha\beta}$.
+2. Da la dispersión en lugar de $\langle x^2\rangle$. Falta sumar $\langle x\rangle^2=\frac{m^2g^2}{\alpha^2}$.
+3. Olvida que el peso estira el resorte: la elongación media es $\frac{mg}\alpha$. Además, la segunda fórmula suma $1$ con una cantidad que tiene unidades.
+4. $\sqrt{\frac1{\alpha\beta}}$ es el ancho de la distribución, no la media. Y $\frac{m^2g^2}{\alpha^2}$ es $\langle x\rangle^2$, sin la dispersión térmica.
+
 # solución
 **La distribución de $x$.** En equilibrio a temperatura $T$ la probabilidad de un estado clásico es proporcional a $e^{-\beta E}$. La energía es una suma de un término en $p$ y otro en $x$, así que la exponencial es un producto. Al integrar en $p$ solo sale una constante, y queda
 

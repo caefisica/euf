@@ -26,6 +26,13 @@ Considera dos situaciones posibles para un gas clásico de partículas libres/id
 2. Dos sistemas independientes tienen $Z=Z_1Z_2$.
 3. Los factores $V^N$ y $\lambda^{3N}$ aparecen en las dos situaciones. Mira qué queda.
 
+# errores
+
+1. La temperatura solo aparece en $\lambda$. Las dos situaciones tienen $N$ átomos a la misma $T$, así que $\lambda^{3N}$ se cancela.
+2. Falta dividir entre $(N/2)!^2$. En la situación I los átomos de cada compartimento también son idénticos entre sí.
+3. Olvida los factoriales y además invierte la razón. Cada átomo tiene la mitad del volumen en I, y eso da $\frac1{2^N}$.
+4. Falta el $2^N$. En la situación I cada átomo dispone de $\frac V2$, no de $V$.
+
 # solución
 **Un gas de $n$ átomos.** La función de partición de un átomo libre en un volumen $v$ es $\frac v{\lambda^3}$, con $\lambda=\frac h{\sqrt{2\pi mk_bT}}$, la longitud de onda térmica. Solo depende de $m$ y de $T$. Para $n$ átomos que no interactúan se multiplican los factores, y se divide entre $n!$ porque los átomos son idénticos:
 

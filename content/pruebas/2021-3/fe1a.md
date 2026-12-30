@@ -20,6 +20,13 @@ El hidrógeno gaseoso puede existir en dos conjuntos de estados ligeramente dist
 2. En equilibrio, la población de un nivel es proporcional a $g\,e^{-\varepsilon/\kB T}$, donde $g$ es su degeneración.
 3. Toma las degeneraciones que da el enunciado, 3 y 1.
 
+# errores
+
+1. Es la razón invertida, $P_{\mathrm{fund}}/P_{\mathrm{1exc}}$. El estado excitado debe estar menos poblado.
+2. Pasa de $J=0$ a $J=2$, sin salir del ortohidrógeno. Entre los dos está $J=1$, que es el primer estado excitado.
+3. Salta de $J=0$ a $J=2$ y además invierte la razón. El estado excitado saldría más poblado que el fundamental.
+4. Las poblaciones no son iguales. Ni siquiera a temperatura muy alta: allí la razón tiende a $\frac13$, por las degeneraciones.
+
 # solución
 En equilibrio a temperatura $T$, la población de un nivel de energía $\varepsilon$ con degeneración $g$ es proporcional a $g\,e^{-\varepsilon/\kB T}$. Falta saber qué niveles son el fundamental y el primer excitado.
 

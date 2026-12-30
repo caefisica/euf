@@ -34,6 +34,13 @@ Marca la alternativa que mejor representa la densidad de carga sobre las superfi
 2. Carga total cero no quiere decir densidad cero. Piensa qué signo atrae cada carga del dipolo en la pared más cercana.
 3. La cáscara es neutra, y el metal separa la superficie externa de lo que pasa en la cavidad.
 
+# errores
+
+1. Deja sin carga la superficie interna. Sin ella, el campo del dipolo entraría en el metal, y dentro de un conductor el campo es cero.
+2. Deja sin carga la superficie interna, que es la que cancela el campo del dipolo dentro del metal. La externa es la que queda sin carga.
+3. La superficie interna es correcta, pero la externa no lleva carga. El campo del dipolo no atraviesa el metal, y nada separa cargas allí.
+4. Pone frente a cada carga interna su opuesta en la externa. Solo se equilibran las cargas totales: la interna suma cero, y la externa queda sin carga.
+
 # solución
 Hay dos superficies y se estudian por separado. En las dos se usa que dentro de un conductor en equilibrio $\mathbf E=0$.
 

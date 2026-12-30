@@ -38,6 +38,13 @@ Indica la afirmación correcta sobre la situación descrita.
 2. Los dos estados tienen un nodo en el centro y son impares respecto de $x=\frac L2$. ¿Qué simetría tiene $\lvert\Psi\rvert^2$?
 3. El momento lineal medio es $m\,\frac{\dd\langle x\rangle}{\dd t}$.
 
+# errores
+
+1. Eso vale para un solo estado estacionario. Al combinar dos con energías distintas, el término cruzado oscila en el tiempo.
+2. Los dos senos se anulan en las paredes y también en $x=\frac L2$. Ahí la densidad es siempre cero.
+3. Es el promedio de las dos energías, y solo vale si $A^2=B^2$. El enunciado no dice que los pesos sean iguales.
+4. Suma las energías de los dos estados. Una medida da una u otra, $\frac{2\pi^2\hbar^2}{mL^2}$ u $\frac{8\pi^2\hbar^2}{mL^2}$, así que la energía no está bien definida.
+
 # solución
 **Qué estado es.** Los estados estacionarios de la caja son $\sen\frac{n\pi x}L$, con energías $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$. Aquí aparecen $n=2$ y $n=4$:
 

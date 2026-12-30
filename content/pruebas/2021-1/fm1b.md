@@ -24,6 +24,13 @@ Si este electrón está en el primer estado excitado del átomo de hidrógeno, s
 2. Escribe $I\cdot A$ en función del momento angular $L=mvr$. El radio y la velocidad desaparecen.
 3. Bohr cuantiza $L=n\hbar$. Cuida qué $n$ corresponde al primer estado excitado: el fundamental es $n=1$.
 
+# errores
+
+1. Es el valor del segundo estado excitado, con $n=3$. El primero tiene $n=2$.
+2. Es el valor del estado fundamental, con $n=1$. El primer estado excitado tiene $n=2$.
+3. Es el doble. El momento magnético es $\frac q{2m}L$, y olvida el $2$ del denominador.
+4. Exige $L=9\hbar$. En el primer estado excitado $L=2\hbar$.
+
 # solución
 **La corriente.** El electrón da vueltas en una órbita de radio $r$ con velocidad $v$. Tarda $\tau=\frac{2\pi r}v$ en cada vuelta, y en ese tiempo pasa una vez la carga $q$ por cada punto de la órbita:
 

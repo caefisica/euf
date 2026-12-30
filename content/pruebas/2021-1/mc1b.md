@@ -24,6 +24,13 @@ Nota: considera que el choque con la superficie de la mesa es *completamente* in
 2. La misma fuerza $\mu Mg$ hace dos cosas: acelera el centro y frena el giro. Escribe $v(t)$ y $\omega(t)$.
 3. La esfera deja de deslizar cuando $v=\omega R$.
 
+# errores
+
+1. Es el tiempo de una esfera maciza, con $I=\frac25MR^2$. Esta es hueca, con $I=\frac23MR^2$, y su giro frena más despacio.
+2. Es demasiado tarde. Solo con el frenado del giro, $\omega$ ya llegaría a cero en $\frac{2\omega_0R}{3\mu g}$, y la esfera deja de deslizar antes.
+3. Espera a que el centro alcance $v=\omega_0R$, como si el giro no frenara. La fricción acelera el centro y a la vez reduce $\omega$.
+4. En ese instante $v=\frac15\omega_0R$ y $\omega R=\frac7{10}\omega_0R$. La esfera todavía desliza.
+
 # solución
 Se llama $\omega_0$ a la velocidad angular inicial, como en las opciones (el enunciado la escribe $\omega$).
 

@@ -26,6 +26,13 @@ Considera dos situaciones posibles para un gas clásico de partículas libres/id
 2. Dos sistemas independientes tienen $Z=Z_1Z_2$.
 3. La energía libre es $F=-k_bT\ln Z$. La diferencia de dos logaritmos es el logaritmo de una razón.
 
+# errores
+
+1. La razón entre las funciones de partición no depende de $T$, pero $F=-k_bT\ln Z$ sí. La diferencia es proporcional a $T$.
+2. En $\ln Z$ la temperatura se cancela al restar, porque las dos situaciones tienen la misma $\lambda$. Solo queda el factor $T$ de delante, y la dependencia es lineal.
+3. Es $\Delta S$, no $\Delta F$. Faltan el factor $T$ y el signo menos: quitar la pared aumenta la entropía y baja la energía libre.
+4. Falta $(N/2)!^2$, porque los átomos de cada compartimento también son idénticos entre sí. También falta el signo menos de $F=-k_bT\ln Z$.
+
 # solución
 **Un gas de $n$ átomos.** La función de partición de un átomo libre en un volumen $v$ es $\frac v{\lambda^3}$, con $\lambda=\frac h{\sqrt{2\pi mk_bT}}$, la longitud de onda térmica. Solo depende de $m$ y de $T$. Para $n$ átomos que no interactúan se multiplican los factores, y se divide entre $n!$ porque los átomos son idénticos:
 

@@ -158,8 +158,42 @@ def quantum():
     same("mq8", sp.pi / (high - low), sp.pi / 6)
 
 
+def wrong_options():
+    """The mistakes behind the wrong options, where they give a number or a formula."""
+    same("mc4 option 2", sp.sqrt(2 * 1 * 2), 2)
+    near("mc7 option 2", 21 / 8192 * 0.021, 5.4e-5)
+    near("mc7 option 4", 0.54 / 5.4e-5, 1e4)
+
+    near("fm1 option 2", 1 / sp.sqrt(1 - 0.67**2) - 1, 0.35)
+    near("fm1 option 3", sp.sqrt(0.5), 0.71)
+    same("fm1 option 4", 1 / sp.sqrt(1 - R(4, 5) ** 2) - 1, R(2, 3))
+    for speed, slowed in ((0.5, 0.87), (0.7, 0.71), (0.9, 0.44)):
+        near(f"fm2 at {speed}c", sp.sqrt(1 - speed**2), slowed)
+
+    near("fm3 option 2", 13.6 * (1 - 1 / 16), 12.75)
+    near("fm3 option 4", 13.6 * 2 * (1 - 1 / 4) - 13.6, 6.8)
+    near("fm4 option 2", 496 * 0.5 / 2.5, 99)
+    near("fm4 option 3", 496 * 0.5 / 2.0, 124)
+    near("fm5 option 2", 2 * sp.pi * 2e-10 / 1e-17, 1.3e8, tolerance=0.05)
+    near("fm6 option 2", sp.sqrt(2 * 940 * 1.0), 43)
+    near("fm6 option 3", sp.sqrt(2 * 940 * 0.05), 10, tolerance=0.05)
+
+    a, x = positive("a x")
+    same("mq1 option 1", sp.integrate(a * x, (x, 0, a)), a**3 / 2)
+    same("mq1 option 3", (a * x - x**2).subs(x, a / 2) * a, a**3 / 4)
+    for level, spread in ((0, 1), (1, 3), (3, 7), (4, 9)):
+        down = ladder(7)
+        same(f"mq4 level {level}", ((down + down.T) ** 2)[level, level], spread)
+    same("mq8 option 1", sp.pi / R(9, 2), 2 * sp.pi / 9)
+    same("mq8 option 4", sp.pi / (R(9, 2) - R(3, 2)), sp.pi / 3)
+
+    near("fe3 straight line", 100e-6 * 600, 0.06)
+    near("fe3 steps", sp.sqrt(6000), 77)
+
+
 mechanics()
 electromagnetism()
 thermal()
 modern()
 quantum()
+wrong_options()

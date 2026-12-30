@@ -34,6 +34,13 @@ La polea de la figura tiene momento de inercia $I$ y radio $R$. Supón que no ha
 2. Escribe la segunda ley para la masa de la izquierda, a lo largo de su plano. De ahí sale $T_1$.
 3. La polea tiene inercia: para que gire hace falta un torque neto, $(T_2-T_1)R=I\dfrac aR$.
 
+# errores
+
+1. A $T_2$ le falta el término $mg\sen\alpha$, y el de la polea está duplicado. Con $a=0$ daría $T_2=0$, aunque el hilo sostiene las masas.
+2. Toma $T_1=T_2$. Con tensiones iguales el torque neto es cero y la polea no podría acelerar su giro.
+3. Con $T_1=mg\sen\alpha$ la fuerza neta sobre la masa izquierda sería cero y no aceleraría. Falta el término $ma$.
+4. El $\frac12$ sobra. La diferencia de tensiones cumple $(T_2-T_1)R=Ia/R$, y el $\frac12$ de un disco ya estaría dentro de $I$.
+
 # solución
 Se escribe la segunda ley para la masa de la izquierda, que da $T_1$, y la ecuación de giro de la polea, que da $T_2$.
 

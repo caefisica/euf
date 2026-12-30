@@ -42,6 +42,13 @@ III. Las autofunciones de energía se pueden escribir como funciones pares o imp
 2. Compara la energía con el valor de $V$ lejos del pozo: con $E>0$ la partícula puede escapar, con $E<0$ no.
 3. ¿Qué implica $V(-x)=V(x)$ para las autofunciones?
 
+# errores
+
+1. Faltan la II y la III. Con $E<0$ la partícula está ligada y sus energías son discretas. Y el potencial es par, así que las autofunciones se pueden elegir pares o impares.
+2. Faltan la I y la III. Con $E>0$ la partícula llega hasta el infinito y puede tener cualquier energía. Y el potencial es par, lo que permite elegir autofunciones con paridad.
+3. Faltan la I y la II. El potencial se anula lejos del pozo: con $E>0$ el espectro es continuo y con $E<0$ es discreto.
+4. Las tres son verdaderas. La III, por ejemplo, se cumple en cualquier potencial par, y $\operatorname{sech}^2(ax)$ lo es.
+
 # solución
 **La forma del potencial.** En $x=0$, $\operatorname{sech}(0)=1$, y ahí está el mínimo: $V(0)=-\frac{\hbar^2a^2}{m}$. Cuando $x\to\pm\infty$, $\operatorname{sech}^2(ax)\to0$ y $V\to0$. Es un pozo suave de profundidad finita, simétrico: $V(-x)=V(x)$.
 

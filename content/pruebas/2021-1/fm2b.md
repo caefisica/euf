@@ -28,6 +28,13 @@ Si la energía en reposo del electrón es aproximadamente $mc^2=500\ \mathrm{keV
 2. El tramo de bajada mide $d$. El de subida es la proyección de $d$ sobre el rayo que sale. En el primer orden, la suma es $\lambda$.
 3. La energía sale de $p=h/\lambda$ y $K=p^2/2m$. Conviene escribir $K=\dfrac{(hc)^2}{2mc^2\lambda^2}$ con $hc\approx1240\ \mathrm{eV\,nm}$.
 
+# errores
+
+1. Toma $\lambda=d$. La diferencia de caminos es $d(1+\cos\theta)=1{,}5d$.
+2. Toma $\lambda=d\sen\theta$, como en una rejilla de difracción. Aquí los planos están uno debajo del otro, y la diferencia de caminos es $d(1+\cos\theta)$.
+3. Las cifras salen de $\lambda=2d\sen\theta$, que usa el ángulo con los planos, no con la normal. Además, serían $3{,}2\un{eV}$, un millón de veces menos.
+4. Toma $\lambda=d$, y además es mil veces mayor: con ese error serían $9{,}6\un{eV}$.
+
 # solución
 **La diferencia de caminos.** Dos rayos se reflejan en planos vecinos. El que llega al segundo plano recorre una distancia $d$ más al bajar. Al salir con un ángulo $\theta$ respecto de la normal, recorre además $d\cos\theta$ hasta el frente de onda del primero, porque ese tramo es la proyección de $d$ sobre la dirección de salida.
 

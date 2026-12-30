@@ -24,6 +24,13 @@ La razón $\dfrac{\sen\theta_F}{\sen\theta_P}$ es:
 2. La razón de los senos es la razón de las longitudes de onda.
 3. Para los dos vale $\lambda=h/p$, pero el momento de un fotón es $E/c$ y el de una partícula no relativista es $\sqrt{2mE}$.
 
+# errores
+
+1. Pierde el $2$ de $p=\sqrt{2mE}$, que viene de $E=p^2/2m$.
+2. Invierte la razón. La longitud de onda va con el inverso del momento, y el fotón es el que tiene menos momento.
+3. Invierte la razón, y además pone un $3$ donde $E=p^2/2m$ da un $2$.
+4. Invierte la razón y además pierde el $2$ de $p=\sqrt{2mE}$.
+
 # solución
 La ley de Bragg relaciona cada ángulo con una longitud de onda, y la relación de de Broglie, $\lambda=h/p$, la relaciona con la energía.
 

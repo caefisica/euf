@@ -27,6 +27,13 @@ donde $\alpha$ y $\lambda$ son constantes. ¿Cuál es el campo eléctrico $\math
 1. El campo es $\mathbf E=-\nabla V$. Como $V$ solo depende de $r$, basta una derivada.
 2. En coordenadas esféricas, $\mathbf E=-\dfrac{\dd V}{\dd r}\,\hat r$. Aplica la regla del producto a $e^{-\lambda r}$ y $1/r$.
 
+# errores
+
+1. Sobra un $2$. Al derivar $e^{-\lambda r}$ sale un solo factor $\lambda$.
+2. Cambia el exponente. Al derivar una exponencial sale un factor delante, pero el exponente sigue siendo $-\lambda r$.
+3. Es el campo de un potencial con $2\lambda$ en lugar de $\lambda$.
+4. Sobra un $3$. Al derivar $e^{-\lambda r}$ sale un solo factor $\lambda$.
+
 # solución
 El campo electrostático es menos el gradiente del potencial, $\mathbf E=-\nabla V$. Aquí $V$ solo depende de la distancia $r$, así que las derivadas respecto a los ángulos son cero y queda la parte radial:
 

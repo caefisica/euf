@@ -34,6 +34,13 @@ Luz blanca incide oblicuamente sobre ese medio desde el vacío y se dispersa. Ma
 2. En el gráfico, $\omega/k$ es la pendiente de la recta que une el origen con el punto de la curva. Compárala en el borde rojo y en el violeta.
 3. Por la ley de Snell, $\sen\theta_t=\sen\theta_i/n$: a mayor índice, más cerca de la normal.
 
+# errores
+
+1. Invierte los colores. En el gráfico, el violeta tiene menor $\omega/k$ que el rojo, es decir, mayor índice, así que se desvía más y queda más cerca de la normal.
+2. Tiene dos errores: al entrar desde el vacío en un medio con $n>1$ la luz se acerca a la normal, y el violeta es el que más se acerca.
+3. El orden de los colores es correcto, pero la luz se acerca a la normal al entrar desde el vacío en un medio con $n>1$.
+4. El gráfico basta. $\omega/k$ da la velocidad de cada color en el medio, y con ella se compara el índice del rojo con el del violeta.
+
 # solución
 Cada color se desvía según su índice de refracción $n$. El gráfico permite comparar los índices, y la ley de Snell los convierte en ángulos.
 

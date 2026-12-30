@@ -34,6 +34,13 @@ El trabajo que realiza el gas cuando va del estado $a$ al estado $c$ por el cami
 2. Para un mol de gas monoatómico $U=\frac32RT=\frac32pV$. No necesitas hallar las temperaturas.
 3. A volumen constante $\dd S=C_V\dfrac{\dd T}{T}$, y $T$ es proporcional a $p$.
 
+# errores
+
+1. Calcula el trabajo como $2p_0\cdot8V_0$, con la presión final y sin restar $V_0$. La energía es la cuarta parte de lo correcto, y la entropía, la mitad.
+2. El trabajo es $p_0(8V_0-V_0)=7p_0V_0$, no $4p_0V_0$. A $\Delta U$ le falta el $\frac32$ de un gas monoatómico, y la entropía es la mitad.
+3. Calcula el trabajo como $p_0V_1$, sin restar $V_0$. Además, $\Delta U$ es $\frac32\cdot8p_0V_0=12p_0V_0$, y la entropía es la mitad de la que da.
+4. El trabajo es correcto, pero $\Delta U$ es solo $V_1\Delta p$: falta el $\frac32$ de un gas monoatómico. La entropía es el doble de $\frac32R\ln2$.
+
 # solución
 **El trabajo de $a\to b\to c$.** El trabajo que realiza el gas es $W=\int p\,\dd V$, el área bajo el camino. En $a\to b$ la presión es constante e igual a $p_0$:
 

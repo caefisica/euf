@@ -19,6 +19,13 @@ Un capacitor cilíndrico está formado por dos cáscaras cilíndricas coaxiales 
 1. Solo hay campo entre las cáscaras. La ley de Gauss da cómo depende de $r$.
 2. Puedes integrar la densidad de energía $\epsilon_0E^2/2$ entre $a$ y $b$, o hallar la diferencia de potencial $V$ y usar $U=QV/2$.
 
+# errores
+
+1. Usa $U=QV$ y olvida el $\frac12$. Mientras el capacitor se carga, el potencial crece desde cero hasta $V$.
+2. Se hace infinita cuando $b$ se acerca a $a$. En ese caso no queda volumen con campo, y la energía debe tender a cero.
+3. Va con $\frac1{L^2}$. El campo va con $\frac1L$ y su cuadrado con $\frac1{L^2}$, pero el volumen aporta un $L$ y queda $\frac1L$.
+4. Va con $\frac1{L^2}$, cuando debe ir con $\frac1L$. Además, se hace infinita cuando $b$ se acerca a $a$, y ahí la energía debe tender a cero.
+
 # solución
 **El campo.** Las cáscaras son muy largas, así que el campo es radial y solo depende de la distancia $r$ al eje. Se aplica la ley de Gauss a un cilindro de radio $r$ y longitud $L$, con $a<r<b$. El flujo sale solo por la pared lateral, y la carga encerrada es $Q$:
 

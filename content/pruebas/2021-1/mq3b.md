@@ -32,6 +32,13 @@ Marca la alternativa correcta sobre el valor medio del momento lineal $\langle\h
 2. La función $\Psi(x,0)$ es real. ¿Qué es $\Psi\,\frac{\dd\Psi}{\dd x}$, visto como una derivada?
 3. Una función de onda normalizada se anula en el infinito.
 
+# errores
+
+1. La integral vale cero, así que esa parte es correcta. Falla $P(x,t)$: la frecuencia es $\frac{E_n-E_m}\hbar=(n-m)\omega$, no $\omega$.
+2. Le faltan los términos cruzados del momento lineal, aunque la integral también vale cero. Falla $P(x,t)$: la frecuencia es $(n-m)\omega$, no $\omega$.
+3. El momento lineal medio es correcto. Falla $P(x,t)$: la frecuencia es $\frac{E_n-E_m}\hbar=(n-m)\omega$, no $\omega$.
+4. $P(x,t)$ solo tiene el término cruzado. Faltan $\alpha^2\psi_n^2$ y $\beta^2\psi_m^2$, y sin ellos la probabilidad sería negativa en algunos puntos.
+
 # solución
 **El momento lineal medio en $t=0$.** La función $\Psi(x,0)$ es real, porque $\alpha$, $\beta$, $\psi_n$ y $\psi_m$ lo son. Entonces
 

@@ -27,6 +27,13 @@ Si el gas está a una presión $p=10^5\ \mathrm{Pa}$ y a una temperatura $T=400\
 1. Pasa de microestados a entropía con $S=\kB\ln\Omega$.
 2. De $\dd E=T\,\dd S-p\,\dd V$ sale $\dfrac pT=\left(\dfrac{\partial S}{\partial V}\right)_{E,N}$.
 
+# errores
+
+1. $\kB\rho=p/T$, así que con esta presión el gas estaría a $2000\un K$, no a $400\un K$.
+2. $\kB\rho=p/T$, así que con esta presión el gas estaría a más de $3000\un K$, no a $400\un K$.
+3. $\kB\rho=p/T$, así que con esta presión el gas estaría a $1000\un K$, no a $400\un K$.
+4. Tiene las cifras correctas, pero es diez veces menor: $10^5/400=250$.
+
 # solución
 **De los microestados a la entropía.** La entropía de Boltzmann es $S=\kB\ln\Omega$. Se escribe $\Omega=C\,E^{3N/2}V^N$, donde $C$ no depende de $E$ ni de $V$. El logaritmo separa los factores:
 

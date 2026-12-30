@@ -38,6 +38,13 @@ Selecciona la alternativa correcta.
 2. La matriz está hecha de bloques: uno de $1\times1$ y otro de $2\times2$. Cada bloque se resuelve por separado.
 3. El bloque de $2\times2$ tiene traza cero. ¿Qué dice eso de sus dos autovalores?
 
+# errores
+
+1. El bloque de los dos últimos estados da $\pm2\mathfrak m$, y uno es negativo. Su traza es cero, así que sus dos autovalores tienen signos opuestos.
+2. Los autovalores son $\mathfrak m$, $2\mathfrak m$ y $-2\mathfrak m$. $2\mathfrak m$ y $-2\mathfrak m$ tienen el mismo módulo, pero no son iguales.
+3. Los autovalores son $\mathfrak m$, $2\mathfrak m$ y $-2\mathfrak m$. Si los tres fueran iguales, la matriz sería un múltiplo de la identidad.
+4. Una medida solo puede dar un autovalor, y son $\mathfrak m$, $2\mathfrak m$ y $-2\mathfrak m$. $\sqrt2\,\mathfrak m$ no es ninguno de ellos.
+
 # solución
 Los resultados posibles al medir M son sus autovalores. Se escribe cada uno como $\mu\,\mathfrak m$, con $\mu$ un número.
 

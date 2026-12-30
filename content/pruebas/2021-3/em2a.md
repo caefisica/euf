@@ -19,6 +19,13 @@ Una cáscara esférica conductora y neutra, de radio interno $a$ y radio externo
 1. Hay simetría esférica. Aplica la ley de Gauss con una esfera de radio $r$ entre $c$ y $a$.
 2. ¿Qué carga queda dentro de esa superficie? ¿Influye la cáscara?
 
+# errores
+
+1. Cae como $1/r$, igual que el campo de un hilo o de un cilindro. Fuera de una esfera cargada cae como $1/r^2$.
+2. El factor es incorrecto. La carga es $\frac43\pi\rho c^3$ y el área es $4\pi r^2$: los $\pi$ se cancelan y queda un $3$.
+3. Cae como $1/r$, que corresponde a un cilindro, y además conserva un $\pi$ que se cancela entre la carga y el área.
+4. Usa $c-a$, pero la carga ocupa toda la esfera de radio $c$. El radio $a$ de la cáscara no influye en esta región.
+
 # solución
 La carga tiene simetría esférica, así que el campo es radial y su módulo solo depende de $r$. Con esa simetría, la ley de Gauss basta para hallarlo:
 

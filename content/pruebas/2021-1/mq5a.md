@@ -28,6 +28,13 @@ donde las funciones $\psi_{nlm}(\mathbf r)$ son autofunciones normalizadas del o
 2. La energía solo depende de $n$: $E_n=E_0/n^2$.
 3. El valor esperado es la suma de cada valor por su probabilidad.
 
+# errores
+
+1. Los tres estados tienen energía negativa, así que su promedio no puede ser cero.
+2. Da a los tres estados la energía $E_0$ y a $\psi_{211}$ la probabilidad $-\frac9{11}$. La energía es $\frac{E_0}{n^2}$, y una probabilidad nunca es negativa.
+3. Sería la energía si el átomo estuviera siempre en el estado fundamental. La probabilidad de encontrarlo ahí es solo $\frac1{11}$.
+4. Usa el coeficiente con su signo, como si la probabilidad de $\psi_{211}$ fuera $-\frac9{11}$. Una probabilidad nunca es negativa.
+
 # solución
 **Las probabilidades.** Las autofunciones $\psi_{nlm}$ son ortonormales. La probabilidad de cada una es el módulo al cuadrado de su coeficiente:
 

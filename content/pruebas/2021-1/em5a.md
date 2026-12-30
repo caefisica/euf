@@ -34,6 +34,13 @@ Marca la alternativa que mejor representa las equipotenciales (líneas continuas
 2. Una carga positiva en reposo empieza a moverse hacia los potenciales menores.
 3. La fuerza $q\mathbf E$ es perpendicular a la equipotencial que pasa por la carga.
 
+# errores
+
+1. Las equipotenciales son correctas, pero la trayectoria no. La carga parte casi paralela a una equipotencial, y en esa dirección no hay fuerza.
+2. Las equipotenciales cortan la punta. La punta es metálica, toda a $0\un V$, así que las líneas deben rodearla.
+3. Las equipotenciales cortan la punta, que es metálica y está toda a $0\un V$. Además, la carga avanza entre dos equipotenciales en lugar de cruzarlas.
+4. La carga va hacia la placa de $10\un V$. Una carga positiva que parte del reposo se mueve hacia el potencial menor.
+
 # solución
 Se separan las dos partes del dibujo: la forma de las equipotenciales y el camino de la carga.
 

@@ -20,6 +20,13 @@ Un fotón con energía de $496\un{keV}$ sufre dispersión Compton, y su longitud
 2. Halla la longitud de onda inicial con $\lambda=hc/E$ y $hc=1240\un{eV\cdot nm}$.
 3. En la dispersión Compton la longitud de onda aumenta. Calcula la energía del fotón con la nueva longitud de onda.
 
+# errores
+
+1. Es demasiado pequeña. La longitud de onda del fotón crece una quinta parte, así que pierde una fracción parecida de su energía, no una milésima.
+2. Usa $K\approx E\,\Delta\lambda/\lambda$, que solo vale si $\Delta\lambda$ es mucho menor que $\lambda$. En el denominador va $\lambda'=\lambda+\Delta\lambda$.
+3. Resta $\Delta\lambda$ en lugar de sumarlo: $496\cdot0{,}50/2{,}0=124$. Al dispersarse, el fotón pierde energía y su longitud de onda aumenta.
+4. Es toda la energía del fotón. En la dispersión Compton el fotón no desaparece: sale con unos $413\un{keV}$.
+
 # solución
 El electrón está casi en reposo antes del choque. Por conservación de la energía, su energía cinética final es la que pierde el fotón:
 

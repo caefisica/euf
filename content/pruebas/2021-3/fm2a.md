@@ -20,6 +20,13 @@ Una astronauta a bordo de una nave viaja con velocidad constante respecto a la T
 2. El tiempo entre dos latidos es $1/f$. En la Tierra es $\gamma$ veces mayor que en la nave.
 3. Halla $\gamma$ y despeja $v/c$.
 
+# errores
+
+1. Resta directamente, $1-\frac45=0{,}20$. La velocidad entra al cuadrado y dentro de una raíz.
+2. A $0{,}50c$ la frecuencia solo bajaría a $0{,}87f_0$. Hace falta más velocidad para llegar a $0{,}80f_0$.
+3. A $0{,}70c$ la frecuencia bajaría hasta $0{,}71f_0$, por debajo de $0{,}80f_0$.
+4. A $0{,}90c$ la frecuencia bajaría hasta $0{,}44f_0$, mucho menos que $0{,}80f_0$.
+
 # solución
 El corazón de la astronauta es un reloj en reposo en la nave. Visto desde la Tierra se mueve, y un reloj en movimiento marca más lento: es la dilatación del tiempo.
 

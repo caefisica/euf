@@ -30,6 +30,13 @@ Nota: considera que el "volumen que ocupa una molécula" es el volumen específi
 2. Usa $p\approx10^5\ \mathrm{Pa}$, $T\approx300\ \mathrm K$ y $\kB\approx1{,}4\times10^{-23}\ \mathrm{J/K}$. La distancia media es la raíz cúbica del volumen por molécula.
 3. El orden de magnitud es la potencia de diez más cercana. En escala logarítmica, un número mayor que $\sqrt{10}\approx3{,}2$ sube a la potencia siguiente.
 
+# errores
+
+1. La distancia sería de $100\un{nm}$, y es de unos $3{,}5\un{nm}$. El volumen también es demasiado grande: son $42\un{nm^3}$, no $1000\un{nm^3}$.
+2. Los dos valores son demasiado grandes. A cada molécula le tocan unos $42\un{nm^3}$, no un millón, y la distancia es de unos $3{,}5\un{nm}$, no $100\un{nm}$.
+3. El volumen equivale a $1000\un{nm^3}$, y son unos $42\un{nm^3}$. La distancia, $3{,}5\un{nm}$, se redondea a $10^1\un{nm}$, no a $10^0\un{nm}$.
+4. $10^{-3}\un{\mu m}$ es $1\un{nm}$, y $3{,}5\un{nm}$ se redondea a $10^1\un{nm}$. El volumen equivale a $1000\un{nm^3}$, y son unos $42\un{nm^3}$.
+
 # solución
 **El volumen por molécula.** A temperatura y presión ambientes el aire se comporta como un gas ideal, $pV=N\kB T$. El volumen por molécula es
 

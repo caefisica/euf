@@ -20,6 +20,13 @@ Una onda electromagnética se propaga en un medio homogéneo, lineal e isotrópi
 2. En el conductor vale la ley de Ohm, $\mathbf J=\sigma\mathbf E$. Sin carga libre, $\nabla\cdot\mathbf E=0$.
 3. Usa $\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$ y conserva tanto la corriente libre como la de desplazamiento.
 
+# errores
+
+1. Es la ecuación de un medio aislante. Falta la corriente libre, $\mathbf J=\sigma\mathbf E$, que aporta el término con $\mu\sigma$.
+2. Olvida la corriente de desplazamiento. Es una buena aproximación si $\sigma\gg\omega\epsilon$, pero la ecuación completa lleva también el término con $\mu\epsilon$.
+3. Tiene los signos de las dos derivadas temporales invertidos. Con $\sigma=0$ no quedaría una ecuación de onda.
+4. Olvida la corriente libre y además invierte el signo. En una ecuación de onda, $\nabla^2\mathbf E$ y la segunda derivada temporal llevan signos opuestos.
+
 # solución
 Se busca una ecuación solo para $\mathbf E$. El camino es tomar el rotacional de la ley de Faraday y eliminar $\mathbf B$ con la ley de Ampère-Maxwell.
 

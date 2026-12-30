@@ -36,6 +36,13 @@ donde $A$ es una constante real y positiva, y $\hat a^\dagger$ y $\hat a$ son lo
 2. $\hat a^2$ y $(\hat a^\dagger)^2$ cambian $n$ en dos unidades. ¿Cuánto vale su promedio en un estado $\ket n$?
 3. $\hat a^\dagger\hat a\ket n=n\ket n$.
 
+# errores
+
+1. Es el valor en el estado $\ket0$. La energía medida, $\frac52\hbar\omega$, corresponde a $\ket2$.
+2. Es el valor en el estado $\ket1$. También sale con $\ket2$ si se olvida el $2$ que multiplica a $\hat a^\dagger\hat a$.
+3. Es el valor en el estado $\ket3$. La energía medida, $\frac52\hbar\omega$, corresponde a $\ket2$.
+4. Es el valor en el estado $\ket4$, que ni siquiera aparece en $\ket\psi$. Después de la medida el estado es $\ket2$.
+
 # solución
 La medida cambia el estado. El valor esperado se calcula en el estado que queda después.
 

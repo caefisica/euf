@@ -20,6 +20,13 @@ Un edificio se enfría, y se mantiene a una temperatura $T$, con un aparato de a
 2. En un ciclo de Carnot $\dfrac{Q_T}{T}=\dfrac{Q_0}{T_0}$, y además $Q_0=Q_T+W$. Despeja $Q_T$, el calor extraído, en función de $W$.
 3. Llama $y=T_0-T$. Te queda una ecuación de segundo grado en $y$.
 
+# errores
+
+1. Duplica el término lineal de la ecuación. Con una potencia enorme $T$ solo bajaría hasta $\frac{T_0}2$, y un aparato ideal puede acercarse a cero.
+2. El signo dentro de la raíz es incorrecto. La raíz sería menor que $1$ y saldría $T>T_0$: el aparato calentaría el edificio.
+3. Con una potencia pequeña, $\alpha(T_0-T)^2\approx PT_0$. Esta fórmula da $4PT_0$, es decir, enfría el doble de lo que permite Carnot.
+4. El signo dentro de la raíz es incorrecto. La raíz sería menor que $1$ y saldría $T>T_0$: el aparato calentaría el edificio.
+
 # solución
 **El balance.** La temperatura $T$ se mantiene cuando el calor que el aparato extrae por segundo compensa el que entra por segundo, $\alpha(T_0-T)$.
 

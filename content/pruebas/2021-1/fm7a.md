@@ -23,6 +23,13 @@ En estas condiciones, indica cuál de las alternativas de abajo aproxima mejor e
 1. La ley de Wien da la longitud de onda del máximo: $\lambda_{\max}T\approx2{,}9\times10^{-3}\ \mathrm{m\,K}$.
 2. La energía del fotón es $E=hc/\lambda$, con $hc\approx2{,}0\times10^{-25}\ \mathrm{J\,m}$. Usa la temperatura en kelvin.
 
+# errores
+
+1. Es la energía que corresponde a unos $3\un K$, como la radiación de fondo del universo. Una persona está a unos $309\un K$, cien veces más.
+2. Corresponde a unos $200\un{nm}$, luz ultravioleta. Un cuerpo con el máximo ahí estaría a unos $15\,000\un K$.
+3. Corresponde a unos $2\un{nm}$, rayos X. La radiación de una persona tiene su máximo en el infrarrojo, cerca de $9\un{\mu m}$.
+4. Corresponde a unos $0{,}02\un{nm}$, rayos X muy energéticos. La radiación de una persona tiene su máximo en el infrarrojo, cerca de $9\un{\mu m}$.
+
 # solución
 **La longitud de onda del máximo.** La ley de desplazamiento de Wien dice que un cuerpo negro a temperatura $T$ emite con más intensidad en
 

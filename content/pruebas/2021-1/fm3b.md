@@ -56,6 +56,13 @@ A partir de estos datos, la función trabajo del metal se puede estimar en:
 2. Con $hc\approx1240\ \mathrm{eV\,nm}$, la energía del fotón es $12{,}4\ \mathrm{eV}$ por cada unidad del eje horizontal, $100/\lambda$.
 3. Elige un punto fácil de leer, como el de $100/\lambda=1{,}0\ \mathrm{nm^{-1}}$.
 
+# errores
+
+1. Con $W=3{,}0\un{eV}$ la recta pasaría por $9{,}4\un{eV}$ en $1{,}0\un{nm^{-1}}$. En el gráfico pasa por $8{,}9\un{eV}$.
+2. Es la energía de ionización del hidrógeno. La función trabajo se lee del gráfico de este metal.
+3. Olvida el $100$ del eje horizontal y multiplica el corte por $1240$ en lugar de $12{,}4$. Una función trabajo es de unos pocos $\un{eV}$.
+4. Con $W=1{,}5\un{eV}$ la recta pasaría por $10{,}9\un{eV}$ en $1{,}0\un{nm^{-1}}$. En el gráfico pasa por $8{,}9\un{eV}$.
+
 # solución
 **La ecuación.** Un fotón entrega toda su energía a un electrón. Para salir del metal, el electrón gasta al menos la función trabajo $W$, y el resto es energía cinética:
 

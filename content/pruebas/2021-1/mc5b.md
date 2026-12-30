@@ -28,6 +28,13 @@ donde $a$ y $b$ son constantes positivas. Determina el trabajo $W$ que hace la f
 2. ¿Qué relación hay entre $x$ e $y$ en la recta que va del origen a $(c,c)$? ¿Y entre $\dd x$ y $\dd y$?
 3. Escribe todo con una sola variable e integra entre $0$ y $c$.
 
+# errores
+
+1. Le falta el término $2by^2$ de $F_x$, que aporta $\frac23bc^3$. El $\frac13b$ es solo el trabajo de $F_y$.
+2. Solo cuenta el trabajo de $F_x$. Falta el de $F_y$, que aporta $\frac13bc^3$.
+3. Cuenta dos veces el trabajo de $F_y$. $F_x$ aporta $\frac23bc^3$ y $F_y$ aporta $\frac13bc^3$.
+4. Olvida el $\frac13$ al integrar $F_y$: suma $\frac23b+b$. Sobre la diagonal, $\int_0^cbx^2\,\dd x=\frac13bc^3$.
+
 # solución
 El trabajo es la integral de línea de la fuerza sobre el camino:
 

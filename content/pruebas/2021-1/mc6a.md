@@ -28,6 +28,13 @@ donde $a$ y $b$ son constantes. Determina el valor de la constante $b$ para que 
 2. Solo la componente $z$ del rotacional da una condición sobre $b$. En cilíndricas es $\dfrac1\rho\left[\dfrac{\partial(\rho F_\varphi)}{\partial\rho}-\dfrac{\partial F_\rho}{\partial\varphi}\right]$.
 3. No olvides el factor $\rho$ que va dentro de la derivada.
 
+# errores
+
+1. Pondría $2a$ donde $F_\rho$ tiene $a$. El $2a$ está en $F_z$, que solo depende de $z$ y no interviene.
+2. La condición es $3b=-a$. Con este valor $3b=-4a$, y el trabajo dependería del camino.
+3. Olvida el factor $3$, que sale de derivar $\rho F_\varphi=b\rho^3\sen\varphi$ respecto de $\rho$.
+4. Olvida el factor $3$ de derivar $\rho F_\varphi$, y además pondría $2a$ donde $F_\rho$ tiene $a$.
+
 # solución
 Una fuerza sin singularidades en todo el espacio es conservativa si y solo si $\nabla\times\mathbf F=0$.
 

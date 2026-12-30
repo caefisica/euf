@@ -28,6 +28,13 @@ El plano de los rieles forma un ángulo $\theta$ con la horizontal y está en un
 2. La fuerza sobre la barra es $\mathbf F=I\,\mathbf d\times\mathbf B$. Con $\mathbf B$ vertical y la barra horizontal, ¿en qué dirección apunta?
 3. Proyecta esa fuerza sobre la pendiente. Aparece un segundo factor que depende de $\theta$.
 
+# errores
+
+1. Una de las proyecciones usa el seno. Con $\theta=0$ daría cero, y es justo cuando el campo es perpendicular a los rieles y más frena.
+2. Tiene unidades de corriente, no de fuerza. Falta multiplicar por $Bd$, de $F=IdB$.
+3. Tiene unidades de corriente, no de fuerza. Además, las dos proyecciones van con el coseno.
+4. Olvida una proyección. Hay un $\cos\theta$ en la fem y otro en la componente de la fuerza a lo largo de los rieles.
+
 # solución
 **La fem.** La barra se mueve y el área del circuito cambia. En el flujo solo cuenta la componente de $\mathbf B$ perpendicular al plano de los rieles. El campo es vertical y la normal al plano forma un ángulo $\theta$ con la vertical, así que esa componente es $B\cos\theta$. En un tiempo $\dd t$ la barra barre un área $d\,v\,\dd t$. La ley de Faraday da
 

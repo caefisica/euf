@@ -20,6 +20,13 @@ Una partícula de masa $m$ se mueve en una dimensión bajo la acción de una fue
 2. $\displaystyle\int_0^te^{-\gamma t'}\,\dd t'=\frac{1-e^{-\gamma t}}{\gamma}$. El límite inferior también cuenta.
 3. Pon la velocidad inicial en la primera integral y la posición inicial en la segunda.
 
+# errores
+
+1. Cumple las condiciones iniciales, pero su aceleración inicial es $-A$. Tiene el signo contrario al de la fuerza.
+2. Cumple las condiciones iniciales y acelera hacia el lado correcto, pero con $\frac43A$ al inicio. La fuerza da $A$.
+3. Cumple las condiciones iniciales, pero su aceleración inicial es $-4A$. La fuerza da $+A$.
+4. Cumple las condiciones iniciales, pero su aceleración inicial es $-3A$. La fuerza da $+A$.
+
 # solución
 La fuerza solo depende del tiempo, así que la segunda ley se integra directamente.
 

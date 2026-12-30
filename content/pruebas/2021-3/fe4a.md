@@ -32,6 +32,13 @@ Indica la alternativa correcta.
 2. El cuadrado de $\Omega$ se convierte en un factor 2 delante del logaritmo.
 3. Con Stirling, $\dfrac{\dd}{\dd n}\ln n!\approx\ln n$. Usa $\dfrac{\partial}{\partial E}=\dfrac1\varepsilon\dfrac{\partial}{\partial n}$.
 
+# errores
+
+1. Tiene un signo equivocado. Al derivar queda $\ln\frac{N-n}{n}=\ln\left(\frac Nn-1\right)$, con $n=E/\varepsilon$.
+2. Pierde el factor $2$ que viene del cuadrado de $\Omega$. El átomo deja un hueco y ocupa un intersticio, y las dos elecciones cuentan.
+3. Tiene dos errores: pierde el factor $2$ del cuadrado de $\Omega$ y cambia el signo de $\frac{N-n}{n}=\frac Nn-1$.
+4. No depende de $N$ ni de $\varepsilon$. La temperatura sale de $\frac1T=\frac{\partial S}{\partial E}$, con $S=\kB\ln\Omega$.
+
 # solución
 Se conoce el número de estados con energía $E$. De él sale la entropía, y de la entropía, la temperatura:
 

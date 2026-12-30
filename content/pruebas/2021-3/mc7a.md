@@ -36,6 +36,13 @@ $$\int_1^{1/2}(2z^{11}-z^5)\,dz=-\frac{21}{8192}$$
 2. Cambia de variable con $z=\sigma/r$. Los límites pasan a ser $1$ y $1/2$.
 3. No olvides el diferencial: $\dd r=-\sigma\,\dd z/z^2$. Baja dos potencias y cambia el signo.
 
+# errores
+
+1. Es cien veces mayor. $21/8192$ es $2{,}6\times10^{-3}$, y por $A\sigma=2{,}1\times10^{-2}\un{eV}$ da $5{,}4\times10^{-5}\un{eV}$.
+2. Es imposible: entre $\sigma$ y $2\sigma$ la fuerza nunca pasa de $A$, así que el trabajo no puede superar $A\sigma=0{,}021\un{eV}$.
+3. Supera más de cien veces $A\sigma=0{,}021\un{eV}$, que es el trabajo de la fuerza máxima en todo el recorrido.
+4. Tiene las cifras correctas, pero es diez mil veces mayor. Ya supera $A\sigma=0{,}021\un{eV}$, el máximo posible.
+
 # solución
 El trabajo de una fuerza que depende de $r$ es su integral a lo largo del camino:
 

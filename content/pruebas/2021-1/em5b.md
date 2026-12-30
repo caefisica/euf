@@ -34,6 +34,13 @@ Marca la alternativa que mejor representa las equipotenciales (líneas continuas
 2. Una carga positiva en reposo empieza a moverse hacia los potenciales menores.
 3. La fuerza $q\mathbf E$ es perpendicular a la equipotencial que pasa por la carga. Mira cómo está inclinada esa línea junto a la punta.
 
+# errores
+
+1. La carga sube pegada a la punta. Junto a un metal el campo es perpendicular a la superficie, así que la carga primero se aleja de ella.
+2. Las equipotenciales cortan la punta, que es metálica y está toda a $10\un V$. Además, la carga positiva va hacia la punta, que tiene el potencial mayor.
+3. Las equipotenciales cortan la punta, que es metálica y está toda a $10\un V$. Además, la carga baja hacia la placa de $10\un V$, y debe ir hacia la de $0\un V$.
+4. La carga avanza a lo largo de una equipotencial. En esa dirección no hay fuerza, y desde el reposo no puede empezar a moverse así.
+
 # solución
 Se separan las dos partes del dibujo: la forma de las equipotenciales y el camino de la carga.
 

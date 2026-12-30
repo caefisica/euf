@@ -36,6 +36,13 @@ donde los vectores $\ket{e_j}$ $(j=1,2,3)$ son autovectores de $\hat H$, es deci
 2. Cada autovector evoluciona con su fase, $e^{-ie_jt/\hbar}$.
 3. El producto con el estado inicial es la suma de dos fases. ¿Cuándo se cancelan?
 
+# errores
+
+1. Usa solo $e_3=\frac92\hbar\Delta$. Lo que cuenta es la diferencia $e_3-e_1$, y $e_1$ es negativo.
+2. En ese instante la fase relativa es $12\pi$, así que el estado ha vuelto al inicial. No es ortogonal.
+3. Toma $9\hbar\Delta$ como diferencia de energía: olvida el $\frac12$ del hamiltoniano y también $e_1$. La diferencia es $6\hbar\Delta$.
+4. Toma $e_1$ como el primer elemento de la diagonal, $\frac32\hbar\Delta$. El enunciado ordena $e_1<e_2<e_3$, así que $e_1=-\frac32\hbar\Delta$.
+
 # solución
 Se escribe el estado en el tiempo $t$ y se pide que su producto con el estado inicial sea cero.
 

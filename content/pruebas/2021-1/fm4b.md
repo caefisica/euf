@@ -27,6 +27,13 @@ Si el segundo fotón tiene una longitud de onda de $0{,}120\ \mathrm{nm}$, la ra
 1. El electrón termina en reposo y no pierde energía de otra forma. ¿Cuánto suman las energías de los dos fotones?
 2. La energía de un fotón es $E=\dfrac{hc}{\lambda}$, con $hc\approx1240\ \mathrm{eV\,nm}=1{,}24\ \mathrm{keV\,nm}$.
 
+# errores
+
+1. Divide la energía inicial del electrón entre $E_2$. Falta restarle antes la energía del segundo fotón.
+2. Suma la energía del segundo fotón en lugar de restarla. El primero tendría $51{,}7\un{keV}$, más que el electrón.
+3. Invierte la razón. Se pide la longitud de onda del segundo fotón entre la del primero, y el segundo tiene menos energía.
+4. Invierte la razón y además suma la energía del segundo fotón en lugar de restarla.
+
 # solución
 **La conservación de la energía.** El electrón queda en reposo y no hay otras pérdidas. Toda su energía cinética se va en los dos fotones:
 

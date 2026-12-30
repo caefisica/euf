@@ -26,6 +26,13 @@ Un cilindro aislado térmicamente está cerrado por ambos lados y contiene un pi
 2. En el equilibrio, el pistón móvil iguala las presiones y, por ser conductor, también las temperaturas.
 3. El número total de moles y el volumen total $2V_0$ no cambian. Usa la ecuación de estado con el gas completo.
 
+# errores
+
+1. El cilindro está aislado y su volumen total no cambia, así que la energía se conserva y $T$ sigue en $T_0$. Además, $5p_0/2$ supera la mayor presión inicial.
+2. La temperatura es correcta, pero $5p_0/2$ supera la mayor presión inicial, $2p_0$. La presión final debe quedar entre $p_0$ y $2p_0$.
+3. La temperatura es correcta, pero la presión final debe quedar entre $p_0$ y $2p_0$. El lado de menor presión se comprime.
+4. El pistón conduce el calor, así que las dos temperaturas deben ser iguales. Además, $2p_0/3$ es menor que las dos presiones iniciales.
+
 # solución
 La energía del conjunto da la temperatura final, y la ecuación de estado da la presión.
 

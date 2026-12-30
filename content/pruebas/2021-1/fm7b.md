@@ -23,6 +23,13 @@ Indica cuál de las alternativas de abajo aproxima mejor el orden de magnitud de
 1. La ley de Wien da la longitud de onda del máximo: $\lambda_{\max}T\approx2{,}9\times10^{-3}\ \mathrm{m\,K}$.
 2. La energía del fotón es $E=hc/\lambda$, con $hc\approx2{,}0\times10^{-25}\ \mathrm{J\,m}$. 
 
+# errores
+
+1. Corresponde a una temperatura ambiente, de unos $300\un K$. La energía del máximo es proporcional a $T$, y a $3\un K$ es cien veces menor.
+2. Corresponde a unos $200\un{nm}$, luz ultravioleta. Un cuerpo con el máximo ahí estaría a unos $15\,000\un K$.
+3. Corresponde a unos $2\un{nm}$, rayos X. A $3\un K$ el máximo está en las microondas, cerca de $1\un{mm}$.
+4. Corresponde a unos $0{,}02\un{nm}$, rayos X muy energéticos. A $3\un K$ el máximo está en las microondas, cerca de $1\un{mm}$.
+
 # solución
 **La longitud de onda del máximo.** La ley de desplazamiento de Wien dice que un cuerpo negro a temperatura $T$ emite con más intensidad en
 

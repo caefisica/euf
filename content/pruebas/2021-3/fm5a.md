@@ -24,6 +24,13 @@ En el modelo de Bohr, con el radio de Bohr $a_B=0{,}5\un{\text{Å}}$, el número
 2. En el modelo de Bohr, $r_n=n^2a_B$, y la velocidad sale de la cuantización $mvr=n\hbar$.
 3. El periodo es $2\pi r/v$. Calcula solo el orden de magnitud.
 
+# errores
+
+1. Exige un periodo de $10^{-11}\un s$. En $n=2$ el electrón da una vuelta en unos $10^{-15}\un s$.
+2. Exige un periodo de $10^{-17}\un s$. El electrón tendría que ir a unos $10^8\un{m/s}$, cien veces más rápido que en $n=2$.
+3. Exige un periodo de $10^{-19}\un s$. El electrón tendría que ir más rápido que la luz.
+4. Exige un periodo de $10^{-13}\un s$. En $n=2$ el electrón da una vuelta en unos $10^{-15}\un s$, cien veces menos.
+
 # solución
 El número de vueltas es el tiempo disponible entre el periodo de la órbita, $N=\tau/T$. Hay que hallar el radio y la velocidad en el nivel $n=2$.
 

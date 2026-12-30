@@ -42,6 +42,13 @@ donde las constantes $\Delta$ y $\lambda$ son reales y positivas. En el instante
 2. Diagonaliza $\hat H$. Los autovectores son $\ket1\pm\ket2$, normalizados.
 3. La probabilidad de obtener una energía no cambia con el tiempo, porque cada autoestado de $\hat H$ solo gana una fase.
 
+# errores
+
+1. Las energías son $\Delta\pm\lambda$, y al restarlas $\Delta$ se cancela. La diferencia es $2\lambda$.
+2. $\Delta-\lambda$ es la energía menor, no la diferencia. Las energías son $\Delta\pm\lambda$ y difieren en $2\lambda$.
+3. La probabilidad es $\cos^2\frac{\lambda t}\hbar$ y solo depende de $\lambda$. Se anula por primera vez en $t=\frac{\pi\hbar}{2\lambda}$.
+4. Tiene la forma correcta, pero con $\Delta-\lambda$ en lugar de $\lambda$. $\Delta$ suma lo mismo a las dos energías y no cambia ninguna probabilidad.
+
 # solución
 **El estado inicial.** $\hat O$ es diagonal: $\ket1$ tiene autovalor $-\lambda$ y $\ket2$ tiene $+\lambda$. Como $\lambda>0$, el menor es $-\lambda$, y el sistema empieza en $\ket1$.
 

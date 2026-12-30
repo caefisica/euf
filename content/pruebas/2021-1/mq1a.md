@@ -42,6 +42,13 @@ III. Las funciones de onda $\psi(x)$ y $\Phi(x)$ representan el mismo estado fí
 2. Para el momento lineal hay que derivar $e^{ikx}\psi(x)$: es un producto y salen dos términos.
 3. Una fase es global solo si no depende de $x$.
 
+# errores
+
+1. La I es falsa: $\lvert\Phi\rvert^2=\lvert\psi\rvert^2$, así que la posición media sigue siendo $x_0$. La II es verdadera, porque al derivar $e^{ikx}$ aparece $\hbar k$.
+2. La III es falsa: la fase $kx$ depende de $x$, así que no es global. El momento lineal medio sí cambia.
+3. La I es falsa: el factor $e^{ikx}$ tiene módulo $1$ y no cambia la densidad de probabilidad. La posición media sigue siendo $x_0$.
+4. La II es verdadera: al derivar $e^{ikx}$ aparece $\hbar k$, que se suma a $p_0$.
+
 # solución
 Se calculan los dos valores medios con $\Phi$ y se comparan con las afirmaciones.
 

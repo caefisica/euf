@@ -42,6 +42,13 @@ III. El estado $\ket\psi=\ket{2,1}$, donde $\ket{l,m}$ son los autovectores simu
 2. Con $B=0$ queda $H=AL^2$. ¿De qué número cuántico depende la energía?
 3. Recuerda que $L^2\ket{l,m}=\hbar^2l(l+1)\ket{l,m}$ y $L_z\ket{l,m}=\hbar m\ket{l,m}$.
 
+# errores
+
+1. La I es falsa: $L_x$ no conmuta con $L_z$, que aparece en $H$. Y la II es correcta: con $B=0$ la energía solo depende de $l$.
+2. La III es falsa: usa $l^2=4$ en lugar de $l(l+1)=6$. Y la II es correcta: con $B=0$ la energía solo depende de $l$.
+3. La I es falsa. $L_x$ conmuta con $L^2$, pero no con $L_z$, y $H$ contiene los dos.
+4. La III es falsa. Usa $l^2=4$ en lugar de $l(l+1)=6$: la energía es $(6A+B)\hbar^2$.
+
 # solución
 Se revisa cada afirmación por separado.
 

@@ -27,6 +27,13 @@ donde $a$ y $b$ son constantes y $q$ es una coordenada generalizada. La ecuació
 1. Usa la ecuación de Euler-Lagrange: $\dfrac{\dd}{\dd t}\dfrac{\partial L}{\partial\dot q}=\dfrac{\partial L}{\partial q}$.
 2. Calcula cada derivada por separado y cuida los factores que salen de los exponentes $2$ y $4$.
 
+# errores
+
+1. Pierde el signo menos. La derivada de $-bq^4$ respecto de $q$ es $-4bq^3$.
+2. Es la mitad. De $2a\ddot q=-4bq^3$ queda $4b/2a=2b/a$.
+3. El coeficiente es correcto, pero falta una derivada. La ecuación de Euler-Lagrange da $\ddot q$, no $\dot q$.
+4. Sale de igualar $L$ a cero, $a\dot q^2=bq^4$. El lagrangiano no tiene por qué ser cero: hay que usar la ecuación de Euler-Lagrange.
+
 # solución
 La ecuación de movimiento de un sistema con lagrangiano $L(q,\dot q)$ es la de Euler-Lagrange:
 
