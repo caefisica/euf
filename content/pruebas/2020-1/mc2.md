@@ -24,6 +24,13 @@ La velocidad $v(t)$ de la partícula en función del tiempo es:
 2. Después de mucho tiempo las dos fuerzas se equilibran. ¿Qué velocidad hace falta para eso?
 3. Al arrancar, $v=0$ y solo actúa la fuerza constante. Úsalo para comprobar la pendiente inicial.
 
+# errores
+
+1. Con $e^{kt}$ la velocidad es negativa y crece sin límite. El rozamiento debe frenar a la partícula hasta una velocidad límite.
+2. La velocidad límite es el doble. Cuando $b=kv$ la aceleración es cero, y $v=\frac bk$.
+3. Con $e^{kt}$ la velocidad es negativa y crece sin límite. Además, sobra el $2$: la velocidad límite es $\frac bk$.
+4. La velocidad límite es la mitad. Cuando $b=kv$ la aceleración es cero, y $v=\frac bk$.
+
 # solución
 **Paso 1: la ecuación de movimiento.** Actúan dos fuerzas en la dirección $x$. La constante vale $+mb$. La disipativa se opone a la velocidad: como la partícula sale del reposo hacia $+x$, vale $-mkv$. La segunda ley de Newton es
 

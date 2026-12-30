@@ -37,6 +37,13 @@ Las ecuaciones de movimiento de la partícula son:
 1. Aplica la ecuación de Euler-Lagrange, $\dfrac{\partial L}{\partial q}-\dfrac{\dd}{\dd t}\dfrac{\partial L}{\partial\dot q}=0$, una vez con $q=\rho$ y otra con $q=\varphi$.
 2. En la ecuación de $\varphi$, el momento $m\rho^2\dot\varphi$ es un producto. Tanto $\rho$ como $\dot\varphi$ dependen del tiempo.
 
+# errores
+
+1. El signo de $2m\ddot\rho$ es incorrecto. En $\frac{\partial L}{\partial\rho}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot\rho}=0$ la derivada temporal se resta.
+2. El signo de $m\rho^2\ddot\varphi$ es incorrecto. Al derivar $m\rho^2\dot\varphi$ salen dos términos, y los dos se restan.
+3. Tiene dos errores: el signo de $2m\ddot\rho$ y el término $2m\rho\dot\rho\dot\varphi$, que falta.
+4. Falta $2m\rho\dot\rho\dot\varphi$. Al derivar $m\rho^2\dot\varphi$ hay que contar que $\rho$ también cambia con el tiempo.
+
 # solución
 La lagrangiana depende de dos coordenadas, $\rho$ y $\varphi$. Cada una tiene su ecuación de Euler-Lagrange:
 

@@ -26,6 +26,13 @@ Un aislante cilíndrico infinitamente largo, de radio $R$, tiene una carga distr
 2. El flujo solo pasa por la cara lateral, de área $2\pi r\ell$.
 3. La carga encerrada depende de la región: crece con $r$ mientras $r<R$, y se queda fija cuando $r>R$.
 
+# errores
+
+1. Los dos campos son el doble. En la ley de Gauss la carga es $\rho\pi r^2\ell$ y el área $2\pi r\ell$, y queda un $\frac12$.
+2. Afuera usa $\frac1{r^2}$, que es la caída del campo de una esfera. El de un cilindro cae como $\frac1r$. Además, adentro falta el $\frac12$.
+3. El campo de adentro es correcto, pero el de afuera es cuatro veces mayor. En $r=R$ los dos deben coincidir.
+4. Adentro crece como $r^2$, y con densidad uniforme debe crecer como $r$. Afuera usa $\frac1{r^2}$, la caída del campo de una esfera.
+
 # solución
 **Paso 1: la simetría.** El cilindro es infinito y su carga es uniforme. Por eso el campo es radial y solo depende de la distancia $r$ al eje: $\vec E=E(r)\,\hat r$.
 

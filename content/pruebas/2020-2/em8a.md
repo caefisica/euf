@@ -30,6 +30,13 @@ En estas condiciones, podemos afirmar que la fuerza eléctrica entre el dieléct
 2. Ese campo polariza al dieléctrico, que pasa a tener un momento dipolar proporcional al campo.
 3. La fuerza sobre un dipolo pequeño depende de cuánto cambia el campo con la posición: $F\sim p\,\dfrac{\dd E}{\dd r}$.
 
+# errores
+
+1. Va con $Q$ en lugar de $Q^2$. La carga $Q$ crea el dipolo y además tira de él, así que cuenta dos veces.
+2. Es la dependencia de un dipolo permanente. Este es inducido y se debilita con $\frac1{r^2}$, lo que lleva la fuerza a $\frac1{r^5}$.
+3. La carga opuesta a $Q$ queda del lado más cercano, así que la fuerza es atractiva. Además, el dipolo es inducido y la fuerza va con $\frac1{r^5}$.
+4. Con $Q$ a la primera potencia, la fuerza cambiaría de sentido con el signo de la carga. Siempre es atractiva, y va con $\frac{Q^2}{r^5}$.
+
 # solución
 **El campo del conductor.** A una distancia muy grande, el conductor se ve como una carga puntual:
 

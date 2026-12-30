@@ -36,6 +36,13 @@ Si se mide la energía y se encuentra el valor $E_o$, ¿cuál será el estado de
 2. La medida proyecta el estado sobre el subespacio de esa energía. Dentro del subespacio no cambia las proporciones.
 3. Al final vuelve a normalizar.
 
+# errores
+
+1. Pone coeficientes iguales. La medida no distingue $\ket1$ de $\ket2$, así que conserva la proporción que tenían, de $1$ a $\sqrt3$.
+2. Cambia el signo de $\ket2$ y pone coeficientes iguales. La medida conserva la proporción y la fase que tenían.
+3. No está normalizado: $\frac92+\frac14$ no es $1$. Además, cambia el signo de $\ket2$.
+4. Intercambia los coeficientes. En el estado inicial $\ket2$ pesa más que $\ket1$, y después de medir sigue siendo así.
+
 # solución
 **Paso 1: qué estados tienen energía $E_o$.** La lista del enunciado muestra dos: $\ket1$ y $\ket2$. El nivel $E_o$ es degenerado.
 

@@ -26,6 +26,13 @@ Una placa conductora plana, aterrada y de dimensiones infinitas está en el plan
 2. Usa el método de las imágenes: reemplaza la placa por una carga que haga cero el potencial en el plano $yz$.
 3. Fíjate en la distancia entre la carga y su imagen, no en la distancia a la placa.
 
+# errores
+
+1. El módulo es correcto, pero el sentido no. La carga inducida tiene signo opuesto a $Q$, así que la placa atrae a la carga.
+2. Tiene dos errores: la fuerza es de atracción, y la carga imagen está a $2r$, no a $r$.
+3. Usa la distancia $r$ a la placa. La carga imagen está a $2r$, y la fuerza es cuatro veces menor.
+4. Aterrar la placa fija su potencial en cero, pero no le impide tener carga inducida. Esa carga atrae a $Q$.
+
 # solución
 **Paso 1: el problema de las imágenes.** La placa está aterrada, así que su potencial es cero en todo el plano $yz$. La carga $Q$ atrae hacia la placa carga de signo contrario, y esa carga inducida es la que hace fuerza sobre $Q$. No conocemos su distribución, pero podemos reemplazarla.
 

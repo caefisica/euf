@@ -56,8 +56,7 @@ The steps to the official answer.
   letter.
 - A reason in `# errores` names the mistake that leads to its option, in one to
   three sentences. When no mistake leads there, it says what rules the option
-  out: its units, its sign or a limit case. A paper has reasons in all its
-  questions or in none.
+  out: its units, its sign or a limit case.
 - A solution shows the whole path. It names the principle and says why it
   applies, defines each symbol, writes every line of algebra and justifies each
   approximation. It never puts "al resolver" or "se obtiene" in place of the

@@ -44,6 +44,13 @@ Las afirmaciones (i) a (v), en este orden, están (“C” de “correcta” y �
 2. Piensa en el agua que se congela dentro de una refrigeradora. ¿Qué pasa con su entropía?
 3. Reversible no significa adiabático. Recuerda los cuatro pasos del ciclo de Carnot.
 
+# errores
+
+1. La (iii) es errada: la entropía de un sistema sí puede disminuir si cede calor. La que no disminuye es la de un sistema aislado. La (iv) y la (v) son correctas.
+2. La (ii) es correcta: es la definición de función de estado. La (iv) también: en una isoterma reversible el sistema intercambia calor.
+3. La (iv) es correcta: en una isoterma reversible el sistema intercambia calor. La (v) también: dos isotermas y dos isoentrópicas forman un rectángulo.
+4. La (i) es correcta: resume la conservación de la energía con el calor como energía intercambiada. La (iv) también: en una isoterma reversible el sistema intercambia calor.
+
 # solución
 **(i) Correcta.** La primera ley, $\Delta U=Q-W$, dice que la energía se conserva. El calor $Q$ aparece en ella como energía que pasa de un sistema a otro.
 

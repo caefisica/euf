@@ -38,6 +38,13 @@ $$\overline V+\delta V\,\frac2\pi\sum_{n=1}^\infty\frac{(-1)^{n+1}}{2n-1}\left(\
 2. El potencial depende de $\theta$, no solo de $r$. ¿Cuánto vale en $\theta=\pm\pi/2$?
 3. El campo es perpendicular a las equipotenciales y va del potencial mayor al menor. Cerca del centro domina el término $n=1$.
 
+# errores
+
+1. Con equipotenciales circulares el potencial solo dependería de $r$. Aquí cambia con $\theta$: la mitad izquierda está a más potencial que la derecha.
+2. Las equipotenciales son correctas, pero el campo no se anula en el centro. Ahí vale $\frac{2\,\delta V}{\pi R}$ y apunta a la derecha.
+3. Las equipotenciales no pueden ser circulares, porque el potencial depende de $\theta$. Y el campo va de la mitad de más potencial a la de menos, hacia la derecha.
+4. Las equipotenciales son correctas, pero en el diámetro vertical el campo sería paralelo a ellas. Siempre es perpendicular.
+
 # solución
 **Paso 1: las equipotenciales.** Buscamos dónde el potencial toma algunos valores conocidos.
 

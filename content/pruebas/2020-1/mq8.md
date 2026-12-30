@@ -26,6 +26,13 @@ Considera una partícula de carga $q$, sin espín, en presencia de un potencial 
 2. Piensa también en los estados con $E>0$, como los de un electrón que pasa cerca de un núcleo.
 3. Para ser un observable, un operador debe ser hermítico.
 
+# errores
+
+1. Solo los estados ligados, con $E<0$, tienen energías discretas. Con $E>0$ la partícula no está atrapada y el espectro es continuo.
+2. El momento angular se conserva por la simetría esférica del potencial. Vale para cualquier estado, ligado o no.
+3. Es la imagen del modelo de Bohr. La ecuación de Schrödinger da probabilidades de posición, no órbitas definidas.
+4. $\hat L_+$ y $\hat L_-$ no son hermíticos, así que no representan observables. Además, no conmutan entre sí.
+
 # solución
 **La correcta: la simetría esférica implica $[\hat H,\hat L^2]=0$.** El hamiltoniano es
 

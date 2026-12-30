@@ -42,6 +42,13 @@ III. Cuando $E>|V_0|$, hay valores específicos de energía para los cuales la p
 2. Con $E<|V_0|$ la función de onda decae dentro de la barrera, pero la barrera tiene ancho finito.
 3. Con $E>|V_0|$ hay ondas reflejadas en $x=0$ y en $x=a$. Piensa en cómo interfieren, igual que la luz en una lámina delgada.
 
+# errores
+
+1. La I es falsa: aunque $E<|V_0|$, la partícula puede atravesar la barrera por efecto túnel. Y la III es verdadera.
+2. La II es falsa: aunque $E>|V_0|$, parte de la onda se refleja en los bordes, salvo en energías especiales. Y la III es verdadera.
+3. Las dos describen a una partícula clásica. En la cuántica hay efecto túnel con $E<|V_0|$ y reflexión con $E>|V_0|$.
+4. La III es verdadera. Cuando en el ancho de la barrera cabe un número entero de medias ondas, las reflexiones de los dos bordes se cancelan.
+
 # solución
 Miramos las tres zonas: antes de la barrera $(x<0)$, dentro $(0<x<a)$ y después $(x>a)$. La función de onda y su derivada son continuas en $x=0$ y en $x=a$.
 

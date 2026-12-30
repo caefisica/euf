@@ -36,6 +36,13 @@ Las capacidades térmicas del gas a presión y a volumen constantes, $C_p$ y $C_
 2. En la adiabática no hay calor. Identifica en cuál de los otros dos procesos entra y en cuál sale.
 3. Escribe cada calor con $C_V$ o $C_p$ y una diferencia de temperaturas. Luego usa $T=pV/(nR)$.
 
+# errores
+
+1. Divide $V_1-V_2$ entre $V_1$. El calentamiento ocurre con volumen $V_2$, y es $V_2$ el que queda en el denominador.
+2. Divide $p_2-p_1$ entre $p_2$. El enfriamiento ocurre a presión $p_1$, y es $p_1$ la que divide.
+3. Divide entre $V_1$ y $p_2$. Los calores llevan los otros dos: el enfriamiento es a $p_1$ y el calentamiento a $V_2$.
+4. Falta restar de $1$: la razón entre los calores es lo que se pierde, no la eficiencia. Además, divide entre $V_1$ en lugar de $V_2$.
+
 # solución
 **Dónde hay calor.** El proceso III es adiabático y no intercambia calor. En la isobara (I) el gas se enfría y cede calor. En la isocora (II) se calienta y lo absorbe.
 

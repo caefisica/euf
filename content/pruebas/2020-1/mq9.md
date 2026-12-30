@@ -31,6 +31,13 @@ Las autoenergías $\epsilon_1$ y $\epsilon_2$ de este sistema son:
 1. Las autoenergías son las raíces de $\det(\hat H-\epsilon I)=0$.
 2. Un atajo: la suma de los autovalores es la traza y su producto es el determinante.
 
+# errores
+
+1. Toma los elementos de la matriz como autoenergías. Eso solo vale si la matriz es diagonal, y suman $\omega_1+\omega_2$ en lugar de la traza, $2\omega_1$.
+2. El signo de $\epsilon_2$ es incorrecto. Las dos suman $2\omega_2$, y deben sumar la traza, $2\omega_1$.
+3. El producto es correcto, pero la suma no: las autoenergías deben sumar la traza, $2\omega_1$.
+4. No suman la traza, $2\omega_1$. Además, el producto sale con el signo cambiado respecto del determinante, $\omega_1^2-\omega_2^2$.
+
 # solución
 **Paso 1: la ecuación característica.** Las autoenergías $\epsilon$ son los números para los que $\hat H\ket v=\epsilon\ket v$ tiene solución con $\ket v\neq0$. Eso exige
 

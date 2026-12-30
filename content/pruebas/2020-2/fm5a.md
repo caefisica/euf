@@ -23,6 +23,13 @@ Si la masa de una nave es de 200 gramos, ¿cuánta energía hay que darle para q
 1. A esta velocidad $\frac12mv^2$ ya no sirve. La energía que hay que dar es la cinética relativista.
 2. $K=(\gamma-1)mc^2$, con $\gamma=1/\sqrt{1-v^2/c^2}$. Con $v/c=3/5$ la raíz sale exacta.
 
+# errores
+
+1. Con esa energía la nave solo llega a $0{,}007\,c$. Para $\frac35c$ hace falta $\frac14mc^2$, y $mc^2=1{,}8\times10^{16}\un J$.
+2. Con esa energía la nave solo llega a $0{,}07\,c$. Para $\frac35c$ hace falta $\frac14mc^2$, y $mc^2=1{,}8\times10^{16}\un J$.
+3. Es $25$ veces la energía en reposo de la nave. Con $v=\frac35c$, $\gamma-1=\frac14$ y la energía cinética es solo un cuarto de $mc^2$.
+4. Es $2500$ veces la energía en reposo de la nave. Con $v=\frac35c$, $\gamma-1=\frac14$ y la energía cinética es solo un cuarto de $mc^2$.
+
 # solución
 **El factor de Lorentz.** Con $v=\frac35c$:
 

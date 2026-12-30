@@ -196,8 +196,48 @@ def quantum():
     same("mq8a B", 500 * passes(vertical, tilted) * passes(tilted, horizontal), 125)
 
 
+def wrong_options():
+    """The mistakes behind the wrong options, where they give a number or a formula."""
+    g, big, m, length, friction = positive("g M m L mu")
+    slide = lambda speed: speed**2 / (2 * friction * g)
+    arrival = sp.sqrt(2 * g * length)
+    same("mc2a one block forgotten", m * (g - m * g / (big + m)), m * big * g / (big + m))
+    same("mc4a stuck together", slide(arrival / 3), length / (9 * friction))
+    same("mc4a equal masses", slide(arrival), length / friction)
+
+    near("em5a wavelength in air", 520 / 4, 130)
+    near("em5a one inversion", 520 / 1.3 / 2, 200)
+
+    for wavelength, energy in ((100, 12.4), (150, 8.3), (200, 6.2), (250, 5.0)):
+        near(f"fm1a {wavelength} nm", HC / wavelength, energy)
+
+    for wavelength, energy in ((0.3, 17), (3, 0.17), (30, 0.0017)):
+        near(f"fm2a {wavelength} nm", (HC / wavelength) ** 2 / (2 * ELECTRON_REST), energy, tolerance=0.03)
+    momentum = HC / 0.003
+    near("fm2a 0.003 nm", (momentum**2 + ELECTRON_REST**2) ** 0.5 - ELECTRON_REST, 1.5e5, tolerance=0.04)
+
+    near("fm3a smallest option", 1e-21 / 1.602e-19, 0.006, tolerance=0.05)
+    near("fm3a photon", 6.626e-34 * LIGHT / 1e-10, 2e-15)
+
+    root = 2**0.5
+    near("fm4a inverted", ((1 + root) / (1 - root)) ** 2, 34)
+    near("fm4a last option", 4 * root / (1 + root), 2.3, tolerance=0.02)
+
+    near("fm5a slowest", (2 * 4.5e11 / 0.2) ** 0.5 / LIGHT, 0.007, tolerance=0.02)
+    near("fm5a slow", (2 * 4.5e13 / 0.2) ** 0.5 / LIGHT, 0.07, tolerance=0.02)
+    near("fm5a rest energies", 4.5e17 / (0.2 * LIGHT**2), 25)
+    near("fm6a light", 6e11 / LIGHT, 2.0e3)
+    same("fm8a in series", sp.sqrt(R(1, 2) * R(15, 14)), sp.sqrt(R(15, 28)))
+
+    near("te3a", 1 - 273.15 / 373.15, 0.27)
+
+    near("mq3a excited", -13.6057 / 2 / 4, -1.7)
+    near("mq3a doubled", -13.6057 * 2, -27.2)
+
+
 mechanics()
 electromagnetism()
 heat()
 modern()
 quantum()
+wrong_options()

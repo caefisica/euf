@@ -30,6 +30,13 @@ Este modelo predice que la capacidad térmica $C$ es
 2. La capacidad térmica es $C=\dfrac{\partial E}{\partial T}$. La derivada de $\tanh u$ es $\operatorname{sech}^2u$.
 3. ¿Hay alguna temperatura $T>0$ donde el resultado diverge? ¿Podría aparecer $T_c$ en un modelo donde nadie la puso?
 
+# errores
+
+1. La fórmula es correcta, pero no diverge a ninguna temperatura. Tiene un máximo redondeado, que no es una transición de fase.
+2. Es la de un gas ideal monoatómico, que viene de la energía cinética. Aquí cada átomo tiene solo dos niveles.
+3. El modelo no tiene interacciones, así que no puede aparecer ninguna $T_c$. Además, esta expresión se anula en $T_c$ en lugar de divergir.
+4. La conclusión es correcta, pero la fórmula no. En el modelo solo hay $\mu h$ y $\kB T$, y ninguna $T_c$.
+
 # solución
 **Un átomo.** Tiene dos estados, con energías $-\mu h$ y $+\mu h$. Con $\beta=\dfrac1{\kB T}$, su función de partición es
 

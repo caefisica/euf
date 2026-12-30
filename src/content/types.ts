@@ -51,7 +51,7 @@ export type QuestionText = {
 export type QuestionBody = {
   text: Record<Language, QuestionText>;
   hints: string[];
-  /** Why each option after the official one is wrong. Empty until it is written. */
+  /** Why each option after the official one is wrong. */
   reasons: string[];
   solution: string;
   videos: VideoLink[];

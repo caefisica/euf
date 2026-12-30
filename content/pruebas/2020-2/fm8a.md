@@ -28,6 +28,13 @@ Considera las diferencias de energía vibracional $\Delta E$ entre el primer est
 2. Cada masa del modelo es un carbono con sus hidrógenos. Cuéntalos en la figura: no son los mismos en las dos moléculas.
 3. Dos cuerpos unidos por un resorte oscilan con $\omega=\sqrt{K/\mu}$, donde $\mu$ es la masa reducida. Dos resortes en paralelo suman sus constantes.
 
+# errores
+
+1. Olvida los hidrógenos. Cada masa es $15m_H$ con enlace simple y $14m_H$ con enlace doble.
+2. Combina los dos resortes en serie, con constante $\frac k2$. Están en paralelo, y la constante es $2k$.
+3. Es menor que $1$, como si el enlace doble vibrara más despacio. Tiene el doble de constante y menos masa, así que vibra más rápido. También olvida los hidrógenos.
+4. Es la razón invertida, $\Delta E$(simple)/$\Delta E$(doble).
+
 # solución
 **La frecuencia.** En el oscilador armónico los niveles están separados por $\Delta E=\hbar\omega$. La razón que se pide es la razón de las frecuencias. Dos masas iguales $M$ unidas por un resorte de constante $K$ oscilan como una sola partícula con la masa reducida:
 

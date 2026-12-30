@@ -20,6 +20,13 @@ Si $m_e$ es la masa del electrón y $c$ la velocidad de la luz en el vacío, ¿c
 2. En el caso límite, toda la energía del fotón se gasta en crear las masas y las partículas quedan en reposo.
 3. El positrón tiene la misma masa que el electrón.
 
+# errores
+
+1. Corresponde a un fotón con energía $4m_ec^2$. Puede crear el par, pero basta con $2m_ec^2$, y la longitud de onda es mayor.
+2. Cuenta la masa de una sola partícula. Se crean dos, el electrón y el positrón, y hacen falta $2m_ec^2$.
+3. Corresponde a un fotón con energía $\frac12m_ec^2$, que no alcanza ni para un electrón. El $2$ debe estar en el denominador.
+4. Corresponde a un fotón con energía $\frac14m_ec^2$. Hacen falta $2m_ec^2$, ocho veces más.
+
 # solución
 **Paso 1: qué energía hace falta.** El fotón desaparece y se crean un electrón y un positrón. Las dos partículas tienen la misma masa $m_e$, así que cada una necesita al menos su energía de reposo $m_ec^2$. En el caso límite nacen en reposo, sin energía cinética. La conservación de la energía exige
 

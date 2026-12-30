@@ -23,6 +23,13 @@ Los positrones creados en procesos de producción de pares pierden energía al a
 1. El positrón tiene la misma carga que el protón. ¿Qué cambia entonces respecto del hidrógeno?
 2. En el problema de dos cuerpos entra la masa reducida, $\mu=\dfrac{m_1m_2}{m_1+m_2}$, y la energía es proporcional a ella.
 
+# errores
+
+1. Es la energía del primer estado excitado del positronio, $\frac{-6{,}8}{2^2}\un{eV}$. Se pide el fundamental.
+2. Multiplica por $2$ en lugar de dividir. La masa reducida es $\frac{m_e}2$, y la energía es proporcional a ella.
+3. Es la del hidrógeno. El positrón pesa lo mismo que el electrón, y la masa reducida baja a la mitad.
+4. Es un cuarto de la del hidrógeno, como su nivel $n=2$. La masa reducida solo divide la energía entre $2$.
+
 # solución
 **Qué cambia respecto del hidrógeno.** El positrón tiene la carga $+e$ del protón, así que la energía potencial es la misma, $-\dfrac{e^2}{4\pi\epsilon_0r}$. La diferencia es la masa: el positrón tiene la masa $m_e$ del electrón, no la de un protón. Los dos giran alrededor del punto medio.
 

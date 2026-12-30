@@ -31,6 +31,13 @@ Considera ahora otra base del mismo espacio: $\ket+=\frac1{\sqrt2}(\ket0+\ket1)$
 1. Suma $\ket A$ y $\ket B$ antes de proyectar. Junta los coeficientes de $\ket0$ y los de $\ket1$.
 2. La probabilidad es $|\langle-|\psi\rangle|^2$. La amplitud es proporcional a la diferencia de los dos coeficientes.
 
+# errores
+
+1. Es la probabilidad de hallar $\ket1$ en el estado $\ket A$. Se pide $\ket-$ en el estado $\ket\psi$.
+2. Promedia las probabilidades de $\ket A$ y $\ket B$. En una superposición se suman las amplitudes, y aquí se cancelan.
+3. Es la probabilidad de hallar $\ket0$ en el estado $\ket A$. Se pide $\ket-$ en el estado $\ket\psi$.
+4. Es la probabilidad de hallar $\ket+$. $\ket\psi$ es $\ket+$ multiplicado por una fase.
+
 # solución
 **La suma.** Se juntan los coeficientes de $\ket0$ y los de $\ket1$:
 

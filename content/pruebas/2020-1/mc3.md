@@ -34,6 +34,13 @@ donde $a$ es una constante. Las ecuaciones de movimiento de la partícula son:
 2. $\theta$ aparece en dos términos de $L$: en $\sen^2\theta$ y en $\cos\theta$. Deriva los dos y cuida los signos.
 3. $\varphi$ no aparece en $L$, así que $mR^2\dot\varphi\sen^2\theta$ se conserva. Al derivarlo respecto del tiempo, $\theta$ también cambia.
 
+# errores
+
+1. El signo de $mR\ddot\theta$ es incorrecto. La ecuación es $\frac{\partial L}{\partial\theta}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot\theta}=0$, y la derivada temporal se resta.
+2. La primera ecuación es correcta, pero la segunda trata $\sen^2\theta$ como constante. Al derivarlo aparece $2\dot\theta\dot\varphi\cos\theta$.
+3. Tiene dos errores: el signo de $mR\ddot\theta$ y el término $2\dot\theta\dot\varphi\cos\theta$, que falta en la segunda ecuación.
+4. Falta un $2$ en la segunda ecuación. La derivada de $\sen^2\theta$ es $2\sen\theta\cos\theta\,\dot\theta$.
+
 # solución
 Cada coordenada $q$ tiene su ecuación de Euler-Lagrange:
 

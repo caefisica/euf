@@ -28,6 +28,13 @@ Si el choque entre la bola de acero y el bloque es elástico, ¿qué distancia r
 2. En la bajada se conserva la energía mecánica. En el choque elástico se conservan el momento y la energía cinética.
 3. En el frenado, el trabajo de la fricción consume toda la energía cinética del bloque.
 
+# errores
+
+1. Olvida elevar al cuadrado el $\frac23$. El bloque sale con $\frac23v$, y la distancia va con la velocidad al cuadrado.
+2. Falta $\mu_c$. Sin fricción el bloque no se detendría, así que la distancia debe crecer cuando $\mu_c$ baja.
+3. Corresponde a un choque en que los cuerpos quedan unidos, con velocidad $\frac v3$. En el choque elástico el bloque sale con $\frac23v$.
+4. Supone que el bloque sale con la velocidad de la bola, $v=\sqrt{2gL}$. Eso solo pasa si las masas son iguales.
+
 # solución
 El movimiento tiene tres etapas, y cada una se resuelve con una idea distinta.
 

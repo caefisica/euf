@@ -54,6 +54,13 @@ verifica cuál de estas afirmaciones es correcta sobre los posibles resultados d
 2. La probabilidad de medir $b_\pm$ es $|\langle b_\pm|\psi(t)\rangle|^2$.
 3. La suma y la resta de $e^{i\omega t}$ y $e^{-i\omega t}$ dan un coseno y un seno.
 
+# errores
+
+1. Los instantes son correctos, pero la probabilidad máxima es $\frac12$: $P_+=\frac12\cos^2\omega t$.
+2. Olvida la parte con $\ket{E_2}$, que siempre se lleva $\frac12$ de la probabilidad. $P_+$ nunca pasa de $\frac12$.
+3. En esos instantes $P_-=\frac12\sen^2\omega t$ vale cero. Además, nunca pasa de $\frac12$, porque $\ket{E_2}$ se lleva la otra mitad.
+4. $\ket{b_+}$ y $\ket{b_-}$ mezclan estados de energía distinta, así que $\hat B$ no conmuta con $\hat H$. Su valor medio oscila.
+
 # solución
 **Paso 1: el estado en el instante $t$.** Cada autoestado de energía gana una fase: $\ket{E_n}\to e^{-iE_nt/\hbar}\ket{E_n}$. Con $E_1=-\hbar\omega$, $E_2=0$ y $E_3=\hbar\omega$, las fases son $e^{i\omega t}$, $1$ y $e^{-i\omega t}$:
 

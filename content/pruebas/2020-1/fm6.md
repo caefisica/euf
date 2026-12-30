@@ -19,6 +19,13 @@ Considera la dispersión Compton entre un electrón libre de masa $m_0$ y un fot
 1. La energía del fotón es $hc/\lambda$. Si la energía baja a un tercio, ¿qué pasa con la longitud de onda?
 2. El corrimiento Compton es $\lambda'-\lambda=\dfrac{h}{m_0c}(1-\cos\theta)$.
 
+# errores
+
+1. A $0^\circ$ el fotón no se desvía y conserva toda su energía.
+2. A $45^\circ$ el fotón conserva cerca del $63\%$ de su energía. Para quedar con $\frac13$ debe desviarse más.
+3. A $135^\circ$ el fotón conserva cerca del $23\%$ de su energía, menos de $\frac13$.
+4. A $180^\circ$ el fotón pierde lo máximo posible y conserva $\frac15$ de su energía, menos de $\frac13$.
+
 # solución
 **Paso 1: la longitud de onda final.** La energía de un fotón es $E=hc/\lambda$, inversamente proporcional a $\lambda$. Si la energía baja a un tercio, la longitud de onda se triplica:
 

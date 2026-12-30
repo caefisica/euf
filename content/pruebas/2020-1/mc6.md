@@ -28,6 +28,13 @@ Si se puede despreciar el rozamiento, el módulo de la velocidad con la que el a
 2. La circunferencia es horizontal, así que la aceleración también lo es. Descompón la normal en vertical y horizontal, no a lo largo de la rampa.
 3. Divide la ecuación horizontal entre la vertical para eliminar la normal y la masa.
 
+# errores
+
+1. Toma la normal igual al peso. La vertical exige $N\cos\theta=mg$, así que $N$ es mayor, y al dividir queda la tangente.
+2. En una pista plana daría $\sqrt{gR}$. Sin rozamiento ni inclinación no hay fuerza hacia el centro, y la velocidad debe ser cero.
+3. Es la tangente invertida. En una pista casi plana la velocidad sería enorme, y debe tender a cero.
+4. Sobra el $2$. La fuerza hacia el centro es $\frac{mv^2}R$, sin el $\frac12$ de la energía cinética.
+
 # solución
 **Paso 1: las fuerzas.** Sin rozamiento, sobre el auto de masa $m$ actúan solo dos fuerzas: el peso $mg$, vertical hacia abajo, y la normal $N$, perpendicular a la pista. Como la pista forma un ángulo $\theta$ con la horizontal, la normal forma el mismo ángulo $\theta$ con la vertical.
 

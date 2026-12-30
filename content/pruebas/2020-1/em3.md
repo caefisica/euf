@@ -20,6 +20,13 @@ Un solenoide largo de $n$ vueltas por unidad de longitud conduce una corriente $
 2. El campo dentro de un solenoide largo es uniforme y paralelo al eje. ¿Cuántas veces aparece $n$ en él?
 3. La espira es una sola vuelta, así que el flujo es el campo por $A$.
 
+# errores
+
+1. Olvida que la derivada del coseno es un seno. La fem es cero cuando la corriente está en su máximo, porque ahí el flujo no cambia.
+2. El $n^2$ aparece en la autoinductancia del solenoide. Aquí el flujo atraviesa una sola espira, y el campo lleva un solo $n$.
+3. Tiene dos errores: el $n^2$, que es de la autoinductancia del solenoide, y el coseno, que al derivar pasa a seno.
+4. $\cos^2$ no sale de derivar un coseno. Además, la fem nunca cambiaría de signo, y con corriente alterna tiene que hacerlo.
+
 # solución
 **Paso 1: el campo del solenoide.** Dentro de un solenoide largo, con $n$ vueltas por unidad de longitud, el campo es uniforme y paralelo al eje:
 

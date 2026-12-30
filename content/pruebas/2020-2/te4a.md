@@ -42,6 +42,13 @@ Las respuestas correctas para los puntos i. y ii. son, respectivamente:
 2. Al cargar, la batería mueve una carga $CV$ a través de una diferencia de potencial $V$. Compara ese trabajo con la energía que queda en el capacitor.
 3. Al descargar, toda la energía guardada termina en el resistor. ¿Importa el valor de la resistencia?
 
+# errores
+
+1. El primer valor es la mitad. Al cargar, la batería entrega $CV^2$, el capacitor guarda $\frac12CV^2$ y la otra mitad se disipa entera.
+2. Los dos valores son menores. En los dos procesos se disipa $\frac12CV^2=1{,}87\times10^{-2}\un J$, y entre $373\un K$ da $50\un{\mu J/K}$.
+3. El segundo valor es la mitad. Al descargarse, el capacitor disipa en el resistor toda su energía, $\frac12CV^2$.
+4. Los dos valores son menores. La energía disipada es la misma en la carga y en la descarga, así que deben ser iguales.
+
 # solución
 **La idea.** El capacitor termina a la misma temperatura del reservorio, y su carga no aporta entropía. Lo que cambia es la entropía del reservorio, que recibe calor a temperatura constante:
 

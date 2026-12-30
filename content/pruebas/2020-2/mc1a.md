@@ -27,6 +27,13 @@ Determina el módulo de la aceleración de la masa $M_3$. Considera que los hilo
 1. Los hilos son inextensibles y verticales: si $M_3$ sube con aceleración $a$, las otras dos masas bajan con la misma $a$.
 2. Por simetría, las dos tensiones son iguales. Escribe la segunda ley para $M_3$ y para una de las masas laterales.
 
+# errores
+
+1. Toma $T=Mg$ en cada hilo, como si $M_1$ y $M_2$ estuvieran en equilibrio. Las dos bajan acelerando, y la tensión es menor.
+2. Las masas no se equilibran. De los dos lados tiran $M_1$ y $M_2$, con $2Mg$ en total, y $M_3$ solo pesa $Mg$.
+3. Es la cifra de la tensión: $T=M(g-a)=6{,}7\un N$. La aceleración es $\frac g3$.
+4. Es $\frac g4$, como si se movieran cuatro masas. La fuerza que sobra, $Mg$, acelera solo tres.
+
 # solución
 **La relación entre los movimientos.** Los hilos son inextensibles y las poleas están fijas. Si $M_3$ sube una distancia $x$, cada masa lateral baja la misma distancia $x$. Las tres aceleraciones tienen el mismo módulo $a$. Se toma $a$ positiva cuando $M_3$ sube.
 

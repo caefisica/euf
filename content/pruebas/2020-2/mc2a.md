@@ -28,6 +28,13 @@ El módulo de la fuerza que ejerce el bloque pequeño de masa $m$ sobre el bloqu
 2. Después aísla el bloque pequeño. Sobre él actúan solo su peso y la normal, y baja con esa aceleración.
 3. La fuerza que pide el problema es la reacción de esa normal.
 
+# errores
+
+1. Es el peso de los dos bloques de ese lado. El bloque pequeño solo aprieta con parte de su propio peso.
+2. Solo vale si el bloque pequeño no acelera. Aquí baja con aceleración $a$, y aprieta con $m(g-a)$.
+3. Es el peso de los tres bloques. La fuerza de contacto no puede pasar de $mg$, porque el bloque pequeño acelera hacia abajo.
+4. Olvida la inercia del bloque del otro lado y toma $a=\frac{mg}{M+m}$. Se mueven los tres: $a=\frac{mg}{2M+m}$.
+
 # solución
 **La aceleración del conjunto.** El hilo es inextensible, así que todo se mueve con el mismo módulo de aceleración $a$. El lado con el bloque pequeño baja. La polea no tiene masa y gira sin fricción en su eje, por lo que la tensión $T$ es igual a los dos lados.
 

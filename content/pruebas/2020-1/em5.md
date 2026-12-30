@@ -20,6 +20,13 @@ Un conductor, inicialmente neutro, se pone en contacto con un segundo conductor 
 2. La capacitancia del segundo conductor se conoce desde el inicio: $C_2=Q/V$.
 3. La carga total se conserva. ¿Cuánta le queda al segundo conductor?
 
+# errores
+
+1. Si los dos conductores son iguales, $q=\frac Q2$ y la capacitancia debe ser $\frac QV$. Esta da $\frac Q{6V}$.
+2. Es negativa, porque $q<Q$. Una capacitancia siempre es positiva.
+3. Suma las cargas en lugar de restarlas. El segundo conductor cede $q$ y se queda con $Q-q$.
+4. Es $\frac{Q-q}V$: divide la carga que le queda al segundo conductor entre su potencial inicial. Se pide $q$ entre el potencial final.
+
 # solución
 **Paso 1: el segundo conductor antes del contacto.** La capacitancia de un conductor es la razón entre su carga y su potencial, y solo depende de su forma. El segundo conductor empieza con carga $Q$ y potencial $V$:
 

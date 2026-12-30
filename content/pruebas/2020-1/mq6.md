@@ -28,6 +28,13 @@ $$\ket\psi=3\ket1+\ket2-\ket3+7\ket4.$$
 2. Con un estado sin normalizar, $\langle E\rangle=\dfrac{\bra\psi\hat H\ket\psi}{\langle\psi|\psi\rangle}$.
 3. Cada energía $nE_o$ pesa según el cuadrado de su coeficiente, así que el signo menos no importa.
 
+# errores
+
+1. Es casi la energía mínima, $E_o$. El estado $\ket4$ tiene una probabilidad de $\frac{49}{60}$, así que el valor debe quedar cerca de $4E_o$.
+2. Es el promedio simple de los cuatro niveles. Cada nivel pesa según su probabilidad, y $\ket4$ pesa mucho más.
+3. Usa los coeficientes sin elevarlos al cuadrado. Las probabilidades son $\frac9{60}$, $\frac1{60}$, $\frac1{60}$ y $\frac{49}{60}$.
+4. Es la energía del estado $\ket1$ solo. Los demás también aportan, sobre todo $\ket4$.
+
 # solución
 **Paso 1: la norma del estado.** El estado no está normalizado, así que el valor esperado se calcula como
 

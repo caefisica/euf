@@ -20,6 +20,13 @@ Dos cilindros idénticos, $A$ y $B$, aislados térmicamente y con pistones ideal
 2. En una adiabática reversible, $TV^{\gamma-1}$ es constante.
 3. Una molécula diatómica a temperatura ambiente tiene tres grados de libertad de traslación y dos de rotación. Con eso puedes hallar $\gamma$.
 
+# errores
+
+1. El gas se calentaría. Al empujar el pistón hace trabajo sin recibir calor, así que se enfría.
+2. El exponente está invertido. Es $\gamma-1=\frac25$, no $\frac52$.
+3. El gas se calentaría, y al hacer trabajo sin recibir calor debe enfriarse. Además, el exponente está invertido.
+4. Usa $\gamma=\frac53$, el de un gas monoatómico. El gas es diatómico, con $\gamma=\frac75$.
+
 # solución
 **Paso 1: qué proceso es.** Los cilindros están aislados, así que no hay calor, y el pistón de $B$ se mueve lentamente. Es una expansión adiabática reversible. El gas empieza en el volumen $V$ del cilindro $A$ y termina ocupando los dos cilindros, que son idénticos: $V_f=2V$.
 

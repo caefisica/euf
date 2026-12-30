@@ -34,6 +34,13 @@ donde $a$ es una constante. Una de las posibles ecuaciones de movimiento de la p
 2. Las ecuaciones deciden. La de $\varphi$ dice que $p_\varphi$ es constante, porque $\varphi$ no aparece en $L$.
 3. En la de $\theta$, el potencial aporta $-\dfrac{\partial}{\partial\theta}(aR\cos\theta)$. Revisa ese signo y el de $\ddot\theta$.
 
+# errores
+
+1. El momento es correcto, pero el signo de $mR\ddot\theta$ no. En la ecuación de Lagrange la derivada temporal se resta.
+2. El momento es correcto, pero la ecuación trata $\sen^2\theta$ como constante. Al derivarlo aparece $2\dot\theta\dot\varphi\cos\theta$.
+3. El momento es correcto, pero no la ecuación. Lo que se conserva es el producto $\dot\varphi\sen^2\theta$, no $\dot\varphi$.
+4. El momento es correcto, pero el signo de $a\sen\theta$ no. Al derivar $-aR\cos\theta$ sale $+aR\sen\theta$.
+
 # solución
 Cada opción junta una ecuación de movimiento y un momento conjugado. Calculamos los dos momentos y las dos ecuaciones, y comparamos.
 

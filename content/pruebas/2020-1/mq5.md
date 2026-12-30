@@ -42,6 +42,13 @@ III. Las energías son $E_n=\hbar\omega\,(n+1/2)$, $n=0,2,4,\dots$
 2. Para $x>0$ la ecuación es la misma que la del oscilador completo. Las soluciones que decaen en el infinito ya las conoces.
 3. Fíjate en la paridad de las autofunciones del oscilador completo.
 
+# errores
+
+1. Son las energías del oscilador completo, sin la pared. La pared exige $\psi(0)=0$, y solo la cumplen los $n$ impares.
+2. Los estados con $n$ par no se anulan en $x=0$, y la pared exige que se anulen.
+3. Las tres listas son distintas: dan energías mínimas diferentes. La correcta empieza en $n=1$, con $\frac32\hbar\omega$.
+4. La II es correcta. Los estados impares del oscilador ya se anulan en $x=0$, así que cumplen la condición de la pared.
+
 # solución
 **Paso 1: la condición en la pared.** En $x<0$ el potencial es infinito, así que ahí $\psi=0$. La función de onda es continua, y por eso
 

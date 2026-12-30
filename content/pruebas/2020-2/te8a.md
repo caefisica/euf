@@ -32,6 +32,13 @@ Si las celdas son estadísticamente independientes, la potencia media disipada e
 2. Desarrolla el cuadrado de la suma. Separa los términos con la misma celda, $\varepsilon_i^2$, de los términos con celdas distintas, $\varepsilon_i\varepsilon_j$.
 3. Para celdas distintas e independientes, el promedio del producto es el producto de los promedios. ¿Cuántos pares ordenados hay?
 
+# errores
+
+1. $V^2$ nunca es negativo, y su promedio solo es cero si ninguna celda funciona.
+2. Olvida los términos de una celda consigo misma, $\mean{\varepsilon_i^2}=pv^2$. Con una sola celda daría cero.
+3. El exponente $\frac vR$ es una corriente, y un exponente no puede tener unidades. Tampoco aparecen los productos entre celdas distintas.
+4. Con una sola celda da $p^2\frac{v^2}R$ y debe dar $p\frac{v^2}R$. Además, faltan los productos entre celdas distintas.
+
 # solución
 **Una celda.** Vale $v$ con probabilidad $p$ y 0 con probabilidad $1-p$. Sus promedios son
 

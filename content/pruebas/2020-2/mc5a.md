@@ -37,6 +37,13 @@ El punto de equilibrio estable $x_0$ del potencial $U(x)$ y la frecuencia angula
 1. En el equilibrio $U'(x_0)=0$. Es estable si además $U''(x_0)>0$. Aquí hay dos candidatos.
 2. Cerca del mínimo, $U$ se comporta como un resorte de constante $U''(x_0)$, y $\omega=\sqrt{U''(x_0)/m}$.
 
+# errores
+
+1. El punto es correcto, pero el $2$ está en el denominador. $U''(a)=\frac{2U_0}{a^2}$, y $\omega=\sqrt{U''(a)/m}$.
+2. La frecuencia sale de $U''(2a)$, pero en $2a$ la fuerza no es cero: $U'(2a)=\frac{3U_0}{4a}$.
+3. En $x=-a$ la energía potencial tiene un máximo, así que el equilibrio es inestable. Además, el $2$ de la frecuencia está invertido.
+4. La frecuencia es correcta, pero $x=-a$ es un máximo de la energía potencial. Ahí el equilibrio es inestable.
+
 # solución
 **Puntos de equilibrio.** La fuerza es $F=-U'(x)$, y se anula donde $U'(x)=0$. La derivada de $\dfrac xa$ es $\dfrac1a$, y la de $\dfrac ax$ es $-\dfrac a{x^2}$:
 

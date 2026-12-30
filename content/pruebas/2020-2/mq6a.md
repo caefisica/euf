@@ -46,6 +46,13 @@ III. La probabilidad de encontrar la partícula en el intervalo entre $x$ y $x+\
 2. Pon $t=0$. ¿La función que queda es real?
 3. La densidad de probabilidad de un paquete debe tender a cero lejos de su centro. ¿La expresión de III depende de $x$?
 
+# errores
+
+1. La I es falsa: esa expresión es parte de la fase, y la energía no es una función de $x$ y $t$. Además, falta la II.
+2. La III es falsa: le falta la gaussiana en $x$, así que daría la misma probabilidad en todas partes. Además, falta la II.
+3. La I es falsa: esa expresión es parte de la fase de la onda. El estado no tiene una energía definida, solo un valor medio.
+4. Las dos son falsas: la I toma parte de la fase como si fuera la energía, y a la III le falta la gaussiana en $x$. Falta la II: en $t=0$ la función de onda es real, y el momento medio es cero.
+
 # solución
 **Afirmación I: falsa.** Solo un estado estacionario tiene una energía definida $E$. Su función de onda es $\phi(x)\,\ee^{-iEt/\hbar}$, con $E$ constante y $|\psi|^2$ fija en el tiempo. Aquí el centro del paquete está en $x=\dfrac{Ft^2}{2m}$ y se mueve. El estado no es estacionario, es una mezcla de energías, y el factor que acompaña a $-it/\hbar$ en la fase no es la energía.
 

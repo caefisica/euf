@@ -28,6 +28,13 @@ Si el coeficiente de rozamiento estático entre las cajas es $\mu$ y no hay roza
 2. Ahora mira solo la caja de arriba. ¿Qué fuerza horizontal la acelera?
 3. El rozamiento estático toma el valor que haga falta, hasta un máximo. No siempre vale ese máximo.
 
+# errores
+
+1. Resta a $F$ un rozamiento con el piso, y el enunciado dice que no lo hay. Además, $F$ actúa sobre la caja grande, no sobre la menor.
+2. Resta el rozamiento, pero es la única fuerza horizontal sobre la caja menor. Es él quien le da la aceleración $\frac F{3m}$.
+3. Es el valor máximo del rozamiento estático. Solo se alcanza cuando la caja está a punto de resbalar.
+4. Resta el rozamiento entre las cajas de la fuerza total. Es una fuerza interna, y no cambia la aceleración del conjunto, $\frac F{3m}$.
+
 # solución
 **Paso 1: la aceleración del conjunto.** Las dos cajas se mueven juntas, con la misma aceleración $a$. Las tratamos como un solo cuerpo de masa $m+2m=3m$. El rozamiento entre ellas es una fuerza interna y no cuenta. Con el piso no hay rozamiento, así que la única fuerza horizontal externa es $F$:
 

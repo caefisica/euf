@@ -20,6 +20,13 @@ Considera un cuerpo negro esférico de radio $r$ en órbita circular alrededor d
 2. La potencia total del Sol se reparte sobre una esfera de radio $d$.
 3. El cuerpo intercepta la luz con su sección circular $\pi r^2$, pero emite por toda su superficie $4\pi r^2$.
 
+# errores
+
+1. Depende del radio $r$ del cuerpo. Lo que absorbe y lo que emite crecen los dos con $r^2$, y $r$ se cancela.
+2. La raíz es correcta, pero lleva $r$ en lugar de $R_\odot$. Lo que absorbe y lo que emite crecen los dos con $r^2$, y $r$ se cancela.
+3. Solo ocurriría pegado al Sol y rodeado de él. A la distancia $d$ la radiación llega mucho más débil.
+4. Falta la raíz. El balance da $T^4$ proporcional a $\frac{R_\odot^2}{d^2}$, y la raíz cuarta deja $\sqrt{\frac{R_\odot}{2d}}$.
+
 # solución
 En equilibrio, la potencia que el cuerpo absorbe es igual a la que emite.
 

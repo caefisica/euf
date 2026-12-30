@@ -20,6 +20,13 @@ Dos cilindros idénticos, $A$ y $B$, aislados térmicamente y con pistones ideal
 2. El gas empuja el pistón de $B$ mientras se expande. ¿De dónde sale la energía para ese trabajo?
 3. En una adiabática reversible, $TV^{\gamma-1}$ es constante. Para un gas monoatómico, $\gamma=5/3$.
 
+# errores
+
+1. El gas se calentaría. Al empujar el pistón hace trabajo sin recibir calor, así que se enfría.
+2. El exponente está invertido. Es $\gamma-1=\frac23$, no $\frac32$.
+3. El gas se calentaría, y al hacer trabajo sin recibir calor debe enfriarse. Además, el exponente está invertido.
+4. El exponente es $\gamma-1$. En un gas monoatómico $\gamma=\frac53$, y queda $\frac23$, no $\frac12$.
+
 # solución
 **Paso 1: qué proceso es.** Los cilindros están aislados, así que $\delta Q=0$. El pistón de $B$ se mueve lentamente, y el gas pasa por estados de equilibrio. Es una expansión adiabática reversible, en la que el gas empuja al pistón y hace trabajo.
 

@@ -28,6 +28,13 @@ En la interfaz entre las regiones I y II ($x=0$), el coeficiente de reflexión $
 2. En $x=0$ son continuas $\psi$ y $\psi'$. A la izquierda hay onda incidente y reflejada; a la derecha, solo transmitida.
 3. El resultado general es $R=\left(\dfrac{k_1-k_2}{k_1+k_2}\right)^2$. Solo importa la razón $k_2/k_1$.
 
+# errores
+
+1. Es la fracción invertida. Vale unos $34$, y un coeficiente de reflexión no puede pasar de $1$.
+2. Es el resultado clásico. La onda se refleja en parte cuando su número de onda cambia de golpe, también al bajar un escalón.
+3. El denominador es incorrecto. Debe ser la suma de los dos números de onda, $k_1+k_2=(1+\sqrt2)k_1$, no $2k_1$.
+4. Vale unos $2{,}3$, más que $1$. Se parece al coeficiente de transmisión, $\frac{4\sqrt2}{(1+\sqrt2)^2}$, sin el cuadrado.
+
 # solución
 **Los números de onda.** En cada región la energía cinética es $E-V$. En I el potencial es $V_0$, y en II es cero:
 

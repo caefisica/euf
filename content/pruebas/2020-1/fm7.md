@@ -26,6 +26,13 @@ Considera una partícula de masa $m$ confinada en una región unidimensional $0\
 2. En este pozo $E_n\propto n^2$. Calcula $(n+1)^2-n^2$ y divide entre $n^2$.
 3. $|\psi_n|^2$ oscila entre cero y un máximo. ¿Qué queda cuando las oscilaciones son muy finas?
 
+# errores
+
+1. $P_n$ es correcta, pero la que crece sin límite es $\Delta E_n$. Dividida entre $E_n$ queda $\frac{2n+1}{n^2}$, que tiende a cero.
+2. $\frac{\Delta E_n}{E_n}=\frac{2n+1}{n^2}$ tiende a cero. Y con $n$ grande la partícula se reparte por igual en todo el pozo: en la mitad del ancho está la mitad de la probabilidad.
+3. $\frac{\Delta E_n}{E_n}=\frac{2n+1}{n^2}$ tiende a cero, no a $1$. Y la probabilidad de la mitad central no puede desaparecer: con $n$ grande se reparte por igual.
+4. La primera parte es correcta. Pero con $n$ grande la partícula se reparte por igual en todo el pozo, y a la mitad central le toca $\frac12$.
+
 # solución
 **Paso 1: la separación relativa.** Las energías del pozo infinito son
 

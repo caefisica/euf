@@ -34,6 +34,13 @@ donde $a$ y $b$ son constantes positivas. Uno de los posibles puntos de equilibr
 2. Cerca de un mínimo, $U$ se parece a la energía de un resorte de constante $k=U''(x_0)$.
 3. Reemplaza $x_0^2$ en $U''(x)=6ax^2-2b$. ¿Qué signo tiene en $x=0$?
 
+# errores
+
+1. El punto es un mínimo, pero la frecuencia toma solo el $2b$ del término $x^2$. En el mínimo $U''=6b-2b=4b$.
+2. En $x=0$ hay un máximo local: $U''(0)=-2b$. El equilibrio es inestable, y la partícula no oscila alrededor de ese punto.
+3. Es donde $U=0$, no donde $U'=0$. Además, la constante del resorte en el mínimo es $4b$.
+4. La frecuencia es correcta, pero el punto es donde $U=0$. El equilibrio está donde $U'=0$, en $x=\pm\sqrt{b/a}$.
+
 # solución
 **Paso 1: los puntos de equilibrio.** La partícula está en equilibrio donde la fuerza $F=-\dfrac{\dd U}{\dd x}$ es cero. Derivamos $U=\frac12ax^4-bx^2$ término a término:
 

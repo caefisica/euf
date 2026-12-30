@@ -24,6 +24,13 @@ Si $\kB$ es la constante de Boltzmann y $\hbar$ la constante de Planck dividida 
 2. Los niveles de un oscilador son $\hbar\omega\left(n+\frac12\right)$. La función de partición es una serie geométrica.
 3. $F=-\kB T\ln Z$. Para simplificar $Z$, saca de factor común una exponencial en el denominador.
 
+# errores
+
+1. Es de un sistema con solo dos niveles, $\pm\frac{\hbar\omega}2$. El oscilador tiene infinitos niveles, y su suma da $\frac1{2\sinh}$. Además, faltaría el signo menos.
+2. Cuando $T\to0$ tiende a cero. Debe tender a $\frac32\hbar\omega$, la energía del punto cero de los tres modos.
+3. Es $3\kB T\,Z_1$. Falta el logaritmo: $f=-3\kB T\ln Z_1$.
+4. Cuenta un solo modo de vibración. Cada átomo tiene tres.
+
 # solución
 **Un oscilador.** Sus niveles son $E_n=\hbar\omega\left(n+\frac12\right)$. Se define $x=\dfrac{\hbar\omega}{\kB T}$. La función de partición suma $\ee^{-E_n/(\kB T)}$ sobre todos los niveles:
 

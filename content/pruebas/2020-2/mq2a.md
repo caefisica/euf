@@ -50,6 +50,13 @@ III. El hamiltoniano y el observable $\hat O$ son compatibles entre sí.
 2. Para la evolución, escribe el estado inicial como suma de autoestados de $\hat H$. Basta mirar el bloque de los dos primeros estados.
 3. Dos observables son compatibles si conmutan. Compara $\hat H\hat O$ con $\hat O\hat H$.
 
+# errores
+
+1. Falta la II. La probabilidad es $\cos^2\frac{\Delta t}\hbar$, y en $t=\frac{\pi\hbar}{2\Delta}$ vale cero.
+2. Falta la I. El autoestado de $\hat O$ con autovalor cero es $\ket2$, y el elemento $\hat H_{22}$ es cero.
+3. La III es falsa: $\hat H\hat O\ket1=-\lambda\Delta\ket2$ y $\hat O\hat H\ket1=0$, así que no conmutan. La I y la II son correctas.
+4. La III es falsa: $\hat H$ y $\hat O$ no conmutan. Y falta la I, porque $\hat H_{22}=0$.
+
 # solución
 Se llama $\ket1$, $\ket2$ y $\ket3$ a los vectores de la base. $\hat O$ es diagonal, y ellos son sus autoestados, con autovalores $-\lambda$, $0$ y $\lambda$.
 

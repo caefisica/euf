@@ -20,6 +20,13 @@ En condiciones adecuadas, se puede obtener un patrón de difracción cuando un h
 2. Para un electrón, $\lambda=h/p$, y a baja energía $K=p^2/2m$.
 3. Es cómodo usar $hc\approx1240\ \mathrm{eV\,nm}$ y $mc^2\approx511\ \mathrm{keV}$.
 
+# errores
+
+1. La longitud de onda sería de unos $4\un{nm}$, diez veces el espaciamiento. No habría difracción.
+2. La longitud de onda sería de unos $1{,}2\un{nm}$, el triple del espaciamiento. Es demasiado larga para que haya difracción.
+3. La longitud de onda sería de unos $0{,}12\un{nm}$. Se pide que sea del orden del espaciamiento, y con $10\un{eV}$ es casi igual.
+4. Es la más cercana si se usa $E=\frac{hc}\lambda$, que da unos $3000\un{eV}$. Esa fórmula es para fotones, y el electrón tiene masa.
+
 # solución
 **Paso 1: la longitud de onda que hace falta.** Un cristal actúa como una red de difracción. El patrón se nota cuando la longitud de onda de los electrones es parecida a la distancia entre los átomos:
 
