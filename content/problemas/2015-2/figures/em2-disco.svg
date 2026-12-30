@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path fill="currentColor" fill-opacity="0.16" fill-rule="evenodd" d="M30 105a130 48 0 1 0 260 0a130 48 0 1 0 -260 0ZM72 105a88 32 0 1 0 176 0a88 32 0 1 0 -176 0Z"/>
+  <path d="M160.0 105.0L160.0 14.0"/><path fill="currentColor" stroke="none" d="M160.0 14.0L163.5 22.0L156.5 22.0Z"/>
+  <text x="174" y="24" text-anchor="middle">*z*</text>
+  <path d="M160.0 105.0L241.6 93.0"/><path fill="currentColor" stroke="none" d="M241.6 93.0L234.2 97.6L233.2 90.7Z"/>
+  <text x="196" y="91" text-anchor="middle">*r*_1</text>
+  <path d="M160.0 105.0L243.6 141.8"/><path fill="currentColor" stroke="none" d="M243.6 141.8L234.8 141.8L237.6 135.3Z"/>
+  <text x="194" y="129" text-anchor="end">*r*_2</text>
+  <circle cx="160.0" cy="105.0" r="2.5" fill="currentColor" stroke="none"/>
+</svg>
