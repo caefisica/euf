@@ -1,0 +1,44 @@
+<svg viewBox="0 0 250 190" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M50 20V170H230" stroke-width="2"/>
+  <path d="M40 30l10 -10" stroke-width="0.8"/>
+  <path d="M40 40l10 -10" stroke-width="0.8"/>
+  <path d="M40 50l10 -10" stroke-width="0.8"/>
+  <path d="M40 60l10 -10" stroke-width="0.8"/>
+  <path d="M40 70l10 -10" stroke-width="0.8"/>
+  <path d="M40 80l10 -10" stroke-width="0.8"/>
+  <path d="M40 90l10 -10" stroke-width="0.8"/>
+  <path d="M40 100l10 -10" stroke-width="0.8"/>
+  <path d="M40 110l10 -10" stroke-width="0.8"/>
+  <path d="M40 120l10 -10" stroke-width="0.8"/>
+  <path d="M40 130l10 -10" stroke-width="0.8"/>
+  <path d="M40 140l10 -10" stroke-width="0.8"/>
+  <path d="M40 150l10 -10" stroke-width="0.8"/>
+  <path d="M40 160l10 -10" stroke-width="0.8"/>
+  <path d="M40 170l10 -10" stroke-width="0.8"/>
+  <path d="M40 180l10 -10" stroke-width="0.8"/>
+  <path d="M50 180l10 -10" stroke-width="0.8"/>
+  <path d="M60 180l10 -10" stroke-width="0.8"/>
+  <path d="M70 180l10 -10" stroke-width="0.8"/>
+  <path d="M80 180l10 -10" stroke-width="0.8"/>
+  <path d="M90 180l10 -10" stroke-width="0.8"/>
+  <path d="M100 180l10 -10" stroke-width="0.8"/>
+  <path d="M110 180l10 -10" stroke-width="0.8"/>
+  <path d="M120 180l10 -10" stroke-width="0.8"/>
+  <path d="M130 180l10 -10" stroke-width="0.8"/>
+  <path d="M140 180l10 -10" stroke-width="0.8"/>
+  <path d="M150 180l10 -10" stroke-width="0.8"/>
+  <path d="M160 180l10 -10" stroke-width="0.8"/>
+  <path d="M170 180l10 -10" stroke-width="0.8"/>
+  <path d="M180 180l10 -10" stroke-width="0.8"/>
+  <path d="M190 180l10 -10" stroke-width="0.8"/>
+  <path d="M200 180l10 -10" stroke-width="0.8"/>
+  <path d="M210 180l10 -10" stroke-width="0.8"/>
+  <path d="M220 180l10 -10" stroke-width="0.8"/>
+  <circle cx="110" cy="110" r="60" stroke-width="1.8"/>
+  <path d="M110 110L152.4 67.6" stroke-width="1"/>
+  <text x="124" y="84" text-anchor="middle" font-size="14">*R*</text>
+  <path d="M156 57A70 70 0 0 0 112 38M120 34.500L112 38L119 43" stroke-width="1.3"/>
+  <text x="146" y="36" text-anchor="middle" font-size="14">*ω*</text>
+  <path d="M205.0 50.0L205.0 100.0M201.0 93.0L205.0 100.0L209.0 93.0" stroke-width="1.2"/>
+  <text x="219" y="80" text-anchor="middle" font-size="14">*g*</text>
+</svg>

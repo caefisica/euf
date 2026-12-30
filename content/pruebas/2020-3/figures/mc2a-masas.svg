@@ -1,0 +1,15 @@
+<svg viewBox="0 0 330 200" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M55 58H275V190M55 58V190M73 190V76H257V190" stroke-width="1.8"/>
+  <path d="M55 58L40 44M275 58L290 44" stroke-width="1.2"/>
+  <path d="M145 40H40V120M185 40H290V120" stroke-width="1.1"/>
+  <path d="M145 24h40v34h-40Z" stroke-width="1.8"/>
+  <text x="165" y="46" text-anchor="middle" font-size="14">*m*_1</text>
+  <path d="M22 120h33v40h-33Z" stroke-width="1.8"/>
+  <text x="38" y="145" text-anchor="middle" font-size="14">*m*_2</text>
+  <path d="M275 120h33v40h-33Z" stroke-width="1.8"/>
+  <text x="292" y="145" text-anchor="middle" font-size="14">*m*_3</text>
+  <path d="M145.0 40.0L105.0 40.0M112.0 36.0L105.0 40.0L112.0 44.0" stroke-width="1.8"/>
+  <text x="118" y="30" text-anchor="middle" font-size="14">*T*_2</text>
+  <path d="M185.0 40.0L225.0 40.0M218.0 44.0L225.0 40.0L218.0 36.0" stroke-width="1.8"/>
+  <text x="213" y="30" text-anchor="middle" font-size="14">*T*_3</text>
+</svg>
