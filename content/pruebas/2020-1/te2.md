@@ -20,6 +20,13 @@ Un aparato de aire acondicionado ideal opera un ciclo de Carnot: absorbe una can
 2. En un ciclo de Carnot, $\dfrac{Q_1}{T_1}=\dfrac{Q_2}{T_2}$, y además $W=Q_1-Q_2$.
 3. Llegas a una ecuación de segundo grado para $T_2$.
 
+# errores
+
+1. Con un consumo $W$ pequeño, lo que queda bajo la raíz es negativo y $T_2$ no sería real. Debe tender a $T_1$.
+2. El signo de $\frac W{2A}$ fuera de la raíz es incorrecto. Al ordenar $WT_2=A(T_1-T_2)^2$ sale $T_2^2-\left(2T_1+\frac WA\right)T_2+T_1^2=0$.
+3. El signo dentro de la raíz es incorrecto. Con un consumo $W$ pequeño quedaría negativo y $T_2$ no sería real.
+4. Falta $\frac W{2A}$ fuera de la raíz. Además, con un consumo $W$ pequeño lo que queda bajo la raíz es negativo.
+
 # solución
 **Paso 1: el estado estacionario.** La temperatura $T_2$ de la casa no cambia. Entonces el calor que el aparato saca, $Q_2$, es igual al que entra por las paredes en el mismo tiempo:
 

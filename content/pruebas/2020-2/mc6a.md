@@ -46,6 +46,13 @@ III. La energía total de la partícula y el momento angular $\mathbf L$ de la p
 2. En la órbita circular, la fuerza es la centrípeta: $F(R)=m\omega_c^2R$.
 3. ¿Qué torque hace una fuerza que siempre apunta al origen?
 
+# errores
+
+1. La I es falsa: el rotacional es cero, pero al derivar $U$ sale $-\frac k{r^5}$, no $-\frac k{r^3}$. Y la III es verdadera.
+2. La II es falsa: de $\frac k{R^5}=m\omega_c^2R$ sale $\omega_c=\sqrt{\frac k{mR^6}}$, sin el $2$. Y la III es verdadera.
+3. La I es falsa por su segunda mitad: la fuerza es $-\frac k{r^5}$, no $-\frac k{r^3}$.
+4. La II es falsa: la frecuencia es $\sqrt{\frac k{mR^6}}$, sin el $2$.
+
 # solución
 **La fuerza.** El potencial solo depende de $r$, así que la fuerza es radial. Se deriva $r^{-4}$, que da $-4r^{-5}$:
 

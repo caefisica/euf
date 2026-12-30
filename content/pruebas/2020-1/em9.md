@@ -26,6 +26,13 @@ Un capacitor de placas paralelas está formado por placas circulares de radio $R
 2. Entre las placas no hay corriente de conducción. El campo magnético viene de la corriente de desplazamiento: $\nabla\times\vec B=\mu_0\epsilon_0\dfrac{\partial\vec E}{\partial t}$.
 3. Aplica esa ley a una circunferencia de radio $r$ centrada en el eje. Al derivar el coseno aparece un signo: compáralo con el de $\vec E$.
 
+# errores
+
+1. El campo eléctrico entre placas grandes es uniforme, $\frac{V_0}d$, y no depende de $r$. Además, sigue al coseno del potencial, no al seno.
+2. El campo eléctrico entre placas grandes es uniforme y no depende de $r$. Y el magnético va con $\frac dr$, que en el eje se hace infinito.
+3. El campo eléctrico entre placas grandes es uniforme y no depende de $r$. Y el magnético debe crecer con $r$ y anularse en el eje.
+4. El signo de $\vec B$ es incorrecto. El signo menos de $\vec E$ y el que sale al derivar el coseno se cancelan.
+
 # solución
 **Paso 1: el campo eléctrico.** Como $R\gg d$, el campo es uniforme entre las placas, igual que en un capacitor estático. La variación es lenta ($\omega R\ll c$), así que en cada instante vale la relación estática entre campo y potencial, $E_z=-\dfrac{\partial V}{\partial z}$. Si el potencial sube $V$ en la distancia $d$ en el sentido de $+z$,
 

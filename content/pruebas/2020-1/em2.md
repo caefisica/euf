@@ -26,6 +26,13 @@ Un capacitor de capacitancia $C$ está totalmente cargado con una carga $Q_0$. L
 2. La energía es proporcional al cuadrado de la carga. ¿Cae más rápido o más lento que ella?
 3. Iguala cada exponencial a $1/3$ y toma logaritmos: $\ln(1/3)=-\ln3$.
 
+# errores
+
+1. $t_U$ es correcto, pero $t_Q$ olvida el logaritmo. De $e^{-t/\tau}=\frac13$ sale $t=\ln(3)\,\tau$. En $3\tau$ solo queda un $5\%$ de la carga.
+2. $e^\tau$ no puede ser un tiempo: un exponente no lleva unidades. Y $3\tau$ olvida el logaritmo.
+3. $t_Q$ es correcto, pero la energía depende de $Q^2$ y cae al doble de ritmo. $t_U$ es la mitad.
+4. $e^\tau$ no puede ser un tiempo: un exponente no lleva unidades. Y $\ln(3)\,\tau$ es el tiempo de la carga, no el de la energía.
+
 # solución
 **Paso 1: la carga durante la descarga.** La ley de mallas dice que el voltaje del capacitor es igual al de la resistencia: $Q/C=RI$. La corriente sale de la carga que pierde el capacitor, $I=-\dd Q/\dd t$:
 

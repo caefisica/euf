@@ -32,6 +32,13 @@ La energía interna de este sistema es:
 2. En la integral en $x$, cambia a la variable $z=(\beta\alpha)^{1/n}x$. Así toda la dependencia en $\beta$ sale de la integral.
 3. $U=-\dfrac{\partial\ln Z}{\partial\beta}$. Solo importan las potencias de $\beta$.
 
+# errores
+
+1. La constante $c_n$ no puede quedar: multiplica a la función de partición y se va al derivar el logaritmo.
+2. Es la energía de un gas ideal en tres dimensiones. Aquí hay una sola, y con $n=2$ debe dar $N\kB T$.
+3. Pone $n$ en lugar de $\frac1n$. Con $n=2$ daría $\frac52N\kB T$, y el oscilador armónico tiene $N\kB T$.
+4. Solo vale para $n=2$. Un término $\alpha x^n$ aporta $\frac1n\kB T$, y no siempre $\frac12\kB T$.
+
 # solución
 **Paso 1: la función de partición de un oscilador.** Los osciladores son independientes, así que basta uno y al final multiplicamos la energía por $N$. Con $\beta=1/(\kB T)$,
 

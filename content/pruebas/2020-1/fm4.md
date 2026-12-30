@@ -20,6 +20,13 @@ Un protón de masa $m$ y carga eléctrica $e$ está en reposo en el origen de un
 2. Halla $p$ en el instante $T$. No necesitas la velocidad.
 3. La energía total cumple $\mathcal E^2=(pc)^2+(mc^2)^2$.
 
+# errores
+
+1. La energía bajaría con el tiempo. El campo acelera al protón, así que debe subir.
+2. La raíz está en el denominador, y la energía bajaría con el tiempo. El campo acelera al protón, así que debe subir.
+3. Es la energía en reposo, la del instante inicial. El campo hace trabajo sobre el protón y le da energía cinética.
+4. Olvida la raíz de $\sqrt{(mc^2)^2+(pc)^2}$. Con $T$ pequeño daría el doble de la energía cinética clásica.
+
 # solución
 Llamamos $\mathcal E$ a la energía del protón, para no confundirla con el campo $E$.
 

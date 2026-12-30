@@ -24,6 +24,13 @@ Dos partículas de masas iguales a $m$ y cargas iguales a $q$ cuelgan de un mism
 2. Divide la ecuación horizontal entre la vertical para eliminar la tensión. Queda la tangente del ángulo que cada hilo forma con la vertical.
 3. Cada carga se aparta $d/2$ de la vertical. Para un ángulo pequeño, la tangente vale casi lo mismo que el seno, $(d/2)/l$.
 
+# errores
+
+1. Usa $\frac dl$ como seno del ángulo. Cada hilo se separa solo $\frac d2$ de la vertical, así que es $\frac d{2l}$.
+2. No tiene unidades de longitud. El corchete es una longitud al cubo, porque la fuerza eléctrica también lleva $d^2$, y hace falta la raíz cúbica.
+3. El corchete es correcto, pero es una longitud al cubo. Con la raíz cuadrada no quedan unidades de longitud.
+4. Es una longitud al cubo, no una longitud. Olvida que la fuerza eléctrica depende de $d$.
+
 # solución
 **Las fuerzas.** Sobre cada carga actúan su peso $mg$, la tensión $T$ del hilo y la repulsión eléctrica $F$ de la otra carga. Sea $\alpha=\theta/2$ el ángulo de cada hilo con la vertical. En equilibrio,
 

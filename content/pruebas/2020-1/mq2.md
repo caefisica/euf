@@ -38,6 +38,13 @@ donde $i=\sqrt{-1}$. Indica la afirmación correcta:
 2. Una matriz es hermítica si no cambia al transponerla y conjugarla. Entonces la diagonal es real, y los elementos simétricos respecto a ella son conjugados.
 3. Compara las matrices con las de Pauli.
 
+# errores
+
+1. No conmutan. Por ejemplo, $\hat B\hat C$ y $\hat C\hat B$ tienen signos opuestos.
+2. Sus autovalores son $i$ y $-i$, y los de un operador hermítico son reales. Al conjugar y transponer sale $-\hat A$.
+3. Sus autovalores son $i$ y $-i$, que son distintos. No hay degeneración.
+4. Si compartieran los autovectores, conmutarían, y $\hat B\hat C\ne\hat C\hat B$.
+
 # solución
 **Paso 1: qué matriz puede ser un observable.** Los resultados de una medida son números reales. Por eso un observable se representa con un operador hermítico, que cumple $\hat O^\dagger=\hat O$. La matriz $\hat O^\dagger$ se obtiene al transponer $\hat O$ y conjugar cada elemento.
 

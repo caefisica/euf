@@ -23,6 +23,13 @@ El potencial eléctrico en la superficie de una cáscara esférica hueca de radi
 1. Dentro no hay cargas, así que el potencial cumple la ecuación de Laplace. Además debe ser finito en el centro y valer $V_0\cos\theta$ en $r=R$.
 2. Con simetría azimutal, las soluciones son $r^\ell P_\ell(\cos\theta)$ y $r^{-(\ell+1)}P_\ell(\cos\theta)$. ¿Qué polinomio de Legendre es $\cos\theta$?
 
+# errores
+
+1. Es la solución de afuera. Coincide con $V_0\cos\theta$ en la superficie, pero se hace infinita en el centro.
+2. En la superficie da $V_0\sen\theta$, no $V_0\cos\theta$. Además, se hace infinita en el centro.
+3. En la superficie da $V_0\sen\theta$, no $V_0\cos\theta$.
+4. En la superficie es correcta, pero el logaritmo se hace infinito en el centro. Dentro de la cáscara no hay cargas que lo expliquen.
+
 # solución
 **La ecuación.** Dentro de la cáscara no hay cargas, y el potencial cumple $\nabla^2V=0$. El potencial de la superficie no depende del ángulo $\varphi$. La solución general con esa simetría es
 

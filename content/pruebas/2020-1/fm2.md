@@ -26,6 +26,13 @@ Una partícula puntual de masa $m$ se mueve al inicio con velocidad $v=\frac45c$
 2. Para cualquier partícula, $v=\dfrac{pc^2}{E}$. Con eso no necesitas hallar $M$.
 3. Con $v=\frac45c$, el factor $\gamma$ es una fracción sencilla.
 
+# errores
+
+1. Multiplica $v$ por $\frac1\gamma=\frac35$. La velocidad del conjunto es $\frac{pc^2}E$, con el momento y la energía totales.
+2. Usa $\gamma=\frac35$, el inverso del valor correcto. Con $v=\frac45c$, $\gamma=\frac53$.
+3. El conjunto tiene más masa que la partícula inicial y el mismo momento, así que debe ir más lento.
+4. No hace falta conocer $M$. La conservación del momento y la de la energía dan $v'$, y también $M$.
+
 # solución
 Se conservan la energía total y el momento lineal. La energía total de cada partícula incluye la de reposo.
 

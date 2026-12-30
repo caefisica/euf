@@ -30,6 +30,13 @@ En regiones muy alejadas del conductor, las contribuciones adicionales debidas a
 2. El conductor es neutro. ¿Qué término elimina eso?
 3. El campo externo separa las cargas del conductor: unas van hacia un lado y las opuestas hacia el otro.
 
+# errores
+
+1. Así decae el potencial de una carga, o el campo de una línea infinita. El conductor es pequeño y neutro.
+2. Así decae el campo de una carga neta, y el conductor es neutro. También es como decae el potencial del dipolo, pero se pide el campo.
+3. Así decae el campo de un cuadrupolo. El campo externo separa las cargas del conductor y crea un dipolo, que domina a grandes distancias.
+4. Un decaimiento exponencial necesita cargas libres alrededor que apantallen el campo. Aquí fuera del conductor no hay ninguna.
+
 # solución
 **De dónde viene la contribución.** El campo $\vec E_0$ mueve cargas en el conductor y las acumula en su superficie. La diferencia $\vec E-\vec E_0$ es el campo de esas cargas inducidas.
 

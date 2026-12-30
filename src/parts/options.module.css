@@ -12,12 +12,10 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 }
 
-/* The last column holds the room of the verdict from the start, so nothing
-   moves when it appears. */
 .option {
   position: relative;
   display: grid;
-  grid-template-columns: 2rem minmax(0, auto) minmax(1.25rem, 1fr);
+  grid-template-columns: 2rem minmax(0, 1fr);
   column-gap: var(--space-3);
   align-content: center;
   align-items: baseline;
@@ -51,7 +49,8 @@
   outline-offset: calc(-1 * var(--focus-width));
 }
 
-/* A circle to fill in, as on the answer sheet. */
+/* A circle to fill in, as on the answer sheet. Once checked, it holds the
+   verdict: beside the option there is no room for one on a phone. */
 .letter {
   display: grid;
   place-items: center;
@@ -62,7 +61,7 @@
   font-weight: var(--weight-strong);
 }
 
-.option:has(.input:checked) .letter {
+.option:not([data-checked]):has(.input:checked) .letter {
   border-color: var(--fg);
   background: var(--fg);
   color: var(--surface);
@@ -92,10 +91,8 @@
 }
 
 .verdict {
-  align-self: center;
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--_verdict);
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 .verdict svg {

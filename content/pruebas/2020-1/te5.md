@@ -66,6 +66,13 @@ ii) Determina el mayor calor específico de la muestra, entre los de los estados
 2. El calor recibido es la potencia por el tiempo. El calor de transformación es $L=Q/m$ y el calor específico es $c=Q/(m\,\Delta T)$.
 3. Antes de calcular, compara las pendientes: donde la temperatura sube más despacio, el calor específico es mayor. Revisa también las unidades de cada opción.
 
+# errores
+
+1. Los números son correctos, pero el calor de transformación no lleva kelvin. La temperatura no cambia durante la transformación.
+2. $3{,}0\un{kJ/(kg.K)}$ es el calor específico de la primera fase. Se pide el mayor, el de la segunda.
+3. Toma el calor específico de la primera fase, que es el menor. Además, lo da por gramo y no por kilogramo, mil veces más.
+4. Los números son correctos, pero las unidades están intercambiadas. Lleva kelvin el calor específico, no el de transformación.
+
 # solución
 El horno entrega $P=1{,}0\ \mathrm{kJ/min}$. En un tiempo $\Delta t$ la muestra recibe un calor $Q=P\,\Delta t$. Su masa es $m=0{,}2\ \mathrm{kg}$.
 

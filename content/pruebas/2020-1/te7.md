@@ -40,6 +40,13 @@ donde $p+q=1$.
 2. La varianza es $(\Delta n)^2=\langle n^2\rangle-\langle n\rangle^2$. Las dos sumas de la sugerencia son $\langle n\rangle$ y $\langle n^2\rangle$, con $l=N$.
 3. Al final escribe $q=1-p$ y $p=V/V_0$.
 
+# errores
+
+1. Es el límite cuando $N\to\infty$. Con $N$ finito el número de moléculas en $V$ sí fluctúa.
+2. Crece sin límite con $N$. Las fluctuaciones relativas deben hacerse más pequeñas cuando hay más moléculas.
+3. No depende de $N$ ni de $V$. Con $V=V_0$ todas las moléculas están dentro y la fluctuación debe ser cero.
+4. Crece con $N$. Las fluctuaciones relativas deben hacerse más pequeñas cuando hay más moléculas, como $N^{-1/2}$.
+
 # solución
 **Paso 1: la distribución.** Cada molécula está dentro de $V$ con probabilidad $p$ o fuera con probabilidad $q=1-p$, sin depender de las demás, porque el gas es ideal. La probabilidad de que haya $n$ dentro es la binomial:
 

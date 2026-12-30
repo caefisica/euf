@@ -38,6 +38,13 @@ Con el postulado fundamental de la mecánica estadística podemos decir que el n
 2. Escribe las parejas $(m_1,m_2)$ que cumplen esa condición.
 3. En un sistema aislado, todos los estados accesibles son igualmente probables.
 
+# errores
+
+1. $4$ es el total de estados de dos espines $\frac12$. Con espín 1 y esta energía solo quedan dos: $(1,0)$ y $(0,1)$.
+2. Los dos valores se contradicen: con $4$ estados igualmente probables, cada uno tendría $\frac14$. Con esta energía solo hay dos.
+3. Cuenta los nueve estados posibles y olvida que la energía está fija. Solo dos cumplen $m_1+m_2=1$.
+4. $\frac29$ sería la probabilidad de tener esta energía si los nueve estados fueran igualmente probables. Aquí la energía ya está fija.
+
 # solución
 **Paso 1: la condición sobre los espines.** La energía está fija en $E=-g\mu_Bh$. La igualamos al hamiltoniano:
 

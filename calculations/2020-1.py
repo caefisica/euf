@@ -249,8 +249,42 @@ def heat():
     same("te10", -sp.log(kinetic).diff(beta), 1 / (2 * beta))
 
 
+def wrong_options():
+    """The mistakes behind the wrong options, where they give a number or a formula."""
+    a, b, g, k, m, radius, mu, start, t = positive("a b g k m R mu v0 t")
+    x = sp.symbols("x", real=True)
+
+    well = a * x**4 / 2 - b * x**2
+    same("mc1 zero of U", well.subs(x, sp.sqrt(2 * b / a)), 0)
+    same("mc1 top", well.diff(x, 2).subs(x, 0), -2 * b)
+    same("mc5 potential as force", sp.sqrt(k * radius**4 / 4 / radius / (m * radius)), sp.sqrt(k * radius**2 / (4 * m)))
+    same("mc10 constant speed", sp.solve(R(5, 2) * mu * g * t - start, t)[0], 2 * start / (5 * mu * g))
+
+    near("em2 three time constants", float(sp.exp(-3)), 0.05)
+    same("em5 equal conductors", R(1, 2) / (1 + R(1, 2)) * R(1, 2), R(1, 6))
+
+    kept = lambda degrees: R(1, 2) / (R(1, 2) + 1 - sp.cos(sp.rad(degrees)))
+    near("fm6 45", float(kept(45)), 0.63)
+    near("fm6 135", float(kept(135)), 0.23, tolerance=0.02)
+    same("fm6 180", kept(180), R(1, 5))
+
+    for energy, wavelength in ((0.1, 3.9), (1, 1.2), (100, 0.12)):
+        near(f"fm8 {energy} eV", HC / (2 * ELECTRON_REST * energy) ** 0.5, wavelength, tolerance=0.03)
+    near("fm8 photon", HC / 0.4, 3100)
+
+    outdoors, indoors, ratio = positive("T1 T2 s")
+    quadratic = indoors**2 - (2 * outdoors + ratio) * indoors + outdoors**2
+    same("te2", sp.expand((outdoors - indoors) ** 2 - ratio * indoors - quadratic), 0)
+
+    first, second = positive("omega1 omega2")
+    third_sum = (first + second) / 2 + 2 * (first - second)
+    same("mq9 third product", sp.expand((first + second) / 2 * 2 * (first - second)), first**2 - second**2)
+    same("mq9 third sum", third_sum - 2 * first, (first - 3 * second) / 2)
+
+
 mechanics()
 electromagnetism()
 heat()
 modern()
 quantum()
+wrong_options()

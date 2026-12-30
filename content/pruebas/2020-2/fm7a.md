@@ -28,6 +28,13 @@ Si la masa del electrón es $m_0$ y su carga tiene **módulo** $e$, el vector ca
 2. La fuerza magnética hace de fuerza centrípeta: $evB=m_0v^2/R$.
 3. Para el sentido, mira la entrada del analizador: la velocidad va hacia $+\hat y$ y la fuerza debe ir hacia $+\hat x$. Recuerda que la carga del electrón es negativa.
 
+# errores
+
+1. Olvida que la carga del electrón es negativa. El módulo es correcto, pero este campo lo desviaría hacia $-x$.
+2. Tiene dos errores: olvida el signo de la carga y el $2$ de $p=\sqrt{2m_0E_c}$.
+3. $R$ está en el numerador. De $evB=\frac{m_0v^2}R$ sale $B=\frac{m_0v}{eR}$: un radio mayor pide un campo más débil.
+4. Falta un $2$ en la raíz. De $E_c=\frac{p^2}{2m_0}$ sale $p=\sqrt{2m_0E_c}$.
+
 # solución
 **El momento del electrón.** El fotón entrega $hf$. De esa energía, $E_B$ se gasta en sacar al electrón, y el resto es energía cinética:
 

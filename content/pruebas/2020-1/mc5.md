@@ -34,6 +34,13 @@ donde $k$ es una constante positiva. El movimiento de la partícula es una órbi
 2. Iguala $|F(R)|=m\omega_c^2R$ y despeja $\omega_c$.
 3. La energía cinética es $\frac12m\omega_c^2R^2$. Escríbela en términos de $kR^4$ antes de sumar.
 
+# errores
+
+1. La energía es solo la potencial, $\frac14kR^4$. Falta la cinética, $\frac12kR^4$. La frecuencia tampoco lleva el $2$.
+2. La energía es solo la cinética, $\frac12kR^4$. Falta la potencial, $\frac14kR^4$. La frecuencia tampoco lleva el $2$.
+3. La frecuencia es correcta, pero la energía es el doble. La cinética es $\frac12kR^4$ y la potencial $\frac14kR^4$.
+4. La frecuencia usa $\frac UR$ como fuerza. La fuerza es la derivada, $kR^3$. La energía tampoco es correcta: suma $\frac34kR^4$.
+
 # solución
 **Paso 1: la fuerza.** En un potencial central la fuerza es radial y vale
 

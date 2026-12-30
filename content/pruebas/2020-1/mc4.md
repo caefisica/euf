@@ -24,6 +24,13 @@ En términos de las coordenadas polares del plano, $r$ y $\theta$, el lagrangian
 2. Halla $U_2$ con $F_2=-\dfrac{\dd U_2}{\dd r}$, tomando $U_2=0$ en el infinito.
 3. En polares, $x=r\cos\theta$, $y=r\sen\theta$, y la velocidad tiene una parte radial y otra angular.
 
+# errores
+
+1. El signo del último término es incorrecto. La energía potencial es $+\frac b{3r^3}$, y en el lagrangiano se resta.
+2. Falta la energía cinética del movimiento angular, $\frac12mr^2\dot\theta^2$. Además, el signo del último término es incorrecto.
+3. Pone la fuerza, $\frac b{r^4}$, en lugar de la energía potencial. Al integrarla sale $\frac b{3r^3}$.
+4. Tiene dos errores: falta $\frac12mr^2\dot\theta^2$ y pone la fuerza, $\frac b{r^4}$, en lugar de la energía potencial.
+
 # solución
 El lagrangiano es $L=T-U$, con $T$ la energía cinética y $U=U_1+U_2$ la energía potencial total. La fuerza $\mathbf F_2$ también tiene una energía potencial, porque es central y solo depende de $r$.
 

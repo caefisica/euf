@@ -23,6 +23,13 @@ Considera una espira cuadrada de alambre de resistencia $R$, ubicada en el plano
 1. La ley de Faraday da la fem: $\varepsilon=-\dfrac{\dd\Phi_B}{\dd t}$. La corriente es $\varepsilon/R$.
 2. El campo cambia con $x$, así que el flujo es una integral. Divide el cuadrado en franjas de ancho $\dd x$ y alto $L$.
 
+# errores
+
+1. Depende de $t$. El flujo es proporcional a $t$, así que la fem es constante, y la corriente también.
+2. Depende de $t$ y va con $\frac1{R^2}$. El flujo es proporcional a $t$, la fem es constante y la corriente es $\frac\varepsilon R$.
+3. Es la mitad. El flujo es $-Ct\,L\int_0^L3x^2\,\dd x=-CL^4t$, sin ningún $\frac12$.
+4. Depende de $t$ y va con $\frac1{R^2}$. Tampoco aparece $\mu_0$, porque el campo ya está dado.
+
 # solución
 **El flujo.** El campo depende de $x$, así que la espira se divide en franjas verticales de ancho $\dd x$ y altura $L$. En cada franja el campo es uniforme, y su área es $L\,\dd x$. Con la normal en $+\hat z$:
 

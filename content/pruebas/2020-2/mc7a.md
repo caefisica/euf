@@ -46,6 +46,13 @@ III. Para $b=\sqrt{2k/m}$, el movimiento de la partícula está restringido a la
 2. Compara $b$ con $\omega_0$. Si $b<\omega_0$ la partícula oscila; si $b\ge\omega_0$, no.
 3. Quedarse en $0\le x\le x_0$ significa volver al equilibrio sin cruzar el origen.
 
+# errores
+
+1. La I es falsa: $b=\frac{\omega_0}{\sqrt2}$ es menor que $\omega_0$, así que la partícula oscila y pasa a $x<0$. La II y la III son verdaderas.
+2. Falta la III. $b=\sqrt2\,\omega_0$ es mayor que $\omega_0$: el movimiento es sobreamortiguado y vuelve a cero sin cruzarlo.
+3. Falta la II. Con $b=0$ solo actúa el resorte, y la energía mecánica se conserva.
+4. La I es falsa: el valor crítico es $b=\omega_0$, y $\frac{\omega_0}{\sqrt2}$ no llega. La partícula oscila y pasa a $x<0$. Además, falta la III.
+
 # solución
 **La ecuación.** La segunda ley es $m\ddot x=-kx-2mb\dot x$. Se divide entre $m$ y se define $\omega_0=\sqrt{k/m}$:
 

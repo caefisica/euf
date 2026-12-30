@@ -30,6 +30,13 @@ Un anillo metálico muy delgado de diámetro $D=10\ \mathrm{cm}$ gira con una fr
 2. La amplitud de la fem es $BA\omega$, con $A=\pi D^2/4$ y $\omega=2\pi f$.
 3. ¿Cuánto tarda el flujo en volver a su valor inicial, con el mismo signo?
 
+# errores
+
+1. La amplitud y la frecuencia son la mitad. La amplitud es $\frac{BA\omega}R=0{,}10\un A$, y la corriente completa un ciclo por vuelta.
+2. La amplitud es correcta, pero la frecuencia es la mitad. En cada vuelta la corriente completa un ciclo, no medio.
+3. La amplitud es la mitad de $\frac{BA\omega}R$. Y $10\un{Hz}$ cuenta los dos máximos de cada vuelta, pero en uno la corriente circula al revés.
+4. Cuenta los dos máximos de intensidad de cada vuelta. En uno la corriente circula en un sentido y en el otro al revés, así que son un solo ciclo.
+
 # solución
 **Paso 1: el flujo.** El campo es constante, pero el anillo gira alrededor de un diámetro perpendicular al campo. El ángulo entre el campo y la normal al anillo es $\omega t$, y el flujo es
 

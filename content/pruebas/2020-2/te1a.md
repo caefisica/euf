@@ -42,6 +42,13 @@ Las afirmaciones (i) a (iii), en este orden, son ("C" para "correcta" y "E" para
 2. Para (ii), mira qué se mantiene constante en las tres leyes. ¿Alguna dice cómo cambia $p$ o $V$ cuando agregas más gas?
 3. Para (iii), recuerda las dos hipótesis del modelo cinético del gas ideal.
 
+# errores
+
+1. La (i) es correcta: unos $40\un{kg}$ de agua son $10^{27}$ moléculas. La (ii) es equivocada: en las tres leyes $n$ es constante, así que no dicen cómo depende $pV/T$ de $n$.
+2. La (iii) es correcta: es la definición de gas ideal, sin interacción entre moléculas y con volumen propio despreciable.
+3. Las tres están al revés. La (i) y la (iii) son correctas, y la (ii) es equivocada, porque ninguna de las tres leyes varía $n$.
+4. La (ii) es equivocada: las tres leyes dan $\frac{pV}T=f(n)$, y falta otra ley para saber que $f(n)=nR$.
+
 # solución
 **Afirmación (i): correcta.** Una persona de $70\un{kg}$ tiene cerca de 60 % de agua, unos $40\un{kg}$. La masa molar del agua es $18\un{g/mol}$:
 

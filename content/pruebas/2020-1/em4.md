@@ -34,6 +34,13 @@ donde $\rho_0$ es una constante y $r$ es la distancia al centro de la esfera. El
 2. El potencial en el centro es $V(0)=\displaystyle\int_0^\infty E\,\dd r$, con $V=0$ en el infinito.
 3. Parte esa integral en $r=a$. Fuera de la esfera el campo es el de una carga puntual.
 
+# errores
+
+1. Al campo le falta el término $\frac r3$, que viene de la parte constante de $\rho$. Sin él, el campo apunta hacia el centro, y la carga es positiva.
+2. Cerca del centro la densidad es casi $\rho_0$, y el campo debe crecer como $\frac{\rho_0r}{3\epsilon_0}$, no como $r^3$. Además, con carga positiva el potencial no puede ser negativo.
+3. Cerca del centro la densidad es casi $\rho_0$, y el campo debe crecer como $\frac{\rho_0r}{3\epsilon_0}$, no como $r^3$. El potencial tampoco es correcto.
+4. El campo es correcto, pero el signo del potencial no. Con carga positiva y $V=0$ en el infinito, el potencial es positivo.
+
 # solución
 **Paso 1: la carga encerrada.** Tomamos una esfera gaussiana de radio $r<a$. La densidad depende de la distancia, así que sumamos capas de radio $r'$, espesor $\dd r'$ y volumen $4\pi r'^2\,\dd r'$:
 

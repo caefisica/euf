@@ -42,6 +42,13 @@ III. Como el potencial al que está sujeta la partícula tiene simetría de rota
 2. $[\hat{\mathbf L}^2,\hat L_k]=0$ sale de la definición de $\hat{\mathbf L}$. ¿Aparece el potencial en esa cuenta?
 3. La función de onda debe volver a su valor después de una vuelta completa alrededor de $z$. ¿Qué exige eso?
 
+# errores
+
+1. La I es falsa: $\hat H$ conmuta con $\hat L_z$, pero no con $\hat{\mathbf L}^2$. Para eso el potencial debería ser igual en todas las direcciones.
+2. La II es falsa: $[\hat{\mathbf L}^2,\hat L_k]=0$ sale de la definición del momento angular y vale con cualquier potencial.
+3. La III es falsa: los autovalores de $\hat L_z$ son $m_\ell\hbar$, con $m_\ell$ entero, y pueden ser negativos.
+4. Las tres son falsas. $\hat H$ no conmuta con $\hat{\mathbf L}^2$, $[\hat{\mathbf L}^2,\hat L_k]=0$ vale siempre, y $\hat L_z$ tiene autovalores discretos.
+
 # solución
 Anisotrópico quiere decir $\omega_{xy}\ne\omega_z$. El potencial es simétrico al rotar alrededor de $z$, pero no alrededor de $x$ ni de $y$.
 

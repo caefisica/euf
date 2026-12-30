@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js";
+import { For } from "solid-js";
 
 import { Content } from "./content.tsx";
 import { LETTERS } from "./options.tsx";
@@ -21,7 +21,7 @@ export function OtherOptions(props: OtherOptionsProps) {
       .filter(({ option }) => option !== 0 && option !== props.chosen);
 
   return (
-    <Show when={props.reasons.length}>
+    <>
       <h3 class={styles.title}>Por qué no las otras</h3>
       <ul class={styles.list}>
         <For each={others()}>
@@ -36,6 +36,6 @@ export function OtherOptions(props: OtherOptionsProps) {
           )}
         </For>
       </ul>
-    </Show>
+    </>
   );
 }

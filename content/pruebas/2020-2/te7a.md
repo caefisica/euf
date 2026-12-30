@@ -24,6 +24,13 @@ Si $h$ es la constante de Planck, la función de gran partición $\Xi$ del siste
 2. La energía depende de $|p|$. La integral de $-\infty$ a $\infty$ es el doble de la integral de $0$ a $\infty$.
 3. Con $N$ partículas indistinguibles, $Z_N=Z_1^N/N!$. Luego $\Xi=\sum_N z^NZ_N$ es una serie conocida.
 
+# errores
+
+1. Integra solo sobre $p>0$. El momento también puede ser negativo, y las dos mitades aportan lo mismo.
+2. $\beta$ está en el numerador. La integral es $\int_0^\infty\ee^{-\beta cp}\,\dd p=\frac1{\beta c}$.
+3. Falta $h$, y el resultado tiene unidades. Un logaritmo no puede tenerlas: el número de estados es $\frac{\dd x\,\dd p}h$.
+4. $L$ está en el denominador. En una caja más grande hay más estados, así que $\ln\Xi$ es proporcional a $L$.
+
 # solución
 **Una partícula.** En una dimensión, la función de partición clásica integra sobre $x$ y $p$ y divide entre $h$:
 

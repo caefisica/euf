@@ -46,6 +46,13 @@ Las afirmaciones (i) a (iv), en este orden, son ("C" para "correcta" y "E" para 
 2. Para (iii), la eficiencia de Carnot usa temperaturas en kelvin.
 3. Para (iv), prueba el caso $V_f=V_i$. ¿Cuánto debe valer $\Delta S$?
 
+# errores
+
+1. La (iv) es equivocada: $\Delta S=R\ln\frac{V_f}{V_i}$. Depende del cociente de los volúmenes, no de la suma.
+2. La (iii) es equivocada: la eficiencia máxima es $1-\frac{273}{373}\approx27\%$. La (iv) también lo es: $\Delta S=R\ln\frac{V_f}{V_i}$.
+3. La (ii) es correcta: por cada punto pasa una sola isoterma y una sola adiabática. La (iv) es equivocada: $\Delta S=R\ln\frac{V_f}{V_i}$.
+4. La (i) es equivocada: $C_p-C_V=R$ solo vale para gases ideales, y en líquidos y sólidos la diferencia es pequeña. La (ii) es correcta, y la (iii) es equivocada: el máximo es $27\%$.
+
 # solución
 **Afirmación (i): equivocada.** $C_p-C_V=R$ vale para el gas ideal, porque al calentarlo a presión constante hace un trabajo $p\,\Delta V=R\,\Delta T$ por mol. Los líquidos y los sólidos se dilatan muy poco, y no hay para ellos una regla de $2R$ o $3R$. En un sólido común la diferencia es mucho menor que $R$. El valor $3R$ recuerda a la ley de Dulong y Petit, que habla de $C_V$ y no de la diferencia.
 

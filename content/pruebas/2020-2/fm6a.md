@@ -29,6 +29,13 @@ Respecto de los distintos marcos de referencia y según la teoría de la relativ
 1. En el marco de la Tierra no hace falta relatividad: tiempo es distancia entre velocidad. Cuidado con pasar los kilómetros a metros.
 2. La partícula está presente en la salida y en la llegada, así que su reloj mide el tiempo propio. Los otros marcos miden un tiempo mayor.
 
+# errores
+
+1. Intercambia los dos tiempos. La partícula está presente en la salida y en la llegada, así que mide el tiempo propio, que es el menor.
+2. Olvida pasar los kilómetros a metros. Los dos tiempos salen mil veces menores.
+3. Los dos tiempos están multiplicados por diez. La distancia es $6{,}0\times10^{11}\un m$, y entre $2{,}4\times10^8\un{m/s}$ da $2{,}5\times10^3\un s$.
+4. $2{,}0\times10^3\un s$ es lo que tarda la luz, y la partícula va a $0{,}80\,c$. Además, los dos tiempos solo difieren en el factor $\gamma=\frac53$.
+
 # solución
 **En la Tierra.** La distancia es $600\times10^6\un{km}=6{,}0\times10^{11}\un{m}$. Está medida en el mismo sistema que la velocidad, así que el tiempo es su cociente:
 

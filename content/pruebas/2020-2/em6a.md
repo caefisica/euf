@@ -24,6 +24,13 @@ El módulo de la fuerza entre el plano y la línea de carga, por unidad de longi
 2. El campo de una línea infinita a distancia $s$ sale de la ley de Gauss: $E=\dfrac{\lambda}{2\pi\epsilon_0s}$.
 3. Cuidado con la distancia entre la línea y su imagen.
 
+# errores
+
+1. Va con $\frac1{d^2}$, como entre cargas puntuales. El campo de una línea va con $\frac1d$, y así salen unidades de fuerza por longitud.
+2. Usa la distancia al plano, $d$. La línea imagen está a $2d$, y la fuerza es la mitad.
+3. Le falta un $\lambda$: la fuerza por unidad de longitud es $\lambda E$, y $E$ ya lleva otro. Además, el campo de una línea va con $\frac1d$.
+4. Va con $\frac1{d^2}$, como entre cargas puntuales. El campo de una línea va con $\frac1d$, y la línea imagen está a $2d$.
+
 # solución
 **La línea imagen.** El conductor está a tierra y su superficie tiene $V=0$. Se reemplaza el plano por una línea imagen con densidad $-\lambda$, al otro lado y a la misma distancia $d$. Cualquier punto del plano está a la misma distancia de las dos líneas, y sus potenciales se cancelan ahí. La imagen cumple la condición del plano, así que da el mismo campo en la región de la línea real.
 

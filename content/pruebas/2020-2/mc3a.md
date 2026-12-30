@@ -27,6 +27,13 @@ La lagrangiana del cuerpo se puede escribir como:
 1. $L=T-U$. En coordenadas cilíndricas, $v^2=\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2$.
 2. Hay dos ligaduras: el giro fija $\dot\varphi=\omega$ y el alambre fija $z=k\rho^2$. Deriva la segunda respecto del tiempo.
 
+# errores
+
+1. Suma la energía potencial. La lagrangiana es $T-U$, con $U=mgk\rho^2$.
+2. Olvida la velocidad vertical. Al moverse por el alambre $z$ también cambia, y $\dot z=2k\rho\dot\rho$.
+3. Olvida el $2$ al derivar $z=k\rho^2$. $\dot z=2k\rho\dot\rho$, y su cuadrado lleva $4k^2$.
+4. Tiene dos errores: olvida el $2$ de $\dot z=2k\rho\dot\rho$ y suma la energía potencial en lugar de restarla.
+
 # solución
 **Coordenadas.** En cilíndricas, la velocidad al cuadrado es
 

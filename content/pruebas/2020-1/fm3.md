@@ -40,6 +40,13 @@ Marca la alternativa correcta sobre estas afirmaciones.
 2. La intensidad es la energía que llega por unidad de tiempo y de área: el número de fotones por la energía de cada uno.
 3. Si dos haces tienen la misma intensidad, ¿cuál lleva más fotones por segundo?
 
+# errores
+
+1. La II y la III son verdaderas: el fotón de $300\un{nm}$ tiene más energía, y con el doble de intensidad llegan el doble de fotones.
+2. La I es falsa: con la misma intensidad, los fotones de $300\un{nm}$ tienen más energía y por eso llegan menos. Además, falta la III.
+3. La IV es falsa: la intensidad cambia el número de fotones, no la energía de cada uno. Además, falta la II.
+4. La I y la IV son falsas. Con $300\un{nm}$ llegan menos fotones, y la intensidad no cambia la energía de cada electrón.
+
 # solución
 En el efecto fotoeléctrico cada electrón emitido absorbe **un** fotón. La energía de un fotón es $hc/\lambda$, así que uno de 300 nm lleva más energía que uno de 400 nm.
 

@@ -20,6 +20,13 @@ Un *átomo muónico* es un átomo exótico formado por un protón y un muon nega
 2. El muon no es tan liviano comparado con el protón. Los dos giran alrededor del centro de masa.
 3. Usa la masa reducida $\mu=\dfrac{m_1m_2}{m_1+m_2}$.
 
+# errores
+
+1. Supone que el protón está quieto. Solo tiene $9$ veces la masa del muon, así que hay que usar la masa reducida, $180\,m_0$.
+2. Invierte la relación. El radio es inversamente proporcional a la masa: una partícula más pesada queda más cerca del núcleo.
+3. Tiene dos errores: invierte la relación entre radio y masa, y usa la masa del muon en lugar de la reducida.
+4. Es el radio del hidrógeno común. Depende de la masa de la partícula que orbita, y el muon pesa $200$ veces más.
+
 # solución
 **Paso 1: la masa reducida.** En un átomo, las dos partículas giran alrededor de su centro de masa. El problema se reduce al de una sola partícula de masa
 

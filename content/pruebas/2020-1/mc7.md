@@ -24,6 +24,13 @@ El **número $n$ de vueltas alrededor del eje** que dará la masa antes de deten
 2. El trabajo del rozamiento a lo largo de un camino de longitud $s$ es $-\mu Mgs$, aunque el camino sea curvo.
 3. Cada vuelta mide $2\pi R$, así que $s=2\pi Rn$.
 
+# errores
+
+1. Tiene unidades de área, y un número de vueltas no lleva unidades. $R$ debe dividir: cuanto mayor es el círculo, menos vueltas.
+2. Olvida dividir entre $R$. Queda una longitud, y un número de vueltas no lleva unidades.
+3. $\mu g$ está en el numerador. Con más rozamiento la masa daría más vueltas, y debe dar menos.
+4. Falta $\mu$. Sin rozamiento la masa no se detendría, así que $n$ debe crecer cuando $\mu$ baja.
+
 # solución
 **Paso 1: qué fuerza frena a la masa.** Sobre la masa actúan cuatro fuerzas: el peso, la normal, la tensión del hilo y el rozamiento.
 

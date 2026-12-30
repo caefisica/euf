@@ -27,6 +27,13 @@ Considera un capacitor de placas paralelas de área $A$, lleno con una combinaci
 1. El desplazamiento eléctrico $D$ es el mismo en las dos capas, porque en la frontera entre ellas no hay carga libre.
 2. Las diferencias de potencial de las dos capas se suman. Eso es lo que pasa con dos capacitores en serie.
 
+# errores
+
+1. El logaritmo se anula cuando $\epsilon_1d_2=\epsilon_2d_1$ y puede ser negativo. Una capacitancia siempre es positiva.
+2. Con $\epsilon_1=\epsilon_2=\epsilon$ debe quedar un solo dieléctrico, con $\frac\epsilon{d_1+d_2}$. Esta da el doble.
+3. El logaritmo se anula cuando $\epsilon_1d_1=\epsilon_2d_2$ y puede ser negativo. Una capacitancia siempre es positiva.
+4. Con $\epsilon_1=\epsilon_2=\epsilon$ y $d_1=d_2=d$ da $\frac\epsilon d$. Debe dar $\frac\epsilon{2d}$, porque la separación entre las placas es $2d$.
+
 # solución
 **El campo en cada capa.** Se ponen cargas libres $+Q$ y $-Q$ en las placas, con densidad $\sigma=Q/A$. La ley de Gauss para el desplazamiento $\mathbf D$ solo cuenta la carga libre, y entre los dos dieléctricos no hay. Por eso $D$ es igual en las dos capas:
 

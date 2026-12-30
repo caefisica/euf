@@ -60,9 +60,12 @@ export function Options(props: OptionsProps) {
                 checked={props.chosen === option}
                 onChange={() => props.onChoose(option)}
               />
-              <span class={styles.letter}>{LETTERS[place()]}</span>
+              <span class={styles.letter}>
+                <Show when={mark(option)} fallback={LETTERS[place()]}>
+                  {(shown) => <Verdict mark={shown()} />}
+                </Show>
+              </span>
               <Content part="option" html={props.options[option]!} />
-              <Show when={mark(option)}>{(shown) => <Verdict mark={shown()} />}</Show>
             </label>
             <Show when={reason(option)}>
               {(html) => (

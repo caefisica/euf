@@ -38,6 +38,13 @@ Indica la afirmación correcta:
 2. El factor $e^{ip_0x/\hbar}$ no cambia $|\psi|^2$, pero sí dice cuál es el momento medio.
 3. Un paquete gaussiano como este tiene la incertidumbre mínima: $\sigma_x\sigma_p=\hbar/2$.
 
+# errores
+
+1. La incertidumbre es correcta, pero la gaussiana está centrada en $a$. El valor medio de la posición es $a$, no cero.
+2. Eso solo vale para un estado con energía definida. Este paquete mezcla muchos momentos, y cada uno evoluciona con su propia energía.
+3. Falta el módulo: la probabilidad es $|\psi|^2\,\dd x$. Sin él queda $e^{2ip_0x/\hbar}$, y una probabilidad no puede ser compleja.
+4. El principio vale para cualquier estado. Aquí $\sigma_x\sigma_p=\frac\hbar2$, justo el mínimo permitido.
+
 # solución
 **Paso 1: la posición.** La densidad de probabilidad es $|\psi|^2=\psi^*\psi$. El factor $e^{ip_0x/\hbar}$ tiene módulo uno y desaparece. El exponente real se duplica:
 

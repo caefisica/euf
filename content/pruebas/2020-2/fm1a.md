@@ -23,6 +23,13 @@ Indica la alternativa **que más se aproxima** al resultado.
 1. Un solo fotón debe aportar al menos la energía del enlace. Mayor longitud de onda significa menor energía.
 2. $E=hc/\lambda$, y conviene recordar $hc\approx1240\ \mathrm{eV\,nm}$.
 
+# errores
+
+1. Corresponde a un fotón de unos $12\un{eV}$, el triple de lo necesario. Rompe el enlace, pero no es la longitud de onda máxima.
+2. Corresponde a un fotón de unos $8\un{eV}$, el doble de lo necesario. Rompe el enlace, pero no es la longitud de onda máxima.
+3. Corresponde a un fotón de unos $6\un{eV}$. Rompe el enlace, pero con $4\un{eV}$ basta y la longitud de onda es mayor.
+4. Corresponde a un fotón de unos $5\un{eV}$. Es la segunda más cercana, pero el cálculo da $310\un{nm}$.
+
 # solución
 **La condición.** Un solo fotón debe entregar toda la energía del enlace, así que su energía debe ser de $4\un{eV}$ o más. La energía de un fotón es
 

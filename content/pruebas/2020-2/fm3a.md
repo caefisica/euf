@@ -23,6 +23,13 @@ Indica la alternativa que **más se aproxima** al resultado.
 1. Un electrón confinado no puede estar en reposo. El principio de incertidumbre pone un mínimo a su momento.
 2. Toma $p\sim\hbar/L$ y $K=p^2/(2m)$. Las alternativas están separadas por factores de mil, así que basta una estimación.
 
+# errores
+
+1. Son unos $0{,}006\un{eV}$. El principio de incertidumbre no permite tan poca energía en una región de $10^{-10}\un m$.
+2. Es la energía de un fotón con esa longitud de onda, $\frac{hc}L$. El electrón tiene masa, y su energía cinética es $\frac{p^2}{2m}$.
+3. Son unos $6\un{MeV}$, más que la energía en reposo del electrón. Un electrón atómico tiene unos pocos eV o decenas de eV.
+4. Son unos $6\un{GeV}$, una energía de acelerador de partículas. Un electrón atómico tiene unos pocos eV o decenas de eV.
+
 # solución
 **La idea.** Un electrón confinado en una región de ancho $L$ no puede tener momento cero. Su posición tiene una incertidumbre $\Delta x$ de hasta $L$, y el principio de incertidumbre pide
 

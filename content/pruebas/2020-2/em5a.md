@@ -24,6 +24,13 @@ Una capa delgada de un material transparente de índice de refracción 1,30 cubr
 2. Un reflejo se invierte cuando la luz rebota en un medio de mayor índice. Revisa si eso pasa en una cara, en la otra o en ambas.
 3. Dentro de la capa, la longitud de onda es $\lambda/n$, y el segundo rayo la recorre de ida y vuelta.
 
+# errores
+
+1. Usa la longitud de onda en el aire. Dentro de la capa es $\frac{520}{1{,}30}=400\un{nm}$, y el espesor es la cuarta parte.
+2. Cuenta una sola inversión de fase. Las dos reflexiones ocurren hacia un índice mayor, así que las dos invierten la onda. Con $200\un{nm}$ la reflexión es máxima.
+3. Es media longitud de onda en el aire. Hay que usar la de dentro de la capa, $400\un{nm}$, y basta un cuarto.
+4. Es una longitud de onda completa dentro de la capa. Las dos ondas reflejadas salen en fase y la reflexión es máxima.
+
 # solución
 **Los dos reflejos.** Una parte de la luz se refleja en la superficie de la capa, y otra entra y se refleja en el vidrio. Para que no haya reflexión, las dos deben cancelarse.
 

@@ -63,6 +63,13 @@ donde $n$ es el número cuántico que identifica el autoestado.
 2. Mover un potencial y sumarle una constante no cambia la separación entre los niveles.
 3. Si las autofunciones de A son pares o impares alrededor de $x=0$, ¿alrededor de qué punto lo son las de B?
 
+# errores
+
+1. La I es falsa: al completar el cuadrado, B es el mismo oscilador desplazado a $x_0$. Su espectro es solo discreto para cualquier $x_0$.
+2. Según la respuesta oficial, falta la III: las funciones de B tienen paridad respecto de $x_0$. La fórmula del enunciado lo escribe mal, como explica la solución.
+3. Falta la II. Las densidades de probabilidad son simétricas, respecto de $0$ en A y de $x_0$ en B, así que esos son los valores medios de $\hat x$.
+4. La I es falsa: B es el mismo oscilador desplazado, con espectro solo discreto. Y según la respuesta oficial la III es correcta.
+
 # solución
 **El potencial de B.** Se completa el cuadrado:
 

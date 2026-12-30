@@ -44,6 +44,13 @@ Las afirmaciones (i) a (v), en este orden, están (“C” de “correcta” y �
 2. En (v) hay dos ideas unidas por una “y”. Revisa cada una por separado.
 3. ¿Qué le pasa a un gas real cuando su densidad es muy baja? ¿Y cuando está a punto de condensarse?
 
+# errores
+
+1. La (iii) es errada: los grados de libertad cuentan variables independientes, no términos de la energía. La (iv) es correcta: un gas diluido se comporta como ideal. La (v) es errada: la primera ley no dice cómo se transporta el calor.
+2. La (i) es correcta: es la definición de reservorio, y depende de con qué se compare. La (iv) también es correcta. La (v) es errada: la primera ley no dice cómo se transporta el calor.
+3. La (iii) es errada: los grados de libertad no son el número de términos de la energía. La (iv) es correcta: un gas diluido se comporta como ideal, y uno denso no.
+4. La (i) es correcta: es la definición de reservorio. Un mismo sistema puede serlo frente a uno pequeño y no frente a uno grande.
+
 # solución
 **(i) Correcta.** Es la definición de reservorio térmico. Si un cuerpo de capacidad térmica $C$ recibe un calor $Q$, su temperatura cambia en $\Delta T=Q/C$, que es casi cero cuando $C$ es muy grande. Lo que cuenta es el tamaño comparado con el otro sistema: un balde de agua es un reservorio para una moneda caliente, pero no para un motor.
 

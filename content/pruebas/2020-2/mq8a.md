@@ -32,6 +32,13 @@ Al final de cada camino hay detectores ultrasensibles, capaces de contar todos l
 2. La probabilidad de pasar un polarizador es el cuadrado de la proyección del estado sobre su eje.
 3. Después del primer polarizador, el fotón ya no es vertical. ¿Cuál es su estado al llegar al segundo?
 
+# errores
+
+1. Olvida el polarizador de A, que deja pasar la mitad. En B llegan fotones, porque el polarizador a 45° les da una componente horizontal.
+2. Solo cuenta el espejo. Cada polarizador deja pasar la mitad de los fotones que le llegan.
+3. Los conteos suman $1000$, como si los polarizadores no absorbieran nada. Al camino A solo entran $500$ fotones.
+4. El conteo de A es correcto, pero al camino B solo entran $500$ fotones. Los que A absorbe no pasan a B.
+
 # solución
 **El espejo.** Con $R=\frac12$, cada fotón va por A o por B con probabilidad $\frac12$. Llegan unos 500 fotones a cada camino, todos en el estado $\ket V$.
 

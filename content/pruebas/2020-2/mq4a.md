@@ -62,6 +62,13 @@ III. Si la energía de la partícula es menor que la altura máxima de la barrer
 2. Recuerda el escalón y la barrera rectangular con $E>V_0$. ¿El coeficiente de reflexión es siempre cero?
 3. En la barrera rectangular, la transmisión contiene $\ee^{-2\kappa L}$. ¿De qué depende además de $V_0-E$?
 
+# errores
+
+1. La I es falsa: si el salto del potencial es finito, $\psi$ y su derivada siguen siendo continuas.
+2. La II es falsa: aunque $E>V_0$, la onda puede reflejarse en parte donde el potencial cambia.
+3. La III es falsa: la probabilidad también depende del ancho y de la forma de la barrera, por la integral de $\sqrt{2m[V(x)-E]}$.
+4. Las tres son falsas. $\psi$ es continua aunque el potencial salte, puede haber reflexión con $E>V_0$, y el efecto túnel depende de la forma de la barrera.
+
 # solución
 **Afirmación I: falsa.** La primera parte es cierta y la segunda no. La ecuación de Schrödinger da la segunda derivada:
 
