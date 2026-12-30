@@ -3,9 +3,6 @@ notes:
   Ondas electromagnéticas: óptica/1-ondas-electromagnéticas
   Polarización: óptica/3-polarización
   Interferencia: óptica/4-interferencia
-proofs:
-  Ángulo de Brewster: Optics/BrewsterAngle
-  Red de difracción: Optics/DiffractionGrating
 ---
 ## Ideas
 

@@ -4,9 +4,6 @@ notes:
   Ensamble microcanónico: física-estadística/10-ensamble-microcanónico
   Sistemas cuánticos: física-estadística/7-sistemas-cuánticos
   Modelo de Ising: física-estadística/12-modelo-de-ising
-proofs:
-  Cuántos que comparten varios osciladores: StatisticalPhysics/OscillatorQuanta
-  La distribución de Gibbs minimiza la energía libre: StatisticalPhysics/GibbsDistribution
 ---
 ## Ideas
 

@@ -4,9 +4,6 @@ notes:
   Efecto fotoeléctrico: física-moderna/3-efecto-fotoeléctrico
   Efecto Compton: física-moderna/4-efecto-compton
   Fotones y fonones: física-estadística/11-fotones-y-fonones
-proofs:
-  Efecto Compton: ModernPhysics/ComptonScattering
-  Ley de Wien: ModernPhysics/WienDisplacement
 ---
 ## Ideas
 

@@ -4,9 +4,6 @@ notes:
   Coordenadas generalizadas: mecánica-analítica/3-coordenadas-generalizadas
   "Momento, energía y simetrías": mecánica-analítica/4-momento-y-energía
   Ecuaciones de Hamilton: mecánica-clásica/3-ecuaciones-de-hamilton
-proofs:
-  Teorema de Noether: ClassicalMechanics/NoetherTheorem
-  Ecuaciones de Hamilton: ClassicalMechanics/HamiltonEquations
 ---
 ## Ideas
 

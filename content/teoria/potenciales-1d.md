@@ -1,8 +1,6 @@
 ---
 notes:
   Operadores de posición y de momento: cuántica/1-operadores-de-posición-y-momento
-proofs:
-  El pozo infinito y el pozo que se ensancha de golpe: QuantumMechanics/InfiniteWell
 ---
 ## Ideas
 

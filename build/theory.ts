@@ -9,11 +9,9 @@ import { naming, splitFront } from "./front.ts";
 import { markdownRenderer } from "./markdown.ts";
 
 const NOTES = "https://web.caefisica.workers.dev/apuntes/";
-const PROOFS = "https://github.com/caefisica/lean/blob/master/Caefisica/";
 
-/** Links by title: the notes to read next by their path on caefisica's site, and
- * the results proved in Lean by their file in caefisica/lean. */
-type Front = { notes: Record<string, string>; proofs?: Record<string, string> };
+/** The notes to read next: their path on caefisica's site, by title. */
+type Front = { notes: Record<string, string> };
 
 export function compileSheet(folder: string, topic: string): TheorySheet {
   const path = join(folder, `${topic}.md`);
@@ -23,12 +21,8 @@ export function compileSheet(folder: string, topic: string): TheorySheet {
       title,
       href: new URL(`${page}/`, NOTES).href,
     }));
-    const proofs = Object.entries(front.proofs ?? {}).map(([title, file]) => ({
-      title,
-      href: new URL(`${file}.lean`, PROOFS).href,
-    }));
 
-    return { html: markdownRenderer(join(folder, "figures"))(text), notes, proofs };
+    return { html: markdownRenderer(join(folder, "figures"))(text), notes };
   });
 }
 
