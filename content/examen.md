@@ -53,6 +53,15 @@ En [Por que tanta gente vai mal no EUF?](https://www.youtube.com/watch?v=ZLfvmIG
 
 Emanuel Pinheiro cuenta [su experiencia con el examen](https://www.youtube.com/watch?v=8oqxW5EvkaY).
 
+## Exámenes anteriores a 2020
+
+Eran problemas para desarrollar, sin opciones, en dos días de 4 horas. Sirven para repasar la física, no para practicar el formato actual. Estos PDF oficiales están en portugués y no traen soluciones:
+
+- [2016-1](https://portal.ifi.unicamp.br/images/files/pos/admissao/prova2016-1_pt.pdf)
+- [2015-2](https://portal.ifi.unicamp.br/images/files/pos/admissao/prova2015-2_pt.pdf)
+- [2015-1](https://portal.ifi.unicamp.br/images/files/pos/admissao/prova2015a.pdf)
+- [2014-2](https://portal.ifi.unicamp.br/images/files/pos/admissao/2014-2-port.pdf)
+
 ## Otras soluciones
 
 Compara nuestras soluciones con las de estos canales. Las de cada pregunta aparecen después de responderla.
