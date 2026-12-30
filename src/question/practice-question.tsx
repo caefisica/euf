@@ -11,7 +11,7 @@ import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
 import { Spectrum } from "../spectrum/spectrum.tsx";
 import { attempts, latest, recordAttempt } from "../store/attempts.ts";
-import { language } from "../store/preferences.ts";
+import { reading } from "../store/preferences.ts";
 import { Actions } from "../ui/actions.tsx";
 import { Content } from "../ui/content.tsx";
 import { PageTitle } from "../ui/page-title.tsx";
@@ -38,7 +38,7 @@ type PracticeQuestionProps = {
 /** One question, and its solution once it is answered. Each visit is a new try. */
 export function PracticeQuestion(props: PracticeQuestionProps) {
   const body = createMemo(() => loadBody(props.question, props.values));
-  const text = () => body().text[language()];
+  const text = () => body().text[reading()];
   const order = untrack(() => shuffledOrder(5, visitSeed(props.question.id)));
 
   const [chosen, setChosen] = createSignal<number>();
@@ -64,6 +64,7 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
     <QuestionDesk
       place={
         <QuestionPlace
+          original={props.question.originalLanguage}
           position={<PaperDrawer question={props.question} />}
           light={
             <Spectrum

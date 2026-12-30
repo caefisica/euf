@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 
+import type { OriginalLanguage } from "../content/types.ts";
 import { LanguageChoice } from "./language-choice.tsx";
 import { Logo } from "../shell/logo.tsx";
 import styles from "./question-place.module.css";
@@ -13,6 +14,8 @@ type QuestionPlaceProps = {
   light: JSX.Element;
   /** A short text after the position. */
   detail?: string;
+  /** The language of the question's original text. */
+  original: OriginalLanguage;
 };
 
 /**
@@ -32,7 +35,7 @@ export function QuestionPlace(props: QuestionPlaceProps) {
       </div>
       <div class={styles.choices}>
         <SchemeSwitch />
-        <LanguageChoice />
+        <LanguageChoice original={props.original} />
       </div>
     </div>
   );

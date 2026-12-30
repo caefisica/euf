@@ -60,10 +60,19 @@ test("a question becomes HTML, and the translation shares options that are formu
 
   expect(paper.questions[0]).toMatchObject({ id: "p/mc1a", number: 1, area: "mecanica" });
   expect(text.es.statement).toContain("Una piedra cae");
-  expect(text.es.options).toEqual(text.pt.options);
-  expect(text.pt.options).toHaveLength(5);
+  expect(text.es.options).toEqual(text.original.options);
+  expect(text.original.options).toHaveLength(5);
   expect(hints).toHaveLength(2);
   expect(solution).toContain("<math");
+});
+
+test("a question can have its original in English", () => {
+  const { paper, bodies } = compile(
+    QUESTION.replace("# pt\nUma pedra cai de", "# en\nA stone falls from"),
+  );
+
+  expect(paper.questions[0]!.originalLanguage).toBe("en");
+  expect(bodies["mc1a"]![0]!.text.original.statement).toContain("A stone falls");
 });
 
 test.each([
@@ -125,7 +134,7 @@ test("a drawing is lettered and its ids belong to it", () => {
     '<svg viewBox="0 0 90 40"><defs><marker id="tip"/></defs><path marker-end="url(#tip)"/><text x="1">*F*_1</text></svg>';
   writeFileSync(join(root, "p", "figures", "caja.svg"), drawing);
   const { bodies } = compile(QUESTION.replace("Uma pedra", "![Uma caixa](caja.svg)\n\nUma pedra"));
-  const { statement, figures } = bodies["mc1a"]![0]!.text.pt;
+  const { statement, figures } = bodies["mc1a"]![0]!.text.original;
 
   expect(figures).toMatch(/^<span class="figure".*id="copy-caja-tip".*url\(#copy-caja-tip\)/);
   expect(statement).toContain('aria-label="Uma caixa"');
@@ -165,7 +174,7 @@ test("a question is asked again with other values, and says why each wrong optio
   expect(paper.questions[0]!.otherValues).toBe(1);
   expect(printed!.text.es.statement).toContain("cae de 5 m");
   expect(other!.text.es.statement).toContain("cae de 20 m");
-  expect(other!.text.pt.statement).toContain("cai de 20 m");
+  expect(other!.text.original.statement).toContain("cai de 20 m");
   expect(other!.hints[0]).toContain("Son 20 m");
   expect(other!.text.es.options[0]).toContain("20 m/s");
   expect(other!.solution).toContain("Llega a 20 m/s");

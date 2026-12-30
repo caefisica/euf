@@ -9,10 +9,10 @@ import { AREA_IDS, AREAS, areaById, type Topic, topicById, TOPICS } from "../src
 import { HOME_TITLE, pageTitle, questionTitle } from "../src/content/titles.ts";
 import type {
   AreaId,
-  Language,
   Paper,
   QuestionBody,
   QuestionSummary,
+  Reading,
 } from "../src/content/types.ts";
 import { MOCK_PAPERS } from "../src/practice/mock-papers.ts";
 import { shuffledOrder } from "../src/practice/shuffle.ts";
@@ -220,8 +220,9 @@ function questionPages({ paper, bodies }: CompiledPaper, paperOf: Page): Page[] 
 /** The question in both languages. The official answer stays with the solution. */
 function questionHtml(question: QuestionSummary, body: QuestionBody, topics: Topic[]): string {
   const order = shuffledOrder(5, question.id);
-  const asked = (language: Language) => {
-    const { statement, options } = body.text[language];
+  const asked = (reading: Reading) => {
+    const { statement, options } = body.text[reading];
+    const language = reading === "es" ? "es" : question.originalLanguage;
     return `<section lang="${language}">${statement}${lettered(order.map((option) => options[option]!))}</section>`;
   };
   const answer = "ABCDE"[order.indexOf(0)];
@@ -229,7 +230,7 @@ function questionHtml(question: QuestionSummary, body: QuestionBody, topics: Top
   return [
     heading(question.title),
     asked("es"),
-    asked("pt"),
+    asked("original"),
     "<details><summary>Solución</summary>",
     `<p>Respuesta oficial: ${answer}</p>${body.solution}</details>`,
     "<h2>Teoría</h2>",

@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 import { areaOfCode } from "../src/content/areas.ts";
 import type {
+  OriginalLanguage,
   Paper,
   PaperBodies,
   QuestionBody,
@@ -59,6 +60,7 @@ export function compilePaper(root: string, id: string, families: Family[] = []):
         ...summarize(id, code, front, file.questions),
         number: index + 1,
         label,
+        originalLanguage: originalLanguage(sections),
         otherValues: others.length,
       });
       bodies[code] = [
@@ -96,7 +98,7 @@ function summarize(
   code: string,
   front: Front,
   codes: string[],
-): Omit<QuestionSummary, "number" | "label" | "otherValues"> {
+): Omit<QuestionSummary, "number" | "label" | "originalLanguage" | "otherValues"> {
   const area = areaOfCode(code);
   if (!area) throw new Error(`no area has questions like ${code}`);
   if (!front.title) throw new Error("has no title");
@@ -121,13 +123,15 @@ function summarize(
   };
 }
 
+const originalLanguage = (sections: Sections): OriginalLanguage => ("en" in sections ? "en" : "pt");
+
 function compileBody(sections: Sections, render: Render, videos: VideoLink[]): QuestionBody {
-  const pt = compileText(section(sections, "pt"), render);
-  const es = compileText(section(sections, "es"), render, pt.options);
+  const original = compileText(section(sections, originalLanguage(sections)), render);
+  const es = compileText(section(sections, "es"), render, original.options);
   const hints = splitItems(section(sections, "pistas"), /^\d+\. /m).map(render);
   if (hints.length === 0) throw new Error("has no hints");
   return {
-    text: { pt, es },
+    text: { original, es },
     hints,
     reasons: compileReasons(section(sections, "errores"), render),
     solution: render(section(sections, "solución")),

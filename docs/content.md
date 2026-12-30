@@ -3,7 +3,8 @@
 The build rejects an incomplete file and says what is missing.
 
 Docs, code and commit messages are in English. What the site shows is in
-Spanish, and each question is also in its original Portuguese.
+Spanish, and each question is also in its original Portuguese. When we only have
+a paper in English, its questions start with `# en` instead of `# pt`.
 
 ## A question
 
