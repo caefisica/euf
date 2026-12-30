@@ -20,6 +20,13 @@ El muon es una partícula con la misma carga que el electrón, pero con una masa
 2. El muon no es tan ligero frente al protón: los dos giran alrededor del centro de masa. ¿Qué masa hay que usar entonces?
 3. La masa reducida es $\mu=\dfrac{m_1m_2}{m_1+m_2}$.
 
+# errores
+
+1. Usa la masa del muon en lugar de la masa reducida. El protón solo pesa unas 9 veces más que el muon, y la corrección se nota.
+2. Solo tiene en cuenta la carga. En el modelo de Bohr la energía también es proporcional a la masa reducida.
+3. Invierte la proporción: la energía crece con la masa. Además, usa la masa del muon en lugar de la reducida.
+4. Usa bien la masa reducida, pero invierte la proporción. La energía crece con la masa; lo que disminuye es el radio.
+
 # solución
 El muon tiene la misma carga que el electrón, así que las fórmulas de Bohr son las mismas y solo cambia la masa. Falta ver qué masa es y cómo entra en la energía.
 

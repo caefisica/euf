@@ -56,6 +56,13 @@ $$\frac{\dd^2}{\dd x^2}\left(xe^{-Bx^2}\right)=-B(6-4Bx^2)\left(xe^{-Bx^2}\right
 2. Pon $\psi$ en la ecuación de Schrödinger y despeja $V(x)$ para $x>0$.
 3. En una dimensión, los estados ligados se ordenan por su número de nodos. ¿Cuántos nodos tiene $xe^{-Bx^2}$ en $x>0$?
 
+# errores
+
+1. Faltan la II y la III. El potencial sale de despejar $V$ en la ecuación de Schrödinger, y una función sin nodos en $x>0$ es el estado fundamental.
+2. Faltan la I y la III. La función es cero en $x<0$, así que la partícula nunca está allí, y sin nodos en $x>0$ es el estado fundamental.
+3. Faltan la I y la II. La función es cero en $x<0$, donde el potencial es infinito, y en $x>0$ se despeja de la ecuación de Schrödinger.
+4. Las tres son correctas. La función es cero en $x<0$, cumple la ecuación de Schrödinger con ese potencial y no tiene nodos en $x>0$.
+
 # solución
 Se revisa cada afirmación por separado.
 

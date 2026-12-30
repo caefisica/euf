@@ -58,6 +58,13 @@ III. Para $l=0$, las condiciones de contorno del problema implican que las const
 2. Dos observables son compatibles si conmutan. ¿Qué le pasa a $H$ si giras el sistema alrededor del eje $x$?
 3. La función radial debe ser finita en $r=0$ y anularse en $r=a$. Prueba el coseno y el seno por separado.
 
+# errores
+
+1. Falta la II. El potencial es central, así que $H$ conmuta con cada componente de $\vec L$, también con $L_x$.
+2. Falta la I. $V$ depende solo de la distancia $r$ al centro, y eso es un potencial central.
+3. La III es falsa: con $A\ne0$, $\cos(k_nr)/r$ se hace infinita en $r=0$. Y falta la II, porque $H$ conmuta con $L_x$.
+4. La III es falsa. Con $A\ne0$, $\cos(k_nr)/r$ se hace infinita en $r=0$, así que $A=0$ y $k_na=n\pi$.
+
 # solución
 Se revisa cada afirmación por separado.
 

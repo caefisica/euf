@@ -20,6 +20,13 @@ Los modelos basados en caminatas aleatorias se usan mucho en física, y hace poc
 2. Calcula $\mean{s_i}$ y $\mean{s_i^2}$ para un solo paso.
 3. Al desarrollar $d^2$ hay términos $s_i^2$ y términos $s_is_j$ con $i\ne j$. ¿Cuántos hay de cada tipo?
 
+# errores
+
+1. Con un solo paso, $d=\pm1$ y $\mean{d^2}$ debe ser 1. Esta expresión da $(2a-1)^2$.
+2. Solo cuenta los productos de pasos distintos. Falta el cuadrado de cada paso, que vale 1 y suma $\tau$ en total.
+3. Es la varianza, $\mean{d^2}-\mean d^2$. Falta sumar $\mean d^2=\tau^2(2a-1)^2$.
+4. Solo vale sin sesgo, con $a=\frac12$. Si un lado es más probable, el caminante se aleja más.
+
 # solución
 La posición final es la suma de los pasos, $d=s_1+s_2+\cdots+s_\tau$. Cada paso vale $s_i=+1$ con probabilidad $a$ y $s_i=-1$ con probabilidad $1-a$, sin depender de los demás.
 

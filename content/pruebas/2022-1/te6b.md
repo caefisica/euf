@@ -19,6 +19,13 @@ Cada átomo del tipo A puede estar en el estado fundamental (de energía nula) o
 1. Los átomos son independientes: la energía total es la suma de las energías medias.
 2. Cada átomo tiene solo dos estados. Cuando $\kB T$ es mucho mayor que la separación de los niveles, ¿con qué probabilidad está en cada uno?
 
+# errores
+
+1. Toma $\epsilon$ como energía de excitación de los átomos B, y es $2\epsilon$.
+2. Supone que solo un tercio de los átomos B está excitado. A temperatura muy alta los dos niveles se ocupan por igual, así que es la mitad.
+3. Es la energía con todos los átomos excitados. A temperatura muy alta los dos niveles se ocupan por igual, así que solo se excita la mitad.
+4. Tiene dos errores: supone que todos los átomos están excitados, cuando es la mitad, y toma $\epsilon$ en lugar de $2\epsilon$ para los átomos B.
+
 # solución
 Los átomos no interactúan, así que la energía interna es la suma de las energías medias de cada uno. Basta resolver un átomo con dos niveles, $0$ y $E$, y después usar $E=\epsilon$ para los A y $E=2\epsilon$ para los B.
 

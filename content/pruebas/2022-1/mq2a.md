@@ -56,6 +56,13 @@ Se midió la energía $E$ del sistema y el valor encontrado fue $E=4\epsilon_0$.
 2. $4\epsilon_0=n^2\epsilon_0$ corresponde a un solo valor de $n$.
 3. La probabilidad es el módulo al cuadrado del producto interno entre el nuevo estado y $\ket{\alpha_1}$.
 
+# errores
+
+1. Es la probabilidad de encontrar $2a$. El valor $a$ corresponde a $\ket{\alpha_1}$, cuya componente en $\ket{\phi_2}$ es $\sqrt{2/3}$.
+2. Es la probabilidad de encontrar $E=4\epsilon_0$ en la primera medida. Se pide la de la segunda, con el estado ya en $\ket{\phi_2}$.
+3. Es $\frac12\cdot\frac13$: la probabilidad de medir $4\epsilon_0$ y después $2a$. La energía ya se midió, y se pide el valor $a$.
+4. Sería seguro si $\ket{\phi_2}$ fuera autoestado de $A$. Es una combinación de $\ket{\alpha_1}$ y $\ket{\alpha_2}$.
+
 # solución
 Hay dos medidas seguidas. La primera cambia el estado, y la segunda se calcula con el estado nuevo.
 

@@ -19,6 +19,13 @@ Un sistema pequeño, a temperatura $T_S$, se pone en contacto con un reservorio 
 1. La entropía es función de estado: puedes calcularla con un camino reversible entre los mismos estados inicial y final.
 2. La temperatura del sistema cambia de $T_S$ a $T_R$ mientras recibe calor. Suma $\dd Q/T$ paso a paso, con $\dd Q=C\,\dd T$.
 
+# errores
+
+1. Con $T_R=T_S$ no pasa nada y el cambio debe ser cero. Esta expresión da $2C$.
+2. Divide todo el calor entre la temperatura inicial $T_S$. La temperatura del sistema cambia durante el proceso, así que hay que integrar $C\,\dd T/T$.
+3. Con $T_R=T_S$ no pasa nada y el cambio debe ser cero. Esta expresión da $2C$.
+4. Es el cambio de entropía del universo. Incluye el del reservorio, $C(T_S/T_R-1)$, y se pide solo el del sistema.
+
 # solución
 La entropía es función de estado: su cambio depende solo de los estados inicial y final. Por eso se puede calcular con un proceso reversible que una esos estados, aunque el proceso real no lo sea. En él, $\dd S=\dd Q/T$.
 

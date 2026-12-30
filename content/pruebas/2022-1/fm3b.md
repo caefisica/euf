@@ -20,6 +20,13 @@ Una estación espacial emite una onda electromagnética de frecuencia $5{,}0\tim
 2. En el sistema de la nave, la onda reflejada tiene la misma frecuencia que la recibida.
 3. Para una fuente y un receptor que se alejan, $f'=f\sqrt{\dfrac{1-\beta}{1+\beta}}$, con $\beta=v/c$.
 
+# errores
+
+1. Correspondería a una nave que se aleja a unos $0{,}67c$. A $0{,}50c$ el factor de ida y vuelta es $1/3$.
+2. Usa el efecto Doppler clásico y un solo trayecto: $5{,}0\,(1-0{,}50)$. Falta la corrección relativista y contar también la vuelta.
+3. Es la frecuencia que recibe la nave. Al reflejarse, la onda vuelve desde una fuente que se aleja y la frecuencia baja otra vez.
+4. Es la frecuencia emitida, sin efecto Doppler. Como la nave se aleja, la frecuencia baja a la ida y a la vuelta.
+
 # solución
 La onda hace dos viajes, y en cada uno la fuente y el receptor se alejan. El efecto Doppler relativista actúa dos veces. Llamamos $\beta=v/c$.
 

@@ -20,6 +20,13 @@ Un experimento de difracción usa electrones con energía de $5{,}00\un{eV}$ que
 2. En el primer pico, $\lambda$ es proporcional a $\sen\theta$.
 3. Con $\lambda=h/p$ y $E=p^2/2m$, ¿cómo depende $E$ de $\lambda$?
 
+# errores
+
+1. Es $5{,}00\sqrt3$: olvida el cuadrado. La energía va con $1/\lambda^2$, así que se multiplica por $3$.
+2. Es $5{,}00/\sqrt3$: usa la proporción al revés y olvida el cuadrado. La energía va con $1/\lambda^2$.
+3. Usa la proporción al revés y divide entre $3$. Un ángulo menor pide una $\lambda$ menor, es decir, más energía.
+4. Compara los ángulos, $60°/30°$, en lugar de los cuadrados de sus senos.
+
 # solución
 Los electrones se difractan como ondas. El ángulo del pico fija la longitud de onda, y la longitud de onda fija la energía.
 

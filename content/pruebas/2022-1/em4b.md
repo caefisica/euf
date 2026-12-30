@@ -24,6 +24,13 @@ Dos espiras de alambre paralelas y con un eje común, de radios $a$ y $b$, está
 2. Como $a\ll b$, el campo de la espira grande casi no cambia sobre la pequeña. Basta su valor en el eje.
 3. El campo en el eje de una espira de radio $b$, a una distancia $D$ de su centro, sale de la ley de Biot-Savart. Cada trozo de alambre está a una distancia $\sqrt{b^2+D^2}$ del punto.
 
+# errores
+
+1. Con $a^3$ en el denominador crece cuando la espira pequeña se achica. Una espira más pequeña debe recibir menos flujo.
+2. Es proporcional a $a$. El flujo es el campo por el área $\pi a^2$, así que debe ir con $a^2$.
+3. Con $a^3$ en el denominador crece cuando la espira pequeña se achica. Una espira más pequeña debe recibir menos flujo.
+4. Es proporcional a $a^3$. El flujo es el campo por el área $\pi a^2$, así que debe ir con $a^2$.
+
 # solución
 La inductancia mutua es el flujo que atraviesa una espira dividido entre la corriente de la otra, y vale lo mismo cualquiera sea la que lleva la corriente. Conviene poner la corriente $i$ en la espira grande, de radio $b$: como $a\ll b$, su campo casi no cambia sobre la espira pequeña y basta conocerlo en el eje.
 

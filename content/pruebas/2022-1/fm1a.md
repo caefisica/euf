@@ -20,6 +20,13 @@ Una estación de trenes tiene un dispositivo que mide la longitud de los trenes 
 2. La longitud propia es la mayor de todas. La estación mide una longitud contraída.
 3. $L=L_0\sqrt{1-v^2/c^2}$. Decide cuál de las dos conoces.
 
+# errores
+
+1. Divide entre $v/c=0{,}600$. El factor de contracción es $\sqrt{1-v^2/c^2}=0{,}800$.
+2. Multiplica por $v/c=0{,}600$. Además, los $100\un m$ ya están contraídos: a bordo el tren mide más, no menos.
+3. Contrae otra vez los $100\un m$, que ya están contraídos. A bordo el tren mide más, no menos.
+4. Los $100\un m$ son la longitud del tren en movimiento, vista desde la estación. A bordo el tren está en reposo y mide más.
+
 # solución
 Hay que decidir quién mide la longitud propia. Esa es la longitud del tren en el sistema donde está en reposo, y se llama $L_0$. El observador que viaja en el tren lo ve en reposo, así que mide $L_0$. La estación lo ve pasar con velocidad $v$ y mide una longitud contraída, $L=100\un m$.
 

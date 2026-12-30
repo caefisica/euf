@@ -25,6 +25,13 @@ Considera un sistema conservativo sin ligaduras descrito por un lagrangiano $L$.
 1. Escribe la ecuación de Euler-Lagrange para $q_n$.
 2. La definición del momento es $p_n=\dfrac{\partial L}{\partial\dot q_n}$. Reconócela dentro de esa ecuación.
 
+# errores
+
+1. La coordenada ignorable es $q_n$, porque no aparece en $L$. $p_n$ es un momento, no una coordenada.
+2. $p_n=\partial L/\partial\dot q_n$ se puede calcular siempre. Que $L$ no dependa de $q_n$ no lo impide.
+3. Que $L$ no dependa de $q_n$ no fija su valor. Una partícula libre tiene $\partial L/\partial x=0$ y $x$ cambia con el tiempo.
+4. $p_n$ es $\partial L/\partial\dot q_n$, no $\dot q_n$. En una partícula libre, por ejemplo, es $m\dot x$.
+
 # solución
 La ecuación de Euler-Lagrange para la coordenada $q_n$ es
 

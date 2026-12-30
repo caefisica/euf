@@ -25,6 +25,13 @@ Considera un sistema conservativo sin ligaduras descrito por un lagrangiano $L$.
 1. Que $p_n$ sea constante significa $\dot p_n=0$. ¿Qué ecuación contiene $\dot p_n$?
 2. Escribe la ecuación de Euler-Lagrange con $p_n=\dfrac{\partial L}{\partial\dot q_n}$.
 
+# errores
+
+1. La coordenada ignorable es $q_n$, porque no aparece en $L$. $p_n$ es un momento, no una coordenada.
+2. $q_n$ sigue siendo una coordenada del sistema. En una partícula libre $p_x$ es constante y $x$ está bien definida.
+3. $p_n$ es $\partial L/\partial\dot q_n$, no $\dot q_n$. En una partícula libre, por ejemplo, es $m\dot x$.
+4. La ecuación de Hamilton es $\dot q_n=\partial H/\partial p_n$, con $H$ y no con $L$.
+
 # solución
 La ecuación de Euler-Lagrange para la coordenada $q_n$ es
 

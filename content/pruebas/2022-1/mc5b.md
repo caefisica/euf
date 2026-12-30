@@ -28,6 +28,13 @@ Se sabe que el volumen de una masa $m$ del líquido es igual a $3V/2$. Entonces,
 2. Del lado de la esfera, la fuerza es su peso menos el empuje, que es el peso del líquido desalojado.
 3. La esfera desaloja un volumen $V$. Si una masa $m$ de líquido ocupa $3V/2$, ¿qué masa ocupa $V$?
 
+# errores
+
+1. Olvida el empuje del líquido. Equilibraría la esfera si estuviera en el aire.
+2. Invierte la fracción. El empuje alivia la varilla, así que $M$ debe ser menor que $m$.
+3. Es la masa del líquido desalojado, la que da el empuje. Falta restarla de $m$.
+4. Haría falta que el líquido desalojado tuviera masa $\frac25m$. Con estos volúmenes tiene $\frac23m$.
+
 # solución
 Llamamos $T$ a la fuerza con que la varilla tira hacia abajo del brazo derecho y $\rho_L$ a la densidad del líquido. Hay tres pasos: hallar el empuje sobre la esfera, hallar $T$ y equilibrar la balanza.
 

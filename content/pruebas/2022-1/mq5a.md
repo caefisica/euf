@@ -56,6 +56,13 @@ $$\frac{\dd^2}{\dd x^2}\left(xe^{-Bx^2}\right)=-B(6-4Bx^2)\left(xe^{-Bx^2}\right
 2. Pon $\psi$ en la ecuación de Schrödinger y despeja $V(x)$ para $x>0$.
 3. En una dimensión, los estados ligados se ordenan por su número de nodos. ¿Cuántos nodos tiene $xe^{-Bx^2}$ en $x>0$?
 
+# errores
+
+1. Faltan la II y la III. El potencial sale de despejar $V$ en la ecuación de Schrödinger, y una función sin nodos en $x>0$ es la de menor energía.
+2. Faltan la I y la III. El tiempo solo aparece en $e^{-iCt/\hbar}$, así que la energía es $C$, y sin nodos en $x>0$ es la menor posible.
+3. Faltan la I y la II. El tiempo solo aparece en $e^{-iCt/\hbar}$, así que la energía es $C$, y con ella se despeja el potencial.
+4. Las tres son correctas. La energía es $C$, el potencial se despeja de la ecuación de Schrödinger y la función no tiene nodos en $x>0$.
+
 # solución
 Se revisa cada afirmación por separado.
 

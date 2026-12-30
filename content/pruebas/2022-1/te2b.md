@@ -28,6 +28,13 @@ donde (s) $\to$ sólido, (aq) $\to$ medio acuoso y (g) $\to$ gas. Si $2{,}8\un{g
 2. Cada mol de hierro produce un mol de $\mathrm{H_2}$.
 3. Para un gas ideal a presión y temperatura constantes, $P\,\Delta V=nRT$. Después fíjate en quién hace el trabajo sobre quién.
 
+# errores
+
+1. Es unas diez veces mayor: solo se producen $0{,}050\un{mol}$ de gas. Además, el gas empuja a la atmósfera al expandirse, así que su trabajo es positivo.
+2. Es unas diez veces menor: se producen $0{,}050\un{mol}$, no $0{,}0050$. Además, el gas empuja a la atmósfera, así que su trabajo es positivo.
+3. Es unas diez veces mayor. $2{,}8\un g$ de hierro son $0{,}050\un{mol}$ y producen $0{,}050\un{mol}$ de $\mathrm{H_2}$.
+4. El signo negativo corresponde al trabajo de la atmósfera sobre los productos. El enunciado pide el contrario, que es positivo.
+
 # solución
 El vaso está abierto, así que la reacción ocurre a la presión $P$ de la atmósfera. El hidrógeno que se forma necesita lugar, y para hacerlo empuja el aire.
 

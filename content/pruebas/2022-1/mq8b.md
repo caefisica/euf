@@ -38,6 +38,13 @@ donde $N$ es una constante de normalización. Si $\mean E$, $\mean{L_z}$, $\mean
 2. Revisa cuáles de los cuatro operadores conmutan con el hamiltoniano del hidrógeno.
 3. Para el que no conmuta, mira si hay términos cruzados entre $n=1$ y $n=2$ que no se anulen.
 
+# errores
+
+1. $\mean{L_z}$ y $\mean{L^2}$ tampoco varían. Los dos operadores conmutan con $H$, igual que $H$ consigo mismo.
+2. $\mean E$ tampoco varía. Las probabilidades de medir $E_1$ y $E_2$ son constantes en cualquier estado.
+3. Que el estado no sea autoestado de energía no basta. $H$, $L_z$ y $L^2$ conmutan con $H$, así que sus valores esperados son constantes.
+4. $\mean{L_z}$ tampoco varía. El potencial es central, así que $L_z$ conmuta con $H$.
+
 # solución
 Un valor esperado puede cambiar en el tiempo solo si su operador no conmuta con el hamiltoniano. Para un operador $Q$ que no depende del tiempo,
 

@@ -20,6 +20,13 @@ Un equipo fijo en el laboratorio detecta la caída de dos rayos. El primero cae 
 2. Escribe la transformación de Lorentz del tiempo para la diferencia entre los dos sucesos.
 3. ¿Cuánto vale $\Delta t'$ en el vehículo?
 
+# errores
+
+1. Es la velocidad de algo que viaja de una caída a la otra. Si las caídas son simultáneas para el vehículo, ese cociente es mayor que $c$.
+2. Si las caídas son simultáneas para el vehículo, $\Delta x/\Delta t$ es mayor que $c$. Esta expresión también lo sería, y ningún vehículo va tan rápido.
+3. Como $\Delta x/\Delta t$ es mayor que $c$, el corchete es negativo. El vehículo iría de B hacia A, y así B caería aún más tarde para él.
+4. Como $\Delta x/\Delta t$ es mayor que $c$, el corchete es negativo y la raíz no da un número real.
+
 # solución
 Dos sucesos simultáneos en un sistema no lo son en otro que se mueve respecto al primero, si ocurren en lugares distintos. La transformación de Lorentz dice cuánto se desfasan.
 

@@ -20,6 +20,13 @@ Una espira rectangular de alambre con resistencia $R$, ubicada en el plano $(x,y
 2. El campo depende de $x$: no basta multiplicarlo por el área. Divide la espira en franjas de ancho $\dd x$ y altura $L$.
 3. La ley de Faraday da $|\mathcal E|=\left|\dfrac{\dd\Phi}{\dd t}\right|$.
 
+# errores
+
+1. Pierde el $3$ del campo, $B=3Ktx$. El flujo es $3KtL\cdot2L^2$.
+2. No deriva respecto del tiempo. Además, el flujo lleva $L^3$: dos longitudes del área y una de $x$ en el campo.
+3. Pierde el $3$ del campo y deja el tiempo. El flujo crece en proporción a $t$, así que su derivada es constante.
+4. Deja el tiempo, y la derivada del flujo es constante. Además, el flujo lleva $L^3$, no $L^2$.
+
 # solución
 La ley de Faraday dice que la fuerza electromotriz inducida es, en módulo, la rapidez con que cambia el flujo magnético $\Phi$ a través de la espira. La espira está quieta, pero el campo crece con el tiempo, y el flujo con él.
 

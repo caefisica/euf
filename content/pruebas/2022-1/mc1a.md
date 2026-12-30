@@ -19,6 +19,13 @@ La magnitud de la fuerza gravitatoria de la Tierra sobre una partícula puntual 
 1. Los dos puntos están sobre la superficie o fuera de ella. Allí la Tierra atrae como si toda su masa estuviera en el centro.
 2. ¿Cómo cambia la fuerza de gravitación entre dos masas cuando cambia la distancia entre ellas?
 
+# errores
+
+1. Sería así si la fuerza no cambiara con la distancia. Al duplicar $r$, la gravedad disminuye.
+2. Olvida el cuadrado y usa $F\propto1/r$. La fuerza va con $1/r^2$.
+3. Usa $F\propto1/r^3$. La fuerza va con $1/r^2$, y $2^2=4$.
+4. Usa $F\propto1/r^4$, como si elevara al cuadrado dos veces. La fuerza va con $1/r^2$.
+
 # solución
 Llamamos $M$ a la masa de la Tierra, $m$ a la de la partícula y $G$ a la constante de gravitación. Según el teorema de las cáscaras de Newton, una esfera uniforme atrae a una partícula que está fuera de ella, o sobre su superficie, como si toda su masa estuviera en el centro. Los dos puntos de la pregunta, $r=R$ y $r=2R$, cumplen $r\ge R$, así que en ambos vale
 

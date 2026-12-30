@@ -20,6 +20,13 @@ Un capacitor de placas paralelas está lleno de un dieléctrico con permitividad
 2. La ecuación de Poisson queda $\dfrac{\dd^2V}{\dd z^2}=-\dfrac{\rho(z)}{\epsilon}$. Integra dos veces y conserva las dos constantes.
 3. Las constantes salen de los potenciales de las placas, en $z=0$ y en $z=d$.
 
+# errores
+
+1. Cumple los valores en las dos placas, pero no la ecuación de Poisson. La segunda derivada del logaritmo no es cero y equivale a una carga que no existe.
+2. Incluye la carga, pero no vuelve a ajustar la placa $z=d$: allí el potencial no da $2V_0$.
+3. Tiene dos errores: el logaritmo equivale a una carga que no existe, y en $z=d$ el potencial no da $2V_0$.
+4. Es el potencial sin carga entre las placas. Falta el efecto de $\rho(z)$.
+
 # solución
 Sin efectos de borde el potencial solo depende de $z$. La ley de Gauss para el campo $\vec E=-\nabla V$ dentro de un material de permitividad $\epsilon$ es la ecuación de Poisson, $\nabla^2V=-\rho/\epsilon$. En una dimensión queda
 

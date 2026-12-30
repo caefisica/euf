@@ -20,6 +20,13 @@ Una taza contiene $250\un{ml}$ de té a una temperatura de $100\un{°C}$. Despre
 2. El hielo gana calor en tres etapas. ¿Qué le pasa después de fundirse?
 3. Calcula cuántas calorías absorbe cada gramo de hielo, desde $-15\un{°C}$ hasta la temperatura final.
 
+# errores
+
+1. Es poco hielo: el té quedaría a unos $76\un{°C}$.
+2. Es poco hielo: el té quedaría a unos $66\un{°C}$.
+3. Es poco hielo: el té quedaría a unos $69\un{°C}$.
+4. Es poco hielo: el té quedaría a unos $81\un{°C}$.
+
 # solución
 El té y el hielo solo intercambian calor entre ellos, así que el calor que pierde el té es el que gana el hielo. Al final todo está a $60\un{°C}$.
 

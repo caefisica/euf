@@ -20,6 +20,13 @@ Dentro de un pozo de potencial infinito bidimensional de lados $L_x=L_y=L$ hay u
 2. Ordena los niveles y cuenta cuántos electrones caben en cada uno. No olvides el espín ni los estados con la misma energía.
 3. Llena los niveles desde abajo. Después busca el cambio de un solo electrón que cuesta menos energía.
 
+# errores
+
+1. Es la energía del primer estado excitado con $5$ electrones. Aquí hay tres.
+2. Es la energía de un solo electrón en el estado $(1,2)$. Hay que sumar la de los tres.
+3. Es la energía del estado fundamental, $2+2+5$. Falta subir un electrón al siguiente nivel.
+4. Es la energía de un solo electrón en el estado $(2,3)$. Con tres electrones ninguna combinación suma $13$: después de $12$ viene $14$.
+
 # solución
 Los electrones no interactúan, así que la energía del sistema es la suma de las energías de cada uno. Primero se hallan los niveles de un electrón y después se llenan según el principio de Pauli.
 

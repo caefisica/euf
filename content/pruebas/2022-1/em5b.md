@@ -24,6 +24,13 @@ Dos esferas idénticas de radio $R$ y perfectamente conductoras están en el vac
 2. Una esfera conductora aislada tiene capacitancia $C=4\pi\epsilon_0R$ y energía $U=\dfrac{q^2}{2C}$.
 3. Al tocarse, dos esferas idénticas se reparten la carga total en partes iguales.
 
+# errores
+
+1. El valor es correcto, pero el signo no. Al final las esferas quedan neutras y sin campo, así que la energía baja.
+2. Cuenta la energía de una sola esfera y además invierte el signo. Las dos guardan energía al inicio, y al final ninguna.
+3. Cuenta la energía de una sola esfera. La de carga $-Q$ guarda la misma energía que la de carga $Q$.
+4. Supone que las energías de $Q$ y $-Q$ se cancelan. La energía va con $q^2$, así que las dos son positivas y se suman.
+
 # solución
 Las esferas están muy lejos una de la otra, así que cada una se comporta como si estuviera sola. La energía total del campo es la suma de las energías de las dos.
 

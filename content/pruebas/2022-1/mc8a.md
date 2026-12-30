@@ -19,6 +19,13 @@ Cuando un resorte se estira más allá de su límite, la ley de Hooke se modific
 1. La fuerza cambia con $x$, así que el trabajo es una integral y no un producto.
 2. Integra $F(x)$ desde $x=0$ hasta el alargamiento $x_0$. Cada término se integra por separado.
 
+# errores
+
+1. El término cúbico tendría que aportar $0{,}09\un J$, y $\beta x^4/4$ es solo $0{,}04\un J$.
+2. Es solo la parte de Hooke, $-kx^2/2$. Falta sumar el trabajo de $\beta x^3$.
+3. El término $\beta x^3$ debilita la fuerza, así que el trabajo no puede pasar en módulo de los $0{,}20\un J$ de Hooke.
+4. Es casi el triple de los $0{,}20\un J$ de Hooke. El término $\beta x^3$ debilita la fuerza y reduce el trabajo, no lo aumenta.
+
 # solución
 La fuerza cambia con $x$, así que el trabajo no es fuerza por distancia. Hay que sumar los trabajos $F(x)\,\dd x$ de cada tramo pequeño, desde $x=0$, donde el resorte no está deformado, hasta el alargamiento $x_0$:
 

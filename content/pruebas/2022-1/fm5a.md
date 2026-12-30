@@ -20,6 +20,13 @@ La temperatura de la radiación cósmica de fondo es $2{,}73\un{K}$. Su radianci
 2. Ley de Wien: $\lambda_mT=2{,}898\times10^{-3}\un{m\,K}$.
 3. Con $\lambda_m$ ya puedes hallar la frecuencia: $f=c/\lambda_m$.
 
+# errores
+
+1. Usa el máximo en función de la frecuencia, $160\un{GHz}$, y además se equivoca en un factor mil al pasar a gigahercios.
+2. Se equivoca en un factor mil al pasar a gigahercios: $2{,}83\times10^{11}\un{Hz}$ son $283\un{GHz}$.
+3. Es el máximo de la distribución en función de la frecuencia. El enunciado pide el máximo en función de $\lambda$, que corresponde a otro fotón.
+4. Es cien veces mayor. Correspondería a un cuerpo a $273\un K$, no a $2{,}73\un K$.
+
 # solución
 La radiación de un cuerpo negro a temperatura $T$, escrita en función de la longitud de onda, tiene su máximo donde dice la ley de Wien: $\lambda_mT=2{,}898\times10^{-3}\un{m\,K}$.
 

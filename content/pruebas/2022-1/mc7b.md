@@ -36,6 +36,13 @@ con $-\infty<\phi<\infty$. Aquí $a$ y $R$ son constantes. Entonces, el lagrangi
 2. Al sumar $\dot x^2+\dot y^2$ aparece $\sen^2\phi+\cos^2\phi$.
 3. La energía potencial es $mg$ por la altura. Mira en la figura qué eje apunta hacia arriba, en sentido contrario a $\vec g$.
 
+# errores
+
+1. Cuenta $R^2$ dos veces: el seno y el coseno al cuadrado suman 1. Además, toma $x$ como altura, y en la figura el eje vertical es $y$.
+2. El potencial es correcto, pero solo cuenta el avance a lo largo de $z$. Falta el giro, que aporta $R^2\dot\phi^2$.
+3. El potencial es correcto, pero cuenta $R^2$ dos veces. $R^2\sen^2\phi+R^2\cos^2\phi$ es $R^2$.
+4. El potencial es correcto, pero cuenta $a^2$ dos veces. El avance a lo largo de $z$ aporta $a^2\dot\phi^2$ una sola vez.
+
 # solución
 El lagrangiano es $\mathcal L=T-U$, la energía cinética menos la potencial. La cuenta no puede salir de la hélice, así que su posición queda fijada por una sola coordenada, $\phi$, y las dos energías se escriben con $\phi$ y $\dot\phi$.
 

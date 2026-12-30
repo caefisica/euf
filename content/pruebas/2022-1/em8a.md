@@ -24,6 +24,13 @@ El campo eléctrico de una onda electromagnética con polarización lineal que s
 2. En un medio de índice $n$, la fase que se acumula en una distancia $d$ es $nkd$. Escríbela para $n+\delta n$ y para $n-\delta n$.
 3. Suma las dos ondas al salir. Saca como factor común la fase media y mira en qué dirección apunta lo que queda.
 
+# errores
+
+1. Es la diferencia de fase entre las dos ondas circulares. El plano de polarización gira la mitad.
+2. La fase de cada onda es $k(n\pm\delta n)d$, y al restarlas $n$ se cancela. Además, el ángulo es la mitad de esa diferencia.
+3. Sale de restar los cuadrados de los índices, $(n+\delta n)^2-(n-\delta n)^2=4n\,\delta n$, y tomar la mitad. La fase va con el índice, sin cuadrado.
+4. Sería cero si las dos ondas circulares tuvieran el mismo índice. Aquí una se atrasa respecto de la otra, y el plano gira.
+
 # solución
 Cada onda circular avanza por el cristal con su propio índice, así que se siguen por separado y se suman a la salida.
 

@@ -34,6 +34,13 @@ En el instante $t=0$ se cierra el interruptor. La aceleración de la gravedad es
 2. Mientras la barra está quieta y no hay resistencia, todo el voltaje cae en la bobina: $V=L\,\dfrac{\dd i}{\dd t}$.
 3. La barra se queda quieta mientras la fuerza magnética $Bid$ no supere la máxima fricción estática.
 
+# errores
+
+1. Olvida la bobina: la corriente empieza en cero y crece poco a poco. Al inicio la fuerza magnética no alcanza a vencer la fricción.
+2. La corriente empieza en cero, así que la barra nunca parte de inmediato. Y como crece sin parar, la fuerza vence la fricción con cualquier $B$.
+3. La corriente empieza en cero, así que la barra nunca parte de inmediato. Además, para arrancar cuenta $\mu_e$, no $\mu_c$.
+4. Usa el coeficiente cinético. Mientras la barra está quieta, la fricción que hay que vencer es la estática, con $\mu_e$.
+
 # solución
 Sobre la barra actúan dos fuerzas horizontales: la magnética, que depende de la corriente $i$, y la fricción de los rieles. Hay que saber cómo crece la corriente y cuándo la fuerza magnética vence a la fricción estática.
 

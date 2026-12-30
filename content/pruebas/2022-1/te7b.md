@@ -28,6 +28,13 @@ donde $a$ es una constante que representa el volumen excluido por cada molécula
 2. De $\dd U=T\,\dd S-p\,\dd V+\mu\,\dd N$ sale $\dfrac\mu T=-\left(\dfrac{\partial S}{\partial N}\right)_{U,V}$.
 3. Con Stirling, $\dfrac{\dd}{\dd x}\ln x!\approx\ln x$. Cuida el signo que sale de derivar $(M-N)!$, con $M=V/a$.
 
+# errores
+
+1. Funciona si el gas está muy diluido, pero no cuando se llena. Con $V=Na$ ya no cabe nada más y $\mu$ debe crecer sin límite, no valer $-\kB T\ln2$.
+2. Tiene la fracción invertida, y además falta restar $Na$ al volumen. Daría un $\mu$ que baja al agregar moléculas.
+3. Baja al agregar moléculas, y $\mu$ debe subir. Además, tiende a cero si el gas está muy diluido, cuando debe tender a $-\infty$.
+4. Sobra el factor $(V+Na)/Na$ dentro del logaritmo. Con el gas muy diluido da el doble del valor correcto, $-\kB T\ln(V/Na)$.
+
 # solución
 La entropía sale del número de microestados, $S=\kB\ln\Omega$, y el potencial químico es una de sus derivadas.
 

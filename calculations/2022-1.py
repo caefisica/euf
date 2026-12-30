@@ -208,5 +208,51 @@ def quantum():
     same("mq8 L2", R(2 * (9 + 25 + 1), sum(weights)), R(5, 6))
 
 
-for area in (mechanics, electromagnetism, thermal, modern, quantum):
+def wrong_options():
+    r, x, V, N, a = positive("r x V N a")
+
+    for version, n, stated in (("a", 2, 4), ("b", 3, 9)):
+        same(f"mc2{version} inner mass over r", 1 / ((1 / r**3) / (1 / r)).subs(r, n), stated)
+    for version, fast, slow, squares, divided in (("a", 80, 40, 1920, 192), ("b", 100, 50, 3000, 300)):
+        difference = 4 * (fast**2 - slow**2)
+        same(f"mc3{version} squares over time", R(difference, 10), squares)
+        same(f"mc3{version} squares over time squared", R(difference, 100), divided)
+
+    axis_field = 1 - x / sp.sqrt(x**2 + 1)
+    for distance, stated in ((4 / sp.sqrt(3), 0.08), (2 / sp.sqrt(3), 0.244), (5 / sp.sqrt(2), 0.04)):
+        near(f"em2 field at {distance} R", axis_field.subs(x, distance), stated, 0.06)
+
+    ejected = 2e3 * 3e8 / 1e6
+    for beta, with_gamma, without in ((0.6, 5.5e5, 4.6e5), (0.8, 9.0e5, 5.8e5)):
+        gamma = 1 / sp.sqrt(1 - beta**2)
+        near(f"fm2 at {beta}c", 1e5 + gamma * beta * ejected, with_gamma)
+        near(f"fm2 at {beta}c without gamma", 1e5 + beta * ejected, without)
+    near("fm2 momentum mc", 1e5 + ejected, 7.0e5)
+
+    near("fm3a classical, one way", 4.0 / 1.6, 2.5)
+    near("fm3b classical, one way", 5.0 * 0.5, 2.5)
+    near("fm3a both ways at 0.40c", 4.0 * 0.6 / 1.4, 1.7)
+    near("fm3b both ways at 0.67c", 5.0 * 0.33 / 1.67, 1.0, 0.02)
+
+    near("fm5a temperature", 2.898e-3 * 28.3e12 / 3e8, 273)
+    near("fm5b temperature", 2.898e-3 * 0.12 / 1240e-9, 281)
+
+    near("fm7a without the square", 182 * sp.sqrt(3), 315)
+    near("fm7b without the square", 5 / sp.sqrt(3), 2.89)
+
+    for version, tea, grams, stated in (
+        ("a", 200, (34, 58, 65, 21), (73, 58, 54, 82)),
+        ("b", 250, (37, 55, 49, 29), (76, 66, 69, 81)),
+    ):
+        for ice, final in zip(grams, stated):
+            near(f"te4{version} with {ice} g", (tea * 100 - ice * (80 + 7.5)) / (tea + ice), final)
+
+    hot_atom = 2 * x / (2 * sp.exp(2 * x) + 1)
+    same("te6a excited share", sp.limit(hot_atom / (2 * x), x, 0), R(1, 3))
+    same("te7a full gas", sp.log((V + N * a) / V).subs(V, N * a), sp.log(2))
+    product = (V**2 - (N * a) ** 2) / (N * a) ** 2
+    same("te7b extra factor", product / ((V - N * a) / (N * a)), (V + N * a) / (N * a))
+
+
+for area in (mechanics, electromagnetism, thermal, modern, quantum, wrong_options):
     area()

@@ -24,6 +24,13 @@ Un elemento de corriente eléctrica $I\,\dd\ell$ está en el origen de un sistem
 2. El vector $\mathbf r$ va del elemento de corriente al punto donde se mide el campo. Aquí es $(x,y,z)$.
 3. Calcula el producto vectorial de $\hat{\mathbf z}$ con cada término de $\mathbf r$ y quédate con lo que apunta en $\hat{\mathbf x}$.
 
+# errores
+
+1. Invierte el orden del producto vectorial. En la ley de Biot-Savart va $\dd\boldsymbol\ell\times\mathbf r$, no $\mathbf r\times\dd\boldsymbol\ell$.
+2. La componente $x$ de $\hat{\mathbf z}\times\mathbf r$ es $-y$. La coordenada $z$ no aparece en el producto, porque es paralela a la corriente.
+3. Es la componente $y$ del campo. De $\hat{\mathbf z}\times\mathbf r=-y\,\hat{\mathbf x}+x\,\hat{\mathbf y}$, la componente $x$ es la primera.
+4. La componente que siempre es nula es la $z$, paralela a la corriente. La $x$ solo se anula donde $y=0$.
+
 # solución
 La ley de Biot-Savart da el campo de un elemento de corriente:
 
