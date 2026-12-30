@@ -13,6 +13,17 @@
   border: 0;
 }
 
+/* The sheet starts with the pens alone. The keys 1 to 5 still pick them, and an
+   action shows once there is something for it to do. */
+.sheet [data-slot="ink-tool"]::after {
+  display: none;
+}
+
+.sheet [data-slot="ink-action"][aria-disabled="true"],
+.sheet:not([data-away]) [data-slot="ink-zoom"] {
+  visibility: hidden;
+}
+
 @media (max-width: 39.99rem) {
   .sheet [data-slot="ink-bar"] {
     padding-inline: var(--space-2);

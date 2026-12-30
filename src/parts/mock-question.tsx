@@ -88,12 +88,10 @@ export function MockQuestion(props: MockQuestionProps) {
       sheet={sitting}
       figures={text().figures}
       links={
-        <>
+        <Show when={!finished()}>
           <FormulasDrawer area={props.question.area} />
-          <Show when={finished()} fallback={<MockMark question={props.question} run={props.run} />}>
-            {previousLink()}
-          </Show>
-        </>
+          <MockMark question={props.question} run={props.run} />
+        </Show>
       }
       start={
         <Show when={finished()} fallback={previousLink()}>

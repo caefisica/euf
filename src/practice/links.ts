@@ -8,16 +8,15 @@ import { MOCK_PAPERS } from "./mocks.ts";
 import { countDue, firstDueAt, pickDue, pickNext, type Practice } from "./picker.ts";
 import { missesIn } from "./progress.ts";
 
-const SERIES = ["practica", "repaso", "sin-papel", "otros-valores", "malas"] as const;
+const SERIES = ["practica", "repaso", "otros-valores", "malas"] as const;
 
 const TOPIC_PREFIX = "tema-";
 type TopicSeries = `${typeof TOPIC_PREFIX}${string}`;
 
 /**
- * A run of questions: all of them, the reviews that are due, those that need no
- * paper, those that have other values or those of one topic, in the order the
- * app chooses, or the ones missed in one paper. Only the reviews and the misses
- * come to an end.
+ * A run of questions: all of them, the reviews that are due, those that have
+ * other values or those of one topic, in the order the app chooses, or the ones
+ * missed in one paper. Only the reviews and the misses come to an end.
  */
 export type Series = (typeof SERIES)[number] | TopicSeries;
 
@@ -94,7 +93,6 @@ const practiceNow = (): Practice => ({
   questions: QUESTIONS,
   attempts: attempts(),
   now: Date.now(),
-  withoutPaper: false,
   reserved: MOCK_PAPERS,
 });
 
@@ -112,12 +110,7 @@ export const firstReviewAt = () => firstDueAt(practiceNow());
 /** Where a series goes on from here. */
 export function practiceHref(series: PickedSeries, current?: string): string | undefined {
   const pick = series === "repaso" ? pickDue : pickNext;
-  const next = pick({
-    ...practiceNow(),
-    questions: questionsOf(series),
-    current,
-    withoutPaper: series === "sin-papel",
-  });
+  const next = pick({ ...practiceNow(), questions: questionsOf(series), current });
   return next && questionHref(next, series, valuesToServe(next, series));
 }
 

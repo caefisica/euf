@@ -86,7 +86,7 @@ export default function AccountPage() {
             trigger="Borrar la cuenta"
             variant="ghost"
             title="¿Borrar tu cuenta?"
-            description="Se borran las respuestas que guarda el servidor. Las de tus dispositivos se quedan, pero dejan de sincronizarse."
+            description="Se borran del servidor tus respuestas y resultados. Los que ya están en tus dispositivos se quedan, pero dejan de sincronizarse."
             confirm="Borrar la cuenta"
             danger
             onConfirm={() => run(deleteAccount, {})}
@@ -96,7 +96,8 @@ export default function AccountPage() {
       <Failure message={failure()} />
       <Show when={!accountEmail()}>
         <CenteredText look="note">
-          Puedes practicar sin cuenta. Si entras, el servidor guarda tus respuestas, no tu correo.
+          Puedes practicar sin cuenta. Si entras, el servidor guarda tus respuestas y resultados, no
+          tu correo ni tus hojas.
         </CenteredText>
       </Show>
       <ProgressCopy />

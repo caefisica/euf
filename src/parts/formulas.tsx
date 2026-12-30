@@ -1,5 +1,5 @@
 import { Accordion } from "@risinghq/ui/solid/accordion";
-import { createMemo, untrack } from "solid-js";
+import { createMemo, For, untrack } from "solid-js";
 import mathFunction from "tabler:math-function";
 
 import { areaById } from "../content/areas.ts";
@@ -7,6 +7,7 @@ import type { AreaId, FormulaSheet } from "../content/types.ts";
 import { paths } from "../router.ts";
 import { Content } from "./content.tsx";
 import styles from "./formulas.module.css";
+import { Section } from "./section.tsx";
 import { SideDrawer } from "./side-drawer.tsx";
 
 export const loadFormulas = (): Promise<FormulaSheet> =>
@@ -44,6 +45,28 @@ export function FormulasDrawer(props: { area: AreaId }) {
     >
       <AreaFormulas area={props.area} />
     </SideDrawer>
+  );
+}
+
+/** The whole formula sheet to scroll through, from the question's area on. */
+export function FormulasFrom(props: { area: AreaId }) {
+  const sheet = createMemo(() => loadFormulas());
+  const sections = () => {
+    const name = areaById(props.area)!.name;
+    return sheet().sections.toSorted(
+      (one, other) => Number(other.title === name) - Number(one.title === name),
+    );
+  };
+  return (
+    <div class={styles.sections}>
+      <For each={sections()}>
+        {(section) => (
+          <Section title={section.title} size="medium">
+            <Content html={section.html} />
+          </Section>
+        )}
+      </For>
+    </div>
   );
 }
 

@@ -27,6 +27,14 @@
   z-index: var(--z-sticky);
 }
 
+.place {
+  --label-size: var(--text-base);
+  display: grid;
+  align-items: center;
+  min-height: 3.5rem;
+  padding-inline: var(--_edge);
+}
+
 .form {
   --control: 2.75rem;
   --label-size: var(--text-base);
@@ -34,13 +42,6 @@
   flex: 1;
   flex-direction: column;
   min-width: 0;
-}
-
-.place {
-  display: grid;
-  align-items: center;
-  min-height: 3.5rem;
-  padding-inline: var(--_edge);
 }
 
 .read {
@@ -55,6 +56,12 @@
   flex-shrink: 0;
 }
 
+/* On a phone each part of the foot goes by itself: the links end the text, and
+   the verdict and the bar stay in view. */
+.foot {
+  display: contents;
+}
+
 .links,
 .start {
   display: flex;
@@ -63,7 +70,7 @@
 }
 
 /* What is open or marked looks pressed. */
-.form :is([aria-expanded="true"], [aria-pressed="true"]) {
+:is(.place, .form) :is([aria-expanded="true"], [aria-pressed="true"]) {
   --control-bg: var(--surface-active);
 }
 
@@ -74,12 +81,15 @@
 
 /* How it went stays over the buttons, whatever part of the question is in view. */
 .verdict {
-  --verdict-height: var(--_verdict);
-  --verdict-edge: var(--_edge);
   position: sticky;
   bottom: var(--_bar);
   z-index: var(--z-sticky);
   order: 1;
+  display: grid;
+  align-items: center;
+  height: var(--_verdict);
+  padding-inline: var(--_edge);
+  background: var(--surface);
 }
 
 /* The answer stays under the thumb however long the question is. */
@@ -138,118 +148,131 @@
 @media (min-width: 60rem), (min-width: 40rem) and (min-height: 40rem) {
   .desk {
     --_edge: 2.5rem;
-    /* The sheet is always in view here, and it has the figure. */
-    --statement-figure: none;
     display: grid;
-    grid-template: auto minmax(0, 7fr) minmax(0, 4fr) / minmax(0, 1fr);
+    grid-template: auto 3.5rem minmax(0, 1fr) / minmax(0, 1fr);
     height: 100dvh;
     min-height: 0;
   }
 
+  .desk[data-sheet-open] {
+    /* The sheet has the figure. */
+    --statement-figure: none;
+    grid-template-rows: auto 3.5rem minmax(0, 7fr) minmax(0, 4fr);
+  }
+
+  /* The text and the buttons keep to one column in the middle, and what scrolls
+     reaches the sides. */
   .form {
+    --_side: max(var(--_edge), calc((100% - 45rem) / 2));
     display: grid;
-    grid-template: 3.5rem minmax(0, 1fr) auto auto / auto minmax(0, 1fr);
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
     min-height: 0;
+    container-type: inline-size;
   }
 
-  .place,
-  .read,
-  .verdict {
-    grid-column: 1 / -1;
-  }
-
-  .verdict,
-  .bar {
-    position: static;
-    order: 0;
+  /* A side panel moves the question instead of covering it. */
+  .desk:not([data-sheet-open]) .form {
+    margin-inline: var(--side-panel-start, 0) var(--side-panel-end, 0);
+    transition: margin var(--duration-slow) var(--ease-out);
   }
 
   /* The line at the foot shows only while there is more to read under it: the
      first layer moves with the text and covers the second at the end. */
   .read {
+    justify-content: safe center;
     overflow-y: auto;
-    padding-block: var(--space-4) var(--space-8);
+    padding: var(--space-4) var(--_side) var(--space-8);
     background:
       linear-gradient(var(--surface), var(--surface)) bottom / 100% 1px no-repeat local,
       linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat scroll;
     scrollbar-width: thin;
   }
 
-  .links {
+  /* What does not fit in one line with the main button goes over it. */
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: var(--space-1);
+    padding: var(--space-3) var(--_side) var(--space-4);
+  }
+
+  .verdict,
+  .links,
+  .bar {
+    position: static;
+    order: 0;
+    padding: 0;
+  }
+
+  .links,
+  .desk[data-sheet-open] .links {
     margin: 0;
-    padding: 0 0 0 var(--_edge);
+  }
+
+  .links:has(*) {
+    padding-inline-end: var(--space-2);
+  }
+
+  .desk[data-checked] .verdict {
+    flex: 1 0 auto;
+    padding-inline-end: var(--space-4);
   }
 
   .bar {
-    padding-inline-start: var(--space-2);
+    flex: 1 0 auto;
+    height: 3rem;
     border: 0;
+  }
+
+  .desk[data-checked] .bar {
+    flex-grow: 0;
+    margin-inline-start: auto;
   }
 
   .main {
     min-width: 8.5rem;
   }
 
-  .toggle {
-    display: none;
-  }
-
-  .sheet,
-  .desk:not([data-sheet-open]) .sheet {
+  .sheet {
     --ink-height: 100%;
-    display: block;
     position: static;
     z-index: auto;
     min-height: 0;
   }
 
-  .desk[data-sheet-open] .links {
-    margin-block-end: 0;
+  @container (max-width: 38rem) {
+    .read,
+    .foot {
+      --_side: var(--space-6);
+    }
+
+    .main {
+      min-width: 7rem;
+    }
   }
 }
 
 /* A wide screen gives the question a line it can be read at, and the rest to
-   the sheet. */
+   the sheet, whose tools stand on the same line as the place. */
 @media (min-width: 60rem) {
-  .desk {
-    grid-template: auto minmax(0, 1fr) / min(47.25%, 42.5rem) minmax(0, 1fr);
+  .desk[data-sheet-open] {
+    grid-template: auto 3.5rem minmax(0, 1fr) / min(47.25%, 42.5rem) minmax(0, 1fr);
   }
 
-  .light {
+  .desk[data-sheet-open] .light {
     grid-column: 1 / -1;
   }
 
   .sheet {
+    grid-area: 2 / 2 / span 2;
     border-block-start: 0;
     border-inline-start: 1px solid var(--border);
   }
 }
 
-/* The narrower the question, the closer its buttons. */
 @media (min-width: 60rem) and (max-width: 89.99rem) {
-  .desk {
-    --_edge: var(--space-6);
-  }
-
-  .main {
-    min-width: 7.5rem;
-  }
-}
-
-@media (min-width: 60rem) and (max-width: 79.99rem) {
-  .form {
-    --button-padding: var(--space-2);
-  }
-
-  .links,
-  .bar {
-    gap: var(--space-1);
-  }
-
-  .bar {
-    padding-inline-start: var(--space-1);
-  }
-
-  .main {
-    min-width: 6.75rem;
+  .desk[data-sheet-open] .place {
+    padding-inline: var(--space-6);
   }
 }

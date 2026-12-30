@@ -21,8 +21,6 @@ export type Practice = {
   now: number;
   /** The question on screen, which is never the next one. */
   current?: string;
-  /** Leaves out what needs pen and paper, for a phone on the bus. */
-  withoutPaper: boolean;
   /** Papers whose questions only come back, once they were answered elsewhere. */
   reserved: ReadonlySet<string>;
 };
@@ -84,10 +82,8 @@ function pairUp({ questions, attempts }: Practice): Pair[] {
   return [...new Set(pairOf.values())];
 }
 
-const servable = ({ versions }: Pair, { current, withoutPaper }: Practice) =>
-  versions.filter(
-    ({ id, needsPaper, flawed }) => id !== current && !flawed && !(withoutPaper && needsPaper),
-  );
+const servable = ({ versions }: Pair, { current }: Practice) =>
+  versions.filter(({ id, flawed }) => id !== current && !flawed);
 
 /** The version that the reader did not see last, when there is a choice. */
 function versionToServe(pair: Pair, practice: Practice): QuestionSummary {

@@ -1,5 +1,5 @@
-/* Where the actions under a question have no room for more, their words stay. */
-@media (max-width: 23.99rem), (min-width: 60rem) and (max-width: 79.99rem) {
+/* The narrowest phones have no room for more than the words. */
+@media (max-width: 23.99rem) {
   .icon {
     display: none;
   }

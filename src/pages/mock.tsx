@@ -146,7 +146,7 @@ function Start(props: { paper: Paper }) {
         </p>
         <p>
           Salta las que te tomen mucho tiempo y vuelve a ellas al final. El reloj sigue aunque
-          cierres la página.
+          cierres la página. Al acabar el tiempo se entrega solo.
         </p>
       </Lead>
       <Actions class="page">

@@ -11,20 +11,17 @@ export function Hints(props: { hints: string[] }) {
     ({ element }) => element?.lastElementChild?.scrollIntoView({ block: "nearest" }),
   );
   return (
-    <section class={styles.section} aria-live="polite">
-      <h2 class={styles.title}>Pistas</h2>
-      <ol ref={setList} class={styles.hints}>
-        <For each={props.hints}>
-          {(hint, place) => (
-            <li class={styles.hint}>
-              <span class={styles.number} aria-hidden="true">
-                {place() + 1}
-              </span>
-              <Content html={hint} />
-            </li>
-          )}
-        </For>
-      </ol>
-    </section>
+    <ol ref={setList} class={styles.hints} aria-label="Pistas" aria-live="polite">
+      <For each={props.hints}>
+        {(hint, place) => (
+          <li class={styles.hint}>
+            <span class={styles.number} aria-hidden="true">
+              {place() + 1}
+            </span>
+            <Content html={hint} />
+          </li>
+        )}
+      </For>
+    </ol>
   );
 }

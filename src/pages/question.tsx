@@ -1,21 +1,14 @@
 import { Button, LinkButton } from "@risinghq/ui/solid/button";
 import { useParams, useSearchParams } from "@solidjs/router";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
-import arrowRight from "tabler:arrow-right";
-import bulb from "tabler:bulb";
-import enter from "tabler:corner-down-left";
 
-import { areaById, topicById } from "../content/areas.ts";
 import { loadBody, paperById, questionById } from "../content/papers.ts";
 import { questionTitle } from "../content/titles.ts";
 import type { QuestionSummary } from "../content/types.ts";
-import { ActionIcon } from "../parts/action-icon.tsx";
 import { Actions } from "../parts/actions.tsx";
 import { Content } from "../parts/content.tsx";
 import { FlawNote } from "../parts/flaw-note.tsx";
-import { FormulasDrawer } from "../parts/formulas.tsx";
-import { Hints } from "../parts/hints.tsx";
-import { KeyHint } from "../parts/key-hint.tsx";
+import { HelpDrawer } from "../parts/help-drawer.tsx";
 import { OFFICIAL, officialLetter, Options } from "../parts/options.tsx";
 import { Pace } from "../parts/pace.tsx";
 import { PageTitle } from "../parts/page-title.tsx";
@@ -25,7 +18,6 @@ import { QuestionPlace } from "../parts/question-place.tsx";
 import { onPageKey } from "../parts/shortcuts.ts";
 import { SolutionDrawer } from "../parts/solution-drawer.tsx";
 import { Spectrum } from "../parts/spectrum.tsx";
-import { TheoryDrawer } from "../parts/theory.tsx";
 import { ValuesNote } from "../parts/values-note.tsx";
 import type { Outcome } from "../parts/verdict.tsx";
 import {
@@ -38,7 +30,6 @@ import {
 } from "../practice/links.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
-import { paths } from "../router.ts";
 import { attempts, latest, recordAttempt } from "../store/attempts.ts";
 import { language } from "../store/preferences.ts";
 import NotFound from "./not-found.tsx";
@@ -99,10 +90,6 @@ function Practice(props: { question: QuestionSummary; values: number }) {
       }
       place={
         <QuestionPlace
-          parent={{
-            name: areaById(props.question.area)!.name,
-            href: paths.areas(props.question.area),
-          }}
           position={<PaperDrawer question={props.question} />}
           detail={series() === "repaso" ? reviewsLeft() : undefined}
         />
@@ -112,22 +99,16 @@ function Practice(props: { question: QuestionSummary; values: number }) {
       outcome={outcome()}
       official={officialLetter(order)}
       onSubmit={answer}
-      links={
-        <>
-          <TheoryDrawer topics={props.question.topics.map((topic) => topicById(topic)!)} />
-          <FormulasDrawer area={props.question.area} />
-        </>
-      }
       start={
         <Show
           when={outcome()}
           fallback={
-            <Show when={hintsShown() < body().hints.length}>
-              <Button type="button" onClick={() => setHintsShown((shown) => shown + 1)}>
-                <ActionIcon icon={bulb} />
-                {hintsShown() ? `Pista ${hintsShown() + 1}` : "Pista"}
-              </Button>
-            </Show>
+            <HelpDrawer
+              question={props.question}
+              hints={body().hints}
+              hintsShown={hintsShown()}
+              onAskHint={() => setHintsShown((shown) => shown + 1)}
+            />
           }
         >
           <SolutionDrawer
@@ -179,10 +160,6 @@ function Practice(props: { question: QuestionSummary; values: number }) {
         onChoose={setChosen}
         checked={outcome() !== undefined}
       />
-
-      <Show when={hintsShown() > 0}>
-        <Hints hints={body().hints.slice(0, hintsShown())} />
-      </Show>
     </QuestionDesk>
   );
 }
@@ -196,8 +173,8 @@ function outcomeOf(question: QuestionSummary, chosen: number | undefined): Outco
 /** Counts the question on screen until it is answered. */
 function reviewsLeft(): string {
   const count = dueReviews();
-  if (!count) return "Era el último";
-  return count === 1 ? "Queda 1" : `Quedan ${count}`;
+  if (!count) return "Último repaso";
+  return count === 1 ? "Queda 1 repaso" : `Quedan ${count} repasos`;
 }
 
 /** The questions of the same area in the same paper. */
@@ -216,7 +193,6 @@ function AnswerButton(props: { blank: boolean; onBlank: () => void }) {
       fallback={
         <Button type="submit" size="lg" variant="primary">
           Comprobar
-          <KeyHint icon={enter} />
         </Button>
       }
     >
@@ -239,7 +215,6 @@ function NextLink(props: { href: string }) {
   return (
     <LinkButton ref={setLink} size="lg" variant="primary" href={props.href}>
       Siguiente
-      <KeyHint icon={arrowRight} />
     </LinkButton>
   );
 }

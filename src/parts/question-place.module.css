@@ -13,34 +13,10 @@
   }
 }
 
-/* The space around the link belongs to it, so it is easy to press. */
-.parent {
-  overflow: hidden;
-  padding-block: var(--space-3);
-  padding-inline-end: var(--space-2);
-  color: var(--fg-muted);
-  text-decoration: none;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.parent::before {
-  margin-inline-end: var(--space-3);
-  content: "/" / "";
-}
-
-.parent:hover {
-  color: var(--fg);
-}
-
 /* What does not fit beside the position goes on a line of its own. */
 @media (max-width: 39.99rem) {
   .place {
     flex-wrap: wrap;
-  }
-
-  .parent {
-    display: none;
   }
 }
 

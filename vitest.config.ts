@@ -7,6 +7,8 @@ export default defineConfig({
     // A browser test has many steps. Each step has its own shorter limit, which
     // names what it waited for.
     testTimeout: 20_000,
+    // Starting the Workers runtime takes over 10 s on a busy machine.
+    hookTimeout: 60_000,
     // The limit of a step stops a hang. It must not measure speed: a page takes
     // almost 4 s to answer a click on a busy machine.
     expect: { poll: { timeout: 15_000 } },

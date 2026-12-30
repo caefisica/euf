@@ -1,24 +1,26 @@
-import { SegmentedControl } from "@risinghq/ui/solid/choice";
+import { Button } from "@risinghq/ui/solid/button";
 
 import type { Language } from "../content/types.ts";
 import { language, setLanguage } from "../store/preferences.ts";
-import styles from "./language-choice.module.css";
 
-const LANGUAGES: { value: Language; label: string }[] = [
-  { value: "es", label: "ES" },
-  { value: "pt", label: "PT" },
-];
+const LANGUAGES: Record<Language, { label: string; action: string }> = {
+  es: { label: "ES", action: "Leer en español" },
+  pt: { label: "PT", action: "Leer en portugués" },
+};
 
-/** The language to read a question in. */
+const other = (): Language => (language() === "es" ? "pt" : "es");
+
+/** Changes the language to read a question in. It names the other one. */
 export function LanguageChoice() {
   return (
-    <div class={styles.choice}>
-      <SegmentedControl
-        aria-label="Idioma"
-        options={LANGUAGES}
-        value={language()}
-        onValueChange={(value) => value && setLanguage(value as Language)}
-      />
-    </div>
+    <Button
+      type="button"
+      variant="ghost"
+      aria-label={LANGUAGES[other()].action}
+      title={LANGUAGES[other()].action}
+      onClick={() => setLanguage(other())}
+    >
+      {LANGUAGES[other()].label}
+    </Button>
   );
 }

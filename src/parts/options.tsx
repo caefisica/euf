@@ -1,7 +1,4 @@
-import { Icon } from "@risinghq/ui/solid/icon";
 import { createSignal, For, Show } from "solid-js";
-import check from "tabler:check";
-import x from "tabler:x";
 
 import { Content } from "./content.tsx";
 import styles from "./options.module.css";
@@ -18,6 +15,9 @@ type OptionsProps = {
 };
 
 type Mark = "right" | "wrong";
+
+/** What a screen reader says after the letter. */
+const MARKS: Record<Mark, string> = { right: "Correcta", wrong: "Tu respuesta" };
 
 /** The number of the official answer, whatever its place. */
 export const OFFICIAL = 0;
@@ -63,26 +63,14 @@ export function Options(props: OptionsProps) {
             />
             <span class={styles.letter}>
               {LETTERS[place()]}
-              <Show when={mark(option)}>{(shown) => <Badge mark={shown()} />}</Show>
+              <Show when={mark(option)}>
+                {(shown) => <span class="visually-hidden">{MARKS[shown()]}</span>}
+              </Show>
             </span>
             <Content part="option" html={props.options[option]!} />
           </label>
         )}
       </For>
     </fieldset>
-  );
-}
-
-const BADGES = {
-  right: { icon: check, text: "Correcta" },
-  wrong: { icon: x, text: "Tu respuesta" },
-};
-
-function Badge(props: { mark: Mark }) {
-  return (
-    <span class={styles.badge}>
-      <Icon icon={BADGES[props.mark].icon} />
-      <span class="visually-hidden">{BADGES[props.mark].text}</span>
-    </span>
   );
 }

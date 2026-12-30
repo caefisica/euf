@@ -62,7 +62,7 @@ test("an answer and the order of the options are still there after a reload", as
 
   expect(await optionsOf(page).allInnerTexts()).toEqual(options);
   expect(await optionsOf(page).nth(2).getByRole("radio").isChecked()).toBe(true);
-  expect(await page.getByRole("button", { name: "Pista" }).count()).toBe(0);
+  expect(await page.getByRole("button", { name: "Ayuda" }).count()).toBe(0);
 });
 
 test("the mark counts annulled questions, and practice learns every answer", async () => {

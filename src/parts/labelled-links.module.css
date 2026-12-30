@@ -1,10 +1,10 @@
-.videos {
+.line {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
   color: var(--fg-muted);
 }
 
-.videos a {
+.line a {
   color: var(--fg);
 }
