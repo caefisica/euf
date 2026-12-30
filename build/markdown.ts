@@ -86,8 +86,15 @@ export function markdownRenderer(figures: string): (source: string) => string {
   return (source) => {
     const html = (marked.parse(source, { async: false }) as string).trim();
     rejectStrayDollar(html);
-    return html;
+    return wrapTables(html);
   };
+}
+
+/** A table wider than its column scrolls inside its wrapper. */
+function wrapTables(html: string): string {
+  return html
+    .replaceAll("<table>", '<div class="table"><table>')
+    .replaceAll("</table>", "</table></div>");
 }
 
 /** A dollar sign left in the text is a formula that was not read whole. */

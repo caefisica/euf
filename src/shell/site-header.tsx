@@ -1,5 +1,3 @@
-import { LinkButton } from "@risinghq/ui/solid/button";
-
 import { paths } from "../router.ts";
 import { accountEmail } from "../store/sync.ts";
 import { Logo } from "./logo.tsx";
@@ -14,13 +12,9 @@ export function SiteHeader() {
       <nav class={styles.links} aria-label="Principal">
         <a href={paths.formulario()}>Formulario</a>
         <a href={paths.examen()}>El EUF</a>
+        <a href={paths.cuenta()}>{accountEmail() ? "Cuenta" : "Entrar"}</a>
       </nav>
-      <div class="site-actions">
-        <SchemeSwitch />
-        <LinkButton class={styles.account} href={paths.cuenta()}>
-          {accountEmail() ? "Cuenta" : "Entrar"}
-        </LinkButton>
-      </div>
+      <SchemeSwitch />
     </header>
   );
 }
