@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 246" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M34.0 116.0L286.0 116.0"/>
+  <path d="M150.0 10.0L150.0 238.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M46.0 12.0L150.0 116.0"/>
+  <path d="M150.0 116.0L202.0 236.0"/>
+  <path fill="currentColor" stroke="none" d="M92.8 58.8L84.7 55.6L89.6 50.7Z"/>
+  <path fill="currentColor" stroke="none" d="M189.0 206.0L182.6 200.1L189.0 197.3Z"/>
+  <path d="M150.0 74.0L148.6 74.0L147.3 74.1L145.9 74.2L144.5 74.4L143.2 74.6L141.8 74.8L140.5 75.1L139.1 75.4L137.8 75.8L136.5 76.2L135.2 76.7L133.9 77.2L132.7 77.7L131.4 78.3L130.2 79.0L129.0 79.6L127.8 80.3L126.7 81.1L125.5 81.9L124.4 82.7L123.4 83.5L122.3 84.4L121.3 85.3L120.3 86.3" stroke-width="1"/>
+  <path d="M150.0 158.0L150.7 158.0L151.4 158.0L152.1 157.9L152.8 157.9L153.5 157.9L154.2 157.8L154.9 157.7L155.6 157.6L156.3 157.5L157.0 157.4L157.7 157.3L158.4 157.2L159.1 157.0L159.7 156.9L160.4 156.7L161.1 156.5L161.8 156.3L162.5 156.1L163.1 155.9L163.8 155.7L164.5 155.4L165.1 155.2L165.8 154.9L166.4 154.7" stroke-width="1"/>
+  <text x="134" y="64" text-anchor="middle">*θ*_1</text>
+  <text x="161" y="178" text-anchor="middle">*θ*_2</text>
+  <text x="66" y="74" text-anchor="middle">*v*_1</text>
+  <text x="212" y="200" text-anchor="middle">*v*_2</text>
+  <text x="230" y="62" text-anchor="middle">*U*_1</text>
+  <text x="74" y="180" text-anchor="middle">*U*_2</text>
+  <text x="164" y="20" text-anchor="middle">*y*</text>
+  <text x="280" y="136" text-anchor="middle">*x*</text>
+</svg>
