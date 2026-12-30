@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M20.0 60.0L118.0 60.0" stroke-width="2.5"/>
+  <path d="M162.0 60.0L225.0 60.0" stroke-width="2.5"/>
+  <path d="M225.0 60.0L262.0 60.0" stroke-dasharray="4 4" stroke-width="1"/><path fill="currentColor" stroke="none" d="M262.0 60.0L254.0 63.5L254.0 56.5Z"/>
+  <path d="M50.0 78.0L50.0 12.0" stroke-dasharray="4 4" stroke-width="1"/><path fill="currentColor" stroke="none" d="M50.0 12.0L53.5 20.0L46.5 20.0Z"/>
+  <path fill="currentColor" fill-opacity="0.12" d="M118 46h44v28h-44Z"/>
+  <text x="140" y="65" text-anchor="middle">*M*</text>
+  <path d="M140.0 74.0L140.0 190.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M140.0 74.0L203.1 164.1"/>
+  <circle cx="203.1" cy="164.1" r="6" fill="currentColor" stroke="none"/>
+  <path d="M140.0 118.0L141.1 118.0L142.2 117.9L143.4 117.9L144.5 117.8L145.6 117.6L146.7 117.5L147.8 117.3L148.9 117.1L150.0 116.9L151.1 116.6L152.2 116.3L153.2 116.0L154.3 115.6L155.3 115.2L156.4 114.8L157.4 114.4L158.5 113.9L159.5 113.5L160.5 113.0L161.4 112.4L162.4 111.9L163.4 111.3L164.3 110.7L165.2 110.0"/>
+  <text x="157" y="138" text-anchor="middle">*θ*</text>
+  <text x="188" y="118" text-anchor="start">*l*</text>
+  <text x="215.093" y="169.107" text-anchor="start">*m*</text>
+  <text x="62" y="20" text-anchor="middle">*y*</text>
+  <text x="256" y="80" text-anchor="middle">*x*</text>
+  <text x="39" y="77" text-anchor="middle">*O*</text>
+  <path d="M72.0 100.0L72.0 145.0"/><path fill="currentColor" stroke="none" d="M72.0 145.0L68.5 137.0L75.5 137.0Z"/>
+  <text x="84" y="128" text-anchor="middle">*g*</text>
+</svg>

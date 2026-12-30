@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path fill="currentColor" fill-opacity="0.12" d="M92.0 59.0h76v72h-76Z"/>
+  <text x="130" y="100" text-anchor="middle">*m*_1</text>
+  <path d="M130.0 59.0L130.0 19.0"/><path fill="currentColor" stroke="none" d="M130.0 19.0L133.5 27.0L126.5 27.0Z"/>
+  <text x="139" y="33" text-anchor="start">*N*_1</text>
+  <path d="M130.0 131.0L130.0 171.0"/><path fill="currentColor" stroke="none" d="M130.0 171.0L126.5 163.0L133.5 163.0Z"/>
+  <text x="139" y="163" text-anchor="start">*m*_1*g*</text>
+  <path d="M92.0 123.0L48.0 123.0"/><path fill="currentColor" stroke="none" d="M48.0 123.0L56.0 119.5L56.0 126.5Z"/>
+  <text x="68" y="141" text-anchor="middle">*f*_1</text>
+  <path d="M40.0 75.0L90.0 75.0"/><path fill="currentColor" stroke="none" d="M90.0 75.0L82.0 78.5L82.0 71.5Z"/>
+  <text x="62" y="67" text-anchor="middle">*F*</text>
+  <path d="M218.0 75.0L170.0 75.0"/><path fill="currentColor" stroke="none" d="M170.0 75.0L178.0 71.5L178.0 78.5Z"/>
+  <text x="196" y="67" text-anchor="middle">*C*</text>
+  <path fill="currentColor" fill-opacity="0.35" d="M288.0 59.0h44v72h-44Z"/>
+  <text x="310" y="100" text-anchor="middle">*m*_2</text>
+  <path d="M310.0 59.0L310.0 19.0"/><path fill="currentColor" stroke="none" d="M310.0 19.0L313.5 27.0L306.5 27.0Z"/>
+  <text x="319" y="33" text-anchor="start">*N*_2</text>
+  <path d="M310.0 131.0L310.0 171.0"/><path fill="currentColor" stroke="none" d="M310.0 171.0L306.5 163.0L313.5 163.0Z"/>
+  <text x="319" y="163" text-anchor="start">*m*_2*g*</text>
+  <path d="M288.0 123.0L244.0 123.0"/><path fill="currentColor" stroke="none" d="M244.0 123.0L252.0 119.5L252.0 126.5Z"/>
+  <text x="264" y="141" text-anchor="middle">*f*_2</text>
+  <path d="M333.0 75.0L381.0 75.0"/><path fill="currentColor" stroke="none" d="M381.0 75.0L373.0 78.5L373.0 71.5Z"/>
+  <text x="358" y="67" text-anchor="middle">*C*</text>
+</svg>
