@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M54 70H238V122H54Z" fill="currentColor" fill-opacity="0.14" stroke="none"/>
+  <path d="M54.0 34.0L238.0 34.0"/>
+  <path d="M54.0 70.0L238.0 70.0"/>
+  <path d="M54.0 122.0L238.0 122.0"/>
+  <path d="M54.0 158.0L238.0 158.0"/>
+  <path d="M16.0 96.0L54.0 96.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M238.0 96.0L312.0 96.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="146" y="102" text-anchor="middle">*ρ*</text>
+  <text x="146" y="26" text-anchor="middle">*σ*</text>
+  <path d="M258.0 96.0L258.0 70.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M258.0 70.0L261.5 78.0L254.5 78.0Z"/>
+  <text x="272" y="86" text-anchor="middle">*a*</text>
+  <path d="M280.0 96.0L280.0 158.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M280.0 158.0L276.5 150.0L283.5 150.0Z"/>
+  <text x="294" y="134" text-anchor="middle">*b*</text>
+</svg>
