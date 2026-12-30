@@ -28,6 +28,13 @@ El plano de los rieles forma un ángulo $\theta$ con la horizontal y está en un
 2. En la fem solo cuenta la componente de $\mathbf B$ perpendicular al plano de los rieles.
 3. Con $\mathbf B$ vertical y la barra horizontal, la fuerza magnética es horizontal. Hay que proyectarla sobre la pendiente.
 
+# errores
+
+1. Con $\theta=0$ daría una velocidad distinta de cero. En horizontal nada empuja la barra: falta el $\sen\theta$ de la componente del peso.
+2. No tiene unidades de velocidad. Hay un $Bd$ en la fem y otro en la fuerza, así que el denominador lleva $B^2d^2$.
+3. No tiene unidades de velocidad, porque falta un $Bd$ en el denominador. Además, falta el $\sen\theta$ de la componente del peso.
+4. Olvida una proyección. Hay un $\cos\theta$ en la fem y otro en la componente de la fuerza a lo largo de los rieles.
+
 # solución
 **La fem.** La barra se mueve y el área del circuito cambia. En el flujo solo cuenta la componente de $\mathbf B$ perpendicular al plano de los rieles. El campo es vertical y la normal al plano forma un ángulo $\theta$ con la vertical, así que esa componente es $B\cos\theta$. En un tiempo $\dd t$ la barra barre un área $d\,v\,\dd t$. La ley de Faraday da
 

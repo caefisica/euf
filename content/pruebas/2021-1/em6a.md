@@ -34,6 +34,13 @@ Marca la alternativa que mejor representa la densidad de carga sobre las superfi
 2. La cáscara es neutra, así que ya sabes cuánta carga queda en la superficie externa.
 3. ¿Se entera la superficie externa de que la carga está fuera del centro? Entre las dos superficies el campo es nulo.
 
+# errores
+
+1. Las dos superficies serían negativas y la cáscara no sería neutra. Si la interna tiene $-q$, la externa tiene $+q$.
+2. Corresponde a una cáscara conectada a tierra. Esta está aislada y es neutra, así que el $+q$ se queda en la superficie externa.
+3. Las dos superficies serían negativas y la cáscara no sería neutra. Además, la carga externa se reparte por igual, porque el metal la aísla de la posición de $q$.
+4. Reparte por igual la carga interna. $q$ está fuera del centro, así que la carga negativa se junta más del lado cercano.
+
 # solución
 Hay dos superficies y se estudian por separado. En las dos se usa que dentro de un conductor en equilibrio $\mathbf E=0$.
 

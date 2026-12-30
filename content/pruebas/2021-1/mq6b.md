@@ -38,6 +38,13 @@ Indica la afirmación correcta sobre la situación descrita.
 2. Escribe cada seno como suma de dos ondas, $e^{ikx}$ y $e^{-ikx}$. ¿Qué momento lineal tiene cada onda?
 3. Mira las unidades de cada opción y la simetría de los senos respecto de $x=\frac L2$.
 
+# errores
+
+1. Eso vale para un solo estado estacionario. Al combinar dos con energías distintas, el término cruzado oscila en el tiempo.
+2. El nodo en $\frac L2$ existe, pero la razón es falsa. Las dos autofunciones son impares respecto del centro, no pares, y por eso se anulan ahí.
+3. Suma las magnitudes de los dos momentos lineales, y le sobra un $\pi$. En cada nivel los dos sentidos son igual de probables, y el valor medio es cero.
+4. Suma las energías de los dos estados. Una medida da una u otra, $\frac{2\pi^2\hbar^2}{mL^2}$ u $\frac{8\pi^2\hbar^2}{mL^2}$, así que la energía no está bien definida.
+
 # solución
 **Qué estado es.** Los estados estacionarios de la caja son $\sen\frac{n\pi x}L$, con energías $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$. Aquí aparecen $n=2$ y $n=4$:
 

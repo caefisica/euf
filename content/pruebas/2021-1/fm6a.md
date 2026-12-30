@@ -24,6 +24,13 @@ Si $c$ es la velocidad de la luz en el vacío, indica cuál de los valores de ab
 2. En el referencial del Sol el viaje dura $\gamma\Delta t$, así que $D=v\gamma\Delta t$.
 3. Llama $\beta=v/c$ y eleva al cuadrado $\gamma\beta=\dfrac{D}{c\Delta t}$.
 
+# errores
+
+1. A $0{,}5c$ el viaje dura $6{,}9$ años en la nave, más del doble de los $3$ del enunciado.
+2. Intercambia los catetos $3$ y $4$. A $0{,}6c$ el viaje dura $5{,}3$ años en la nave, no $3$.
+3. A $0{,}7c$ el viaje dura $4{,}1$ años en la nave. Para llegar en $3$ hay que ir más rápido.
+4. A $0{,}9c$ el viaje dura solo $1{,}9$ años en la nave, menos que los $3$ del enunciado.
+
 # solución
 **Los dos tiempos.** El tiempo propio $\Delta t$ lo mide un reloj de la nave, que está presente en la salida y en la llegada. Visto desde el Sol, ese reloj va lento, y el viaje dura más:
 

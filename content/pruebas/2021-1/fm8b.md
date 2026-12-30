@@ -24,6 +24,13 @@ El valor más cercano es:
 2. Calcula $K_{\max}=\frac12mv^2$ en eV. Atajo: $K=\frac12mc^2\,(v/c)^2$, con $mc^2=511\ \mathrm{keV}$.
 3. Con la energía total del fotón, usa $f=E/h$ y $h\approx4{,}14\times10^{-15}\ \mathrm{eV\,s}$.
 
+# errores
+
+1. Olvida la función trabajo. Solo cuenta la energía cinética, $0{,}056\un{eV}$, y con ella no se arranca ningún electrón.
+2. Un fotón de $10^{17}\un{Hz}$ lleva unos $414\un{eV}$. Bastan $4{,}56\un{eV}$.
+3. Un fotón de $10^9\un{Hz}$ lleva unos $4\times10^{-6}\un{eV}$, un millón de veces menos que la función trabajo.
+4. Un fotón de $10^{11}\un{Hz}$ lleva unos $4\times10^{-4}\un{eV}$, unas diez mil veces menos que la función trabajo.
+
 # solución
 **La energía cinética.** La velocidad es mucho menor que $c$, así que vale $K=\frac12mv^2$, con $m=9{,}1\times10^{-31}\ \mathrm{kg}$:
 

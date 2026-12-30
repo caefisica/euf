@@ -20,6 +20,13 @@ Considera dos hilos largos y paralelos, los dos de radio $a$. Los ejes centrales
 2. Entre los hilos, ¿los campos de las dos corrientes se suman o se restan?
 3. Con el origen en el eje de un hilo, la región sin metal empieza en su superficie y termina en la superficie del otro, no en su eje.
 
+# errores
+
+1. Es la cuarta parte. Cada hilo aporta $\frac{\mu_0l}{2\pi}$, y los dos flujos se suman: queda $\frac{\mu_0l}\pi$.
+2. Integra hasta $D+a=21a$, el borde lejano del otro hilo. Así cuenta el flujo en el interior del metal, que hay que despreciar.
+3. Integra hasta $D+a=21a$, el borde lejano del otro hilo, y además el factor es la cuarta parte del correcto, $\frac{\mu_0l}\pi$.
+4. La raíz agrega un $\frac12$ que no aparece en la integral de $\frac1r$, y el factor $\frac{\mu_0l}{4\pi}$ ya era la cuarta parte del correcto.
+
 # solución
 **El campo de un hilo.** Un hilo largo con corriente $I$ produce, a una distancia $r$ de su eje y fuera del metal, el campo de la ley de Ampère:
 

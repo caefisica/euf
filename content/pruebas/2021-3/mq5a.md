@@ -28,6 +28,13 @@ donde $\hat L_-$ es el operador no hermítico de momento angular definido como $
 2. $\hat L_-$ baja $m$ en una unidad y no cambia $l$. ¿Qué hace con un estado que ya tiene $m=-l$?
 3. El valor $2\hbar^2$ corresponde a $l=1$. Mira si queda algún término con ese $l$.
 
+# errores
+
+1. Es el cuadrado del primer coeficiente del corchete. Ese término tiene $l=0$, y además $\hat L_-$ lo anula.
+2. Lee el coeficiente de $l=1$ en el corchete, sin aplicar $\hat L_-$. Ese término tiene $m=-1$, el menor posible, y $\hat L_-$ lo anula.
+3. Es el cuadrado del coeficiente de $Y_{20}$. Ese término tiene $l=2$, y su valor es $6\hbar^2$, no $2\hbar^2$.
+4. Lo seguro es medir $6\hbar^2$. Después de aplicar $\hat L_-$ solo queda el término con $l=2$.
+
 # solución
 La función de onda es el resultado de aplicar $\hat L_-/\hbar$ al corchete. Primero se aplica el operador a cada término y después se lee la probabilidad.
 

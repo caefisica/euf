@@ -52,6 +52,13 @@ Considera ahora otro cuerpo negro cuya potencia radiada por unidad de área de s
 2. La ley de Wien dice que $\lambda_{\text{máx}}T$ es constante.
 3. Lee en el gráfico la longitud de onda del máximo.
 
+# errores
+
+1. Es el máximo del primer cuerpo. El segundo radia más, así que está más caliente y su máximo se desplaza.
+2. Usa bien el factor $2$ de la temperatura, pero multiplica en lugar de dividir. Un cuerpo más caliente tiene el máximo en una longitud de onda menor.
+3. Multiplica por $4$, la raíz cuadrada de $16$. La potencia va con $T^4$, así que $T$ solo se duplica, y la longitud de onda baja.
+4. Multiplica por $16$ directamente. La potencia va con $T^4$, así que $T$ solo se duplica, y la longitud de onda baja.
+
 # solución
 La potencia radiada da la temperatura del segundo cuerpo, y la temperatura da la posición del máximo.
 

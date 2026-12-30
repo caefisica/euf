@@ -27,6 +27,13 @@ Si el gas está a una presión $p=9\cdot10^4\ \mathrm{Pa}$ y a una temperatura $
 1. Pasa de microestados a entropía con $S=\kB\ln\Omega$.
 2. De $\dd E=T\,\dd S-p\,\dd V$ sale $\dfrac pT=\left(\dfrac{\partial S}{\partial V}\right)_{E,N}$.
 
+# errores
+
+1. $\kB\rho=p/T$, así que con esta presión el gas estaría a $450\un K$, no a $300\un K$.
+2. $\kB\rho=p/T$, así que con esta presión el gas estaría a $100\un K$. Falta dividir entre el $3$ de $300\un K$.
+3. Tiene la cifra correcta, pero es diez veces menor: $9\cdot10^4/300=300$.
+4. $\kB\rho=p/T$, así que con esta presión el gas estaría a $9000\un K$, no a $300\un K$.
+
 # solución
 **De los microestados a la entropía.** La entropía de Boltzmann es $S=\kB\ln\Omega$. Se escribe $\Omega=C\,E^{3N/2}V^N$, donde $C$ no depende de $E$ ni de $V$. El logaritmo separa los factores:
 

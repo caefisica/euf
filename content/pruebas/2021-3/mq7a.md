@@ -34,6 +34,13 @@ III. El estado del átomo antes de la transición podría ser el autoestado $\ph
 2. Halla el número cuántico $j$ del fotón con $j(j+1)\hbar^2=2\hbar^2$.
 3. En el estado fundamental $l=0$. ¿Qué $l$ tenía entonces el átomo antes?
 
+# errores
+
+1. La II es falsa. $\phi_{322}$ tiene $l=2$, y el fotón solo se lleva momento angular $1$. El átomo no podría quedar con $l=0$.
+2. La III es falsa. Con $m=1$ la componente $z$ cuadra, pero $\phi_{321}$ tiene $l=2$ y el fotón solo se lleva momento angular $1$.
+3. La I es correcta. $\phi_{21{-}1}$ tiene $l=1$, justo el momento angular que se lleva el fotón.
+4. Las dos son falsas: $\phi_{322}$ y $\phi_{321}$ tienen $l=2$. Y falta la I, el único caso con $l=1$.
+
 # solución
 En la emisión se conserva el momento angular total. El que tenía el átomo antes se reparte entre el átomo después y el fotón.
 

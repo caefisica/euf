@@ -20,6 +20,13 @@ Una onda electromagnética cuyo campo eléctrico es $\mathrm{Re}[E_0(\hat x+i\ha
 2. El polarizador deja pasar solo la componente del campo a lo largo de su eje. Proyéctalo.
 3. La intensidad media va con el módulo al cuadrado de la amplitud compleja.
 
+# errores
+
+1. Pasaría todo si la onda ya fuera lineal y paralela al eje. Esta es circular, y el polarizador elimina la componente perpendicular al eje.
+2. Es la mitad de lo correcto. Las dos componentes de la onda llevan la misma intensidad, y el polarizador deja pasar una entera.
+3. Pasa por alto el factor $i$. Es la ley de Malus para una onda lineal a $45^\circ$, $\hat x+\hat y$.
+4. Es la ley de Malus para una onda lineal a $-45^\circ$, $\hat x-\hat y$. Esta es circular, y el resultado no depende de $\theta$.
+
 # solución
 La intensidad media de una onda es proporcional al módulo al cuadrado de su amplitud compleja. Hay que hallar la amplitud antes y después del polarizador.
 

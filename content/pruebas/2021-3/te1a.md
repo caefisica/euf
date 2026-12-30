@@ -19,6 +19,13 @@ Se mezcla una masa $M$ de agua a temperatura $T$ con una masa $m$ de hielo a $0\
 1. El calorímetro es ideal: el calor que cede el agua es igual al que recibe el hielo.
 2. El hielo recibe calor en dos etapas: primero se derrite a $0\,^\circ$C y después el agua que formó se calienta hasta $T_f$.
 
+# errores
+
+1. Olvida el calor latente. Es la mezcla de agua con agua a $0\,^\circ$C, sin contar lo que cuesta derretir el hielo.
+2. No depende de $T$, y aumenta con el calor latente. Derretir el hielo debe bajar la temperatura final.
+3. Solo sería así con masas iguales y sin calor latente. No depende de $M$, de $m$ ni de $L_f$.
+4. Suma el calor latente en lugar de restarlo, y divide solo entre $m$. Con poco hielo daría una temperatura mucho mayor que $T$.
+
 # solución
 El calorímetro es ideal: no deja entrar ni salir calor. Todo el calor que cede el agua lo recibe el hielo. Las temperaturas se miden en grados Celsius, así que el hielo está a $0$.
 

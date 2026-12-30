@@ -30,6 +30,13 @@ Analiza este proceso en el referencial del centro de masa del sistema después d
 2. Un fotón solo tendría que tener ese mismo momento lineal antes. ¿Es posible?
 3. ¿Qué puede llevarse la espectadora para arreglar las cuentas?
 
+# errores
+
+1. Sin la espectadora, las dos leyes no se pueden cumplir a la vez. En el referencial del par el momento lineal es cero, y un fotón solo siempre tiene $\frac Ec$.
+2. Un segundo fotón también puede aportar momento lineal. Dos fotones que chocan de frente pueden crear un par si tienen bastante energía.
+3. Una frecuencia alta resuelve la energía, pero no el momento lineal. Sin otra partícula que se lleve una parte, no se conserva.
+4. Sí hay una correcta: hace falta la espectadora, porque sin ella no se conservan a la vez la energía y el momento lineal.
+
 # solución
 Todo proceso aislado conserva a la vez la energía total y el momento lineal total. Se prueba si las dos leyes pueden cumplirse aquí.
 

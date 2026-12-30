@@ -24,6 +24,13 @@ Una buena estimación de sus energías cinéticas es:
 2. Estima el momento con $p\sim\hbar/d$, donde $d$ es el tamaño del núcleo.
 3. Conviene calcular $pc$ con $\hbar c\approx197\un{MeV\cdot fm}$ y comparar con $mc^2\approx940\un{MeV}$.
 
+# errores
+
+1. Es más de mil veces mayor. Exigiría $pc\approx30\un{GeV}$, y el confinamiento en $10^{-15}\un m$ da unos $200\un{MeV}$.
+2. Con esa energía $pc$ es de unos $43\un{MeV}$. Corresponde a una región de casi $5\times10^{-15}\un m$, mayor que el núcleo del enunciado.
+3. Con esa energía $pc$ es de unos $10\un{MeV}$. Corresponde a una región de $2\times10^{-14}\un m$, veinte veces mayor que el núcleo.
+4. Es la escala de los electrones en un átomo. Un nucleón está confinado en una región unas $10^5$ veces menor.
+
 # solución
 Un nucleón encerrado en una región de tamaño $d$ tiene una posición conocida con incertidumbre $\Delta x\sim d$. El principio de incertidumbre le exige un momento mínimo, y con él, una energía cinética.
 

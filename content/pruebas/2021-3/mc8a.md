@@ -34,6 +34,13 @@ donde $A,\alpha>0$. La frecuencia angular del movimiento, en el límite de peque
 2. No hace falta despejar $x_0$: basta el valor de $u=e^{-\alpha x_0}$.
 3. Cerca del mínimo, $V''(x_0)$ hace de constante de resorte: $\omega^2=V''(x_0)/m$.
 
+# errores
+
+1. Es el triple. Haría falta $V''(x_0)=\frac92\alpha^2A$, y en el equilibrio es $\frac12\alpha^2A$.
+2. Haría falta $V''(x_0)=9\alpha^2A$. En el equilibrio, donde $e^{-\alpha x_0}=\frac12$, es solo $\frac12\alpha^2A$.
+3. Sería cero si $V''$ se anulara en el equilibrio. Allí vale $\frac12\alpha^2A>0$, y la partícula oscila.
+4. $A$ no cambia la posición del equilibrio, pero sí la curvatura del pozo. Con $A$ mayor el pozo es más cerrado y la oscilación, más rápida.
+
 # solución
 Cerca de un mínimo, todo potencial suave se parece a una parábola, $V\approx V(x_0)+\frac12V''(x_0)(x-x_0)^2$. La partícula oscila como atada a un resorte de constante $V''(x_0)$, con
 

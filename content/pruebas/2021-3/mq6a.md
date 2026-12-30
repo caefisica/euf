@@ -50,6 +50,13 @@ III. $m_2$ puede ser la representación matricial de $\hat O$ dependiendo de los
 2. Para $m_1$, halla los autovalores: el bloque de $2\times2$ y el elemento $-1$ van por separado. ¿Se repite alguno?
 3. Para $m_2$, compara el elemento de la esquina superior derecha con el conjugado del de la esquina inferior izquierda.
 
+# errores
+
+1. Falta la II. $m_2$ no es hermítica: el elemento $2i$ aparece igual a los dos lados de la diagonal, y uno debería ser $-2i$.
+2. Falta la I. Los autovalores de $m_1$ son $\lambda_1$, $-\lambda_1$ y $-\lambda_1$: hay uno repetido, y los de $\hat H$ no se repiten.
+3. La III es falsa. Un observable es hermítico en cualquier base ortonormal, y $m_2$ no lo es.
+4. La III es falsa. Un observable es hermítico en cualquier base ortonormal, y $m_2$ no lo es. Por eso mismo falta la II.
+
 # solución
 Un observable se representa con un operador hermítico. En cualquier base ortonormal su matriz cumple $M_{ij}=M_{ji}^*$. El hamiltoniano debe cumplir eso y, además, tener los tres autovalores distintos.
 

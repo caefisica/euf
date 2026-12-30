@@ -28,6 +28,13 @@ donde $k_1>0$. Supón que el segundo término, proporcional a $k_2$, es solo una
 2. La fuerza radial es $F(r)=-\dfrac{\dd V}{\dd r}$. Deriva los dos términos y cuida los signos.
 3. Iguala la fuerza hacia el centro, evaluada en $r_0$, a $m\omega^2r_0$.
 
+# errores
+
+1. Olvida el segundo término del potencial. Es pequeño, pero también aporta fuerza.
+2. Solo cuenta la perturbación y olvida el término principal, el de $k_1$, que es el que mantiene la órbita.
+3. Pierde un signo al derivar $r^{-3}$. Con $k_2>0$ el segundo término empuja hacia afuera, así que debe reducir $\omega$.
+4. Duplica el segundo término. Al derivar $k_2/(3r^3)$, el $3$ del exponente se cancela con el del denominador y queda $k_2/r^4$.
+
 # solución
 En una órbita circular, la fuerza central es la que curva la trayectoria: apunta hacia el centro y vale $m\omega^2r_0$, donde $\omega$ es la velocidad angular.
 

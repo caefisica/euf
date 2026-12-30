@@ -19,6 +19,13 @@ Un átomo tiene niveles de energía $0,\varepsilon_1,\varepsilon_2,\ldots$, con 
 1. En el ensemble canónico cada **estado** pesa $e^{-\beta\varepsilon}$. Un nivel con degeneración $g$ son $g$ estados.
 2. Escribe $Z=\sum_jg_je^{-\beta\varepsilon_j}$ con los tres niveles que cuentan. La energía media es la suma de energía por probabilidad.
 
+# errores
+
+1. Promedia los niveles sin el peso $e^{-\beta\varepsilon}$ ni la degeneración. Además, incluye $\varepsilon_3$, que el enunciado permite despreciar, y no cuenta el nivel de energía $0$.
+2. Asigna las degeneraciones $2$ y $3$ a los niveles equivocados: son de $\varepsilon_1$ y $\varepsilon_2$. También falta el peso $e^{-\beta\varepsilon}$.
+3. Olvida las degeneraciones. Hay dos estados con energía $\varepsilon_1$ y tres con $\varepsilon_2$, y cada uno aporta un término.
+4. Pone la degeneración en el exponente. Tres estados iguales suman $3e^{-\beta\varepsilon_2}$, no $e^{-3\beta\varepsilon_2}$.
+
 # solución
 **Los pesos.** Un sistema en equilibrio con un reservorio a temperatura $T$ sigue la distribución canónica. La probabilidad de cada **estado** de energía $\varepsilon$ es proporcional a $e^{-\beta\varepsilon}$, con $\beta=\frac1{\kB T}$. Un nivel con degeneración $g_j$ reúne $g_j$ estados con la misma energía, y su probabilidad es
 

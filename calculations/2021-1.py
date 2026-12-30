@@ -226,8 +226,63 @@ def quantum():
     same("mq7b", len(distinct), 3)
 
 
+def wrong_options():
+    """The mistakes behind the wrong options, where they give a number or a formula."""
+    for name, shape, left in (("mc1a", R(2, 5), R(1, 2)), ("mc1b", R(2, 3), R(7, 10))):
+        same(f"{name} spin at 1/5", 1 - R(1, 5) / shape, left)
+
+    t = positive("t")
+    fall = sp.exp(-t)
+    starts = {
+        "2": (R(2, 5) * (4 * t + 1 - fall), -R(2, 5)),
+        "3": (R(2, 3) * (t + 2 - 2 * fall), -R(4, 3)),
+        "4": (R(2, 3) * (5 * t - 2 + 2 * fall), R(4, 3)),
+        "5": (R(1, 2) * (t + 3 - 3 * fall), -R(3, 2)),
+    }
+    for option, (path, push) in starts.items():
+        same(f"mc7a option {option} speed", path.diff(t).subs(t, 0), 2)
+        same(f"mc7a option {option} acceleration", path.diff(t, 2).subs(t, 0), push)
+
+    product = lambda part: part * (1 - part)
+    same("em1 a quarter", product(R(1, 4)), R(3, 16))
+    near("em1 ln 2", product(sp.log(2)), 0.21, tolerance=0.02)
+    near("em1 half ln 2", product(sp.log(2) / 2), 0.23, tolerance=0.02)
+
+    molecule = 1.38e-23 * 300 / 1.0e5 * 1e27
+    near("te2 volume in nm3", molecule, 42, tolerance=0.02)
+    for name, stated, kelvin in (("te6a", 50, 2000), ("te6a", 100, 1000)):
+        same(f"{name} option {stated}", R(10**5, stated), kelvin)
+    for stated, kelvin in ((200, 450), (900, 100), (10, 9000)):
+        same(f"te6b option {stated}", R(9 * 10**4, stated), kelvin)
+
+    outdoor, power, loss = positive("T0 P alpha")
+    doubled = sp.sqrt(1 + 2 * loss * outdoor / power)
+    same("te4b option 2 with much power", sp.limit(outdoor + power / loss * (1 - doubled), power, sp.oo), 0)
+
+    near("fm2b option 4", 1240**2 / (2 * 500e3 * (2 * 0.40 * 0.866) ** 2), 3.2, tolerance=0.02)
+    near("fm3a option 2", 1.24 / 0.024, 51.7)
+    near("fm4a option 4", 1.24 / 0.300, 4.1, tolerance=0.02)
+    near("fm4a halves", 1.24 / 0.060, 20.7)
+    for name, speeds in (
+        ("fm6a", {0.5: 6.9, 0.6: 5.3, 0.7: 4.1, 0.9: 1.9}),
+        ("fm6b", {0.4: 16, 0.5: 12, 0.6: 9.3, 0.7: 7.1}),
+    ):
+        distance = 4 if name == "fm6a" else 7
+        for speed, years in speeds.items():
+            near(f"{name} at {speed}c", distance * sp.sqrt(1 - speed**2) / speed, years, tolerance=0.02)
+    near("fm8a at 1 nm", 1240 / 1, 1240)
+    near("fm8a at 10 um", 1240 / 1e4, 0.12, tolerance=0.04)
+    near("fm8b at 1e17 Hz", 4.14e-15 * 1e17, 414)
+
+    signed = {(1, 0): 1, (2, 1): -9, (3, 2): 1}
+    same("mq5a option 2", R(sum(signed.values()), 11), -R(7, 11))
+    same("mq5a option 4", sum(R(sign, 11 * n**2) for (n, _), sign in signed.items()), -R(41, 396))
+    same("mq5b option 2", sum(R(sign * l * (l + 1), 11) for (_, l), sign in signed.items()), -R(12, 11))
+
+
 mechanics()
 electromagnetism()
 thermal()
 modern()
 quantum()
+wrong_options()

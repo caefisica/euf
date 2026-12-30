@@ -24,6 +24,13 @@ El valor más cercano es:
 2. Calcula $K_{\max}=\frac12mv^2$ en eV. Atajo: $K=\frac12mc^2\,(v/c)^2$, con $mc^2=511\ \mathrm{keV}$.
 3. Con la energía total del fotón, usa $\lambda=hc/E$ y $hc\approx1240\ \mathrm{eV\,nm}$.
 
+# errores
+
+1. Un fotón de $1\un{nm}$ lleva unos $1240\un{eV}$. Bastan $10{,}1\un{eV}$: $4{,}5$ para arrancar el electrón y $5{,}6$ de energía cinética.
+2. Un fotón de $0{,}01\un{nm}$ lleva unos $124\un{keV}$, unas diez mil veces los $10{,}1\un{eV}$ necesarios.
+3. Un fotón de $10\un{\mu m}$ lleva $0{,}12\un{eV}$, menos que la función trabajo. No arrancaría ningún electrón.
+4. Un fotón de $1\un{mm}$ lleva cerca de $0{,}001\un{eV}$, muy por debajo de la función trabajo. No arrancaría ningún electrón.
+
 # solución
 **La energía cinética.** La velocidad es mucho menor que $c$, así que vale $K=\frac12mv^2$, con $m=9{,}1\times10^{-31}\ \mathrm{kg}$:
 

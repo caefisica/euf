@@ -26,6 +26,13 @@ Una partícula con forma de pequeña esfera de masa $m$ está atravesada por un 
 2. En cilíndricas, $v^2=\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2$. El alambre fija $\rho$ y une $z$ con $\varphi$.
 3. En cilíndricas $x=\rho\cos\varphi$. Con $L=T-V$, cuida los signos al derivar.
 
+# errores
+
+1. Escribe $L=T+V$. La lagrangiana es $T-V$, y el cambio de signo llega hasta la ecuación de movimiento.
+2. Toma $x=R\sen\varphi$. En cilíndricas $x=\rho\cos\varphi$; el seno corresponde a $y$.
+3. Toma $x=R\sen\varphi$ y además escribe $L=T+V$. Son $x=R\cos\varphi$ y $L=T-V$.
+4. La lagrangiana es correcta, pero la ecuación no sale de ella. Al derivar $\cos\varphi$ queda $-\sen\varphi$, no otro coseno.
+
 # solución
 **Las ligaduras.** El alambre impone $\rho=R$ y $z=a\varphi$. Queda una sola coordenada libre, $\varphi$. Al derivar respecto del tiempo:
 

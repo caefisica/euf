@@ -76,6 +76,13 @@ Nota: considera que la energía térmica mencionada en II es "calor".
 2. La prueba lee la curva como el cambio de entropía que ocurre en cada momento: positiva cuando la entropía aumenta, negativa cuando disminuye.
 3. Para comparar cantidades de calor no basta la entropía. ¿Qué otra magnitud necesitas, y la da el gráfico?
 
+# errores
+
+1. La III es verdadera: con $\Delta S>0$ el sistema recibe calor y con $\Delta S<0$ lo cede. La IV es falsa, porque en $3{,}5\un h$ la variación es cero.
+2. La I y la III son verdaderas: con $\Delta S>0$ el sistema recibe calor. La II es falsa, porque el calor es $T\,\Delta S$ y no se conocen las temperaturas.
+3. La I y la III son verdaderas. Entre $1$ y $3\un h$ la variación de entropía es positiva, así que $A$ recibe calor.
+4. La I es verdadera: entre $1$ y $3\un h$ la variación es positiva y $A$ recibe calor. La II es falsa, porque no se conocen las temperaturas.
+
 # solución
 **El signo del calor.** En un proceso reversible el calor que recibe $A$ cumple
 

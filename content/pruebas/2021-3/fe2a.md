@@ -27,6 +27,13 @@ donde $\beta^{-1}=\kB T$, $\delta$ es una energía característica y $z=e^{\beta
 1. La gran función de partición es una suma de términos $z^N$ con sus pesos. ¿Qué derivada hace bajar el exponente $N$?
 2. Usa $\langle N\rangle=z\,\dfrac{\partial\ln\Xi}{\partial z}$, con $\beta$ fijo.
 
+# errores
+
+1. El denominador no es el paréntesis de $\Xi$. Además, con $z$ pequeño da $z(1+e^{-\beta\delta})V$, y una partícula sola en su celda no tiene el factor $e^{-\beta\delta}$.
+2. Olvida el factor $z$ delante de la derivada. Con $z\to0$ daría $\mean N=V$, cuando el sistema debe quedar vacío.
+3. Olvida el factor $z$ delante de la derivada, y el denominador no es el paréntesis de $\Xi$. Con $z\to0$ el sistema no quedaría vacío.
+4. Corresponde a celdas con una partícula como máximo y energía $\delta$. Aquí caben dos, y $\delta$ solo aparece cuando están las dos.
+
 # solución
 La gran función de partición suma sobre todos los números de partículas $N$, con peso $z^N$:
 

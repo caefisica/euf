@@ -28,6 +28,13 @@ Si la energía en reposo del neutrón es $mc^2=940\ \mathrm{MeV}$, la energía c
 2. El tramo de bajada mide $d$. El de subida es la proyección de $d$ sobre el rayo que sale. En el primer orden, la suma es $\lambda$.
 3. La energía sale de $p=h/\lambda$ y $K=p^2/2m$. Conviene escribir $K=\dfrac{(hc)^2}{2mc^2\lambda^2}$ con $hc\approx1240\ \mathrm{eV\,nm}$.
 
+# errores
+
+1. Toma $\lambda=d\sen\theta$, como en una rejilla de difracción. Aquí los planos están uno debajo del otro, y la diferencia de caminos es $d(1+\cos\theta)$.
+2. Toma $\lambda=d$. La diferencia de caminos es $d(1+\cos\theta)=1{,}5d$.
+3. Tiene las cifras correctas, pero es mil veces mayor. Con $2{,}3\un{eV}$ la longitud de onda sería unas $30$ veces menor.
+4. Toma $\lambda=d$, y además es mil millones de veces mayor. Un neutrón de $5\un{MeV}$ tiene una longitud de onda del tamaño de un núcleo.
+
 # solución
 **La diferencia de caminos.** Dos rayos se reflejan en planos vecinos. El que llega al segundo plano recorre una distancia $d$ más al bajar. Al salir con un ángulo $\theta$ respecto de la normal, recorre además $d\cos\theta$ hasta el frente de onda del primero, porque ese tramo es la proyección de $d$ sobre la dirección de salida.
 

@@ -20,6 +20,13 @@ Dos esferas conductoras de radios $R_A$ y $R_B<R_A$ están separadas una distanc
 2. Como están muy lejos, cada esfera se comporta como si estuviera sola: $V=\dfrac{Q}{4\pi\epsilon_0R}$.
 3. Escribe el campo en la superficie en función de $V$ y $R$.
 
+# errores
+
+1. Supone cargas iguales y además invierte la razón. El hilo iguala los potenciales, no las cargas.
+2. Depende de $d$. Con las esferas muy lejos una de otra, el campo en la superficie de cada una solo depende de su carga y su radio.
+3. El logaritmo aparece en el potencial de un hilo o de un cilindro. El de una esfera es $V=ER$, sin logaritmo.
+4. Invierte la razón. Con el mismo potencial, $E=V/R$, así que el campo es mayor en la esfera pequeña.
+
 # solución
 Las dos esferas y el hilo forman un solo conductor. En equilibrio, todos los puntos de un conductor están al mismo potencial: si no, las cargas seguirían moviéndose por el hilo.
 

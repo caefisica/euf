@@ -19,6 +19,13 @@ Un campo magnético $\mathbf B$ constante atraviesa perpendicularmente una espir
 1. El campo no cambia, pero el área sí. El flujo es $\Phi=B\,\pi r(t)^2$.
 2. Eleva el radio al cuadrado antes de derivar y mira qué pasa con el exponente.
 
+# errores
+
+1. Deja el exponente del radio y pierde un $2$. El área va con $r^2$, decae con $e^{-2t/t_0}$, y al derivarla sale el factor $2/t_0$.
+2. Deja el exponente del radio. El área va con $r^2$ y decae con $e^{-2t/t_0}$. Además, el factor es $2$, no $4$.
+3. Pierde el $\pi$ del área del círculo y deja el exponente del radio. El área decae con $e^{-2t/t_0}$.
+4. El exponente es correcto, pero falta el $\pi$ del área del círculo. El factor es $2\pi$, no $4$.
+
 # solución
 La espira se encoge, así que el flujo magnético que la atraviesa cambia aunque el campo no cambie. La ley de Faraday da la fuerza electromotriz:
 

@@ -28,6 +28,13 @@ donde las funciones $\psi_{nlm}(\mathbf r)$ son autofunciones normalizadas del o
 2. El segundo índice es $l$, y $L^2\psi_{nlm}=\hbar^2l(l+1)\psi_{nlm}$.
 3. El valor esperado es la suma de cada valor por su probabilidad.
 
+# errores
+
+1. Solo $\psi_{100}$ tiene $L^2=0$. Los otros dos estados tienen $l=1$ y $l=2$, y juntos suman $\frac{10}{11}$ de la probabilidad.
+2. Usa el coeficiente con su signo, como si la probabilidad de $\psi_{211}$ fuera $-\frac9{11}$. Una probabilidad nunca es negativa, y $L^2$ tampoco.
+3. Usa los coeficientes sin elevarlos al cuadrado, y $l$ en lugar de $l(l+1)$: $\frac{3\cdot1+1\cdot2}{\sqrt{11}}$.
+4. $\langle L^2\rangle$ no puede ser negativo. Además, sus unidades son las de $\hbar^2$, no las de $\hbar$.
+
 # solución
 **Las probabilidades.** Las autofunciones $\psi_{nlm}$ son ortonormales. La probabilidad de cada una es el módulo al cuadrado de su coeficiente:
 

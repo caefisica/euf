@@ -20,6 +20,13 @@ Un edificio se calienta, y se mantiene a una temperatura $T$, con una bomba de c
 2. En un ciclo de Carnot $\dfrac{Q_T}{T}=\dfrac{Q_0}{T_0}$, y además $Q_T=Q_0+W$. Despeja $Q_T$ en función de $W$.
 3. Llama $x=T-T_0$. Te queda una ecuación de segundo grado en $x$.
 
+# errores
+
+1. Duplica el término lineal de la ecuación. Con $T_0\to0$ el río no aporta calor y debe quedar $T-T_0=\frac P\alpha$, pero esta da $\frac{2P}\alpha$.
+2. Con $T_0>\frac P{2\alpha}$ la raíz sería de un número negativo, y el edificio siempre alcanza una temperatura. El término dentro de la raíz suma.
+3. Con $T_0\to0$ el río no aporta calor y debe quedar $T-T_0=\frac P\alpha$. Esta da $\frac{4P}\alpha$, cuatro veces la potencia disponible.
+4. Con $T_0>\frac P{2\alpha}$ la raíz sería de un número negativo. Además, con $T_0\to0$ da $\frac{4P}\alpha$, cuando debe quedar $\frac P\alpha$.
+
 # solución
 **El balance.** La temperatura $T$ se mantiene cuando el calor que la bomba entrega por segundo compensa el que el edificio pierde por segundo, $\alpha(T-T_0)$.
 

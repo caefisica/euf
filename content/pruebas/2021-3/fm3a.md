@@ -26,6 +26,13 @@ El catión de helio ($\mathrm{He}^+$) es un átomo compuesto por un electrón y 
 2. Halla la energía del fotón que emite el $\mathrm{He}^+$, con $Z=2$.
 3. Compárala con los $13{,}6\un{eV}$ que hacen falta para ionizar el hidrógeno.
 
+# errores
+
+1. Para subir a $n=2$ hacen falta $10{,}2\un{eV}$. El fotón trae $40{,}8\un{eV}$, más de los $13{,}6\un{eV}$ que bastan para ionizar el átomo.
+2. Para subir a $n=4$ hacen falta $12{,}75\un{eV}$. Resultaría de cambiar la escala de los niveles, pero el fotón trae $40{,}8\un{eV}$ y arranca el electrón.
+3. Haría falta un fotón de $13{,}6\un{eV}$. Este trae $40{,}8\un{eV}$, y lo que sobra es energía cinética.
+4. Usa $Z$ en lugar de $Z^2$. El fotón tendría $20{,}4\un{eV}$, y quedarían $6{,}8\un{eV}$.
+
 # solución
 Se calcula la energía del fotón con los niveles del $\mathrm{He}^+$ y se compara con lo que necesita el hidrógeno.
 

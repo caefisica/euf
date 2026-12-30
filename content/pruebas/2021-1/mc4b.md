@@ -24,6 +24,13 @@ Un bloque de masa m cuelga de un hilo inextensible y está unido a un bloque de 
 2. La polea sujeta a $M$ recibe la tensión de dos tramos de hilo.
 3. Escribe la segunda ley para cada bloque y elimina la tensión.
 
+# errores
+
+1. Es la aceleración del bloque $m$. La de $M$ es la mitad.
+2. Supone que los dos bloques tienen la misma aceleración. Por la polea móvil, $M$ avanza la mitad de lo que baja $m$.
+3. Con $M$ muy grande daría $\frac{mg}{2M}$. En ese caso $m$ casi no acelera, la tensión es casi $mg$ y dos tramos tiran de $M$: la aceleración es $\frac{2mg}M$.
+4. Aunque $M$ no tuviera masa, $m$ caería con $g$ y $M$ avanzaría con la mitad, $\frac g2$. Nunca llega a $g$.
+
 # solución
 El enunciado no da la masa de las poleas, así que se toma despreciable. Entonces la tensión $T$ es la misma en todo el hilo.
 

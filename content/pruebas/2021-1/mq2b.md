@@ -42,6 +42,13 @@ III. Las autofunciones de energía se pueden escribir como funciones pares o imp
 2. Compara la energía con el valor de $V$ lejos del pozo: con $E>0$ la partícula puede escapar, con $E<0$ no.
 3. ¿Puede una partícula confinada tener energía cinética media nula?
 
+# errores
+
+1. La I es falsa: el espectro solo es continuo con $E>0$. Con $E<0$ la partícula está ligada y sus energías son discretas.
+2. La II es falsa: es la idea clásica del reposo en el fondo del pozo. Un estado ligado siempre tiene energía cinética, y aquí el fundamental está en $-\frac{\hbar^2a^2}{2m}$.
+3. La I y la II son falsas. Las energías negativas son discretas, y el estado fundamental está por encima del mínimo del potencial.
+4. La III es verdadera: el potencial es par, así que las autofunciones se pueden elegir pares o impares.
+
 # solución
 **La forma del potencial.** En $x=0$, $\operatorname{sech}(0)=1$, y ahí está el mínimo: $V(0)=-\frac{\hbar^2a^2}{m}$. Cuando $x\to\pm\infty$, $\operatorname{sech}^2(ax)\to0$ y $V\to0$. Es un pozo suave de profundidad finita, simétrico: $V(-x)=V(x)$.
 

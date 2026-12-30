@@ -30,6 +30,13 @@ Una partícula de masa $m$ se mueve a lo largo del eje $x$ con velocidad $v$ cua
 2. La componente $y$ total es cero antes y después. ¿Qué dice eso de las dos rapideces?
 3. En $x$, los dos pedazos juntos deben llevar el momento $mv$. Escribe esa ecuación con $\cos\theta$.
 
+# errores
+
+1. Los dos pedazos tienen la misma masa y salen con el mismo ángulo. Si sus velocidades fueran distintas, el momento en $y$ no se cancelaría.
+2. Olvida que parte del movimiento va en $y$. Solo sería $v/2$ con $\theta=0$, y el enunciado dice que $\theta>0$.
+3. Los dos módulos deben ser iguales. Si no, el momento en $y$ no se cancelaría.
+4. Solo ocurre si $\cos\theta=\frac12$, es decir, $\theta=60^\circ$. El enunciado no fija el ángulo.
+
 # solución
 En el choque solo actúan fuerzas entre las partículas, que son internas. El momento lineal total se conserva, y como es un vector, se conserva cada componente.
 

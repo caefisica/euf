@@ -42,6 +42,13 @@ Indica la alternativa correcta.
 2. ¿Qué simetría deben tener los bosones? ¿Y los fermiones?
 3. El espín entero corresponde a los bosones y el semientero a los fermiones.
 
+# errores
+
+1. $\Psi$ no cambia al intercambiar las partículas: es simétrica. Los fermiones necesitan una función que cambie de signo.
+2. $\Phi$ cambia de signo al intercambiar las partículas: es antisimétrica. Los bosones necesitan una función simétrica.
+3. Las partículas de espín entero son bosones, y su función debe ser simétrica. $\Phi$ es antisimétrica.
+4. Al sumarlas queda solo $\frac1{\sqrt2}\psi_\alpha(\mathbf r_1)\psi_\beta(\mathbf r_2)$, que no es simétrica ni antisimétrica. No sirve para partículas idénticas.
+
 # solución
 **El intercambio.** Se cambia $\mathbf r_1$ por $\mathbf r_2$ en cada función. En las dos, el primer término se convierte en el segundo y el segundo en el primero:
 

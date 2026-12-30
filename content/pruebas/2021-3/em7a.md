@@ -20,6 +20,13 @@ Una partícula de densidad $\rho$, perfectamente esférica y de radio $r$, está
 2. Si la radiación se absorbe por completo, la presión es $I/c$. Actúa sobre la sección transversal $\pi r^2$ de la partícula.
 3. La masa de la partícula es $\frac43\pi r^3\rho$. Iguala las dos fuerzas y mira qué se cancela.
 
+# errores
+
+1. Usa la presión $2I/c$, que es la de un espejo plano que refleja toda la luz. Aquí la partícula la absorbe, y la presión es $I/c$.
+2. Sobra la distancia $d$. Las dos fuerzas caen como $1/d^2$, así que $d$ se cancela.
+3. Tiene dos errores: usa la presión de un espejo, $2I/c$, y deja una $d$ que se cancela, porque las dos fuerzas caen como $1/d^2$.
+4. Usa toda la superficie de la partícula, $4\pi r^2$. La luz llega de un solo lado, y el área que la recibe es la del círculo, $\pi r^2$.
+
 # solución
 Se escriben las dos fuerzas sobre la partícula a la distancia $d$ y se igualan.
 

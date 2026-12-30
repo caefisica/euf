@@ -30,6 +30,13 @@ La intensidad luminosa total es
 2. La intensidad es el promedio del módulo de $\mathbf S=\dfrac{1}{\mu_0}\mathbf E\times\mathbf B$. En el vacío $E=cB$, y los dos campos están en fase.
 3. ¿Cuál es el promedio de $\cos^2$ en un período?
 
+# errores
+
+1. El promedio es correcto, pero $\cos(k(x-ct))$ avanza hacia $+x$. El eje $y$ es el del campo eléctrico.
+2. El promedio es correcto, pero $z$ es la dirección de $\mathbf B$. La onda avanza en dirección perpendicular a los dos campos.
+3. Supone que $\mathbf E$ y $\mathbf B$ están desfasados $90^\circ$, como en una onda estacionaria. En una que viaja van en fase, y el promedio no es cero.
+4. La onda transporta energía aunque no haya cargas cerca. La intensidad va con $\cos^2$, que nunca es negativo y tiene promedio $\frac12$.
+
 # solución
 **La propagación.** El campo depende de $x$ y $t$ solo a través de $x-ct$. Para seguir un punto de fase fija hay que cumplir $x-ct=\text{cte.}$, es decir, $x$ aumenta con velocidad $c$. La onda viaja hacia $+x$.
 

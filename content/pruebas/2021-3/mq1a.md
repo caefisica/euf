@@ -36,6 +36,13 @@ y determina el valor esperado $\langle T\rangle=\langle\psi|T|\psi\rangle$.
 2. Aplica primero $T$ a $\psi$: la segunda derivada de una parábola es constante.
 3. Queda la integral de $ax-x^2$ entre $0$ y $a$. No hace falta calcular $A$, porque las opciones la contienen.
 
+# errores
+
+1. Integra solo $ax$, que da $a^3/2$, y olvida restar la integral de $x^2$, $a^3/3$.
+2. Es el doble. Olvida el $\frac12$ de $\hbar^2/2m$, que se cancela con el $2$ de la segunda derivada.
+3. Toma $ax-x^2$ como si valiera siempre su máximo, $a^2/4$, en todo el ancho $a$. La función baja a cero en los extremos y su integral es $a^3/6$.
+4. La integral de $ax-x^2$ entre $0$ y $a$ tendría que ser $a^3/5$. Es $a^3/2-a^3/3=a^3/6$.
+
 # solución
 La función de onda es real, así que el valor esperado es
 

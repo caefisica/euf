@@ -20,6 +20,13 @@ Considera dos capacitores cilíndricos, cada uno formado por dos cáscaras cilí
 2. La densidad de energía es $\epsilon_0E^2/2$. Intégrala en el volumen entre las cáscaras.
 3. La carga es la misma en los dos capacitores, así que la energía es proporcional a $\ln(\text{radio externo}/a)$.
 
+# errores
+
+1. Pide el doble de energía en lugar de la mitad. Sale $b'>b$, y con la misma carga un volumen mayor guarda más energía.
+2. Da el triple de energía, porque $\frac{b'}a=\left(\frac ba\right)^3$. Para guardar la mitad, $b'$ debe ser menor que $b$.
+3. Con $b$ cercano a $a$ daría $b'\approx\frac a2$, menor que el radio interno. $b'$ tiene que estar entre $a$ y $b$.
+4. Da la cuarta parte de la energía, porque $\frac{b'}a=\left(\frac ba\right)^{1/4}$. Para la mitad, el exponente es $\frac12$.
+
 # solución
 **El campo.** Las cáscaras son muy largas, así que el campo es radial y solo depende de la distancia $r$ al eje. Se aplica la ley de Gauss a un cilindro de radio $r$ y longitud $L$, con $a<r<b$. El flujo sale solo por la pared lateral, y la carga encerrada es $Q$:
 

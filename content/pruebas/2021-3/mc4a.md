@@ -20,6 +20,13 @@ Considera un planeta esférico con una distribución uniforme de masa. Este plan
 2. Iguala la energía cinética inicial a $GMm/R$, con los datos de este planeta.
 3. Para eliminar $GM_0$, usa la gravedad en la superficie de la Tierra: $g_0=GM_0/R_0^2$.
 
+# errores
+
+1. Usa $\sqrt{2gR}$ con el radio nuevo, pero con la gravedad de la Tierra. En este planeta $g=g_0/4$.
+2. Es la velocidad de escape de la Tierra. Este planeta tiene la misma masa y el doble de radio, así que escapar cuesta menos.
+3. Es demasiado pequeña. $v^2=2GM/R$, así que al duplicar el radio $v^2$ baja a la mitad del valor de la Tierra. Aquí bajaría a la octava parte.
+4. Es el doble de la velocidad de escape de la Tierra. Con la misma masa y un radio mayor debe ser menor, no mayor.
+
 # solución
 Después del lanzamiento solo actúa la gravedad, que es conservativa. La energía mecánica se conserva.
 

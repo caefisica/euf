@@ -28,6 +28,13 @@ Considera que el gas del motor es ideal. La idea del estudiante es comparar el r
 2. El trabajo neto es el área encerrada por el ciclo. El calor absorbido es el área bajo el tramo donde $S$ aumenta.
 3. Divide las dos áreas y compara con $\eta_{carnot}=1-T_{\text{fría}}/T_{\text{caliente}}$.
 
+# errores
+
+1. $\frac14$ es el rendimiento $\eta$, no la razón entre $\eta$ y $\eta_{carnot}$. Falta dividirlo entre $\eta_{carnot}=\frac12$.
+2. El trabajo es el área del triángulo, la mitad del rectángulo de Carnot con el mismo calor absorbido. La razón es $\frac12$, no $\frac34$.
+3. Solo se iguala a Carnot un ciclo que cede todo el calor a $T_0$. Este lo cede a temperaturas entre $T_0$ y $2T_0$.
+4. El triángulo y el rectángulo de Carnot absorben el mismo calor, $2T_0(S_2-S_1)$. La razón entre sus áreas es exactamente $\frac12$.
+
 # solución
 En un proceso reversible $\dd Q=T\,\dd S$. En el diagrama de $T$ contra $S$, el calor de cada tramo es el área bajo la línea: positivo si $S$ aumenta y negativo si disminuye. Sea $\Delta S=S_2-S_1$.
 

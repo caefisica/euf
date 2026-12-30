@@ -30,6 +30,13 @@ Se lanza una piedra desde el suelo en la dirección horizontal $x>0$. El ángulo
 2. La pendiente de cada curva es la aceleración en ese eje: $a_x=0$ y $a_y=-g$.
 3. ¿Qué signo tiene $v_y$ al salir del suelo, y cuál al volver a caer?
 
+# errores
+
+1. Tiene dos errores: $v_x$ no crece, porque nada empuja la piedra en $x$, y la curva I es la altura $y(t)$, no $v_y$.
+2. La curva IV parte de cero y crece. $v_y$ parte de un valor positivo y disminuye, porque la gravedad apunta hacia abajo.
+3. La curva I es la altura $y(t)$. La velocidad vertical es su pendiente: positiva al subir, cero en la cima y negativa al bajar.
+4. La curva de $v_y$ es correcta, pero $v_x$ no crece. Sin resistencia del aire no hay fuerza en $x$, y $v_x$ es constante.
+
 # solución
 Sin aire, la única fuerza sobre la piedra es su peso, que apunta hacia abajo, en $-y$. La segunda ley de Newton se escribe en cada eje por separado.
 

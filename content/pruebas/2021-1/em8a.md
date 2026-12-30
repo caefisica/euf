@@ -30,6 +30,13 @@ La intensidad y la dirección del vector de Poynting correspondiente son, respec
 2. En una onda plana en el vacío, $\mathbf E$ y $\mathbf B$ están en fase, son perpendiculares y $E=cB$.
 3. El vector de Poynting es $\mathbf S=\dfrac{1}{\mu_0}\mathbf E\times\mathbf B$.
 
+# errores
+
+1. $y$ es la dirección de $\mathbf E$. La energía avanza con la onda, y $\cos(k(x-ct))$ se mueve hacia $+x$.
+2. Supone que $\mathbf E$ y $\mathbf B$ están desfasados $90^\circ$. En una onda que viaja por el vacío van en fase, y el producto es $\cos^2$.
+3. Supone que $\mathbf E$ y $\mathbf B$ están desfasados $90^\circ$. Además, da la dirección de $\mathbf E$ en lugar de la de propagación.
+4. Un campo magnético que varía en el tiempo va acompañado de un campo eléctrico. La onda transporta energía aunque no haya cargas cerca.
+
 # solución
 **La propagación.** El campo depende de $x$ y $t$ solo a través de $x-ct$. Para seguir un punto de fase fija hay que cumplir $x-ct=\text{cte.}$, es decir, $x$ aumenta con velocidad $c$. La onda viaja hacia $+x$.
 

@@ -24,6 +24,13 @@ Tres bloques de masa $M$, $m_1$ y $m_2$ se deslizan hacia la izquierda con veloc
 2. Las poleas giran con velocidad angular constante: compara la tensión del hilo a cada lado.
 3. Escribe el equilibrio de cada bloque a lo largo de su hilo, empezando por el que cuelga.
 
+# errores
+
+1. Correspondería a $m_2=m$. De $2m_1=m_2=2m$ sale $m_1=m$ y $m_2=2m$.
+2. Intercambia las masas. El bloque de masa $2m$ es $m_2$, que cuelga, y su peso no lleva $\sen\beta$.
+3. Usa el coseno, que da la componente perpendicular a la rampa. La que tira a lo largo del hilo va con el seno.
+4. Usa el coseno, que da la componente perpendicular a la rampa. Además, toma $m_2=m$ en lugar de $2m$.
+
 # solución
 **Aceleración nula.** Los tres bloques van con velocidad constante, así que la fuerza neta sobre cada uno es cero. Las poleas giran con velocidad angular constante, así que el torque neto sobre cada una también es cero. Por eso la tensión de un hilo es la misma a los dos lados de su polea, aunque el hilo no resbale y la polea tenga masa.
 

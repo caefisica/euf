@@ -29,6 +29,13 @@ Analiza este proceso en el referencial del centro de masa del par y, con base en
 1. ¿Cuánto vale el momento lineal total en el referencial del centro de masa?
 2. ¿Qué momento lineal tiene un fotón de energía $E$? ¿Puede ser cero?
 
+# errores
+
+1. Las dos leyes no se pueden cumplir a la vez con un solo fotón. El par tiene momento lineal cero en este referencial, y un fotón siempre tiene $\frac Ec$.
+2. El argumento no depende de la partícula. Un electrón y un positrón libres se aniquilan en dos fotones o más, no en uno.
+3. La energía del par ya fija la frecuencia del fotón. Una frecuencia mayor no ayuda: el momento lineal del fotón sería aún más distinto de cero.
+4. Sí hay una correcta: el proceso no ocurre, porque no puede conservar a la vez la energía y el momento lineal.
+
 # solución
 Todo proceso aislado conserva a la vez la energía total y el momento lineal total. Se prueba si las dos leyes pueden cumplirse aquí.
 

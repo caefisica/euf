@@ -20,6 +20,13 @@ Considera tres porciones distintas de un mismo líquido, las tres con la misma m
 2. Para cada porción, $\Delta S=\displaystyle\int\frac{mc_v\,\dd T}{T}=mc_v\ln\frac{T_f}{T_i}$.
 3. Suma las tres variaciones y junta los logaritmos.
 
+# errores
+
+1. Solo cuenta la porción fría. La caliente pierde entropía, $mc_v\ln\frac23$, y también hay que sumarla.
+2. Solo cuenta la porción caliente, y con el signo cambiado. Al enfriarse de $3T$ a $2T$ pierde entropía.
+3. Divide el calor que recibe la porción fría, $mc_vT$, entre su temperatura inicial. La temperatura cambia durante el proceso, y por eso aparece un logaritmo.
+4. Solo cuenta la porción caliente. Es negativa, y en un sistema aislado la entropía no puede disminuir.
+
 # solución
 Primero se halla la temperatura final. Después se suma el cambio de entropía de cada porción.
 

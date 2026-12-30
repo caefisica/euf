@@ -32,6 +32,13 @@ Marca la alternativa correcta sobre el valor medio de la posición $\langle\hat 
 2. El potencial es par, así que $\psi_n^2$ y $\psi_m^2$ son funciones pares. ¿Cuánto vale la integral de $x$ por una función par?
 3. El término cruzado $\psi_n\psi_m$ no tiene por qué ser par. No lo descartes.
 
+# errores
+
+1. La posición media no es cero en general: cuando $n$ y $m$ difieren en $1$, el término cruzado aporta. Además, la frecuencia es $(n-m)\omega$, no $\omega$.
+2. $P(x,t)$ es correcta, pero la posición media no es cero en general. Se anula en cada autofunción por separado, no en el término cruzado.
+3. La posición media es correcta, porque los términos que sobran se anulan. Falla $P(x,t)$: la frecuencia es $\frac{E_n-E_m}\hbar=(n-m)\omega$, no $\omega$.
+4. La posición media es correcta, pero $P(x,t)$ pierde el término cruzado. Se suman las amplitudes y después se eleva al cuadrado, no al revés.
+
 # solución
 **La posición media en $t=0$.** La función de onda es real, así que
 
