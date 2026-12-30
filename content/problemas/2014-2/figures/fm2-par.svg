@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" fill="none" stroke="currentColor" stroke-width="1.5">
+  <text x="70" y="24" text-anchor="middle">(A)</text>
+  <text x="256" y="24" text-anchor="middle">(B)</text>
+  <path d="M18.0 84.0L18.5 82.1L19.0 80.5L19.5 79.1L20.0 78.3L20.5 78.0L21.0 78.3L21.5 79.1L22.0 80.5L22.5 82.1L23.0 84.0L23.5 85.9L24.0 87.5L24.5 88.9L25.0 89.7L25.5 90.0L26.0 89.7L26.5 88.9L27.0 87.5L27.5 85.9L28.0 84.0L28.5 82.1L29.0 80.5L29.5 79.1L30.0 78.3L30.5 78.0L31.0 78.3L31.5 79.1L32.0 80.5L32.5 82.1L33.0 84.0L33.5 85.9L34.0 87.5L34.5 88.9L35.0 89.7L35.5 90.0L36.0 89.7L36.5 88.9L37.0 87.5L37.5 85.9L38.0 84.0L38.5 82.1L39.0 80.5L39.5 79.1L40.0 78.3L40.5 78.0L41.0 78.3L41.5 79.1L42.0 80.5L42.5 82.1L43.0 84.0L43.5 85.9L44.0 87.5L44.5 88.9L45.0 89.7L45.5 90.0L46.0 89.7L46.5 88.9L47.0 87.5L47.5 85.9L48.0 84.0L48.5 82.1L49.0 80.5L49.5 79.1L50.0 78.3L50.5 78.0L51.0 78.3L51.5 79.1L52.0 80.5L52.5 82.1L53.0 84.0L53.5 85.9L54.0 87.5L54.5 88.9L55.0 89.7L55.5 90.0L56.0 89.7L56.5 88.9L57.0 87.5L57.5 85.9L58.0 84.0"/>
+  <path d="M58.0 84.0L78.0 84.0"/><path fill="currentColor" stroke="none" d="M78.0 84.0L70.0 87.5L70.0 80.5Z"/>
+  <text x="44" y="112" text-anchor="middle">*γ*</text>
+  <circle cx="122" cy="84" r="8" fill="none"/>
+  <text x="122" y="114" text-anchor="middle">e^{−}</text>
+  <circle cx="262" cy="52" r="8" fill="none"/>
+  <text x="238" y="54" text-anchor="middle">e^{−}</text>
+  <path d="M274.0 52.0L306.0 52.0"/><path fill="currentColor" stroke="none" d="M306.0 52.0L298.0 55.5L298.0 48.5Z"/>
+  <text x="318" y="57" text-anchor="middle">*u*</text>
+  <circle cx="262" cy="92" r="8" fill="currentColor"/>
+  <text x="238" y="94" text-anchor="middle">e^{+}</text>
+  <path d="M274.0 92.0L306.0 92.0"/><path fill="currentColor" stroke="none" d="M306.0 92.0L298.0 95.5L298.0 88.5Z"/>
+  <text x="318" y="97" text-anchor="middle">*u*</text>
+  <circle cx="224" cy="132" r="8" fill="none"/>
+  <text x="200" y="134" text-anchor="middle">e^{−}</text>
+  <path d="M236.0 132.0L268.0 132.0"/><path fill="currentColor" stroke="none" d="M268.0 132.0L260.0 135.5L260.0 128.5Z"/>
+  <text x="280" y="137" text-anchor="middle">*u*</text>
+</svg>
