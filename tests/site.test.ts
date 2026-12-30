@@ -38,6 +38,9 @@ test("an answer is checked, explained, saved and followed by another question", 
   await page.getByRole("button", { name: "Solución" }).click();
   const solution = page.getByRole("dialog", { name: "Solución" });
   await solution.getByRole("heading", { name: "Resolución" }).waitFor();
+  // Focus on a long formula further down would open the panel scrolled to it.
+  const text = solution.getByRole("group", { name: "Solución" });
+  await expect.poll(() => text.evaluate((part) => part === document.activeElement)).toBe(true);
 
   // The student may have gone back to the sheet, outside the panel.
   await page.getByRole("status").click();

@@ -25,6 +25,14 @@ type SideDrawerProps = {
   children: JSX.Element;
 };
 
+/** The drawer scrolls whatever takes the focus into view. For the scrolling text
+    itself, that moves it 16 px down and cuts its first line. */
+function keepPlaceOnFocus(text: HTMLElement) {
+  text.addEventListener("focusin", (event) => {
+    if (event.target === text) event.stopPropagation();
+  });
+}
+
 /** A button that opens something to read beside the page, which stays in use. */
 export function SideDrawer(props: SideDrawerProps) {
   const [open, setOpen] = createSignal(() => props.open ?? false);
@@ -61,7 +69,15 @@ export function SideDrawer(props: SideDrawerProps) {
         </>
       }
     >
-      <div class={styles.scroll}>
+      {/* It takes the focus, so the keys scroll it. A long formula inside can take
+          it too, and the panel would open scrolled down to the first one. */}
+      <div
+        ref={keepPlaceOnFocus}
+        class={styles.scroll}
+        role="group"
+        aria-label={props.title}
+        tabindex="0"
+      >
         <Loading>{props.children}</Loading>
       </div>
     </Drawer>
