@@ -35,7 +35,7 @@
   padding-inline: var(--_edge);
 }
 
-.form {
+.card {
   --control: 2.75rem;
   --label-size: var(--text-base);
   display: flex;
@@ -70,7 +70,7 @@
 }
 
 /* What is open or marked looks pressed. */
-:is(.place, .form) :is([aria-expanded="true"], [aria-pressed="true"]) {
+:is(.place, .card) :is([aria-expanded="true"], [aria-pressed="true"]) {
   --control-bg: var(--surface-active);
 }
 
@@ -121,17 +121,31 @@
   margin-inline-start: var(--space-1);
 }
 
-/* A phone has no room for a sheet beside the question, so one opens over it. */
+.grip {
+  display: none;
+}
+
+/* A phone has no room for the paper beside the question, so it slides up from
+   behind the bar. */
 .sheet {
   --ink-height: var(--_docked-sheet);
   position: fixed;
   inset: auto 0 calc(var(--_bar) + var(--_verdict));
-  z-index: var(--z-sticky);
-  border-block-start: 1px solid var(--border);
+  z-index: calc(var(--z-sticky) - 1);
+  border: 1px solid var(--float-edge);
+  border-width: 1px 0 0;
+  border-radius: var(--float-radius) var(--float-radius) 0 0;
+  box-shadow: var(--float-shadow);
+  overflow: hidden;
+  transition: translate var(--float-in);
 }
 
 .desk:not([data-sheet-open]) .sheet {
-  display: none;
+  translate: 0 calc(100% + var(--_bar) + var(--_verdict));
+  visibility: hidden;
+  transition:
+    translate var(--float-out),
+    visibility 0s 250ms;
 }
 
 .desk[data-sheet-open] .links {
@@ -144,57 +158,75 @@
   }
 }
 
-/* The page stays still, and the question and the sheet scroll by themselves. */
+/* With room, the paper is the whole screen and everything else floats on it. */
 @media (min-width: 60rem), (min-width: 40rem) and (min-height: 40rem) {
   .desk {
-    --_edge: 2.5rem;
-    display: grid;
-    grid-template: auto 3.5rem minmax(0, 1fr) / minmax(0, 1fr);
+    --_edge: var(--space-6);
+    --float-gap: 1rem;
+    --float-top: calc(0.625rem + 2 * var(--float-gap) + 3.25rem);
+    --float-card: calc(100vw - 2 * var(--float-gap));
+    --_card-height: calc(62dvh - var(--float-top));
+
+    /* What floats over the paper, for the sheet to open a drawing beside it. */
+    --sheet-clear: 62dvh 0px 5.5rem 0px;
+    --sheet-bar: auto auto var(--float-gap) var(--float-gap);
+    position: relative;
+    display: block;
     height: 100dvh;
     min-height: 0;
+    overflow: hidden;
   }
 
-  .desk[data-sheet-open] {
-    /* The sheet has the figure. */
-    --statement-figure: none;
-    grid-template-rows: auto 3.5rem minmax(0, 7fr) minmax(0, 4fr);
+  .light {
+    position: absolute;
+    inset: 0 0 auto;
   }
 
-  /* The text and the buttons keep to one column in the middle, and what scrolls
-     reaches the sides. */
-  .form {
-    --_side: max(var(--_edge), calc((100% - 45rem) / 2));
-    display: grid;
-    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  .place {
+    position: absolute;
+    inset: calc(0.625rem + var(--float-gap)) var(--float-gap) auto;
+    z-index: 3;
+    display: block;
     min-height: 0;
-    container-type: inline-size;
+    padding: 0;
+    pointer-events: none;
   }
 
-  /* A side panel moves the question instead of covering it. */
-  .desk:not([data-sheet-open]) .form {
-    margin-inline: var(--side-panel-start, 0) var(--side-panel-end, 0);
-    transition: margin var(--duration-slow) var(--ease-out);
+  .card {
+    position: absolute;
+    inset-block-start: var(--float-top);
+    inset-inline-start: var(--float-gap);
+    z-index: 4;
+    width: var(--float-card);
+    max-height: var(--_card-height);
+    border: 1px solid var(--float-edge);
+    border-radius: var(--float-radius);
+    background: var(--float-bg);
+    box-shadow: var(--float-shadow);
   }
 
-  /* The line at the foot shows only while there is more to read under it: the
+  /* The shade at the foot shows only while there is more to read under it: the
      first layer moves with the text and covers the second at the end. */
   .read {
-    justify-content: safe center;
+    min-height: 0;
     overflow-y: auto;
-    padding: var(--space-4) var(--_side) var(--space-8);
+    padding: var(--space-5) var(--_edge) var(--space-4);
+    border-radius: inherit;
     background:
-      linear-gradient(var(--surface), var(--surface)) bottom / 100% 1px no-repeat local,
-      linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat scroll;
+      linear-gradient(transparent, var(--float-bg) 70%) bottom / 100% 3rem no-repeat local,
+      linear-gradient(transparent, color-mix(in oklch, var(--fg) 14%, transparent)) bottom / 100%
+        0.75rem no-repeat scroll;
+    overscroll-behavior: contain;
     scrollbar-width: thin;
   }
 
-  /* What does not fit in one line with the main button goes over it. */
   .foot {
     display: flex;
+    flex: none;
     flex-wrap: wrap;
     align-items: center;
-    row-gap: var(--space-1);
-    padding: var(--space-3) var(--_side) var(--space-4);
+    column-gap: var(--space-2);
+    padding: var(--space-3) var(--_edge) var(--space-5);
   }
 
   .verdict,
@@ -202,77 +234,124 @@
   .bar {
     position: static;
     order: 0;
+    margin: 0;
     padding: 0;
+    background: none;
   }
 
-  .links,
   .desk[data-sheet-open] .links {
     margin: 0;
   }
 
-  .links:has(*) {
-    padding-inline-end: var(--space-2);
+  .verdict {
+    flex: 1 0 100%;
   }
 
-  .desk[data-checked] .verdict {
-    flex: 1 0 auto;
-    padding-inline-end: var(--space-4);
+  .links:not(:has(*)),
+  .card .sheetButton {
+    display: none;
   }
 
   .bar {
     flex: 1 0 auto;
-    height: 3rem;
+    height: auto;
     border: 0;
-  }
-
-  .desk[data-checked] .bar {
-    flex-grow: 0;
-    margin-inline-start: auto;
   }
 
   .main {
     min-width: 8.5rem;
+    margin-inline-start: 0;
   }
 
-  .sheet {
+  .sheet,
+  .desk:not([data-sheet-open]) .sheet {
     --ink-height: 100%;
-    position: static;
-    z-index: auto;
-    min-height: 0;
-  }
-
-  @container (max-width: 38rem) {
-    .read,
-    .foot {
-      --_side: var(--space-6);
-    }
-
-    .main {
-      min-width: 7rem;
-    }
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    translate: none;
+    visibility: visible;
+    transition: none;
   }
 }
 
-/* A wide screen gives the question a line it can be read at, and the rest to
-   the sheet, whose tools stand on the same line as the place. */
+/* A wide screen has the card at one side, and the pens beside it. */
 @media (min-width: 60rem) {
-  .desk[data-sheet-open] {
-    grid-template: auto 3.5rem minmax(0, 1fr) / min(47.25%, 42.5rem) minmax(0, 1fr);
+  .desk {
+    --float-card: min(42rem, 48vw);
+    --_card-height: calc(100dvh - var(--float-top) - var(--float-gap));
+    --_beside: calc(var(--float-card) + 2 * var(--float-gap));
+    --sheet-clear: var(--float-top) 0px 5.5rem var(--_beside);
+    --sheet-bar: auto auto var(--float-gap) var(--_beside);
   }
 
-  .desk[data-sheet-open] .light {
-    grid-column: 1 / -1;
+  /* An open panel takes the card back to its side, so neither covers the other. */
+  .card {
+    transform: var(--beside-panel, translate(var(--dx, 0), var(--dy, 0)));
+    transition: transform var(--float-in);
   }
 
-  .sheet {
-    grid-area: 2 / 2 / span 2;
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--border);
+  .card[data-held] {
+    transition: none;
+  }
+
+  .grip {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 1.25rem;
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    cursor: grab;
+    touch-action: none;
+    visibility: var(--beside-panel-grip, visible);
+  }
+
+  .grip::before {
+    content: "";
+    width: 2.25rem;
+    height: 0.25rem;
+    border-radius: 1rem;
+    background: var(--border-strong);
+  }
+
+  .grip:focus-visible {
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .card[data-held] .grip {
+    cursor: grabbing;
   }
 }
 
-@media (min-width: 60rem) and (max-width: 89.99rem) {
-  .desk[data-sheet-open] .place {
-    padding-inline: var(--space-6);
+@media (hover: hover) and (pointer: fine) {
+  .grip:hover::before {
+    background: var(--fg-muted);
+  }
+}
+
+/* A finger needs more to hold. */
+@media (min-width: 60rem) and (pointer: coarse) {
+  .grip {
+    width: 9rem;
+    height: 2rem;
+    padding-block-end: 0.75rem;
+  }
+}
+
+/* From here the pens fit between the card and the choices at the corner. */
+@media (min-width: 72rem) {
+  .desk {
+    --sheet-clear: var(--float-top) 0px 0px var(--_beside);
+    --sheet-bar: calc(0.625rem + var(--float-gap)) auto auto var(--_beside);
   }
 }

@@ -13,17 +13,16 @@ export function Theory(props: { topic: Topic }) {
   return (
     <div class={styles.theory}>
       <Content html={sheet().html} />
-      <FurtherLinks title="Para profundizar" links={sheet().notes} />
-      <FurtherLinks title="Demostrado en Lean" links={sheet().proofs} />
+      <FurtherNotes links={sheet().notes} />
     </div>
   );
 }
 
-/** A titled list of links, or nothing when there are none. */
-function FurtherLinks(props: { title: string; links: PageLink[] }) {
+/** The notes to read next, or nothing when there are none. */
+function FurtherNotes(props: { links: PageLink[] }) {
   return (
     <Show when={props.links.length}>
-      <Section title={props.title} size="small">
+      <Section title="Para profundizar" size="small">
         <ul class={styles.links}>
           <For each={props.links}>
             {(link) => (

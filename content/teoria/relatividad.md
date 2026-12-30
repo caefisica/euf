@@ -2,8 +2,6 @@
 notes:
   Fundamentos de relatividad: relatividad-especial/1-fundamentos
   Relatividad especial: mecánica-analítica/10-relatividad-especial
-proofs:
-  Transformaciones de Lorentz y suma de velocidades: AnalyticalMechanics/LorentzTransformation
 ---
 ## Ideas
 

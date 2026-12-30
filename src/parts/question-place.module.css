@@ -3,6 +3,7 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
+  justify-content: space-between;
   min-width: 0;
 }
 
@@ -14,20 +15,56 @@
 }
 
 /* What does not fit beside the position goes on a line of its own. */
-@media (max-width: 39.99rem) {
-  .place {
-    flex-wrap: wrap;
-  }
+.origin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: center;
+  min-width: 0;
 }
 
 .choices {
   display: flex;
+  flex: none;
   align-items: center;
-  margin-inline-start: auto;
 }
 
 .detail {
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* With room, each half floats over the sheet, and the paper between them can be
+   drawn on. */
+@media (min-width: 60rem), (min-width: 40rem) and (min-height: 40rem) {
+  .origin,
+  .choices {
+    height: 3.25rem;
+    padding-inline: var(--space-1);
+    border: 1px solid var(--float-edge);
+    border-radius: var(--float-radius);
+    background: var(--float-bg);
+    box-shadow: var(--float-shadow);
+    pointer-events: auto;
+  }
+
+  .origin {
+    flex-wrap: nowrap;
+    padding-inline-start: var(--space-5);
+  }
+
+  .origin:has(.detail) {
+    padding-inline-end: var(--space-4);
+  }
+
+  /* The pill already gives its button an edge. */
+  .origin button:not([aria-expanded="true"], :hover) {
+    background: none;
+  }
+
+  .origin button {
+    border-color: transparent;
+    box-shadow: none;
+  }
 }

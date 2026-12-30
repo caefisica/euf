@@ -1,18 +1,20 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
-import type { IconNode } from "@risinghq/ui/solid/icon";
+import { Icon, type IconNode } from "@risinghq/ui/solid/icon";
 import { Drawer, DrawerClose } from "@risinghq/ui/solid/overlay";
 import type { JSX } from "@solidjs/web";
 import { type ComponentProps, createSignal, Loading, Show } from "solid-js";
+import x from "tabler:x";
 
 import { ActionIcon } from "./action-icon.tsx";
 import { onCloseRequest } from "./close-request.ts";
+import { createRoomy } from "./roomy.ts";
 import styles from "./side-drawer.module.css";
 
 type SideDrawerProps = {
   /** Only for a panel that something else also closes. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** The edge it comes from. */
+  /** The side it floats at. On a phone it comes from the bottom. */
   side?: "start" | "end";
   /** The label of the button that opens it, and the picture before it. */
   trigger: string;
@@ -33,8 +35,9 @@ function keepPlaceOnFocus(text: HTMLElement) {
   });
 }
 
-/** A button that opens something to read beside the page, which stays in use. */
+/** A button that opens a card to read beside the question, which stays in use. */
 export function SideDrawer(props: SideDrawerProps) {
+  const roomy = createRoomy();
   const [open, setOpen] = createSignal(() => props.open ?? false);
   const change = (next: boolean) => {
     setOpen(next);
@@ -44,7 +47,7 @@ export function SideDrawer(props: SideDrawerProps) {
 
   return (
     <Drawer
-      side={props.side ?? "end"}
+      side={roomy() ? (props.side ?? "end") : "bottom"}
       open={open()}
       onOpenChange={change}
       modal={false}
@@ -56,17 +59,18 @@ export function SideDrawer(props: SideDrawerProps) {
       }
       title={props.title}
       actions={
-        <>
-          <Show when={props.href}>
-            {(href) => (
-              <LinkButton variant="ghost" href={href()}>
-                Abrir en su página
-              </LinkButton>
-            )}
-          </Show>
-          <DrawerClose>Cerrar</DrawerClose>
-          {props.actions}
-        </>
+        props.href || props.actions ? (
+          <>
+            <Show when={props.href}>
+              {(href) => (
+                <LinkButton variant="ghost" href={href()}>
+                  Abrir en su página
+                </LinkButton>
+              )}
+            </Show>
+            {props.actions}
+          </>
+        ) : undefined
       }
     >
       {/* It takes the focus, so the keys scroll it. A long formula inside can take
@@ -80,6 +84,10 @@ export function SideDrawer(props: SideDrawerProps) {
       >
         <Loading>{props.children}</Loading>
       </div>
+      {/* It comes after the text, so the text takes the focus. */}
+      <DrawerClose class={styles.close} aria-label="Cerrar">
+        <Icon icon={x} />
+      </DrawerClose>
     </Drawer>
   );
 }

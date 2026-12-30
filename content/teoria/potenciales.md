@@ -2,8 +2,6 @@
 notes:
   Potenciales termodinámicos: termodinámica/5-potenciales-termodinámicos
   Equilibrio de fases: termodinámica/7-equilibrio-de-fases
-proofs:
-  Relaciones de Maxwell: Thermodynamics/MaxwellRelations
 ---
 ## Ideas
 

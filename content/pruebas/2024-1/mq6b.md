@@ -77,7 +77,7 @@ $$c=\frac{2}{\sqrt3\,\pi}\cdot\frac{9\sqrt3}{8}=\frac{9}{4\pi}$$
 
 $$P=c^2=\left(\frac{9}{4\pi}\right)^2\approx0{,}51$$
 
-**Un detalle del enunciado.** Ninguna opción impresa da este valor, que también está [demostrado en Lean](https://github.com/caefisica/lean/blob/master/Caefisica/QuantumMechanics/InfiniteWell.lean). La respuesta oficial es $(9\sqrt6/8\pi)^2\approx0{,}77$, y parece un error de la prueba. Se obtiene si el pozo nuevo se normaliza con $\sqrt{2/(2a)}$, la constante de un pozo de ancho $2a$, en lugar de $\sqrt{2/(3a)}$:
+**Un detalle del enunciado.** Ninguna opción impresa da este valor. La respuesta oficial es $(9\sqrt6/8\pi)^2\approx0{,}77$, y parece un error de la prueba. Se obtiene si el pozo nuevo se normaliza con $\sqrt{2/(2a)}$, la constante de un pozo de ancho $2a$, en lugar de $\sqrt{2/(3a)}$:
 
 $$\frac{\sqrt2}{\pi}\cdot\frac{9\sqrt3}{8}=\frac{9\sqrt6}{8\pi}$$
 

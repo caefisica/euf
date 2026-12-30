@@ -3,9 +3,6 @@ notes:
   Propiedades del núcleo y energía de enlace: física-nuclear/1-propiedades-del-núcleo
   Radiactividad: física-nuclear/4-radiactividad
   Reacciones y cinemática relativista: física-nuclear/5-reacciones-nucleares
-proofs:
-  Cadena de decaimientos: NuclearPhysics/DecayChain
-  Un fotón no crea un par en el vacío: NuclearPhysics/PairProduction
 ---
 ## Ideas
 

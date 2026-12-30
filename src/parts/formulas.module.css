@@ -9,6 +9,7 @@
 .formulas {
   --accordion-title-size: var(--text-lg);
   --accordion-content-color: var(--fg);
+  --accordion-hover-decoration: none;
 }
 
 .sections {
