@@ -11,10 +11,10 @@ export function Introduction(props: { class?: string }) {
   return (
     <ol class={[styles.steps, props.class]}>
       <Step title="Responde una pregunta" picture={<Answering />}>
-        Son las del EUF, de 2020 a 2026.
+        De los exámenes de 2020 a 2026.
       </Step>
       <Step title="Mira la solución" picture={<Explaining />}>
-        Paso a paso, y por qué falla cada opción.
+        También dice por qué falla cada opción.
       </Step>
       <Step title="Repasa las que fallaste" picture={<Learning />}>
         Vuelven al día siguiente. Al acertar, su línea toma color.

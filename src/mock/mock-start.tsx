@@ -23,9 +23,7 @@ export function MockStart(props: { paper: Paper }) {
       title={`Simulacro ${props.paper.id}`}
       head={
         <Lead title={`Simulacro ${props.paper.id}`}>
-          <p>
-            40 preguntas en 4 horas, unos 6 minutos por pregunta. Sin pistas, teoría ni calculadora.
-          </p>
+          <p>40 preguntas en 4 horas. Sin pistas, teoría ni calculadora.</p>
           <p>
             Salta las que te tomen mucho tiempo y vuelve a ellas al final. El reloj sigue aunque
             cierres la página. Al acabar el tiempo se entrega solo.

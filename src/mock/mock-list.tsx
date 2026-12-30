@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 
 import type { Paper } from "../content/types.ts";
 import { markOf, mockQuestions } from "../practice/mock.ts";
@@ -17,7 +17,9 @@ export function MockList(props: { papers: Paper[] }) {
             <li>
               <a class={styles.mock} href={paths.simulacros(paper.id)}>
                 <span class={styles.name}>{paper.id}</span>
-                <span class={styles.status}>{statusOf(paper)}</span>
+                <Show when={statusOf(paper)}>
+                  {(status) => <span class={styles.status}>{status()}</span>}
+                </Show>
               </a>
             </li>
           )}
@@ -27,8 +29,8 @@ export function MockList(props: { papers: Paper[] }) {
   );
 }
 
-function statusOf(paper: Paper): string {
+function statusOf(paper: Paper): string | undefined {
   if (openRun(paper.id)) return "En curso";
   const last = resultsOf(paper.id)[0];
-  return last ? `${markOf(mockQuestions(paper), last)} de 40` : "Sin empezar";
+  return last && `${markOf(mockQuestions(paper), last)} de 40`;
 }
