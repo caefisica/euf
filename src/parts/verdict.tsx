@@ -29,7 +29,7 @@ const text = (outcome: Outcome, official: string) =>
   ({
     right: "Correcto",
     wrong: `Incorrecto. La correcta es la ${official}.`,
-    blank: `Sin responder. La correcta es la ${official}.`,
+    blank: `Cuenta como mala. La correcta es la ${official}.`,
     annulled: "Anulada: cuenta como acierto para todos.",
     flawed: `La respuesta oficial es la ${official}.`,
   })[outcome];

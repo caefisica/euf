@@ -1,13 +1,10 @@
 import { createMemo, For, Show } from "solid-js";
-import book from "tabler:book-2";
 import { SHEETS } from "virtual:theory";
 
 import type { Topic } from "../content/areas.ts";
 import type { PageLink } from "../content/types.ts";
-import { paths } from "../router.ts";
 import { Content } from "./content.tsx";
 import { Section } from "./section.tsx";
-import { SideDrawer } from "./side-drawer.tsx";
 import styles from "./theory.module.css";
 
 /** What to know about a topic, and the pages that go further. */
@@ -41,31 +38,17 @@ function FurtherLinks(props: { title: string; links: PageLink[] }) {
   );
 }
 
-/** The theory of a question's topics beside it. Several topics each get a title. */
-export function TheoryDrawer(props: { topics: Topic[] }) {
-  const only = () => (props.topics.length === 1 ? props.topics[0] : undefined);
-  const page = () => {
-    const topic = only();
-    return topic && paths.teoria(topic.id);
-  };
+/** The theory of all the topics of a question, each under its name. */
+export function TopicsTheory(props: { topics: Topic[] }) {
   return (
-    <SideDrawer icon={book} trigger="Teoría" title={only()?.name ?? "Teoría"} href={page()}>
-      <Show
-        when={only()}
-        fallback={
-          <div class={styles.topics}>
-            <For each={props.topics}>
-              {(topic) => (
-                <Section title={topic.name} size="medium">
-                  <Theory topic={topic} />
-                </Section>
-              )}
-            </For>
-          </div>
-        }
-      >
-        {(topic) => <Theory topic={topic()} />}
-      </Show>
-    </SideDrawer>
+    <div class={styles.topics}>
+      <For each={props.topics}>
+        {(topic) => (
+          <Section title={topic.name} size="medium">
+            <Theory topic={topic} />
+          </Section>
+        )}
+      </For>
+    </div>
   );
 }

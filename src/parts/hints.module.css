@@ -1,42 +1,27 @@
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding-block-start: var(--space-2);
-}
-
-.title {
-  font-size: var(--text-lg);
-}
-
 .hints {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The same columns as the options: the numbers stand under their letters. The
-   margin keeps a new hint clear of the bar at the foot of a phone. */
+/* It is there before the first hint, so a screen reader announces that one too. */
+.hints:not(:has(li)) {
+  position: absolute;
+}
+
 .hint {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--space-3);
   align-items: baseline;
-  scroll-margin-block-end: 6rem;
+  scroll-margin-block-end: var(--space-4);
 }
 
 .number {
   color: var(--fg-muted);
   font-weight: var(--weight-strong);
-  text-align: center;
-}
-
-@media (min-width: 40rem) {
-  .hint {
-    column-gap: var(--space-4);
-    scroll-margin-block-end: var(--space-4);
-  }
 }

@@ -29,6 +29,11 @@ const open = async (path: string) => {
 
 const optionsOf = (page: Page) => page.getByRole("group", { name: "Opciones" }).locator("label");
 
+const openSheet = async (page: Page) => {
+  await page.getByRole("button", { name: "Hoja", exact: true }).click();
+  await page.getByRole("img", { name: "Hoja para resolver" }).waitFor();
+};
+
 test("an answer is checked, explained, saved and followed by another question", async () => {
   const page = await open("/pruebas/2025-1/mc1a?serie=practica");
   await optionsOf(page).filter({ hasText: "Apenas a afirmação II é correta" }).click();
@@ -60,8 +65,13 @@ test("the drawings to choose from stay beside a sheet that takes over the statem
   await optionsOf(page).first().waitFor();
 
   const shown = (part: Locator) => part.getByRole("img").and(page.locator(".figure")).count();
+  const inStatement = async () => (await shown(page.locator("form"))) - 5;
   expect(await shown(optionsOf(page))).toBe(5);
-  expect(await shown(page.locator("form"))).toBe(5);
+  expect(await inStatement()).toBeGreaterThan(0);
+
+  await openSheet(page);
+  expect(await shown(optionsOf(page))).toBe(5);
+  expect(await inStatement()).toBe(0);
 });
 
 test("the reviews that are due count down to an end", async () => {
@@ -84,16 +94,17 @@ test("the reviews that are due count down to an end", async () => {
     await page.getByRole("link", { name: "Siguiente" }).click();
   };
   await page.getByRole("link", { name: "Hacer 2 repasos" }).click();
-  await review("Quedan 2");
-  await review("Queda 1");
+  await review("Quedan 2 repasos");
+  await review("Queda 1 repaso");
 
   await page.getByRole("heading", { name: "Estás al día" }).waitFor();
   await page.getByRole("link", { name: "Seguir practicando" }).click();
   await page.getByRole("button", { name: "No sé" }).waitFor();
 });
 
-/** Draws a line on the empty sheet of the open question, and waits until it is saved. */
+/** Opens the empty sheet of the question, draws a line and waits until it is saved. */
 const draw = async (page: Page, width: number) => {
+  await openSheet(page);
   const sheet = (await page.getByRole("img", { name: "Hoja para resolver" }).boundingBox())!;
   await page.mouse.move(sheet.x + 40, sheet.y + 40);
   await page.mouse.down();
@@ -102,16 +113,20 @@ const draw = async (page: Page, width: number) => {
   await expect.poll(async () => (await savedDrawings(page)).length).toBe(1);
 };
 
-test("the working on the sheet is there when the question is opened again", async () => {
+test("the sheet stays open with its working when the question is opened again", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
+  // There is something to clear only once there is a drawing.
   const clear = page.getByRole("button", { name: "Borrar todo" });
-  expect(await clear.isEnabled()).toBe(false);
-
   await draw(page, 120);
-  await expect.poll(() => clear.isEnabled()).toBe(true);
+  await expect.poll(() => clear.isVisible()).toBe(true);
 
   await page.reload();
-  await expect.poll(() => clear.isEnabled()).toBe(true);
+  await expect.poll(() => clear.isVisible()).toBe(true);
+
+  await page.getByRole("button", { name: "Hoja", exact: true }).click();
+  await page.reload();
+  await optionsOf(page).first().waitFor();
+  expect(await page.getByRole("img", { name: "Hoja para resolver" }).count()).toBe(0);
 });
 
 const load = async (page: Page, buffer: Buffer) => {
@@ -233,20 +248,25 @@ test("a tab that asks for a file of an older version loads the current one", asy
   await page.getByRole("heading", { level: 1 }).waitFor();
 });
 
-test("the theory opens beside a question, which can still be answered", async () => {
+test("the help opens beside a question, which can still be answered", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
-  const theory = page.getByRole("dialog", { name: "Teoría" });
-  await page.getByRole("button", { name: "Teoría" }).click();
-  await theory.getByRole("heading", { name: "Leyes de Newton" }).waitFor();
+  const help = page.getByRole("dialog", { name: "Ayuda" });
+  await page.getByRole("button", { name: "Ayuda" }).click();
+  await help.getByRole("button", { name: "Ver una pista" }).click();
+  await help.getByRole("button", { name: "Ver otra pista" }).waitFor();
+  expect(await help.getByRole("list", { name: "Pistas" }).getByRole("listitem").count()).toBe(1);
+
+  await help.getByRole("button", { name: "Teoría" }).click();
+  await help.getByRole("heading", { name: "Leyes de Newton" }).waitFor();
 
   await optionsOf(page)
     .first()
     .click({ position: { x: 20, y: 20 } });
   expect(await page.getByRole("button", { name: "Comprobar" }).isEnabled()).toBe(true);
-  expect(await theory.isVisible()).toBe(true);
+  expect(await help.isVisible()).toBe(true);
 
-  await theory.getByRole("button", { name: "Cerrar" }).click();
-  await theory.waitFor({ state: "hidden" });
+  await help.getByRole("button", { name: "Cerrar" }).click();
+  await help.waitFor({ state: "hidden" });
 });
 
 test("a question is answered and left with the keyboard alone", async () => {
@@ -281,7 +301,7 @@ test("a paper goes on where it was left, and keeps its filter on the way back", 
   const page = await open("/pruebas/2023-2");
   await page.getByRole("link", { name: "Empezar" }).click();
   await page.getByRole("button", { name: "No sé" }).click();
-  await page.getByRole("status").getByText("Sin responder").waitFor();
+  await page.getByRole("status").getByText("Cuenta como mala").waitFor();
 
   await page.goto("/pruebas/2023-2");
   await page.getByText("Malas 1").click();

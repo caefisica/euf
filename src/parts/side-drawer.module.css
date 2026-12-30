@@ -29,6 +29,19 @@
 @media (min-width: 40rem) {
   [data-slot="drawer-content"]:has(.scroll) {
     --_edge: var(--space-6);
-    width: min(36rem, 50vw);
+    width: var(--_side-panel);
+  }
+
+  /* How much of each side a panel takes, for a page that makes room for it. */
+  :root {
+    --_side-panel: min(36rem, 50vw);
+  }
+
+  :root:has([data-slot="drawer-content"][data-side="left"][data-open] .scroll) {
+    --side-panel-start: var(--_side-panel);
+  }
+
+  :root:has([data-slot="drawer-content"][data-side="right"][data-open] .scroll) {
+    --side-panel-end: var(--_side-panel);
   }
 }

@@ -1,25 +1,16 @@
-/* It takes the height and the space at the sides that its place gives it. */
 .verdict {
-  --_colour: var(--fg);
-  --_fill: var(--surface-raised);
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  height: var(--verdict-height);
-  padding-inline: var(--verdict-edge);
-  background: linear-gradient(var(--_fill), var(--_fill)) var(--surface);
-  color: var(--_colour);
   font-weight: var(--weight-strong);
 }
 
 .verdict[data-outcome="right"] {
-  --_colour: var(--success);
-  --_fill: var(--success-soft);
+  color: var(--success);
 }
 
 .verdict[data-outcome="wrong"] {
-  --_colour: var(--danger);
-  --_fill: var(--danger-soft);
+  color: var(--danger);
 }
 
 .icon {

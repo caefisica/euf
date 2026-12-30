@@ -1,8 +1,18 @@
 /* The widest constant needs the whole column of a phone. */
-.formulas {
-  --accordion-title-size: var(--text-lg);
-  --accordion-content-color: var(--fg);
+.formulas,
+.sections {
   --table-edge: 0;
   --table-first-align: start;
   min-width: 0;
+}
+
+.formulas {
+  --accordion-title-size: var(--text-lg);
+  --accordion-content-color: var(--fg);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
 }

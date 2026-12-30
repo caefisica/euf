@@ -1,8 +1,0 @@
-/* As tall as the buttons beside it. */
-.choice {
-  flex: none;
-}
-
-.choice [data-slot="segmented-control-item"] {
-  height: calc(var(--control) - 6px);
-}

@@ -3,9 +3,12 @@ import type { JSX } from "@solidjs/web";
 import { type ComponentProps, createMemo, Show } from "solid-js";
 import notes from "tabler:notes";
 
+import { topicById } from "../content/areas.ts";
 import type { QuestionBody, QuestionSummary } from "../content/types.ts";
+import { paths } from "../router.ts";
 import { language } from "../store/preferences.ts";
 import { Content } from "./content.tsx";
+import { LabelledLinks } from "./labelled-links.tsx";
 import { OptionReasons } from "./option-reasons.tsx";
 import { OFFICIAL } from "./options.tsx";
 import { ReportLink } from "./report-link.tsx";
@@ -71,6 +74,13 @@ export function SolutionDrawer(props: SolutionDrawerProps) {
           {reasons(others())}
         </Section>
         {props.children}
+        <LabelledLinks
+          label="Teoría"
+          links={props.question.topics.map((id) => ({
+            href: paths.teoria(id),
+            text: topicById(id)!.name,
+          }))}
+        />
         <VideoLinks videos={props.body.videos} />
         <ReportLink question={props.question} />
       </div>
