@@ -24,7 +24,8 @@ export function ProgressCopy() {
         Copia en un archivo
       </h2>
       <p class={styles.text}>
-        Lleva tus respuestas, simulacros y hojas a otro navegador. Cargarla no borra nada.
+        Lleva tus respuestas, simulacros terminados y hojas a otro navegador. Un simulacro en curso
+        no se incluye. Cargar la copia no borra nada.
       </p>
       <div class={styles.buttons}>
         <Button disabled={busy()} onClick={() => run(save)}>
@@ -58,7 +59,7 @@ async function save(): Promise<string> {
   const copy = await makeCopy();
   if (typeof copy === "string") return FAILURES[copy];
   download(copy);
-  return "Copia guardada en tus descargas.";
+  return "Descargando la copia. Búscala en tus descargas.";
 }
 
 async function load(file: File): Promise<string> {
