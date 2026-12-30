@@ -1,0 +1,16 @@
+<svg viewBox="0 0 350 196" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M10 176H342"/>
+  <path d="M20 176l-7 8M28 176l-7 8M36 176l-7 8M44 176l-7 8M52 176l-7 8M60 176l-7 8M68 176l-7 8M76 176l-7 8M84 176l-7 8M92 176l-7 8M100 176l-7 8M108 176l-7 8M116 176l-7 8M124 176l-7 8M132 176l-7 8M140 176l-7 8M148 176l-7 8M156 176l-7 8M164 176l-7 8M172 176l-7 8M180 176l-7 8M188 176l-7 8M196 176l-7 8M204 176l-7 8M212 176l-7 8M220 176l-7 8M228 176l-7 8M236 176l-7 8M244 176l-7 8M252 176l-7 8M260 176l-7 8M268 176l-7 8M276 176l-7 8M284 176l-7 8M292 176l-7 8M300 176l-7 8M308 176l-7 8M316 176l-7 8M324 176l-7 8M332 176l-7 8M340 176l-7 8" stroke-width=".8"/>
+  <path d="M40 176V22M58 176V22M40 30H58M40 42H58" stroke-width="2.500"/>
+  <path d="M130 136V176M228 144V176" stroke-width="2.500"/>
+  <path d="M40 60C92 58 78 138 118 138C136 138 148 120 178 120C216 120 226 174 296 175H326" stroke-width="4"/>
+  <path d="M122 176A56 56 0 0 1 234 176" stroke-dasharray="5 4" stroke-width="1.200"/>
+  <circle cx="49" cy="52" r="6" fill="currentColor"/><circle cx="178" cy="120" r="3.500" fill="currentColor"/>
+  <path d="M26 62V174M178 126V174" stroke-width="1.200" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="14" y="122" text-anchor="middle">*H*</text>
+  <text x="190" y="156" text-anchor="middle">*R*</text>
+  <text x="26" y="50" text-anchor="middle">A</text>
+  <text x="178" y="108" text-anchor="middle">B</text>
+  <text x="70" y="50" text-anchor="middle">*m*</text>
+</svg>
