@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 266" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M44.0 240.0L316.0 240.0"/><path fill="currentColor" stroke="none" d="M316.0 240.0L308.0 243.5L308.0 236.5Z"/>
+  <text x="308" y="260" text-anchor="middle">*M*</text>
+  <path d="M44.0 240.0L44.0 12.0"/><path fill="currentColor" stroke="none" d="M44.0 12.0L47.5 20.0L40.5 20.0Z"/>
+  <text x="28" y="22" text-anchor="middle">*H*</text>
+  <path d="M44.0 240.0L293.1 22.7" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="161.5" y="117" text-anchor="end">*T*_Q</text>
+  <path d="M44.0 240.0L293.1 131.3" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="290.75" y="151.85" text-anchor="middle">*T*_F</text>
+  <path d="M279.0 35.0L220.2 86.2" stroke-width="2"/>
+  <path d="M220.2 86.2L218.0 92.5L215.7 98.4L213.5 104.1L211.2 109.5L208.9 114.7L206.7 119.7L204.4 124.4L202.1 129.0L199.9 133.3L197.6 137.5L195.3 141.5L193.1 145.3L190.8 148.9L188.6 152.4L186.3 155.8L184.0 159.0L181.8 162.1L179.5 165.1L177.2 167.9L175.0 170.6L172.7 173.2L170.4 175.8L168.2 178.2L165.9 180.5L163.6 182.8L161.4 184.9L159.1 187.0L156.9 189.0L154.6 190.9L152.3 192.7" stroke-width="2"/>
+  <path d="M152.3 192.7L233.5 157.4" stroke-width="2"/>
+  <path d="M233.5 157.4L235.0 155.0L236.5 152.5L238.0 149.9L239.5 147.3L241.1 144.5L242.6 141.7L244.1 138.8L245.6 135.7L247.1 132.6L248.6 129.4L250.2 126.0L251.7 122.6L253.2 119.0L254.7 115.3L256.2 111.5L257.7 107.5L259.3 103.5L260.8 99.2L262.3 94.8L263.8 90.3L265.3 85.6L266.9 80.7L268.4 75.7L269.9 70.5L271.4 65.1L272.9 59.5L274.4 53.7L276.0 47.7L277.5 41.5L279.0 35.0" stroke-width="2"/>
+  <path fill="currentColor" stroke="none" d="M249.6 60.6L253.4 52.7L258.0 58.0Z"/>
+  <path fill="currentColor" stroke="none" d="M184.0 159.0L185.7 150.4L191.4 154.4Z"/>
+  <path fill="currentColor" stroke="none" d="M192.9 175.1L187.0 181.5L184.2 175.0Z"/>
+  <path fill="currentColor" stroke="none" d="M257.7 107.5L258.1 116.3L251.6 113.7Z"/>
+  <circle cx="279.0" cy="35.0" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="220.2" cy="86.2" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="152.3" cy="192.7" r="3.5" fill="currentColor" stroke="none"/>
+  <circle cx="233.5" cy="157.4" r="3.5" fill="currentColor" stroke="none"/>
+  <text x="293" y="43" text-anchor="middle">1</text>
+  <text x="208.25" y="80.25" text-anchor="middle">2</text>
+  <text x="150.33" y="212.75" text-anchor="middle">3</text>
+  <text x="237.463" y="177.362" text-anchor="middle">4</text>
+</svg>
