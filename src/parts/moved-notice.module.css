@@ -1,0 +1,21 @@
+/* A page that takes the whole screen hides it with the header. */
+.notice {
+  display: var(--header-display, flex);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding-block: var(--space-4);
+}
+
+.text {
+  flex: 1 1 20rem;
+  max-width: 40rem;
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

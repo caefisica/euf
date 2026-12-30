@@ -39,10 +39,12 @@ shares the image of its paper.
 Search engines are asked not to list the site: every document carries `noindex`.
 To list it:
 
-1. Move the site to its permanent address. Answers and drawings saved in a
-   browser stay with the old address, so list the site only after the move.
-2. Set `ORIGIN` in [build/site.ts](../build/site.ts) to that address, and add its
-   `/cuenta` to both OAuth clients.
+1. Add the permanent address to the same Worker, next to the old one, so that
+   both open the same accounts. Add its `/cuenta` to both OAuth clients.
+2. Set `ORIGIN` in [build/site.ts](../build/site.ts) to that address, and leave
+   `OLD_ORIGIN` as it is. Every page with the site's header then says, at the old
+   address only, that the site moved and how to take the progress along. What a
+   browser saved stays with the old address, so list the site only after this.
 3. Set `IS_LISTED` to `true`. The build then drops `noindex`, adds canonical
    addresses and writes `sitemap.xml`. The account and mock exam pages stay out.
 
