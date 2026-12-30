@@ -50,9 +50,15 @@
   padding-inline-start: var(--space-8);
 }
 
+.content :global(.table) {
+  overflow-x: auto;
+}
+
 /* Whoever places a table can set `--table-edge`, the space at its sides,
    `--table-align`, how its text lines up, and `--table-first-align`, how that of
-   its first column does. */
+   its first column does. In a narrow place, `--table-box: block` with
+   `--table-head: none` puts the cells of each row under one another. A table
+   without headings keeps its columns. */
 .content table {
   width: max-content;
   max-width: 100%;
@@ -75,6 +81,23 @@
 
 .content td:first-child {
   text-align: var(--table-first-align, var(--table-align, center));
+}
+
+/* A row without a name goes on with the row above. */
+.content tr:has(+ tr > td:first-child:empty) > td {
+  border-bottom: 0;
+}
+
+.content table:has(th:not(:empty)) thead {
+  display: var(--table-head, table-header-group);
+}
+
+.content table:has(th:not(:empty)) tr {
+  display: var(--table-box, table-row);
+}
+
+.content table:has(th:not(:empty)) td {
+  display: var(--table-box, table-cell);
 }
 
 /* Its small letters are lower than the text font's, so it is set larger. */

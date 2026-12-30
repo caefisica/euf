@@ -1,9 +1,51 @@
-/* The widest constant needs the whole column of a phone. */
 .formulas,
 .sections {
   --table-edge: 0;
-  --table-first-align: start;
+  --table-align: start;
+  container-type: inline-size;
   min-width: 0;
+}
+
+.formulas td,
+.sections td {
+  vertical-align: baseline;
+}
+
+/* The widest constant does not fit beside its name. A container cannot style
+   itself, so its children carry the settings. */
+@container (max-width: 24rem) {
+  .formulas > *,
+  .sections > * {
+    --table-box: block;
+    --table-head: none;
+  }
+
+  /* Nearly every formula fits a phone at this size. The rest scroll. */
+  .formulas :global(.formula),
+  .sections :global(.formula) {
+    font-size: 0.875em;
+  }
+
+  .formulas table,
+  .sections table {
+    width: 100%;
+  }
+
+  .formulas td,
+  .sections td {
+    padding-inline: 0;
+  }
+
+  .formulas table:has(th:not(:empty)) td:first-child,
+  .sections table:has(th:not(:empty)) td:first-child {
+    border-bottom: 0;
+    color: var(--fg-muted);
+  }
+
+  .formulas td:first-child:empty,
+  .sections td:first-child:empty {
+    padding: 0;
+  }
 }
 
 .formulas {
