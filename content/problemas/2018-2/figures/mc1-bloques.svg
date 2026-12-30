@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 185" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M20.0 140.0L372.0 140.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path fill="currentColor" stroke="none" d="M380.0 140.0L372.0 143.5L372.0 136.5Z"/>
+  <text x="378" y="158" text-anchor="middle">*x*</text>
+  <path d="M20.0 140.0L20.0 20.0"/><path fill="currentColor" stroke="none" d="M20.0 20.0L23.5 28.0L16.5 28.0Z"/>
+  <text x="33" y="28" text-anchor="middle">*y*</text>
+  <path d="M20.0 140.0L230.0 140.0" stroke-width="2.5"/>
+  <path d="M230.0 140.0L368.6 60.0" stroke-width="2.5"/>
+  <path d="M20.0 126.0L25.0 119.0L30.0 133.0L35.0 119.0L40.0 133.0L45.0 119.0L50.0 133.0L55.0 119.0L60.0 126.0"/>
+  <path fill="currentColor" fill-opacity="0.12" d="M60.0 112.0L88.0 112.0L88.0 140.0L60.0 140.0Z"/>
+  <text x="74" y="131" text-anchor="middle">*m*_1</text>
+  <text x="42" y="110" text-anchor="middle">*k*</text>
+  <path fill="currentColor" fill-opacity="0.12" d="M150.0 112.0L178.0 112.0L178.0 140.0L150.0 140.0Z"/>
+  <text x="164" y="131" text-anchor="middle">*m*_2</text>
+  <path d="M182.0 98.0L146.0 98.0"/><path fill="currentColor" stroke="none" d="M146.0 98.0L154.0 94.5L154.0 101.5Z"/>
+  <text x="164" y="88" text-anchor="middle">*v*_2,i</text>
+  <text x="74" y="158" text-anchor="middle">O</text>
+  <text x="230" y="158" text-anchor="middle">A</text>
+  <path stroke-dasharray="4 4" d="M319.1 86.3L343.3 72.3L330.3 49.8L306.1 63.8Z"/>
+  <text x="327.691" y="73.2058" text-anchor="middle">*m*_2</text>
+  <text x="346.191" y="93" text-anchor="middle">B</text>
+  <path d="M332.2 81.0L332.2 140.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="343.191" y="118" text-anchor="middle">*h*</text>
+  <path d="M274.0 140.0L274.0 139.0L274.0 138.1L273.9 137.1L273.8 136.2L273.7 135.2L273.6 134.3L273.5 133.3L273.3 132.4L273.2 131.4L273.0 130.5L272.7 129.5L272.5 128.6L272.2 127.7L272.0 126.8L271.7 125.9L271.3 125.0L271.0 124.1L270.7 123.2L270.3 122.3L269.9 121.4L269.5 120.5L269.0 119.7L268.6 118.8L268.1 118.0"/>
+  <text x="286" y="131" text-anchor="middle">*θ*</text>
+  <text x="276.694" y="96.8756" text-anchor="middle">*μ*</text>
+  <path d="M382.0 45.0L382.0 82.0"/><path fill="currentColor" stroke="none" d="M382.0 82.0L378.5 74.0L385.5 74.0Z"/>
+  <text x="370" y="68" text-anchor="middle">*g*</text>
+</svg>

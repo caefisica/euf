@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 200" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M40.0 170.0L250.0 170.0"/><path fill="currentColor" stroke="none" d="M250.0 170.0L242.0 173.5L242.0 166.5Z"/>
+  <path d="M40.0 170.0L40.0 15.0"/><path fill="currentColor" stroke="none" d="M40.0 15.0L43.5 23.0L36.5 23.0Z"/>
+  <text x="248" y="161" text-anchor="middle">*x*</text>
+  <text x="53" y="24" text-anchor="middle">*y*</text>
+  <text x="28" y="184" text-anchor="middle">O</text>
+  <path d="M40.0 170.0L177.5 46.2" stroke-width="2.5"/>
+  <circle cx="125.5" cy="93.0" r="6" fill="currentColor" stroke="none"/>
+  <text x="113.462" y="84.05" text-anchor="middle">*m*</text>
+  <path d="M131.5 93.0L185.5 93.0"/><path fill="currentColor" stroke="none" d="M185.5 93.0L177.5 96.5L177.5 89.5Z"/>
+  <text x="175.462" y="112.05" text-anchor="middle">*F*</text>
+  <text x="73.5887" y="125.852" text-anchor="middle">*r*</text>
+  <path d="M78.0 170.0L78.0 168.8L77.9 167.7L77.8 166.5L77.7 165.4L77.6 164.2L77.4 163.1L77.1 161.9L76.9 160.8L76.6 159.7L76.2 158.6L75.9 157.5L75.5 156.4L75.0 155.3L74.6 154.2L74.1 153.2L73.6 152.2L73.0 151.1L72.4 150.1L71.8 149.2L71.1 148.2L70.4 147.3L69.7 146.3L69.0 145.4L68.2 144.6"/>
+  <text x="90" y="156" text-anchor="middle">*θ*</text>
+  <path d="M157.3 44.2L156.4 43.4L155.5 42.5L154.5 41.7L153.6 40.8L152.7 40.0L151.7 39.2L150.8 38.4L149.8 37.6L148.8 36.8L147.9 36.0L146.9 35.2L145.9 34.5L144.9 33.7L143.9 32.9L142.9 32.2L141.9 31.4L140.9 30.7L139.9 30.0L138.9 29.2L137.8 28.5L136.8 27.8L135.8 27.1L134.7 26.4L133.7 25.7"/>
+  <path fill="currentColor" stroke="none" d="M131.1 24.1L139.8 25.4L136.1 31.3Z"/>
+  <text x="152.539" y="20.6552" text-anchor="middle">*ω*</text>
+</svg>
