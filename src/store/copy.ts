@@ -1,6 +1,6 @@
 // Saves everything that this browser holds to a file, and adds a file to it.
 
-import { packCopy, unpackCopy } from "../practice/copy.ts";
+import { packCopy, unpackCopy } from "../practice/progress-file.ts";
 import { idOf } from "../practice/records.ts";
 import { addDrawings, allDrawings } from "./drawings.ts";
 import { addRecords, records } from "./log.ts";

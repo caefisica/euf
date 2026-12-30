@@ -22,6 +22,14 @@
       }
     },
     {
+      "files": ["src/*/**/*.ts", "src/*/**/*.tsx"],
+      "jsPlugins": ["./scripts/lint-structure.js"],
+      "rules": {
+        "structure/layers": "error",
+        "structure/own-styles": "error"
+      }
+    },
+    {
       "files": ["src/**/*.tsx"],
       "jsPlugins": ["eslint-plugin-solid"],
       "rules": {

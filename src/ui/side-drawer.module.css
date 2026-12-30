@@ -1,0 +1,128 @@
+/* The ui library takes no class for the panel, so it is found by what it holds.
+   The page says where a card may float with `--float-top`, `--float-gap` and
+   `--float-card`, and how much paper to leave beside it with `--float-keep`. */
+[data-slot="drawer-content"]:has(.scroll) {
+  --_edge: var(--space-6);
+  flex-direction: column;
+  gap: 0;
+  height: fit-content;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--float-edge);
+  border-radius: 1.75rem;
+  background: var(--float-bg);
+  box-shadow: var(--float-shadow);
+  font-size: inherit;
+}
+
+/* Its title and its close button share one line. */
+[data-slot="drawer-content"]:has(.scroll) [data-slot="drawer-title"] {
+  display: grid;
+  flex: none;
+  align-items: center;
+  min-height: 3.5rem;
+  margin: 0;
+  padding-inline: var(--_edge) 3.5rem;
+  font-size: var(--text-lg);
+}
+
+.close {
+  position: absolute;
+  inset-block-start: 0.375rem;
+  inset-inline-end: 0.375rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--fg-muted);
+  font-size: 1.25rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--surface-hover);
+    color: var(--fg);
+  }
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-1) var(--_edge) var(--space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  outline-offset: -2px;
+}
+
+[data-slot="drawer-content"]:has(.scroll) [data-slot="overlay-actions"] {
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  border-block-start: 1px solid var(--border);
+}
+
+/* On a phone it slides up, and the question shows behind it. */
+[data-slot="drawer-content"][data-side="bottom"]:has(.scroll) {
+  --_edge: var(--space-5);
+  width: 100vw;
+  max-width: none;
+  max-height: 85dvh;
+  padding-block-end: env(safe-area-inset-bottom);
+  border-width: 1px 0 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* Elsewhere it is a card that fades in a short way from its place. The drawer
+   moves a panel by its whole width with an inline `translate`, which only
+   `!important` replaces. `--drawer-progress` is that motion from 0 to 1, so the
+   card keeps its timing, its swipe and its way back. */
+[data-slot="drawer-content"]:is([data-side="left"], [data-side="right"]):has(.scroll) {
+  --_gap: var(--float-gap, 1rem);
+  --_top: var(--float-top, var(--_gap));
+  --_left: calc(1 - var(--drawer-progress, 1));
+  position: fixed;
+  width: min(30rem, 100vw - 2 * var(--_gap));
+  max-width: none;
+  max-height: calc(100dvh - var(--_top) - var(--_gap));
+  opacity: var(--drawer-progress, 1);
+  translate: calc(var(--_left) * var(--_from-x, 0rem)) calc(var(--_left) * var(--_from-y, 0rem)) !important;
+}
+
+[data-slot="drawer-content"][data-side="left"]:has(.scroll) {
+  --_from-x: -1.5rem;
+  inset: var(--_top) auto auto var(--_gap);
+}
+
+/* On a tablet it covers the paper, and neither the question over it nor the pens
+   at its other side. */
+[data-slot="drawer-content"][data-side="right"]:has(.scroll) {
+  --_from-y: 1.5rem;
+  inset: auto var(--_gap) var(--_gap) auto;
+  width: min(30rem, 100vw - 13rem - 3 * var(--_gap));
+  max-height: calc(38dvh - 2 * var(--_gap));
+}
+
+@media (min-width: 60rem) {
+  [data-slot="drawer-content"][data-side="right"]:has(.scroll) {
+    --_from-x: 1.5rem;
+    --_from-y: 0rem;
+    inset: var(--_top) var(--_gap) auto auto;
+    width: clamp(
+      26rem,
+      100vw - var(--float-card, 0rem) - var(--float-keep, 0rem) - 3 * var(--_gap),
+      30rem
+    );
+    max-height: calc(100dvh - var(--_top) - var(--_gap));
+  }
+}
+
+/* It only fades for whoever asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="drawer-content"]:is([data-side="left"], [data-side="right"]):has(.scroll) {
+    --_from-x: 0rem;
+    --_from-y: 0rem;
+  }
+}

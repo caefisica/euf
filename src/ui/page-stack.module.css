@@ -1,0 +1,6 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 3rem + 3vw, 5.5rem);
+  padding-block-end: var(--space-16);
+}

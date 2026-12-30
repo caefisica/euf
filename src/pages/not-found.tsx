@@ -1,9 +1,9 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
 
-import { ButtonStack } from "../parts/button-stack.tsx";
-import { CenteredLayout } from "../parts/centered-layout.tsx";
-import { CenteredText } from "../parts/centered-text.tsx";
 import { paths } from "../router.ts";
+import { CenteredLayout } from "../shell/centered-layout.tsx";
+import { ButtonStack } from "../ui/button-stack.tsx";
+import { CenteredText } from "../ui/centered-text.tsx";
 
 export default function NotFound() {
   return (

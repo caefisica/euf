@@ -1,10 +1,9 @@
 import { createMemo } from "solid-js";
 
-import { Content } from "../parts/content.tsx";
-import { Lead } from "../parts/lead.tsx";
-import { WholeSpectrum } from "../parts/live-spectrum.tsx";
-import { PageLayout } from "../parts/page-layout.tsx";
-import styles from "./exam.module.css";
+import { PageLayout } from "../shell/page-layout.tsx";
+import { WholeSpectrum } from "../spectrum/live-spectrum.tsx";
+import { Article } from "../ui/article.tsx";
+import { Lead } from "../ui/lead.tsx";
 
 const loadExam = (): Promise<string> => import("virtual:exam").then((module) => module.default);
 
@@ -24,11 +23,7 @@ export default function ExamPage() {
       }
       light={<WholeSpectrum />}
     >
-      <div class="page">
-        <div class={styles.text}>
-          <Content html={html()} />
-        </div>
-      </div>
+      <Article html={html()} />
     </PageLayout>
   );
 }

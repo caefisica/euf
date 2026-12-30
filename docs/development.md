@@ -7,14 +7,33 @@
 the light and dark themes. Add `!` to the end of the path to capture the
 question already answered.
 
+## Folders
+
+The code in `src/` goes one way: a folder imports only from those above it.
+
+| Folder                                | Holds                                                           |
+| ------------------------------------- | --------------------------------------------------------------- |
+| `content`                             | The papers, areas and topics that the build reads               |
+| `practice`                            | The rules: marks, reviews, mock exams. Pure functions           |
+| `sync`                                | What the browser and the server send each other                 |
+| `store`                               | What the reader did, saved in the browser                       |
+| `navigation`                          | The address of a question or a mock, and which question is next |
+| `ui`                                  | Components that know nothing about the exam                     |
+| `spectrum`                            | The lines of light that show progress                           |
+| `shell`, `theory`, `papers`           | The frame of a page, the theory, and the lists of an exam       |
+| `question`, `mock`, `account`, `home` | One feature each                                                |
+| `pages`                               | One file for each address. It reads the address and picks       |
+
+`bun run lint` refuses any other import. The exact list is `MAY_IMPORT` in
+[lint-structure.js](../scripts/lint-structure.js).
+
 ## Styles
 
-Each component in `src/parts/` keeps its styles beside it, in
-`<component>.module.css`, and no other file imports them. From outside, it only
-takes a `class` that places it or a property that it reads, such as
-`--spectrum-height`. A page puts components together and has no styles beyond its
-own layout. `src/theme.css` and `src/areas.css` hold the colours and sizes that
-everything shares.
+Each component keeps its styles beside it, in `<component>.module.css`, and no
+other file imports them. From outside, it only takes a `class` that places it or
+a property that it reads, such as `--spectrum-height`. A page has no styles.
+`bun run lint` checks both. `src/theme.css` and `src/areas.css` hold the colours
+and sizes that everything shares.
 
 ## Icons
 
@@ -49,7 +68,7 @@ To list it:
 
 1. Add the permanent address to the same Worker, next to the old one, so that
    both open the same accounts. Add its `/cuenta` to both OAuth clients.
-2. Set `ORIGIN` in [build/site.ts](../build/site.ts) to that address, and leave
+2. Set `ORIGIN` in [site.ts](../src/site.ts) to that address, and leave
    `OLD_ORIGIN` as it is. Every page with the site's header then says, at the old
    address only, that the site moved and how to take the progress along. What a
    browser saved stays with the old address, so list the site only after this.
@@ -93,7 +112,7 @@ Drawings are in the `euf` database, each with the time it last changed. They do
 not sync: they are far larger than the records.
 
 The account page saves everything in a browser to a file, and loads one, without
-an account ([copy.ts](../src/practice/copy.ts) has the format). Loading joins
+an account ([progress-file.ts](../src/practice/progress-file.ts) has the format). Loading joins
 the records like a sync does. On a sheet with a drawing on both sides the newer
 one stays, or the one in the browser when either has no date. A file with
 anything the site cannot read is refused whole. A mock under way is not in it.

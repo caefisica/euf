@@ -1,11 +1,11 @@
 import { createMemo } from "solid-js";
 
-import { Columns } from "../parts/columns.tsx";
-import { Content } from "../parts/content.tsx";
-import { FormulaSections, loadFormulas } from "../parts/formulas.tsx";
-import { Lead } from "../parts/lead.tsx";
-import { WholeSpectrum } from "../parts/live-spectrum.tsx";
-import { PageLayout } from "../parts/page-layout.tsx";
+import { PageLayout } from "../shell/page-layout.tsx";
+import { WholeSpectrum } from "../spectrum/live-spectrum.tsx";
+import { FormulaSections, loadFormulas } from "../theory/formulas.tsx";
+import { Columns } from "../ui/columns.tsx";
+import { Content } from "../ui/content.tsx";
+import { Lead } from "../ui/lead.tsx";
 
 /** What the sheet is stays beside it. */
 export default function FormulasPage() {
