@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 130" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M100.8 46.0L95.5 37.3L88.4 30.1L79.9 24.6L70.4 21.2L60.3 20.0L50.3 21.1L40.7 24.4L32.1 29.7L24.9 36.8L19.5 45.4L16.1 54.9L15.0 65.0L16.1 75.1L19.5 84.6L24.9 93.2L32.1 100.3L40.7 105.6L50.3 108.9L60.3 110.0L70.4 108.8L79.9 105.4L88.4 99.9L95.5 92.7L100.8 84.0" stroke-width="2.5"/>
+  <path d="M101.0 46.0L270.0 46.0" stroke-width="2.5"/>
+  <path d="M101.0 84.0L270.0 84.0" stroke-width="2.5"/>
+  <path d="M270.0 46.0L270.0 60.0" stroke-width="2.5"/>
+  <path d="M270.0 70.0L270.0 84.0" stroke-width="2.5"/>
+  <circle cx="135" cy="65" r="19"/>
+  <path d="M122.0 52.0L148.0 78.0"/>
+  <path d="M122.0 78.0L148.0 52.0"/>
+  <text x="135" y="32" text-anchor="middle">válvula</text>
+  <text x="60" y="70" text-anchor="middle">*V*_0</text>
+  <text x="200" y="70" text-anchor="middle">4*V*_0</text>
+  <path fill="currentColor" fill-opacity="0.28" d="M256.0 48.0L264.0 48.0L264.0 82.0L256.0 82.0Z"/>
+  <path fill="currentColor" fill-opacity="0.28" d="M264.0 61.0L314.0 61.0L314.0 69.0L264.0 69.0Z"/>
+</svg>

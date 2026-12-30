@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 195" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M45.0 100.0L350.0 100.0"/><path fill="currentColor" stroke="none" d="M350.0 100.0L342.0 103.5L342.0 96.5Z"/>
+  <text x="350" y="118" text-anchor="middle">*t*</text>
+  <path d="M45.0 180.0L45.0 15.0"/><path fill="currentColor" stroke="none" d="M45.0 15.0L48.5 23.0L41.5 23.0Z"/>
+  <text x="58" y="22" text-anchor="middle">*I*</text>
+  <path d="M45.0 100.0L80.0 100.0L80.0 150.0L115.0 150.0L115.0 100.0L150.0 100.0L150.0 50.0L185.0 50.0L185.0 100.0L325.0 100.0" stroke-width="2.5"/>
+  <path d="M45.0 50.0L150.0 50.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M45.0 150.0L80.0 150.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="37" y="55" text-anchor="end">*I*_0</text>
+  <text x="37" y="155" text-anchor="end">−*I*_0</text>
+  <text x="76" y="92" text-anchor="middle">*T*/8</text>
+  <text x="117" y="92" text-anchor="middle">*T*/4</text>
+  <text x="150" y="118" text-anchor="middle">3*T*/8</text>
+  <text x="191" y="118" text-anchor="middle">*T*/2</text>
+  <text x="325" y="118" text-anchor="middle">*T*</text>
+  <path d="M325.0 96.0L325.0 104.0"/>
+</svg>

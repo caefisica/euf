@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none" stroke="currentColor" stroke-width="1.5">
+  <circle cx="150" cy="150" r="95" fill="currentColor" fill-opacity="0.12"/>
+  <path fill="currentColor" fill-opacity="0.28" stroke-width="3" d="M150.0 150.0L245.0 150.0L244.9 154.7L244.5 159.3L244.0 163.9L243.2 168.5L242.2 173.1L240.9 177.6L239.4 182.0L237.8 186.4L235.9 190.6L233.8 194.8L231.5 198.8L229.0 202.8L226.3 206.6L223.4 210.3L220.4 213.8L217.2 217.2Z"/>
+  <path d="M150.0 150.0L240.5 59.5" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M150.0 150.0L59.5 59.5" stroke-dasharray="4 4" stroke-width="1"/>
+  <circle cx="150.0" cy="122.0" r="5" stroke-width="1"/><path d="M147.0 119.0L153.0 125.0" stroke-width="1"/><path d="M147.0 125.0L153.0 119.0" stroke-width="1"/>
+  <circle cx="169.5" cy="104.0" r="5" stroke-width="1"/><path d="M166.5 101.0L172.5 107.0" stroke-width="1"/><path d="M166.5 107.0L172.5 101.0" stroke-width="1"/>
+  <circle cx="150.0" cy="100.0" r="5" stroke-width="1"/><path d="M147.0 97.0L153.0 103.0" stroke-width="1"/><path d="M147.0 103.0L153.0 97.0" stroke-width="1"/>
+  <circle cx="130.5" cy="104.0" r="5" stroke-width="1"/><path d="M127.5 101.0L133.5 107.0" stroke-width="1"/><path d="M127.5 107.0L133.5 101.0" stroke-width="1"/>
+  <circle cx="188.7" cy="88.1" r="5" stroke-width="1"/><path d="M185.7 85.1L191.7 91.1" stroke-width="1"/><path d="M185.7 91.1L191.7 85.1" stroke-width="1"/>
+  <circle cx="170.1" cy="79.8" r="5" stroke-width="1"/><path d="M167.1 76.8L173.1 82.8" stroke-width="1"/><path d="M167.1 82.8L173.1 76.8" stroke-width="1"/>
+  <circle cx="150.0" cy="77.0" r="5" stroke-width="1"/><path d="M147.0 74.0L153.0 80.0" stroke-width="1"/><path d="M147.0 80.0L153.0 74.0" stroke-width="1"/>
+  <circle cx="129.9" cy="79.8" r="5" stroke-width="1"/><path d="M126.9 76.8L132.9 82.8" stroke-width="1"/><path d="M126.9 82.8L132.9 76.8" stroke-width="1"/>
+  <circle cx="111.3" cy="88.1" r="5" stroke-width="1"/><path d="M108.3 85.1L114.3 91.1" stroke-width="1"/><path d="M108.3 91.1L114.3 85.1" stroke-width="1"/>
+  <circle cx="213.5" cy="62.6" r="5" stroke-width="1"/><path d="M210.5 59.6L216.5 65.6" stroke-width="1"/><path d="M210.5 65.6L216.5 59.6" stroke-width="1"/>
+  <circle cx="193.9" cy="51.3" r="5" stroke-width="1"/><path d="M190.9 48.3L196.9 54.3" stroke-width="1"/><path d="M190.9 54.3L196.9 48.3" stroke-width="1"/>
+  <circle cx="172.5" cy="44.4" r="5" stroke-width="1"/><path d="M169.5 41.4L175.5 47.4" stroke-width="1"/><path d="M169.5 47.4L175.5 41.4" stroke-width="1"/>
+  <circle cx="150.0" cy="42.0" r="5" stroke-width="1"/><path d="M147.0 39.0L153.0 45.0" stroke-width="1"/><path d="M147.0 45.0L153.0 39.0" stroke-width="1"/>
+  <circle cx="127.5" cy="44.4" r="5" stroke-width="1"/><path d="M124.5 41.4L130.5 47.4" stroke-width="1"/><path d="M124.5 47.4L130.5 41.4" stroke-width="1"/>
+  <circle cx="106.1" cy="51.3" r="5" stroke-width="1"/><path d="M103.1 48.3L109.1 54.3" stroke-width="1"/><path d="M103.1 54.3L109.1 48.3" stroke-width="1"/>
+  <circle cx="86.5" cy="62.6" r="5" stroke-width="1"/><path d="M83.5 59.6L89.5 65.6" stroke-width="1"/><path d="M83.5 65.6L89.5 59.6" stroke-width="1"/>
+  <text x="150" y="22" text-anchor="middle">*B*</text>
+  <text x="258.752" y="55.2477" text-anchor="middle">π/4</text>
+  <text x="39.2477" y="55.2477" text-anchor="middle">3π/4</text>
+  <text x="255" y="155" text-anchor="middle">0</text>
+  <text x="202" y="174" text-anchor="middle">π/4</text>
+  <text x="249" y="200" text-anchor="start">espira</text>
+  <path d="M150.0 150.0L95.5 227.8"/><path fill="currentColor" stroke="none" d="M95.5 227.8L97.2 219.3L103.0 223.3Z"/>
+  <text x="110" y="184" text-anchor="middle">*a*</text>
+  <path d="M43.7 121.5L43.2 123.6L42.7 125.7L42.3 127.8L41.8 130.0L41.5 132.1L41.1 134.2L40.8 136.4L40.6 138.5L40.4 140.7L40.2 142.8L40.1 145.0L40.0 147.1L40.0 149.3L40.0 151.4L40.1 153.6L40.2 155.8L40.3 157.9L40.5 160.1L40.7 162.2L40.9 164.4L41.2 166.5L41.6 168.6L42.0 170.8L42.4 172.9"/>
+  <path fill="currentColor" stroke="none" d="M43.7 178.5L38.3 171.6L45.1 169.8Z"/>
+  <text x="25" y="155" text-anchor="middle">*ω*</text>
+</svg>

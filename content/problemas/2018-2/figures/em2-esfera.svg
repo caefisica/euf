@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path stroke="none" fill="currentColor" fill-opacity="0.08" d="M10 105H82A48 48 0 0 1 178 105H270V10H10Z"/>
+  <path stroke="none" fill="currentColor" fill-opacity="0.25" d="M10 105H82A48 48 0 0 0 178 105H270V200H10Z"/>
+  <path d="M10.0 105.0L82.0 105.0" stroke-width="1"/>
+  <path d="M178.0 105.0L270.0 105.0" stroke-width="1"/>
+  <circle cx="130" cy="105" r="48" />
+  <path d="M130.0 105.0L225.0 105.0"/><path fill="currentColor" stroke="none" d="M225.0 105.0L217.0 108.5L217.0 101.5Z"/>
+  <text x="224" y="96" text-anchor="middle">*x*</text>
+  <path d="M130.0 105.0L130.0 18.0"/><path fill="currentColor" stroke="none" d="M130.0 18.0L133.5 26.0L126.5 26.0Z"/>
+  <text x="143" y="27" text-anchor="middle">*z*</text>
+  <text x="119" y="121" text-anchor="middle">O</text>
+  <text x="225" y="40" text-anchor="middle">dieléctrico 1</text>
+  <text x="225" y="62" text-anchor="middle">*ε*_1</text>
+  <text x="225" y="160" text-anchor="middle">dieléctrico 2</text>
+  <text x="225" y="182" text-anchor="middle">*ε*_2</text>
+</svg>
