@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 355 180" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path stroke="none" fill="currentColor" fill-opacity="0.28" d="M45 57V130A48.0 38 0 0 0 141 130V57H107V125A14.0 8 0 0 1 79 125V57Z"/>
+  <path d="M45 25V130A48.0 38 0 0 0 141 130V25M107 25V125A14.0 8 0 0 1 79 125V25"/>
+  <path d="M45.0 57.0L79.0 57.0"/>
+  <path d="M107.0 57.0L141.0 57.0" stroke-width="3"/>
+  <path stroke="none" fill="currentColor" fill-opacity="0.28" d="M210 50V130A48.0 38 0 0 0 306 130V64H272V125A14.0 8 0 0 1 244 125V50Z"/>
+  <path d="M210 25V130A48.0 38 0 0 0 306 130V25M272 25V125A14.0 8 0 0 1 244 125V25"/>
+  <path d="M210.0 50.0L244.0 50.0"/>
+  <path d="M272.0 64.0L306.0 64.0" stroke-width="3"/>
+  <path d="M45.0 25.0L79.0 25.0" stroke-width="2"/>
+  <path d="M210.0 25.0L244.0 25.0" stroke-width="2"/>
+  <path fill="currentColor" stroke="none" d="M272 32h34v32h-34Z"/>
+  <path d="M45.0 57.0L340.0 57.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M34.0 25.0L34.0 57.0"/><path fill="currentColor" stroke="none" d="M34.0 25.0L37.5 33.0L30.5 33.0Z"/><path fill="currentColor" stroke="none" d="M34.0 57.0L30.5 49.0L37.5 49.0Z"/>
+  <text x="17" y="46" text-anchor="middle">*L*_i</text>
+  <path d="M199.0 25.0L199.0 50.0"/><path fill="currentColor" stroke="none" d="M199.0 25.0L202.5 33.0L195.5 33.0Z"/><path fill="currentColor" stroke="none" d="M199.0 50.0L195.5 42.0L202.5 42.0Z"/>
+  <text x="182" y="43" text-anchor="middle">*L*_f</text>
+  <path d="M317.0 32.0L317.0 64.0"/><path fill="currentColor" stroke="none" d="M317.0 32.0L320.5 40.0L313.5 40.0Z"/><path fill="currentColor" stroke="none" d="M317.0 64.0L313.5 56.0L320.5 56.0Z"/>
+  <text x="331" y="45" text-anchor="middle">*H*</text>
+</svg>

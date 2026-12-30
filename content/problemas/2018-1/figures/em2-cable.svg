@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 385 150" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path fill="currentColor" fill-opacity="0.28" d="M12 71H40V79H12A1.3 4 0 0 1 12 71Z"/>
+  <path d="M40 58H72V92H40A5.4 17 0 0 1 40 58Z"/>
+  <path fill="currentColor" fill-opacity="0.12" d="M72 53H104V97H72A7.0 22 0 0 1 72 53Z"/>
+  <path fill="currentColor" d="M104 47H144V103H104A9.0 28 0 0 1 104 47Z"/>
+  <path d="M76.0 60.0L100.0 90.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M76.0 90.0L100.0 60.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path fill="currentColor" fill-opacity="0.12" d="M215 31H350A15 44 0 0 1 350 119H215A15 44 0 0 1 215 31Z"/>
+  <ellipse cx="215" cy="75" rx="15" ry="44"/>
+  <ellipse cx="215" cy="75" rx="5" ry="13" fill="currentColor" fill-opacity="0.28"/>
+  <path d="M215.0 62.0L363.0 62.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M215.0 88.0L363.0 88.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M215.0 75.0L380.0 75.0"/><path fill="currentColor" stroke="none" d="M380.0 75.0L372.0 78.5L372.0 71.5Z"/>
+  <text x="376" y="94" text-anchor="middle">*z*</text>
+  <path d="M215.0 31.0L172.0 31.0" stroke-width="1"/>
+  <path d="M215.0 75.0L172.0 75.0" stroke-width="1"/>
+  <path d="M215.0 62.0L188.0 62.0" stroke-width="1"/>
+  <path d="M177.0 75.0L177.0 31.0"/><path fill="currentColor" stroke="none" d="M177.0 31.0L180.5 39.0L173.5 39.0Z"/>
+  <text x="166" y="55" text-anchor="middle">*b*</text>
+  <path d="M192.0 45.0L192.0 62.0"/><path fill="currentColor" stroke="none" d="M192.0 62.0L188.5 54.0L195.5 54.0Z"/>
+  <path d="M192.0 92.0L192.0 75.0"/><path fill="currentColor" stroke="none" d="M192.0 75.0L195.5 83.0L188.5 83.0Z"/>
+  <text x="184" y="54" text-anchor="middle">*a*</text>
+</svg>

@@ -13,7 +13,7 @@
   <path fill="currentColor" fill-opacity="0.12" d="M150.0 112.0L178.0 112.0L178.0 140.0L150.0 140.0Z"/>
   <text x="164" y="131" text-anchor="middle">*m*_2</text>
   <path d="M182.0 98.0L146.0 98.0"/><path fill="currentColor" stroke="none" d="M146.0 98.0L154.0 94.5L154.0 101.5Z"/>
-  <text x="164" y="88" text-anchor="middle">*v*_2,i</text>
+  <text x="164" y="88" text-anchor="middle">*v*_{2,i}</text>
   <text x="74" y="158" text-anchor="middle">O</text>
   <text x="230" y="158" text-anchor="middle">A</text>
   <path stroke-dasharray="4 4" d="M319.1 86.3L343.3 72.3L330.3 49.8L306.1 63.8Z"/>
