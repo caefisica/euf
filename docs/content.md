@@ -78,6 +78,9 @@ The steps to the official answer.
   session (`/repaso`) gives only the reviews that are due, and then ends.
 - Practice never gives new questions from the papers in `src/practice/mock-papers.ts`,
   which are kept for mock exams.
+- Statements numbered `I.`, `II.`, `III.` become a list when each one takes a
+  single line. After a statement with a formula on its own line, the rest stay as
+  paragraphs with their numbers.
 - A `plot` block draws a graph from its points. `build/plot.ts` describes its
   fields.
 

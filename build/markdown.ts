@@ -56,7 +56,8 @@ const tied = (html: string) => `<span class="tied">${html}</span>`;
 const statements: TokenizerAndRendererExtension = {
   name: "statements",
   level: "block",
-  start: (source) => source.match(/^I\. /m)?.index,
+  // Marked cuts the first character before it asks, so "II. " arrives as "I. ".
+  start: (source) => source.match(/(?<=\n)I\. /)?.index,
   tokenizer(source) {
     const match = /^I\. .+(?:\n+[IV]+\. .+)*(?:\n|$)/.exec(source);
     if (!match) return undefined;
