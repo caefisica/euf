@@ -55,12 +55,10 @@ Emanuel Pinheiro cuenta [su experiencia con el examen](https://www.youtube.com/w
 
 ## Exámenes anteriores a 2020
 
-Eran problemas para desarrollar, sin opciones, en dos días de 4 horas. Sirven para repasar la física, no para practicar el formato actual. Estos PDF oficiales están en portugués y no traen soluciones:
+Eran problemas para desarrollar, sin opciones, en dos días de 4 horas. Sirven para repasar la física, no para practicar el formato actual.
 
-- [2016-1](https://portal.ifi.unicamp.br/images/files/pos/admissao/prova2016-1_pt.pdf)
-- [2015-2](https://portal.ifi.unicamp.br/images/files/pos/admissao/prova2015-2_pt.pdf)
-- [2015-1](https://portal.ifi.unicamp.br/images/files/pos/admissao/prova2015a.pdf)
-- [2014-2](https://portal.ifi.unicamp.br/images/files/pos/admissao/2014-2-port.pdf)
+- [Los 21 exámenes, de 2009-2 a 2019-2](https://drive.caefisica.workers.dev/0/%5B%F0%9F%93%9A%5D%20Biblioteca/%F0%9F%94%AC%20Cursos%2FPosgrado/Examen%20Unificado%20de%20F%C3%ADsica%20%28Brasil%29/), en PDF y en portugués. Los que terminan en "en" están en inglés.
+- Soluciones oficiales del [2016-1](https://portal.ifi.unicamp.br/images/files/pos/admissao/Gabarito2016-2_pt.pdf) y del [2016-2](https://portal.ifi.unicamp.br/images/files/pos/admissao/Gabarito.pdf). De los demás no encontramos.
 
 ## Otras soluciones
 
