@@ -40,6 +40,13 @@ $$\ket{\alpha}=\frac{1}{\sqrt2}\left(\ket{\phi_1}-\ket{\phi_2}\right).$$
 2. Calcula el producto interno de $\ket{\alpha}$ con $\ket{\psi(t)}$. ¿Qué componente no aporta nada?
 3. En el módulo al cuadrado solo queda la diferencia de fase entre las dos componentes.
 
+# errores
+
+1. Corresponde al estado con la suma, $(\ket{\phi_1}+\ket{\phi_2})/\sqrt2$. Con la resta, los dos términos se cancelan en $t=0$ y la probabilidad empieza en cero.
+2. En $t=0$ da $\frac14$. Los coeficientes de $\ket{\phi_1}$ y $\ket{\phi_2}$ son iguales, así que la resta da cero en ese instante.
+3. En $t=0$ da $\frac12$, y debe dar cero. Además llega a 1, cuando $\ket{\phi_1}$ y $\ket{\phi_2}$ solo reúnen la mitad de la probabilidad.
+4. En $t=0$ da 1, y debe dar cero. $\ket{\phi_1}$ y $\ket{\phi_2}$ solo reúnen la mitad de la probabilidad, así que nunca pasa de $\frac12$.
+
 # solución
 La probabilidad es $P(t)=|\bra{\alpha}\psi(t)\rangle|^2$. Primero se halla el estado en el instante $t$ y después se proyecta sobre $\ket{\alpha}$.
 

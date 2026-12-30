@@ -54,6 +54,13 @@ $$=i\sqrt{\frac{m\hbar\omega}{2}}\left(-\sqrt s\,\delta_{r,s-1}+\sqrt{s+1}\,\del
 2. Escribe $\psi(x,t)$ con las fases $e^{-iE_rt/\hbar}$ y $e^{-iE_st/\hbar}$. En $\mean x$ solo sobreviven los términos cruzados.
 3. Como $r<s$, una de las dos deltas nunca se cumple. ¿Cuál?
 
+# errores
+
+1. Solo es cero si los niveles no son vecinos. Con $s=r+1$, $\mean p$ oscila con frecuencia $\omega$.
+2. El seno es la forma de $\mean p$. Al derivar respecto del tiempo queda el coseno.
+3. Tiene dos errores: el seno es la forma de $\mean p$, no de su derivada, y $\delta_{r,s+1}$ exige $r>s$, contra el enunciado.
+4. $\delta_{r,s+1}$ exige $r=s+1$, y el enunciado dice que $r<s$. El término que queda es $\delta_{r,s-1}$.
+
 # solución
 Se calcula $\mean x$ en función del tiempo. La derivada de $\mean p$ sale después con el teorema de Ehrenfest.
 

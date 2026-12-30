@@ -58,6 +58,13 @@ III. Para $l=0$, las condiciones de contorno del problema implican que las const
 2. Dos observables son compatibles si conmutan. ¿Qué le pasa a $H$ si giras el sistema alrededor del eje $y$?
 3. La función radial debe ser finita en $r=0$ y anularse en $r=a$. Prueba el coseno y el seno por separado.
 
+# errores
+
+1. Faltan la II y la III. $H$ conmuta con cada componente de $\vec L$, y la función radial solo es finita en $r=0$ si $A=0$.
+2. Faltan la I y la II. $V$ depende solo de $r$, así que es central, y por eso $H$ conmuta con $L_y$.
+3. Falta la III. $\cos(k_nr)/r$ se hace infinita en $r=0$, así que $A=0$, y anularse en $r=a$ exige $k_na=n\pi$.
+4. Falta la II. Que $L_x$, $L_y$ y $L_z$ no conmuten entre sí no impide que cada una conmute con $H$.
+
 # solución
 Se revisa cada afirmación por separado.
 

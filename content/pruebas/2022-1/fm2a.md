@@ -20,6 +20,13 @@ Una nave espacial de masa $1{,}0\times10^6\un{kg}$ se mueve en el espacio con un
 2. La masa expulsada es rápida: su momento es $\gamma mv$. La nave es lenta: basta con $M\,\Delta v$.
 3. Al volver al sistema original, todas las velocidades de la nave son mucho menores que $c$, así que se suman como en la mecánica clásica.
 
+# errores
+
+1. Es el resultado si la masa saliera a $0{,}80c$. Aquí sale a $0{,}60c$.
+2. Usa $p=mv$ para la masa expulsada. A $0{,}60c$ hace falta el factor $\gamma=1{,}25$.
+3. Es lo que daría una masa expulsada a $0{,}80c$ y sin el factor $\gamma$. Aquí sale a $0{,}60c$, con $\gamma=1{,}25$.
+4. Equivale a tomar $p=mc$ para la masa expulsada. A $0{,}60c$, $\gamma mv$ es solo $0{,}75\,mc$.
+
 # solución
 No hay fuerzas externas, así que el momento total se conserva. Conviene usar el sistema donde la nave estaba en reposo antes de expulsar la masa: allí el momento total es cero.
 

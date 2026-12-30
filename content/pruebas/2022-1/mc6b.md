@@ -20,6 +20,13 @@ Un bote de masa $m$ se mueve en contra de la corriente de un río y parte con ve
 2. Con $u=v+v_C$, la velocidad respecto del agua, queda $m\dot u=-\alpha u^2$. La primitiva de $1/u^2$ es $-1/u$.
 3. La velocidad $v$ va de $v_0$ a $0$. ¿De qué valor a qué valor va $u$?
 
+# errores
+
+1. Es solo uno de los dos límites de la integral. Disminuye al aumentar $v_0$, y un bote más rápido debe tardar más.
+2. No tiene en cuenta la corriente. Además, disminuye al aumentar $v_0$, y un bote más rápido debe tardar más.
+3. Es solo el otro límite de la integral, el tiempo cuando $v_0$ es enorme. Con $v_0=0$ el bote ya está detenido y debe dar cero.
+4. Disminuye al aumentar $v_0$, y un bote más rápido debe tardar más. Además, con $v_0=0$ no da cero.
+
 # solución
 Tomamos como positivo el sentido en que avanza el bote. El agua se mueve con velocidad $-v_C$, así que $v-(-v_C)=v+v_C$ es la velocidad del bote respecto del agua. La única fuerza que cambia su velocidad es la que da el enunciado, y la segunda ley de Newton queda
 

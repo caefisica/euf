@@ -28,6 +28,13 @@ Se sabe que el volumen de una masa $m$ del líquido es igual a $5V/3$. Entonces,
 2. Del lado de la esfera, la fuerza es su peso menos el empuje, que es el peso del líquido desalojado.
 3. La esfera desaloja un volumen $V$. Si una masa $m$ de líquido ocupa $5V/3$, ¿qué masa ocupa $V$?
 
+# errores
+
+1. Olvida el empuje del líquido. Equilibraría la esfera si estuviera en el aire.
+2. El empuje va hacia arriba y alivia la varilla, así que $M$ debe ser menor que $m$.
+3. Es la masa del líquido desalojado, la que da el empuje. Falta restarla de $m$.
+4. Es la mitad del líquido desalojado. El empuje equivale a $\frac35m$, y lo que queda por equilibrar es $m-\frac35m=\frac25m$.
+
 # solución
 Llamamos $T$ a la fuerza con que la varilla tira hacia abajo del brazo derecho y $\rho_L$ a la densidad del líquido. Hay tres pasos: hallar el empuje sobre la esfera, hallar $T$ y equilibrar la balanza.
 

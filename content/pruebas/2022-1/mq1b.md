@@ -28,6 +28,13 @@ donde $a$ es una constante real y positiva, con dimensión de energía, y $\sigm
 2. La traza de $H$ es cero. ¿Qué dice eso de los dos autovalores?
 3. El producto de los autovalores es el determinante.
 
+# errores
+
+1. Resta los cuadrados de los coeficientes: $3^2-1^2=8$. Hay que sumarlos, y dan 10.
+2. Solo cuenta el término de $\sigma_x$. El de $\sigma_z$ también baja la energía.
+3. Los cuadrados de los coeficientes suman $3^2+1^2=10$, no 11.
+4. Los cuadrados de los coeficientes suman $3^2+1^2=10$, no 12.
+
 # solución
 Las energías posibles son los autovalores de $H$, y la del estado fundamental es la menor.
 

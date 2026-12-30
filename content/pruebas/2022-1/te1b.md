@@ -20,6 +20,13 @@ Considera cierta cantidad de una sustancia líquida X (masa molar igual a $18\un
 2. La resistencia entrega una energía $Vit$, con el tiempo en segundos.
 3. Esa energía evapora $1{,}8\un{g}$. ¿Cuántos moles son?
 
+# errores
+
+1. El signo no puede ser negativo: para evaporarse, la sustancia absorbe calor y su entalpía aumenta.
+2. Con ese valor, $0{,}10\un{mol}$ absorbería $250\un J$. La resistencia entregó $450\un J$.
+3. El signo no puede ser negativo: para evaporarse, la sustancia absorbe calor y su entalpía aumenta.
+4. Es menor que los $450\un J$ que ya hicieron falta para $0{,}10\un{mol}$. Un mol completo necesita diez veces más.
+
 # solución
 El recipiente está en contacto con la atmósfera, así que la evaporación ocurre a presión constante. En ese caso el calor que recibe la sustancia es igual a su cambio de entalpía, $H=U+PV$. Se ve con la primera ley: el calor $Q$ aumenta la energía interna y paga el trabajo de expansión,
 

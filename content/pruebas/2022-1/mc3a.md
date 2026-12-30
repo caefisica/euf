@@ -19,6 +19,13 @@ Un cilindro tiene un momento de inercia de $4\un{kg\cdot m^2}$ alrededor de un e
 1. Es la segunda ley de Newton para la rotación: el torque cambia el momento angular $I\omega$.
 2. Con torque constante, $|\tau|=I\,\dfrac{|\Delta\omega|}{\Delta t}$. Halla primero cuánto cambia $\omega$ en cada segundo.
 
+# errores
+
+1. Es la mitad de lo necesario. En $10\un s$ solo bajaría la velocidad $20\un{rad/s}$, hasta $60\un{rad/s}$.
+2. Resta los cuadrados de las velocidades: $4\,(80^2-40^2)/10$. El torque es $I\,\Delta\omega/\Delta t$, sin cuadrados.
+3. Resta los cuadrados y divide entre $10^2$. Con ese torque el cilindro se detendría en menos de $2\un s$.
+4. Usa la velocidad inicial, $80\un{rad/s}$, en lugar del cambio, $40\un{rad/s}$. Ese torque detendría el cilindro por completo.
+
 # solución
 La segunda ley de Newton para la rotación alrededor de un eje fijo dice que el torque $\tau$ es el momento de inercia $I$ por la aceleración angular $\alpha=\dd\omega/\dd t$:
 

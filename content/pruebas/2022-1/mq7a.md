@@ -34,6 +34,13 @@ III. El espectro de energía continuo aparece solo si el potencial no crece inde
 2. Para la segunda, piensa en la función de onda dentro de la barrera. ¿Llega a ser exactamente cero al otro lado?
 3. Para la tercera, piensa si la partícula puede escapar hacia el infinito.
 
+# errores
+
+1. La I es falsa: el oscilador armónico es confinante y todas sus energías son positivas. Además, la II y la III son correctas.
+2. Falta la III. Si el potencial crece sin límite hacia los dos lados, todos los estados son ligados y el espectro es discreto.
+3. Falta la II. Dentro de una barrera finita la función de onda decae, pero no llega a cero, y una parte sale al otro lado.
+4. La I es falsa: el oscilador armónico es confinante y todas sus energías son positivas. Y falta la II, el efecto túnel.
+
 # solución
 Se revisa cada afirmación por separado.
 

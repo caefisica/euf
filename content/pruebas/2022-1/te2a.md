@@ -28,6 +28,13 @@ donde (s) $\to$ sólido, (aq) $\to$ medio acuoso y (g) $\to$ gas. Si $5{,}59\un{
 2. Cada mol de hierro produce un mol de $\mathrm{H_2}$.
 3. Para un gas ideal a presión y temperatura constantes, $P\,\Delta V=nRT$. Después fíjate en quién hace el trabajo sobre quién.
 
+# errores
+
+1. Es el trabajo de $1\un{mol}$ de gas, y solo se produce $0{,}10\un{mol}$. Además, el gas se expande contra la atmósfera, así que el trabajo de ella es negativo.
+2. Es diez veces menor: se producen $0{,}10\un{mol}$, no $0{,}010$. Además, el trabajo de la atmósfera es negativo, porque el gas se expande contra ella.
+3. Es el valor para $1\un{mol}$ de gas. $5{,}59\un g$ de hierro son $0{,}10\un{mol}$ y producen $0{,}10\un{mol}$ de $\mathrm{H_2}$.
+4. Es el trabajo del gas sobre la atmósfera. El enunciado pide el de la atmósfera sobre los productos, con el signo contrario.
+
 # solución
 El vaso está abierto, así que la reacción ocurre a la presión $P$ de la atmósfera. El hidrógeno que se forma necesita lugar, y para hacerlo empuja el aire.
 

@@ -20,6 +20,13 @@ Un equipo fijo en el laboratorio detecta la caída de dos rayos. El primero cae 
 2. Escribe la transformación de Lorentz del tiempo para la diferencia entre los dos sucesos.
 3. ¿Cuánto vale $\Delta t'$ en el vehículo?
 
+# errores
+
+1. Parte de $\Delta x/v$, el tiempo de viaje entre los dos puntos. Con $v$ muy pequeña crece sin límite, y el desfase debe tender a cero.
+2. Con $v$ muy pequeña crece sin límite. Un vehículo casi quieto debe coincidir con el laboratorio, así que el desfase debe tender a cero.
+3. Es el tiempo de viaje entre los dos puntos medido en el vehículo. No tiene relación con la simultaneidad, y con $v$ muy pequeña crece sin límite.
+4. Parte de $\Delta x/v$, el tiempo de viaje entre los dos puntos. Con $v$ muy pequeña crece sin límite, y el desfase debe tender a cero.
+
 # solución
 Dos sucesos simultáneos en un sistema no lo son en otro que se mueve respecto al primero, si ocurren en lugares distintos. La transformación de Lorentz dice cuánto se desfasan.
 

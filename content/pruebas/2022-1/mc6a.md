@@ -20,6 +20,13 @@ Un bote de masa $m$ se mueve en contra de la corriente de un río y parte con ve
 2. El cambio $u=v+v_C$, la velocidad respecto del agua, deja la ecuación $m\dot u=-\alpha u$.
 3. La velocidad $v$ va de $v_0$ a $0$. ¿De qué valor a qué valor va $u$?
 
+# errores
+
+1. Olvida sumar $v_C$ en el numerador. Con $v_0=v_C$ daría cero, aunque el bote se esté moviendo.
+2. No depende de $v_0$. Un bote que parte más rápido debe tardar más en detenerse.
+3. Solo coincide si $v_0=v_C$, cuando $v_0+v_C=2v_0$. Con $v_0=v_C/2$ daría cero, aunque el bote se esté moviendo.
+4. Olvida sumar $v_C$ e invierte el cociente. Con $v_0>v_C$ daría un tiempo negativo.
+
 # solución
 Tomamos como positivo el sentido en que avanza el bote. El agua se mueve con velocidad $-v_C$, así que $v-(-v_C)=v+v_C$ es la velocidad del bote respecto del agua. La única fuerza que cambia su velocidad es la que da el enunciado, y la segunda ley de Newton queda
 

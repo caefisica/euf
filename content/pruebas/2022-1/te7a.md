@@ -28,6 +28,13 @@ donde $a$ es una constante que representa el volumen excluido por cada molécula
 2. De $\dd U=T\,\dd S-p\,\dd V+\mu\,\dd N$ sale $\dfrac pT=\left(\dfrac{\partial S}{\partial V}\right)_{U,N}$.
 3. Con Stirling, $\dfrac{\dd}{\dd x}\ln x!\approx\ln x$. Llama $M=V/a$ y usa la regla de la cadena.
 
+# errores
+
+1. Crece al aumentar el volumen. Un gas muy diluido debe tener una presión casi nula, $p\approx N\kB T/V$.
+2. Tiene la fracción invertida. El logaritmo es negativo, y la presión también lo sería.
+3. $Na$ es menor que $V$, así que el logaritmo es negativo, y la presión también lo sería.
+4. Funciona si el gas está muy diluido, pero no cuando se llena. Con $V=Na$ ya no cabe nada más y la presión debe crecer sin límite, no valer $\kB T\ln2/a$.
+
 # solución
 La entropía sale del número de microestados, $S=\kB\ln\Omega$, y la presión es una de sus derivadas.
 

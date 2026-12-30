@@ -20,6 +20,13 @@ Los modelos basados en caminatas aleatorias se usan mucho en física, y hace poc
 2. Calcula $\mean{s_i}$ y $\mean{s_i^2}$ para un solo paso.
 3. La varianza de una suma de variables independientes es la suma de las varianzas.
 
+# errores
+
+1. Es negativa cuando $a<\frac12$, y una varianza no puede serlo.
+2. Es la varianza del número de pasos a la derecha, $R$. La posición es $d=2R-\tau$, y ese 2 multiplica la varianza por 4.
+3. Con $a=0$ todos los pasos van a la izquierda y no hay dispersión. La varianza debe ser cero, y esta expresión da $\tau$.
+4. Solo es cero si $a=0$ o $a=1$, cuando todos los pasos son iguales. En los demás casos el resultado cambia de una caminata a otra.
+
 # solución
 La posición final es la suma de los pasos, $d=s_1+s_2+\cdots+s_\tau$. Cada paso vale $s_i=+1$ con probabilidad $a$ y $s_i=-1$ con probabilidad $1-a$, sin depender de los demás.
 

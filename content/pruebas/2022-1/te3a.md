@@ -20,6 +20,13 @@ Un sistema pequeño, a temperatura $T_S$, se pone en contacto con un reservorio 
 2. La temperatura del sistema cambia de $T_S$ a $T_R$ mientras recibe calor. Suma $\dd Q/T$ paso a paso, con $\dd Q=C\,\dd T$.
 3. La temperatura del reservorio no cambia. Recibe $-\Delta Q$, todo a $T_R$.
 
+# errores
+
+1. Con $T_R=T_S$ no pasa nada y el cambio debe ser cero. Esta expresión da $2C$.
+2. Divide el calor del reservorio entre $T_S$ en lugar de $T_R$, y además le cambia el signo. Si el sistema se enfría, da un cambio negativo.
+3. Invierte el signo del cambio de entropía del sistema. Si el sistema se calienta, da un cambio negativo, y la entropía del universo no puede bajar.
+4. Invierte el signo del cambio de entropía del reservorio. Si el sistema se enfría, da un cambio negativo, y la entropía del universo no puede bajar.
+
 # solución
 La entropía es función de estado: su cambio depende solo de los estados inicial y final. Por eso se puede calcular con un proceso reversible que una esos estados, aunque el proceso real no lo sea. En él, $\dd S=\dd Q/T$.
 

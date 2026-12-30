@@ -20,6 +20,13 @@ Un disco circular de plástico de radio $R$ tiene una carga positiva distribuida
 2. Un anillo de radio $s$ y carga $\dd q=\sigma\,2\pi s\,\dd s$ aporta $\dd E=\dfrac{1}{4\pi\epsilon_0}\dfrac{z\,\dd q}{(z^2+s^2)^{3/2}}$. Integra de $0$ a $R$.
 3. Compara $E(z)$ con su límite cuando $z\to0$. La densidad $\sigma$ se cancela.
 
+# errores
+
+1. Es la distancia a la que el campo cae a un tercio, no a un cuarto.
+2. Está demasiado lejos. A esa distancia el campo es solo el 8% del valor en el centro.
+3. Se acerca, pero no es exacta: a esa distancia el campo es el 24,4% del valor en el centro, no el 25%.
+4. Está demasiado lejos. A esa distancia el campo es solo el 4% del valor en el centro.
+
 # solución
 Primero se halla el campo $E(z)$ en el eje del disco. Después se compara con su valor junto al centro.
 

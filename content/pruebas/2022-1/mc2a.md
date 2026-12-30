@@ -19,6 +19,13 @@ La magnitud de la fuerza gravitatoria de la Tierra sobre una partícula es $F(r)
 1. Una cáscara esférica uniforme no ejerce fuerza sobre una partícula que está dentro de ella.
 2. En el interior solo atrae la masa que está más cerca del centro que la partícula. Con densidad uniforme, esa masa es proporcional a $r^3$.
 
+# errores
+
+1. Toma bien la masa interior, que es la octava parte, pero la divide entre $r$ en lugar de $r^2$.
+2. Es la razón entre las masas interiores, $2^3=8$. Falta dividir cada una entre $r^2$.
+3. Es la razón invertida. Dentro de la Tierra la fuerza crece con $r$, así que es mayor en la superficie.
+4. Usa toda la masa de la Tierra también en $r=R/2$. Dentro solo atrae la masa que está más cerca del centro que la partícula.
+
 # solución
 Llamamos $M$ a la masa de la Tierra, $m$ a la de la partícula y $G$ a la constante de gravitación. El punto $r=R/2$ está dentro de la Tierra. Allí se usa el teorema de las cáscaras de Newton, que dice dos cosas: las capas que quedan por fuera de la partícula no ejercen ninguna fuerza sobre ella, y las que quedan por dentro atraen como si su masa estuviera en el centro.
 

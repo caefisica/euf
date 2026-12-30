@@ -34,6 +34,13 @@ III. El espectro de energía continuo aparece solo si el potencial no crece inde
 2. Para la segunda, piensa en las ondas que rebotan en los dos bordes de una barrera rectangular. ¿Pueden cancelarse?
 3. Para la tercera, piensa si la partícula puede escapar hacia el infinito.
 
+# errores
+
+1. Falta la III. Si el potencial crece sin límite hacia los dos lados, todos los estados son ligados y el espectro es discreto.
+2. La II es falsa: cuando $\sen(k_2L)=0$ la barrera deja pasar todo y no hay reflexión. Además, la I y la III son correctas.
+3. Falta la I. El oscilador armónico es confinante y todas sus energías son positivas.
+4. La II es falsa: cuando $\sen(k_2L)=0$ la barrera deja pasar todo y no hay reflexión. Y falta la I, como muestra el oscilador armónico.
+
 # solución
 Se revisa cada afirmación por separado.
 

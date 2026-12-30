@@ -20,6 +20,13 @@ Considera un sistema formado por dos osciladores armónicos (cuánticos) 1 y 2 q
 2. ¿Cuánto vale la energía de $(0,0)$? Ahí $n_1=n_2$.
 3. ¿Cuántos estados tienen $n_1+n_2=1$?
 
+# errores
+
+1. Cuenta un solo estado de energía $\hbar\omega$. Hay dos, $(1,0)$ y $(0,1)$.
+2. Le suma $\Delta$ también a los estados $(1,0)$ y $(0,1)$. $\Delta$ solo aparece cuando $n_1=n_2$.
+3. Tiene dos errores: cuenta un solo estado de energía $\hbar\omega$, cuando hay dos, y le suma $\Delta$, que solo aparece cuando $n_1=n_2$.
+4. Toma $2\hbar\omega$ como la energía de $(1,0)$ y $(0,1)$, que es $\hbar\omega$. Además les suma $\Delta$, que solo aparece cuando $n_1=n_2$.
+
 # solución
 La función de partición es la suma de los factores de Boltzmann $e^{-\beta E}$ de todos los estados. Cada par $(n_1,n_2)$ es un estado, con $n_1,n_2=0,1,2,\ldots$ A baja temperatura solo pesan los de menor energía, así que se empieza por ellos.
 

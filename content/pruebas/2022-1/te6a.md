@@ -20,6 +20,13 @@ Una aleación binaria está compuesta por $N_A$ átomos del tipo A y $N_B$ átom
 2. Cada átomo tiene solo dos estados. Escribe la probabilidad de que un átomo A esté excitado, con los factores de Boltzmann $1$ y $e^{-\beta\epsilon}$.
 3. Para un átomo B, cambia $\epsilon$ por $2\epsilon$ en todos los lugares donde aparece.
 
+# errores
+
+1. Usa bien $2\epsilon$ en la exponencial de los átomos B, pero no en el numerador. Cada átomo B excitado aporta $2\epsilon$.
+2. Sobra el 2 que multiplica la exponencial. A temperatura muy alta cada átomo B debe estar excitado la mitad de las veces, y así lo estaría un tercio.
+3. El signo $-1$ corresponde a un oscilador, que tiene infinitos niveles. Con solo dos niveles el signo es $+1$.
+4. Tiene dos errores: el signo $-1$ corresponde a un oscilador, no a dos niveles, y cada átomo B excitado aporta $2\epsilon$, no $\epsilon$.
+
 # solución
 Los átomos no interactúan, así que la energía interna es la suma de las energías medias de cada uno. Basta resolver un átomo con dos niveles, $0$ y $E$, y después usar $E=\epsilon$ para los A y $E=2\epsilon$ para los B.
 
