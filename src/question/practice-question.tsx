@@ -1,15 +1,14 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
 import { createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 
-import { loadBody, paperById } from "../content/papers.ts";
+import { loadBody } from "../content/papers.ts";
 import { questionTitle } from "../content/titles.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { questionHref, type Series } from "../navigation/addresses.ts";
-import { dueReviews, followingValues, nextHref } from "../navigation/next.ts";
+import { followingValues, nextHref } from "../navigation/next.ts";
 import { judge, OFFICIAL, officialLetter, type Judgement } from "../practice/answers.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
-import { Spectrum } from "../spectrum/spectrum.tsx";
 import { attempts, latest, recordAttempt } from "../store/attempts.ts";
 import { reading } from "../store/preferences.ts";
 import { Actions } from "../ui/actions.tsx";
@@ -21,11 +20,11 @@ import { HelpDrawer } from "./help-drawer.tsx";
 import { NextLink } from "./next-link.tsx";
 import { Options } from "./options.tsx";
 import { Pace } from "./pace.tsx";
-import { PaperDrawer } from "./paper-drawer.tsx";
+import { PracticePlace } from "./practice-place.tsx";
 import { QuestionDesk } from "./question-desk.tsx";
-import { QuestionPlace } from "./question-place.tsx";
 import { SolutionDrawer } from "./solution-drawer.tsx";
 import { ValuesNote } from "./values-note.tsx";
+import { optionVerdict } from "./verdicts.ts";
 
 type PracticeQuestionProps = {
   question: QuestionSummary;
@@ -62,24 +61,10 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
 
   return (
     <QuestionDesk
-      place={
-        <QuestionPlace
-          original={props.question.originalLanguage}
-          position={<PaperDrawer question={props.question} />}
-          light={
-            <Spectrum
-              areas={[props.question.area]}
-              questions={neighbours(props.question)}
-              current={props.question.id}
-            />
-          }
-          detail={props.series === "repaso" ? reviewsLeft() : undefined}
-        />
-      }
+      place={<PracticePlace question={props.question} series={props.series} />}
       sheet={props.values ? `${props.question.id}#${props.values}` : props.question.id}
       figures={text().figures}
-      judgement={judgement()}
-      official={officialLetter(order)}
+      verdict={optionVerdict(judgement(), officialLetter(order))}
       onSubmit={answer}
       start={
         <Show
@@ -145,17 +130,6 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
     </QuestionDesk>
   );
 }
-
-/** Counts the question on screen until it is answered. */
-function reviewsLeft(): string {
-  const count = dueReviews();
-  if (!count) return "Último repaso";
-  return count === 1 ? "Queda 1 repaso" : `Quedan ${count} repasos`;
-}
-
-/** The questions of the same area in the same paper. */
-const neighbours = ({ paper, area }: QuestionSummary) =>
-  paperById(paper)!.questions.filter((question) => question.area === area);
 
 /** Every try shows the options in another order. */
 const visitSeed = (question: string) =>

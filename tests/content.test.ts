@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, expect, test } from "vitest";
 
 import { compilePaper } from "../build/content.ts";
+import { compileWrittenPaper } from "../build/problems.ts";
 import { family } from "../build/values.ts";
 
 const QUESTION = `---
@@ -89,6 +90,68 @@ test.each([
   ["a display formula with text on its line", ["Es $gt$", "$$gt$$ Es"], /not on its own line/],
 ])("refuses %s", (_, [from, to], message) => {
   expect(() => compile(QUESTION.replace(from!, () => to!))).toThrow(message);
+});
+
+const PROBLEM = `---
+title: Un péndulo
+topics: [lagrange]
+---
+# pt
+Um pêndulo de comprimento $l$.
+
+(a) Escreva a Lagrangiana.
+
+(b) Ache a frequência.
+
+# es
+Un péndulo de longitud $l$.
+
+(a) Escribe la lagrangiana.
+
+(b) Halla la frecuencia.
+
+# pistas
+(a) Usa el ángulo.
+
+(b) El ángulo es pequeño.
+
+# resultados
+(a) $L=T-V$
+
+(b) $\\omega=\\sqrt{g/l}$
+
+# solución
+(a) Restamos las energías.
+
+**(i)** Primero la cinética.
+
+(b) Linealizamos.
+`;
+
+const compileProblem = (source: string) => {
+  writeFileSync(join(root, "p", "mc1a.md"), source);
+  return compileWrittenPaper(root, "p");
+};
+
+test("a written problem keeps what each part has together", () => {
+  const { paper, bodies } = compileProblem(PROBLEM);
+  const { text, hints, results, solutions } = bodies["mc1a"]!;
+
+  expect(paper.questions[0]).toMatchObject({ id: "p/mc1a", area: "mecanica", parts: 2 });
+  expect(text.es.statement).toContain("Un péndulo");
+  expect(text.es.statement).not.toContain("lagrangiana");
+  expect(text.es.parts[1]).toContain("Halla la frecuencia");
+  expect(hints[1]).toContain("pequeño");
+  expect(results).toHaveLength(2);
+  expect(solutions[0]).toContain("Primero la cinética");
+});
+
+test.each([
+  ["a translation without a part", ["(b) Halla la frecuencia.\n", ""], /"# es" has 1 parts, not 2/],
+  ["a part without its result", ["(a) $L=T-V$\n", ""], /order b/],
+  ["parts out of order", ["(b) Linealizamos", "(c) Linealizamos"], /order ac/],
+])("refuses a written problem with %s", (_, [from, to], message) => {
+  expect(() => compileProblem(PROBLEM.replace(from!, () => to!))).toThrow(message);
 });
 
 test("a formula stays on the line of the word, bracket or punctuation that touches it", () => {

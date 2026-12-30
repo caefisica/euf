@@ -1,6 +1,7 @@
 // Where practice goes on from here, from what the reader has done so far.
 
-import { followingQuestion, paperById, QUESTIONS, questionsOn } from "../content/papers.ts";
+import { QUESTIONS, questionsOn } from "../content/papers.ts";
+import { anyPaperById, followingQuestion, PROBLEMS } from "../content/problems.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { MOCK_PAPERS } from "../practice/mock-papers.ts";
 import { countDue, firstDueAt, pickDue, pickNext, type Practice } from "../practice/picker.ts";
@@ -11,27 +12,31 @@ import { questionHref, topicOf, type Series } from "./addresses.ts";
 
 type PickedSeries = Exclude<Series, "malas">;
 
-/** The reader's practice as it stands now. */
-const practiceNow = (): Practice => ({
-  questions: QUESTIONS,
+/** Reviews bring back the written problems too. The other series leave them out. */
+const REVIEWED: QuestionSummary[] = [...QUESTIONS, ...PROBLEMS];
+
+/** The reader's practice with some questions, as it stands now. */
+const practiceOf = (questions: QuestionSummary[]): Practice => ({
+  questions,
   attempts: attempts(),
   now: Date.now(),
   reserved: MOCK_PAPERS,
 });
 
-export const dueReviews = () => countDue(practiceNow());
+export const dueReviews = () => countDue(practiceOf(REVIEWED));
 
-export const firstReviewAt = () => firstDueAt(practiceNow());
+export const firstReviewAt = () => firstDueAt(practiceOf(REVIEWED));
 
 /** Where a series goes on from here. */
 export function practiceHref(series: PickedSeries, current?: string): string | undefined {
   const pick = series === "repaso" ? pickDue : pickNext;
-  const next = pick({ ...practiceNow(), questions: questionsOf(series), current });
+  const next = pick({ ...practiceOf(questionsOf(series)), current });
   return next && questionHref(next, series, valuesToServe(next, series));
 }
 
 /** The questions that a series chooses from. */
 function questionsOf(series: PickedSeries): QuestionSummary[] {
+  if (series === "repaso") return REVIEWED;
   if (series === "otros-valores") return QUESTIONS.filter(({ otherValues }) => otherValues);
   const topic = topicOf(series);
   return topic ? questionsOn(topic) : QUESTIONS;
@@ -63,6 +68,6 @@ export function nextHref(question: QuestionSummary, series: Series | undefined):
 
 /** The next question missed in the same paper, or the paper after the last one. */
 function nextMissHref({ paper, number }: QuestionSummary): string {
-  const next = missesIn(paperById(paper)!.questions.slice(number), latest())[0];
+  const next = missesIn(anyPaperById(paper)!.questions.slice(number), latest())[0];
   return next ? questionHref(next, "malas") : String(paths.pruebas(paper));
 }

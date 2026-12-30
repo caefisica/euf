@@ -15,6 +15,6 @@ export const latest = createRoot(() => createMemo(() => latestAttempts(attempts(
 /** How the reader stands in all the questions. */
 export const standing = createRoot(() => createMemo(() => tally(QUESTIONS, latest())));
 
-export const isNewReader = () => standing().unseen === QUESTIONS.length;
+export const isNewReader = () => attempts().length === 0;
 
 export const recordAttempt = (attempt: Attempt) => addRecords([answerRecord(attempt)]);

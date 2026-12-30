@@ -10,6 +10,8 @@ export type Attempt = {
   hints?: number;
   /** Time with the question on screen. */
   seconds?: number;
+  /** A written problem: how each part went. `right` is for all of them. */
+  parts?: boolean[];
 };
 
 export type Outcome = "unseen" | "right" | "wrong";

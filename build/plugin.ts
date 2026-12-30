@@ -10,12 +10,14 @@ import { FAMILIES } from "../content/valores/index.ts";
 import { compilePaper, paperIds } from "./content.ts";
 import { compileFormulas } from "./formulas.ts";
 import { markdownRenderer } from "./markdown.ts";
+import { compileWrittenPaper } from "./problems.ts";
 import { compileSheet, sheetTopics } from "./theory.ts";
 
 const RESOLVED = "\0";
 
 export function content(root: string): Plugin {
   const papers = join(root, "pruebas");
+  const problems = join(root, "problemas");
   const theory = join(root, "teoria");
   const formulas = join(root, "formulario.md");
   const exam = join(root, "examen.md");
@@ -31,6 +33,15 @@ export function content(root: string): Plugin {
       ].join("\n");
     },
     "virtual:paper/": (id) => defaultExport(compilePaper(papers, id, FAMILIES).bodies),
+    "virtual:problems": () => {
+      const ids = paperIds(problems);
+      const summaries = ids.map((id) => compileWrittenPaper(problems, id).paper);
+      return [
+        `export const WRITTEN_PAPERS = ${JSON.stringify(summaries)};`,
+        `export const PROBLEM_BODIES = ${loaders("virtual:written-paper/", ids)};`,
+      ].join("\n");
+    },
+    "virtual:written-paper/": (id) => defaultExport(compileWrittenPaper(problems, id).bodies),
     "virtual:theory": () =>
       `export const SHEETS = ${loaders("virtual:sheet/", sheetTopics(theory))};`,
     "virtual:sheet/": (topic) => defaultExport(compileSheet(theory, topic)),

@@ -10,6 +10,8 @@ import { HOME_TITLE, pageTitle, questionTitle } from "../src/content/titles.ts";
 import type {
   AreaId,
   Paper,
+  ProblemBody,
+  ProblemSummary,
   QuestionBody,
   QuestionSummary,
   Reading,
@@ -20,6 +22,7 @@ import { type CompiledPaper, compilePaper, paperIds } from "./content.ts";
 import { escapeText } from "./figure.ts";
 import { compileFormulas } from "./formulas.ts";
 import { markdownRenderer } from "./markdown.ts";
+import { type CompiledWrittenPaper, compileWrittenPaper } from "./problems.ts";
 import { compileSheet } from "./theory.ts";
 
 /** The picture that a shared link shows. */
@@ -54,7 +57,10 @@ export function sitePages(root: string): Page[] {
     compilePaper(join(root, "pruebas"), id, FAMILIES),
   );
   const questions = papers.flatMap(({ paper }) => paper.questions);
-  const home = homePage(papers, questions);
+  const written = paperIds(join(root, "problemas")).map((id) =>
+    compileWrittenPaper(join(root, "problemas"), id),
+  );
+  const home = homePage(papers, written, questions);
   const mocks = papers.filter(({ paper }) => MOCK_PAPERS.has(paper.id));
 
   return [
@@ -64,13 +70,21 @@ export function sitePages(root: string): Page[] {
     ...AREAS.map(({ id }) => areaPage(id, questions)),
     ...TOPICS.map((topic) => topicPage(root, topic, questions)),
     ...papers.flatMap(paperPages),
+    ...written.flatMap(writtenPaperPages),
     ...mocks.map(({ paper }) => mockPage(paper)),
     reviewPage(home),
     accountPage(home),
   ];
 }
 
-function homePage(papers: CompiledPaper[], questions: QuestionSummary[]): Page {
+function homePage(
+  papers: CompiledPaper[],
+  written: CompiledWrittenPaper[],
+  questions: QuestionSummary[],
+): Page {
+  const paperLinks = (compiled: { paper: PaperName }[]) =>
+    list(compiled.map(({ paper }) => link(`/pruebas/${paper.id}`, paperName(paper))));
+
   const title = `${questions.length} preguntas del EUF`;
   return {
     path: "/",
@@ -91,7 +105,9 @@ function homePage(papers: CompiledPaper[], questions: QuestionSummary[]): Page {
       "<h2>Áreas</h2>",
       list(AREAS.map((area) => link(`/areas/${area.id}`, area.name))),
       "<h2>Exámenes</h2>",
-      list(papers.map(({ paper }) => link(`/pruebas/${paper.id}`, paperName(paper)))),
+      paperLinks(papers),
+      "<h2>Exámenes de desarrollo</h2>",
+      paperLinks(written),
     ].join(""),
   };
 }
@@ -238,6 +254,57 @@ function questionHtml(question: QuestionSummary, body: QuestionBody, topics: Top
   ].join("");
 }
 
+function writtenPaperPages({ paper, bodies }: CompiledWrittenPaper): Page[] {
+  const { questions: problems } = paper;
+  const page: Page = {
+    path: `/pruebas/${paper.id}`,
+    title: pageTitle(paperName(paper)),
+    description: `Los ${problems.length} problemas de desarrollo del EUF ${paper.id}, con pistas, resultados y solución paso a paso en español.`,
+    preview: {
+      name: `prueba-${paper.id}`,
+      title: `EUF ${paper.id}`,
+      detail: `${problems.length} problemas con solución paso a paso`,
+      areas: AREA_IDS,
+      questions: problems,
+    },
+    above: [HOME],
+    html:
+      heading(paperName(paper)) +
+      list(problems.map((problem) => questionLink(problem, problem.label))),
+  };
+  return [page, ...problems.map((problem) => problemPage(problem, bodies[problem.code]!, page))];
+}
+
+function problemPage(problem: ProblemSummary, body: ProblemBody, paperOf: Page): Page {
+  const topics = problem.topics.map((topic) => topicById(topic)!);
+  const names = topics.map(({ name }) => name).join(", ");
+  return {
+    path: pathOf(problem),
+    title: questionTitle(problem),
+    description: `Problema ${problem.label} del EUF ${problem.paper} sobre ${names}, con pistas, resultados y solución paso a paso en español.`,
+    preview: paperOf.preview,
+    above: [HOME, { name: `Examen ${problem.paper}`, path: paperOf.path }],
+    html: problemHtml(problem, body, topics),
+  };
+}
+
+function problemHtml(problem: ProblemSummary, body: ProblemBody, topics: Topic[]): string {
+  const asked = (reading: Reading) => {
+    const { statement, parts } = body.text[reading];
+    const language = reading === "es" ? "es" : problem.originalLanguage;
+    return `<section lang="${language}">${statement}${partList(parts)}</section>`;
+  };
+
+  return [
+    heading(problem.title),
+    asked("es"),
+    asked("original"),
+    `<details><summary>Solución</summary>${partList(body.solutions)}</details>`,
+    "<h2>Teoría</h2>",
+    list(topics.map((topic) => link(`/teoria/${topic.id}`, topic.name))),
+  ].join("");
+}
+
 function mockPage(paper: Paper): Page {
   const name = `Simulacro ${paper.id}`;
   return {
@@ -277,7 +344,9 @@ const accountPage = (home: Page): Page => ({
   isPrivate: true,
 });
 
-const paperName = ({ id }: Paper) => `Examen ${id}`;
+type PaperName = Pick<Paper, "id">;
+
+const paperName = ({ id }: PaperName) => `Examen ${id}`;
 
 const pathOf = (question: QuestionSummary) => `/pruebas/${question.id}`;
 
@@ -293,3 +362,5 @@ const items = (contents: string[]) => contents.map((content) => `<li>${content}<
 const list = (contents: string[]) => `<ul>${items(contents)}</ul>`;
 
 const lettered = (contents: string[]) => `<ol type="A">${items(contents)}</ol>`;
+
+const partList = (contents: string[]) => `<ol type="a">${items(contents)}</ol>`;

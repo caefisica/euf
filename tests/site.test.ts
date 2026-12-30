@@ -124,6 +124,35 @@ test("the reviews that are due count down to an end", async () => {
   await page.getByRole("button", { name: "No sé" }).waitFor();
 });
 
+test("a written problem that was missed comes back, and is marked part by part", async () => {
+  const page = await open("/");
+  const miss = { question: "2016-1/mc2", right: false, at: Date.now() - 48 * 60 * 60 * 1000 };
+  await page.evaluate(
+    (saved) => localStorage.setItem("euf:attempts", saved),
+    JSON.stringify([miss]),
+  );
+  await page.reload();
+  await page.getByRole("link", { name: "Hacer 1 repaso" }).click();
+  await page.waitForURL("**/2016-1/mc2?**");
+
+  const mark = async (cameOut: "Sí" | "No") => {
+    await page.getByRole("button", { name: "Resultado" }).click();
+    await page.getByRole("button", { name: cameOut, exact: true }).click();
+  };
+  await mark("Sí");
+  await mark("No");
+  await mark("Sí");
+  await mark("Sí");
+
+  await page.getByRole("status").getByText("3 de 4 partes bien").waitFor();
+  const saved = async () => (await savedRecords(page)).at(-1);
+  const parts = [true, false, true, true];
+  await expect.poll(saved).toMatchObject({ question: "2016-1/mc2", right: false, parts });
+
+  await page.getByRole("link", { name: "Siguiente" }).click();
+  await page.getByRole("heading", { name: "Estás al día" }).waitFor();
+});
+
 /** Draws a line on the empty sheet, right of the question, and waits until it is saved. */
 const draw = async (page: Page, width: number) => {
   await sheetOf(page).waitFor();

@@ -19,8 +19,3 @@ export async function loadBody(question: QuestionSummary, values = 0): Promise<Q
   const bodies = await BODIES[question.paper]!();
   return bodies[question.code]![values]!;
 }
-
-/** The question printed after this one in its paper. */
-export function followingQuestion(question: QuestionSummary): QuestionSummary | undefined {
-  return paperById(question.paper)?.questions[question.number];
-}

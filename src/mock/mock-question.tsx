@@ -14,6 +14,7 @@ import { Options } from "../question/options.tsx";
 import { QuestionDesk } from "../question/question-desk.tsx";
 import { QuestionPlace } from "../question/question-place.tsx";
 import { SolutionDrawer } from "../question/solution-drawer.tsx";
+import { optionVerdict } from "../question/verdicts.ts";
 import { answerMock, timeVisit } from "../store/mocks.ts";
 import { reading } from "../store/preferences.ts";
 import { FormulasDrawer } from "../theory/formulas.tsx";
@@ -84,8 +85,10 @@ export function MockQuestion(props: MockQuestionProps) {
           detail={finished() ? undefined : props.timeLeft}
         />
       }
-      judgement={finished() ? judgeMock(props.question, props.run) : undefined}
-      official={officialLetter(order)}
+      verdict={optionVerdict(
+        finished() ? judgeMock(props.question, props.run) : undefined,
+        officialLetter(order),
+      )}
       sheet={sitting}
       figures={text().figures}
       links={

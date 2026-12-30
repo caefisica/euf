@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 222" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M45.0 190.0L352.0 190.0"/>
+  <path fill="currentColor" stroke="none" d="M355.0 190.0L347.0 193.5L347.0 186.5Z"/>
+  <path d="M45.0 190.0L45.0 22.0"/>
+  <path fill="currentColor" stroke="none" d="M45.0 18.0L48.5 26.0L41.5 26.0Z"/>
+  <path d="M45.0 190.0L120.0 50.0" stroke-width="2.5"/>
+  <path d="M120.0 50.0L121.8 56.3L123.5 62.2L125.2 67.7L127.0 72.9L128.8 77.7L130.5 82.3L132.2 86.6L134.0 90.6L135.8 94.4L137.5 98.0L139.2 101.3L141.0 104.6L142.8 107.6L144.5 110.5L146.2 113.2L148.0 115.8L149.8 118.2L151.5 120.6L153.2 122.8L155.0 124.9L156.8 126.9L158.5 128.9L160.2 130.7L162.0 132.5L163.8 134.2L165.5 135.8L167.2 137.3L169.0 138.8L170.8 140.2L172.5 141.6" stroke-width="2.5"/>
+  <path d="M172.5 190.0L225.0 190.0" stroke-width="4"/>
+  <path d="M225.0 165.7L228.7 166.7L232.5 167.6L236.2 168.5L240.0 169.3L243.8 170.1L247.5 170.8L251.2 171.5L255.0 172.1L258.8 172.8L262.5 173.4L266.2 173.9L270.0 174.4L273.8 175.0L277.5 175.4L281.2 175.9L285.0 176.3L288.8 176.7L292.5 177.1L296.2 177.5L300.0 177.9L303.8 178.2L307.5 178.6L311.2 178.9L315.0 179.2L318.8 179.5L322.5 179.8L326.2 180.0L330.0 180.3L333.8 180.6L337.5 180.8" stroke-width="2.5"/>
+  <path d="M120.0 190.0L120.0 50.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M172.5 190.0L172.5 141.6" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M225.0 190.0L225.0 165.7" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="30" y="28" text-anchor="middle">*E*</text>
+  <text x="350" y="210" text-anchor="middle">*r*</text>
+  <text x="120" y="210" text-anchor="middle">*a*</text>
+  <text x="172.5" y="210" text-anchor="middle">*b*</text>
+  <text x="225" y="210" text-anchor="middle">*c*</text>
+  <text x="82.5" y="40" text-anchor="middle">(i)</text>
+  <text x="146.25" y="40" text-anchor="middle">(ii)</text>
+  <text x="198.75" y="40" text-anchor="middle">(iii)</text>
+  <text x="277.5" y="40" text-anchor="middle">(iv)</text>
+</svg>

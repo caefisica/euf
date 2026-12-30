@@ -1,6 +1,7 @@
 import { Show } from "solid-js";
 
 import { PAPERS } from "../content/papers.ts";
+import { WRITTEN_PAPERS } from "../content/problems.ts";
 import { HOME_TITLE } from "../content/titles.ts";
 import { Introduction } from "../home/introduction.tsx";
 import { Progress } from "../home/progress.tsx";
@@ -34,6 +35,9 @@ export default function Home() {
       </Section>
       <Section class="page" id="examenes" title="Exámenes">
         <PaperList papers={PAPERS} />
+      </Section>
+      <Section class="page" id="desarrollo" title="Exámenes de desarrollo">
+        <PaperList papers={WRITTEN_PAPERS} />
       </Section>
     </PageStack>
   );

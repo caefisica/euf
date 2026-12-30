@@ -112,7 +112,8 @@ const batch = (size: number) => Array.from({ length: size }, (_, i) => answer("m
 
 test("two devices end with the records of both, and a repeat changes nothing", async () => {
   const email = newPerson();
-  const [mine, other] = [answer("mc1a", 1), answer("em2b", 0, false)];
+  const mine = answer("mc1a", 1);
+  const other = { ...answer("em2", 0, false), parts: [true, false] };
 
   const phone = await signIn(email, "google");
   const first = await sync(phone, { records: [mine, mock] });
