@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 176" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M72.7 60.2L39.3 97.8" stroke-width="1"/>
+  <path d="M87.9 59.6L120.1 90.4" stroke-width="1"/>
+  <path d="M82.2 62.8L93.8 119.2" stroke-width="1"/>
+  <path d="M42.3 109.9L85.7 126.1" stroke-width="1"/>
+  <path d="M103.8 122.2L120.2 105.8" stroke-width="1"/>
+  <path d="M43.0 105.1L117.0 98.9" stroke-width="1"/>
+  <circle cx="80" cy="52" r="11"/>
+  <text x="80" y="57" text-anchor="middle">N</text>
+  <circle cx="32" cy="106" r="11"/>
+  <text x="32" y="111" text-anchor="middle">H</text>
+  <circle cx="128" cy="98" r="11"/>
+  <text x="128" y="103" text-anchor="middle">H</text>
+  <circle cx="96" cy="130" r="11"/>
+  <text x="96" y="135" text-anchor="middle">H</text>
+  <path d="M80.0 39.0L80.0 14.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M80.0 14.0L83.5 22.0L76.5 22.0Z"/>
+  <path d="M80.0 136.0L80.0 166.0" stroke-width="1"/>
+  <text x="142" y="160" text-anchor="middle">|1⟩</text>
+  <path d="M229.3 127.3L194.7 82.7" stroke-width="1"/>
+  <path d="M242.2 126.9L277.8 75.1" stroke-width="1"/>
+  <path d="M238.2 125.2L243.8 98.8" stroke-width="1"/>
+  <path d="M198.7 76.6L235.3 85.4" stroke-width="1"/>
+  <path d="M255.5 82.5L274.5 71.5" stroke-width="1"/>
+  <path d="M199.0 73.1L273.0 66.9" stroke-width="1"/>
+  <circle cx="236" cy="136" r="11"/>
+  <text x="236" y="141" text-anchor="middle">N</text>
+  <circle cx="188" cy="74" r="11"/>
+  <text x="188" y="79" text-anchor="middle">H</text>
+  <circle cx="284" cy="66" r="11"/>
+  <text x="284" y="71" text-anchor="middle">H</text>
+  <circle cx="246" cy="88" r="11"/>
+  <text x="246" y="93" text-anchor="middle">H</text>
+  <path d="M236.0 39.0L236.0 14.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M236.0 14.0L239.5 22.0L232.5 22.0Z"/>
+  <path d="M236.0 149.0L236.0 166.0" stroke-width="1"/>
+  <text x="298" y="160" text-anchor="middle">|2⟩</text>
+</svg>

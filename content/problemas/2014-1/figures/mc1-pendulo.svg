@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M52.0 52.0L290.0 52.0"/>
+  <path d="M154 46h12v12h-12Z" fill="currentColor"/>
+  <path d="M52.0 18.0L52.0 34.0" stroke-width="1"/>
+  <path d="M52.0 26.0L160.0 26.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M160.0 26.0L152.0 29.5L152.0 22.5Z"/>
+  <text x="106" y="18" text-anchor="middle">*x*</text>
+  <path d="M160.0 52.0L160.0 182.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M160.0 52.0L234.2 153.8"/>
+  <circle cx="234.2" cy="153.8" r="7" fill="currentColor" stroke="none"/>
+  <path d="M160.0 92.0L162.1 91.9L164.2 91.8L166.3 91.5L168.3 91.1L170.4 90.6L172.4 90.0L174.4 89.3L176.3 88.5L178.2 87.6L180.0 86.6L181.8 85.5L183.6 84.3" stroke-width="1"/>
+  <text x="178" y="112" text-anchor="middle">*θ*</text>
+  <text x="208" y="88" text-anchor="middle">*a*</text>
+  <text x="254.232" y="159.811" text-anchor="middle">*m*</text>
+  <path d="M84.0 78.0L84.0 122.0"/><path fill="currentColor" stroke="none" d="M84.0 122.0L80.5 114.0L87.5 114.0Z"/>
+  <text x="68" y="104" text-anchor="middle">*g*</text>
+</svg>
