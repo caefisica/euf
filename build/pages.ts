@@ -87,10 +87,10 @@ function homePage(papers: CompiledPaper[], questions: QuestionSummary[]): Page {
     html: [
       heading(title),
       "<p>Con pistas y solución paso a paso</p>",
-      `<p>${link("/examen", "El examen")} · ${link("/formulario", "Formulario")}</p>`,
+      `<p>${link("/examen", "El EUF")} · ${link("/formulario", "Formulario")}</p>`,
       "<h2>Áreas</h2>",
       list(AREAS.map((area) => link(`/areas/${area.id}`, area.name))),
-      "<h2>Pruebas</h2>",
+      "<h2>Exámenes</h2>",
       list(papers.map(({ paper }) => link(`/pruebas/${paper.id}`, paperName(paper)))),
     ].join(""),
   };
@@ -100,18 +100,18 @@ function examPage(root: string, questions: QuestionSummary[]): Page {
   const text = markdownRenderer("")(readFileSync(join(root, "examen.md"), "utf8"));
   return {
     path: "/examen",
-    title: pageTitle("El examen"),
+    title: pageTitle("El EUF"),
     description:
       "Cómo es el EUF, el examen de los posgrados de Física de Brasil: reglas, inscripción, fechas y para qué sirve la nota.",
     preview: {
       name: "examen",
-      title: "El examen",
+      title: "El EUF",
       detail: "Reglas, inscripción y fechas del EUF",
       areas: AREA_IDS,
       questions,
     },
     above: [HOME],
-    html: heading("El examen") + text,
+    html: heading("El EUF") + text,
   };
 }
 
@@ -276,7 +276,7 @@ const accountPage = (home: Page): Page => ({
   isPrivate: true,
 });
 
-const paperName = ({ id }: Paper) => `Prueba ${id}`;
+const paperName = ({ id }: Paper) => `Examen ${id}`;
 
 const pathOf = (question: QuestionSummary) => `/pruebas/${question.id}`;
 

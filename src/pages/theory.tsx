@@ -32,12 +32,14 @@ function TopicPage(props: { topic: Topic }) {
   return (
     <PageLayout
       title={props.topic.name}
-      light={<LiveSpectrum areas={[props.topic.area.id]} questions={questions()} />}
+      head={
+        <Lead
+          title={props.topic.name}
+          above={{ name: props.topic.area.name, href: paths.areas(props.topic.area.id) }}
+        />
+      }
+      light={<LiveSpectrum areas={[props.topic.area.id]} questions={questions()} most={96} />}
     >
-      <Lead
-        title={props.topic.name}
-        above={{ name: props.topic.area.name, href: paths.areas(props.topic.area.id) }}
-      />
       <Columns class="page" first="40rem">
         <Theory topic={props.topic} />
         <Show when={questions().length}>

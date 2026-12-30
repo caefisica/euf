@@ -15,6 +15,12 @@
   }
 }
 
+/* Whoever shows the figures of a statement somewhere else hides them here with
+   `--statement-figure`. */
+.content[data-part="statement"] :is(p:has(> :global(.figure)), :global(.figure)) {
+  display: var(--statement-figure, block);
+}
+
 .content :is(h2, h3) {
   margin-block-start: var(--space-4);
   font-family: var(--font-display);

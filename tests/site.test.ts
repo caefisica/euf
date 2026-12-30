@@ -57,14 +57,20 @@ test("an answer is checked, explained, saved and followed by another question", 
   await page.getByRole("heading", { name: /^1 de \d+ bien respondidas/ }).waitFor();
 });
 
-test("a question shows the figures of its statement and of its options over the sheet", async () => {
+test("the figure of a statement shows once: on the sheet, or in the text on a phone", async () => {
   const page = await open("/pruebas/2023-2/em6a");
   await sheetOf(page).waitFor();
   await optionsOf(page).first().waitFor();
 
   const shown = (part: Locator) => part.getByRole("img").and(page.locator(".figure")).count();
   expect(await shown(optionsOf(page))).toBe(5);
-  expect(await shown(page.locator("form"))).toBeGreaterThan(5);
+  expect(await shown(page.locator("form"))).toBe(5);
+  const inAll = await shown(page.locator("body"));
+  expect(inAll).toBeGreaterThan(5);
+
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect.poll(() => shown(page.locator("form"))).toBe(inAll);
+  await expect.poll(() => shown(page.locator("body"))).toBe(inAll);
 });
 
 test("a question that was moved aside stays there at the next one", async () => {
@@ -254,7 +260,7 @@ test("a tab that asks for a file of an older version loads the current one", asy
     serviceWorkers: "block",
   });
   await page.goto("/");
-  await page.getByRole("link", { name: "El examen" }).waitFor();
+  await page.getByRole("link", { name: "El EUF" }).waitFor();
 
   // The page's own files are gone once, as they are after an update.
   let isGone = true;
@@ -265,10 +271,10 @@ test("a tab that asks for a file of an older version loads the current one", asy
     if (request.isNavigationRequest()) isGone = false;
   });
   const reloaded = page.waitForEvent("load");
-  await page.getByRole("link", { name: "El examen" }).click();
+  await page.getByRole("link", { name: "El EUF" }).click();
   await reloaded;
 
-  await page.getByRole("link", { name: "El examen" }).click();
+  await page.getByRole("link", { name: "El EUF" }).click();
   await page.waitForURL("**/examen");
   await page.getByRole("heading", { level: 1 }).waitFor();
 });
@@ -310,7 +316,7 @@ test("a question is answered and left with the keyboard alone", async () => {
 
 test("the panel of a paper goes to another of its questions and closes", async () => {
   const page = await open("/pruebas/2023-2/mc1a");
-  const panel = page.getByRole("dialog", { name: "Prueba 2023-2" });
+  const panel = page.getByRole("dialog", { name: "Examen 2023-2" });
   const trigger = page.getByRole("button", { name: "2023-2 · 1" });
   await trigger.click();
   await panel.locator('[aria-current="page"]').click();
@@ -344,7 +350,7 @@ test("a paper goes on where it was left, and keeps its filter on the way back", 
 
 test("a line of the light names its question and opens it", async () => {
   const page = await open("/");
-  const light = page.locator("nav a[aria-hidden]").first();
+  const light = page.locator("main a[aria-hidden]").first();
   await light.hover();
   const paper = /\d{4}-\d/.exec(await light.innerText())![0];
 
@@ -355,7 +361,7 @@ test("a line of the light names its question and opens it", async () => {
 test("a finger reads a line before it opens the question", async () => {
   const page = await browser.newPage({ baseURL: server.resolvedUrls!.local[0]!, hasTouch: true });
   await page.goto("/");
-  const light = page.locator("nav a[aria-hidden]").first();
+  const light = page.locator("main a[aria-hidden]").first();
   await light.tap();
   const label = light.getByText(/\d{4}-\d/);
   const paper = /\d{4}-\d/.exec(await label.innerText())![0];

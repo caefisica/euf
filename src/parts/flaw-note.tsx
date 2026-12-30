@@ -4,7 +4,7 @@ import { QuestionNote } from "./question-note.tsx";
 export function FlawNote() {
   return (
     <QuestionNote>
-      Esta pregunta tiene un error en la prueba oficial. La solución lo explica.
+      Esta pregunta tiene un error en el examen oficial. La solución lo explica.
     </QuestionNote>
   );
 }

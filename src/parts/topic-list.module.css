@@ -1,30 +1,34 @@
 .topics {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
   margin-block: 0;
   list-style: none;
 }
 
+/* The colour under the mouse reaches out, so the words line up with the title. */
 .topic {
   --spectrum-height: 1.75rem;
+  /* A topic with few questions shows few lines, not lines far apart. */
+  --spectrum-most-step: 0.875rem;
+  margin-inline: calc(-1 * var(--space-3));
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-lg);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-2) var(--space-4);
   align-items: center;
   min-height: 2.75rem;
-  padding-block: var(--space-2);
+  padding-block: var(--space-3);
   color: var(--fg);
   text-decoration: none;
 }
 
-.name {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-medium);
+.topic:hover {
+  background: var(--surface-raised);
 }
 
-.topic:hover .name {
-  text-decoration: underline;
+.name {
+  font-weight: var(--weight-medium);
 }
 
 .light {

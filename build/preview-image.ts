@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 
 import type { AreaId } from "../src/content/types.ts";
-import { placeLines } from "../src/practice/spectrum.ts";
+import { spectrumLines } from "../src/practice/spectrum.ts";
 import { escapeText } from "./figure.ts";
 import type { Preview } from "./pages.ts";
 
@@ -20,15 +20,14 @@ const MARGIN = 72;
 const TITLE_SIZE = 92;
 const LETTER_WIDTH = 0.56;
 
-/** Colours to mix in each area, enough to follow the curve that CSS draws. */
-const STEPS = 8;
+/** The thickest a line of light gets. */
+const MOST_THICK = 10;
 
 const { resolve } = createRequire(import.meta.url);
 const FONTS = ["400Regular/Inter_400Regular.ttf", "700Bold/Inter_700Bold.ttf"].map((file) =>
   resolve(`@expo-google-fonts/inter/${file}`),
 );
 const COLOURS = readFileSync(new URL("../src/areas.css", import.meta.url), "utf8");
-const DARK = /--spectrum-dark: (#\w+)/.exec(COLOURS)![1]!;
 
 export function drawPreview(preview: Preview): Uint8Array {
   const drawing = new Resvg(previewSvg(preview), {
@@ -38,16 +37,17 @@ export function drawPreview(preview: Preview): Uint8Array {
 }
 
 function previewSvg({ title, detail, areas, questions }: Preview): string {
-  const lines = placeLines(areas, questions).map(
-    ({ from, width }) => `M${from * WIDTH} 0h${width * WIDTH}v${LIGHT}h${-width * WIDTH}z`,
-  );
+  const lines = spectrumLines(areas, questions);
+  const step = (WIDTH - 2 * MARGIN) / lines.length;
+  const drawn = lines.map(({ area, place }, index) => {
+    const x = MARGIN + (index + 0.5) * step;
+    return `<path d="M${x} ${MARGIN}V${LIGHT}" stroke="${toRgb(colourAt(area, place))}"/>`;
+  });
   const size = Math.min(TITLE_SIZE, (WIDTH - 2 * MARGIN) / (title.length * LETTER_WIDTH));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" font-family="Inter">
-  <linearGradient id="light">${gradientStops(areas)}</linearGradient>
-  <rect width="100%" height="100%" fill="${DARK}"/>
-  <rect width="100%" height="${LIGHT}" fill="url(#light)"/>
-  <path d="${lines.join("")}" fill="${DARK}"/>
+  <rect width="100%" height="100%" fill="#0a0a0b"/>
+  <g stroke-width="${Math.min(MOST_THICK, step * 0.4)}" stroke-linecap="round">${drawn.join("")}</g>
   <text x="${MARGIN}" y="462" fill="#fff" font-size="${size}" font-weight="700" letter-spacing="${-0.03 * size}">${escapeText(title)}</text>
   <text x="${MARGIN}" y="540" fill="#b4b4b4" font-size="36">${escapeText(detail)}</text>
 </svg>`;
@@ -55,16 +55,10 @@ function previewSvg({ title, detail, areas, questions }: Preview): string {
 
 type Oklch = [lightness: number, chroma: number, hue: number];
 
-function gradientStops(areas: AreaId[]): string {
-  const stops = areas.flatMap((area, place) => {
-    const [from, to] = areaColours(area);
-    return Array.from({ length: STEPS + 1 }, (_, step) => {
-      const part = step / STEPS;
-      const colour = from.map((value, index) => value + (to[index]! - value) * part) as Oklch;
-      return `<stop offset="${(place + part) / areas.length}" stop-color="${toRgb(colour)}"/>`;
-    });
-  });
-  return stops.join("");
+/** The colour at a place in an area's light, from 0 to 1. */
+function colourAt(area: AreaId, place: number): Oklch {
+  const [from, to] = areaColours(area);
+  return from.map((value, index) => value + (to[index]! - value) * place) as Oklch;
 }
 
 /** The two ends of an area's light, from the site's own styles. */

@@ -2,6 +2,7 @@ import type { JSX } from "@solidjs/web";
 
 import { pageTitle } from "../content/titles.ts";
 import styles from "./centered-layout.module.css";
+import { WholeSpectrum } from "./live-spectrum.tsx";
 import { PageTitle } from "./page-title.tsx";
 
 type CenteredLayoutProps = {
@@ -9,8 +10,6 @@ type CenteredLayoutProps = {
   title: string;
   /** Receives the title, for a page that moves the focus to it. */
   titleRef?: (title: HTMLElement) => void;
-  /** The spectrum that runs across the top. */
-  light: JSX.Element;
   children: JSX.Element;
 };
 
@@ -19,8 +18,8 @@ export function CenteredLayout(props: CenteredLayoutProps) {
   return (
     <div class={styles.layout}>
       <PageTitle>{pageTitle(props.title)}</PageTitle>
-      {props.light}
       <div class={styles.column}>
+        <WholeSpectrum class={styles.light} most={8} />
         <h1 ref={(title) => props.titleRef?.(title)} tabindex="-1" class={styles.title}>
           {props.title}
         </h1>

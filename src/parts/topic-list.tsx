@@ -24,7 +24,7 @@ function TopicRow(props: { topic: Topic }) {
       <a class={styles.topic} href={paths.teoria(props.topic.id)}>
         <span class={styles.name}>{props.topic.name}</span>
         <Show when={questions().length} fallback={<span class={styles.count}>Teoría</span>}>
-          <Spectrum class={styles.light} area={props.topic.area.id} questions={questions()} />
+          <Spectrum class={styles.light} areas={[props.topic.area.id]} questions={questions()} />
           <span class={styles.count}>
             {tally(questions(), latest()).right} de {questions().length}
           </span>

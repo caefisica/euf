@@ -2,7 +2,7 @@ import { LinkButton } from "@risinghq/ui/solid/button";
 import { useNavigate } from "@solidjs/router";
 import { createMemo, Show } from "solid-js";
 
-import { TOPICS } from "../content/areas.ts";
+import { AREA_IDS, TOPICS } from "../content/areas.ts";
 import { QUESTIONS } from "../content/papers.ts";
 import type { Paper, QuestionSummary } from "../content/types.ts";
 import { mockHref, questionHref } from "../practice/links.ts";
@@ -15,7 +15,9 @@ import { ConfirmDialog } from "./confirm-dialog.tsx";
 import { Lead } from "./lead.tsx";
 import { MockHistory } from "./mock-history.tsx";
 import { MockIndex } from "./mock-index.tsx";
+import { PageLayout } from "./page-layout.tsx";
 import { Section } from "./section.tsx";
+import { Spectrum } from "./spectrum.tsx";
 import { WeakTopics } from "./weak-topics.tsx";
 
 type MockResultProps = { paper: Paper; questions: QuestionSummary[]; run: FinishedRun };
@@ -25,9 +27,16 @@ export function MockResult(props: MockResultProps) {
   const weakest = createMemo(() => weakestTopics(TOPICS, QUESTIONS, latest()));
   const results = () => resultsOf(props.paper.id);
   return (
-    <>
-      <Mark {...props} />
-      <Ways paper={props.paper} />
+    <PageLayout
+      title={`Simulacro ${props.paper.id}`}
+      head={
+        <>
+          <Mark {...props} />
+          <Ways paper={props.paper} />
+        </>
+      }
+      light={<Spectrum areas={AREA_IDS} questions={props.paper.questions} />}
+    >
       <Show when={weakest().length}>
         <Section class="page" title="Tus temas más flojos">
           <WeakTopics scores={weakest()} />
@@ -43,7 +52,7 @@ export function MockResult(props: MockResultProps) {
           />
         </Section>
       </Show>
-    </>
+    </PageLayout>
   );
 }
 

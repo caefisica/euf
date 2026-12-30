@@ -1,21 +1,10 @@
 .home {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: clamp(4rem, 3rem + 3vw, 5.5rem);
   padding-block-end: var(--space-16);
 }
 
-/* The first screen is the headline and, from there to its foot, the light. */
-.start {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100dvh - var(--header-height));
-}
-
 .lead {
-  padding-block: var(--space-6) var(--space-8);
-}
-
-.areas {
-  flex: 1;
+  padding-block: clamp(1.75rem, 0.5rem + 4vw, 3.5rem) clamp(2rem, 1.5rem + 2vw, 2.75rem);
 }

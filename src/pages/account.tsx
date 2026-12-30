@@ -6,7 +6,6 @@ import { CenteredLayout } from "../parts/centered-layout.tsx";
 import { CenteredText } from "../parts/centered-text.tsx";
 import { ConfirmDialog } from "../parts/confirm-dialog.tsx";
 import { Failure } from "../parts/failure.tsx";
-import { WholeSpectrum } from "../parts/live-spectrum.tsx";
 import { ProgressCopy } from "../parts/progress-copy.tsx";
 import { ProviderButton } from "../parts/provider-button.tsx";
 import { paths } from "../router.ts";
@@ -54,11 +53,7 @@ export default function AccountPage() {
   });
 
   return (
-    <CenteredLayout
-      title={accountEmail() ? "Tu cuenta" : "Entrar"}
-      titleRef={setHeading}
-      light={<WholeSpectrum />}
-    >
+    <CenteredLayout title={accountEmail() ? "Tu cuenta" : "Entrar"} titleRef={setHeading}>
       <Show when={accountEmail()}>
         {(email) => <CenteredText look="strong">{email()}</CenteredText>}
       </Show>

@@ -1,6 +1,6 @@
 /* A finger slides along the light, and still scrolls the page up and down. */
 .light {
-  display: grid;
+  display: block;
   position: relative;
   color: inherit;
   cursor: pointer;
@@ -10,42 +10,35 @@
   -webkit-touch-callout: none;
 }
 
-/* The other lines fade, so the one picked stands alone in the light. */
-.light[data-picked] {
-  --spectrum-lines-opacity: 0.3;
-  z-index: 1;
-}
-
-.row {
+.lines {
   min-width: 0;
 }
 
-.line {
-  position: absolute;
-  inset-block: 0;
-  min-width: 3px;
-  background: var(--spectrum-dark);
-}
-
-/*
- * It slides against its line, so it touches the line and never leaves the light
- * at the sides. A light too low to hold it sets --light-label-block to put it
- * above.
- */
+/* It floats over the light, or where `--light-label-block` puts it, and slides
+   against its line, so it never leaves the light at the sides. */
 .label {
   position: absolute;
-  inset-block: var(--light-label-block, 0 auto);
+  z-index: 1;
+  inset-block: var(--light-label-block, auto calc(100% + var(--space-2)));
   left: var(--_at);
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
   width: max-content;
   max-width: min(100%, 22rem);
-  padding: var(--space-3) var(--space-4);
-  background: var(--fg);
-  color: var(--surface);
-  line-height: 1.3;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--float-bg);
+  box-shadow: var(--card-shadow-lifted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
   translate: calc(-1 * var(--_at)) 0;
+  transition: opacity 150ms;
+}
+
+@starting-style {
+  .label {
+    opacity: 0;
+  }
 }
 
 .title {
@@ -53,6 +46,5 @@
 }
 
 .detail {
-  opacity: 0.75;
-  font-size: var(--text-sm);
+  color: var(--fg-muted);
 }

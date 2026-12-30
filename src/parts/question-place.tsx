@@ -9,6 +9,8 @@ import { SchemeSwitch } from "./scheme-switch.tsx";
 type QuestionPlaceProps = {
   /** Where the question is in its paper: a control that shows the others. */
   position: JSX.Element;
+  /** The questions beside it as lines of light. */
+  light: JSX.Element;
   /** A short text after the position. */
   detail?: string;
 };
@@ -23,6 +25,7 @@ export function QuestionPlace(props: QuestionPlaceProps) {
       <div class={styles.origin}>
         <Logo />
         {props.position}
+        <div class={styles.light}>{props.light}</div>
         <Show when={props.detail}>
           <span class={styles.detail}>{props.detail}</span>
         </Show>

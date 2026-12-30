@@ -1,0 +1,101 @@
+.lamp {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow {
+  position: absolute;
+  inset: 12% 3% -5%;
+  z-index: -1;
+  display: flex;
+  border-radius: 50%;
+  filter: blur(48px);
+  transition: opacity 500ms;
+  overflow: hidden;
+}
+
+.glow > span {
+  flex: 1;
+  background: linear-gradient(to right in oklch, var(--area-from), var(--area-to));
+}
+
+.card {
+  padding: var(--space-6) var(--space-4) var(--space-2);
+  border-radius: 1.75rem;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-lifted);
+}
+
+.light {
+  --spectrum-height: 5.25rem;
+}
+
+/* The first visit sees the light come on, from red to violet. */
+@media (prefers-reduced-motion: no-preference) {
+  .light[data-new] {
+    animation: come-on 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes come-on {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.areas {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-3) calc(-1 * var(--space-2)) 0;
+}
+
+.area {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  color: var(--fg);
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.area:hover {
+  background: var(--control-bg);
+}
+
+.count {
+  color: var(--fg-muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Every area has as many lines as the others, so each link is under its own. */
+@media (min-width: 60rem) {
+  .card {
+    padding: 2.5rem 2rem 0.875rem;
+  }
+
+  .light {
+    --spectrum-height: 8rem;
+  }
+
+  .areas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: var(--space-4) 0 0;
+  }
+
+  .area {
+    flex-direction: column;
+    justify-content: start;
+    gap: 0;
+  }
+}

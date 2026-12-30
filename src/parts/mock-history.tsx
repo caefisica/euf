@@ -19,13 +19,13 @@ export function MockHistory(props: MockHistoryProps) {
     <ul class={styles.list}>
       <For each={props.results}>
         {(run) => (
-          <li class={styles.item}>
+          <li>
             <a
               class={styles.result}
               href={mockHref(run.paper, { run })}
               aria-current={run.startedAt === props.current ? "page" : undefined}
             >
-              <span class={styles.date}>{formatDate(run.finishedAt)}</span>
+              <span>{formatDate(run.finishedAt)}</span>
               <span class={styles.time}>{formatMinutes(run.finishedAt - run.startedAt)}</span>
               <span class={styles.score}>
                 {markOf(props.questions, run)} de {props.questions.length}

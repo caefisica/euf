@@ -1,15 +1,17 @@
-/* The sizes that the buttons inside read. */
 .actions {
-  --control: 3rem;
-  --button-padding: var(--space-5);
-  --label-size: var(--text-base);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
+  gap: var(--space-2);
+}
+
+p + .actions {
+  margin-block-start: var(--space-2);
 }
 
 .actions[data-size="display"] {
-  --control: 3.5rem;
-  --button-padding: var(--space-6);
-  --label-size: var(--text-lg);
+  --control: 3rem;
+  --button-padding: 1.375rem;
+  --label-size: var(--text-base);
+  justify-content: center;
+  margin-block-start: var(--space-3);
 }

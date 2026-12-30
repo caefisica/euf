@@ -5,22 +5,30 @@
 @import "./fonts/math.css";
 @import "./areas.css";
 
-/* Black on white, or white on black. Colour comes only from the spectrum and
-   from the verdict on an answer. */
+/* Almost black on white, or white on black. Colour comes only from the spectrum
+   and from the verdict on an answer. */
 @layer rising-brand {
   :root[data-theme] {
     --tint: 0;
-    --surface: light-dark(#fff, oklch(0.14 0 0));
-    --surface-raised: light-dark(oklch(0.965 0 0), oklch(0.215 0 0));
+    --surface: light-dark(#fcfcfc, #0a0a0b);
+    --surface-raised: light-dark(#f3f3f5, #1d1d1f);
     --accent: light-dark(oklch(0.16 0 0), oklch(0.97 0 0));
     --accent-fill-hover: light-dark(oklch(0.32 0 0), oklch(0.85 0 0));
     --on-accent: light-dark(#fff, oklch(0.14 0 0));
-    /* The edge of a button or a field. At 3:1 on the page it is seen without a hover. */
-    --edge: color-mix(in oklch, var(--fg) 50%, var(--surface));
-    --field-edge: var(--edge);
+
+    /* A button is a filled pill. A field keeps an edge, at 3:1 on the page. */
+    --control-bg: light-dark(#e9e9ec, #2b2b2e);
+    --edge: transparent;
+    --field-edge: color-mix(in oklch, var(--fg) 50%, var(--surface));
+    --button-radius: 99px;
+    --button-padding: 1.25rem;
+    --label-size: 0.9375rem;
+    --press-scale: 0.97;
+    --control-lg-base: 3rem;
+
     --radius-scale: 1;
     --page-width: 72rem;
-    --control-lg-base: 3rem;
+    --header-height: 4.5rem;
     --scrollbar-gutter: auto;
 
     --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
@@ -28,16 +36,24 @@
     /* Tabular digits widen the hyphen of "2023-2", so only counts use them. */
     --font-features: normal;
     --font-math: "caefisica Math", "Cambria Math", math;
-    --text-display: clamp(2.75rem, 1rem + 6.4vw, 6.625rem);
+    --heading-weight: 500;
+    --text-title: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem);
 
     /* What floats over the sheet: cards, pills and panels. On black, the edge
        and a lighter fill lift it, because a shadow does not show. */
-    --float-bg: light-dark(#fff, oklch(0.205 0 0));
-    --float-edge: light-dark(oklch(0 0 0 / 9%), oklch(1 0 0 / 11%));
-    --float-radius: 0.875rem;
+    --float-bg: light-dark(#fff, #1a1a1c);
+    --float-edge: light-dark(oklch(0 0 0 / 8%), oklch(1 0 0 / 10%));
+    --float-radius: 1.25rem;
     --float-shadow:
       0 2px 6px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 30%)),
-      0 6px 36px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 35%));
+      0 8px 42px light-dark(oklch(0 0 0 / 7%), oklch(0 0 0 / 45%));
+
+    /* What lies on the page. A card that is a link lifts under the pointer. */
+    --card-bg: light-dark(#fff, #151516);
+    --card-radius: 1.5rem;
+    --card-shadow:
+      0 0 0 1px var(--float-edge), 0 1px 3px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 40%));
+    --card-shadow-lifted: 0 0 0 1px var(--float-edge), var(--float-shadow);
 
     /* It arrives fast and settles, and leaves faster. */
     --float-in: 350ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -60,7 +76,8 @@ h2 {
 }
 
 h1 {
-  letter-spacing: -0.03em;
-  line-height: 1;
+  font-size: var(--text-title);
+  letter-spacing: -0.022em;
+  line-height: 1.12;
   text-wrap: balance;
 }

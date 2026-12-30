@@ -1,23 +1,70 @@
 /* A page that takes the whole screen sets `--header-display`. */
 .header {
+  --logo-height: 1.25rem;
   display: var(--header-display, flex);
-  border-bottom: 0;
 }
 
-.link {
+/* The library's own header shows its rule on a page too short to scroll, where
+   the animation never runs. This one is flat until the page moves. */
+@supports (animation-timeline: scroll()) {
+  .header {
+    border-bottom-color: transparent;
+    background: transparent;
+    animation-name: lift;
+  }
+}
+
+@keyframes lift {
+  to {
+    border-bottom-color: var(--border);
+    background: color-mix(in oklch, var(--surface) 85%, transparent);
+  }
+}
+
+.links {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.links a {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
   padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
   color: var(--fg);
+  font-size: var(--label-size);
+  font-weight: var(--weight-medium);
   text-decoration: none;
+  transition: background-color var(--duration-fast);
 }
 
-/* The last word ends where the page does. */
-.link:last-child {
-  margin-inline-end: calc(-1 * var(--space-3));
+.links a:hover {
+  background: var(--control-bg);
 }
 
-.link:hover {
-  text-decoration: underline;
+/* A phone keeps the links in sight, on a line of their own. */
+@media (max-width: 47.99rem) {
+  .header {
+    position: relative;
+    flex-wrap: wrap;
+    gap: 0;
+    height: auto;
+    padding-block: var(--space-2) 0;
+  }
+
+  .links {
+    order: 1;
+    flex-basis: 100%;
+    gap: 0;
+    justify-content: space-between;
+    margin-inline: -0.375rem;
+  }
+
+  /* The four fit in one line down to 320px. */
+  .links a {
+    padding-inline: 0.375rem;
+    font-size: min(var(--label-size), 4vw);
+    white-space: nowrap;
+  }
 }

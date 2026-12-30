@@ -1,7 +1,5 @@
-/* The height leaves room for the header and the footer on the same screen. The
-   band of light is as tall as on every other page. */
+/* The height leaves room for the header and the footer on the same screen. */
 .layout {
-  --spectrum-height: 2.75rem;
   display: flex;
   flex-direction: column;
   min-height: max(26rem, 100dvh - 9rem);
@@ -17,6 +15,11 @@
   margin: auto;
   padding-block: var(--space-10);
   text-align: center;
+}
+
+.light {
+  --spectrum-height: 3rem;
+  margin-block-end: var(--space-4);
 }
 
 .title {

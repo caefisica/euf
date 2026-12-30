@@ -4,55 +4,71 @@ import { Show } from "solid-js";
 import { PAPERS, QUESTIONS } from "../content/papers.ts";
 import { HOME_TITLE } from "../content/titles.ts";
 import { Actions } from "../parts/actions.tsx";
-import { AreaBands } from "../parts/area-bands.tsx";
+import { Introduction } from "../parts/introduction.tsx";
 import { Lead } from "../parts/lead.tsx";
 import { MockList } from "../parts/mock-list.tsx";
 import { PageTitle } from "../parts/page-title.tsx";
 import { PaperList } from "../parts/paper-list.tsx";
 import { Section } from "../parts/section.tsx";
+import { SpectrumCard } from "../parts/spectrum-card.tsx";
 import { dueReviews, practiceHref } from "../practice/links.ts";
 import { MOCK_PAPERS } from "../practice/mocks.ts";
 import { tally } from "../practice/progress.ts";
+import { paths } from "../router.ts";
 import { latest } from "../store/attempts.ts";
 import styles from "./home.module.css";
+
+const counts = () => tally(QUESTIONS, latest());
+const isNew = () => counts().unseen === QUESTIONS.length;
 
 export default function Home() {
   return (
     <div class={styles.home}>
       <PageTitle>{HOME_TITLE}</PageTitle>
-      <div class={styles.start}>
-        <Progress />
-        <AreaBands class={styles.areas} />
+      <div>
+        <Show when={isNew()} fallback={<Progress />}>
+          <Welcome />
+        </Show>
+        <div class="page">
+          <SpectrumCard />
+        </div>
       </div>
-      <Section class="page" title="Simulacros">
+      <Show when={isNew()}>
+        <Introduction class="page" />
+      </Show>
+      <Section class="page" id="simulacros" title="Simulacros">
         <MockList papers={PAPERS.filter((paper) => MOCK_PAPERS.has(paper.id))} />
       </Section>
-      <Section class="page" title="Pruebas">
+      <Section class="page" id="examenes" title="Exámenes">
         <PaperList papers={PAPERS} />
       </Section>
     </div>
   );
 }
 
-const counts = () => tally(QUESTIONS, latest());
+function Welcome() {
+  return (
+    <Lead size="display" class={styles.lead} title={`${QUESTIONS.length} preguntas del EUF`}>
+      <p>Con pistas y solución paso a paso</p>
+      <Actions size="display">
+        <LinkButton variant="primary" href={practiceHref("practica")}>
+          Practicar
+        </LinkButton>
+        <LinkButton href={paths.examen()}>Cómo es el examen</LinkButton>
+      </Actions>
+    </Lead>
+  );
+}
 
 /** How far the reader is, and the way on. */
 function Progress() {
-  const started = () => counts().unseen < QUESTIONS.length;
   return (
     <Lead
       size="display"
       class={styles.lead}
-      title={
-        started()
-          ? `${counts().right} de ${QUESTIONS.length}`
-          : `${QUESTIONS.length} preguntas del EUF`
-      }
-      rest={started() ? "bien respondidas" : undefined}
+      title={`${counts().right} de ${QUESTIONS.length}`}
+      rest="bien respondidas"
     >
-      <Show when={!started()}>
-        <p>Con pistas y solución paso a paso</p>
-      </Show>
       <Actions size="display">
         <Show when={dueReviews()}>
           {(count) => (

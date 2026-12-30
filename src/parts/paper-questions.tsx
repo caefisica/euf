@@ -62,20 +62,22 @@ export function PaperQuestions(props: { paper: Paper; class?: string }) {
           ]}
         />
       </div>
-      <For
-        each={asPrinted(shown())}
-        fallback={<p class={styles.empty}>No hay preguntas con este filtro.</p>}
-      >
-        {([id, questions]) => (
-          <Section title={areaById(id)!.name} size="medium">
-            <VideoLinks videos={props.paper.videos.filter((video) => video.area === id)} />
-            <QuestionList
-              questions={questions}
-              series={outcome() === "wrong" ? "malas" : undefined}
-            />
-          </Section>
-        )}
-      </For>
+      <div class={styles.areas}>
+        <For
+          each={asPrinted(shown())}
+          fallback={<p class={styles.empty}>No hay preguntas con este filtro.</p>}
+        >
+          {([id, questions]) => (
+            <Section class={styles.area} title={areaById(id)!.name} size="small">
+              <QuestionList
+                questions={questions}
+                series={outcome() === "wrong" ? "malas" : undefined}
+              />
+              <VideoLinks videos={props.paper.videos.filter((video) => video.area === id)} />
+            </Section>
+          )}
+        </For>
+      </div>
     </div>
   );
 }

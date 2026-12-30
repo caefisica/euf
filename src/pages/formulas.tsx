@@ -11,8 +11,7 @@ import { PageLayout } from "../parts/page-layout.tsx";
 export default function FormulasPage() {
   const sheet = createMemo(() => loadFormulas());
   return (
-    <PageLayout title="Formulario" light={<WholeSpectrum />}>
-      <Lead title="Formulario" />
+    <PageLayout title="Formulario" head={<Lead title="Formulario" />} light={<WholeSpectrum />}>
       <Columns class="page" first="22rem">
         <Content html={sheet().about} />
         <section>

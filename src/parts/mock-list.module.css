@@ -28,18 +28,19 @@
   display: flex;
   flex-direction: column;
   padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--surface-raised);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
   color: var(--fg);
   text-decoration: none;
+  transition: box-shadow 200ms;
 }
 
 .mock:hover {
-  background: var(--surface-hover);
+  box-shadow: var(--card-shadow-lifted);
 }
 
 .name {
-  font-size: var(--text-lg);
   font-weight: var(--weight-medium);
 }
 

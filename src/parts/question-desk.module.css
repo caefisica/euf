@@ -19,20 +19,16 @@
   --_verdict: 3rem;
 }
 
-/* The light stays in view, so a line is seen to go out. */
-.light {
-  --spectrum-height: 0.625rem;
+.place {
+  --label-size: var(--text-base);
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-}
-
-.place {
-  --label-size: var(--text-base);
   display: grid;
   align-items: center;
   min-height: 3.5rem;
-  padding-inline: var(--_edge);
+  padding: var(--space-1) var(--_edge);
+  background: var(--surface);
 }
 
 .card {
@@ -71,7 +67,7 @@
 
 /* What is open or marked looks pressed. */
 :is(.place, .card) :is([aria-expanded="true"], [aria-pressed="true"]) {
-  --control-bg: var(--surface-active);
+  --control-bg: color-mix(in oklch, var(--fg) 20%, var(--float-bg));
 }
 
 .links {
@@ -104,7 +100,6 @@
   height: var(--_bar);
   padding-inline: var(--_edge);
   padding-block-end: env(safe-area-inset-bottom);
-  border-block-start: 1px solid var(--border);
   background: var(--surface);
 }
 
@@ -115,7 +110,6 @@
 /* One place and one size, whatever the button says. */
 .main {
   --control-lg: var(--control);
-  --label-weight: var(--weight-strong);
   display: grid;
   min-width: 7.5rem;
   margin-inline-start: var(--space-1);
@@ -161,9 +155,12 @@
 /* With room, the paper is the whole screen and everything else floats on it. */
 @media (min-width: 60rem), (min-width: 40rem) and (min-height: 40rem) {
   .desk {
-    --_edge: var(--space-6);
+    --_edge: var(--space-8);
+
+    /* The paper has it, in view beside the card. */
+    --statement-figure: none;
     --float-gap: 1rem;
-    --float-top: calc(0.625rem + 2 * var(--float-gap) + 3.25rem);
+    --float-top: calc(2 * var(--float-gap) + 3.25rem);
     --float-card: calc(100vw - 2 * var(--float-gap));
     --_card-height: calc(62dvh - var(--float-top));
 
@@ -177,18 +174,14 @@
     overflow: hidden;
   }
 
-  .light {
-    position: absolute;
-    inset: 0 0 auto;
-  }
-
   .place {
     position: absolute;
-    inset: calc(0.625rem + var(--float-gap)) var(--float-gap) auto;
+    inset: var(--float-gap) var(--float-gap) auto;
     z-index: 3;
     display: block;
     min-height: 0;
     padding: 0;
+    background: none;
     pointer-events: none;
   }
 
@@ -200,7 +193,7 @@
     width: var(--float-card);
     max-height: var(--_card-height);
     border: 1px solid var(--float-edge);
-    border-radius: var(--float-radius);
+    border-radius: 1.75rem;
     background: var(--float-bg);
     box-shadow: var(--float-shadow);
   }
@@ -210,7 +203,7 @@
   .read {
     min-height: 0;
     overflow-y: auto;
-    padding: var(--space-5) var(--_edge) var(--space-4);
+    padding: 1.75rem var(--_edge) var(--space-3);
     border-radius: inherit;
     background:
       linear-gradient(transparent, var(--float-bg) 70%) bottom / 100% 3rem no-repeat local,
@@ -226,7 +219,7 @@
     flex-wrap: wrap;
     align-items: center;
     column-gap: var(--space-2);
-    padding: var(--space-3) var(--_edge) var(--space-5);
+    padding: var(--space-3) var(--space-4) var(--space-4) var(--space-5);
   }
 
   .verdict,
@@ -286,6 +279,11 @@
     --_beside: calc(var(--float-card) + 2 * var(--float-gap));
     --sheet-clear: var(--float-top) 0px 5.5rem var(--_beside);
     --sheet-bar: auto auto var(--float-gap) var(--_beside);
+  }
+
+  /* A figure on the paper stays in view beside an open panel. */
+  .desk:has([data-slot="ink-print"]) {
+    --float-keep: 19rem;
   }
 
   /* An open panel takes the card back to its side, so neither covers the other. */
@@ -352,6 +350,6 @@
 @media (min-width: 72rem) {
   .desk {
     --sheet-clear: var(--float-top) 0px 0px var(--_beside);
-    --sheet-bar: calc(0.625rem + var(--float-gap)) auto auto var(--_beside);
+    --sheet-bar: var(--float-gap) auto auto var(--_beside);
   }
 }

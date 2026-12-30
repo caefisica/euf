@@ -1,4 +1,7 @@
-import { createEffect, createSignal, For } from "solid-js";
+import { Icon, type IconNode } from "@risinghq/ui/solid/icon";
+import { createEffect, createSignal, For, Show } from "solid-js";
+import check from "tabler:check";
+import x from "tabler:x";
 
 import { areaById } from "../content/areas.ts";
 import type { QuestionSummary } from "../content/types.ts";
@@ -12,6 +15,9 @@ const OUTCOME: Record<Outcome, string> = {
   right: "Bien",
   wrong: "Mal",
 };
+
+/** Most rows are unseen at first, so those show nothing. */
+const ICON: Partial<Record<Outcome, IconNode>> = { right: check, wrong: x };
 
 type QuestionListProps = {
   questions: QuestionSummary[];
@@ -65,7 +71,7 @@ function QuestionRow(props: QuestionRowProps) {
   const outcome = () => outcomeOf(latest(), props.question.id);
 
   return (
-    <li class={styles.item}>
+    <li>
       <a
         ref={setRow}
         class={styles.row}
@@ -74,7 +80,6 @@ function QuestionRow(props: QuestionRowProps) {
         aria-current={props.isCurrent ? "page" : undefined}
         onClick={() => props.onChoose?.()}
       >
-        <span class={styles.mark} data-outcome={outcome()} />
         {/* Under a topic, the paper tells the questions apart. */}
         <span class={styles.label}>
           {props.under ? props.question.paper : props.question.label}
@@ -82,7 +87,8 @@ function QuestionRow(props: QuestionRowProps) {
         <span class={styles.title}>{props.question.title}</span>
         <span class={styles.details}>{details()}</span>
         <span class={styles.outcome} data-outcome={outcome()}>
-          {OUTCOME[outcome()]}
+          <Show when={ICON[outcome()]}>{(icon) => <Icon icon={icon()} />}</Show>
+          <span class="visually-hidden">{OUTCOME[outcome()]}</span>
         </span>
       </a>
     </li>

@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="light">
-      <stop offset="0" stop-color="oklch(0.52 0.22 22)"/>
-      <stop offset="0.2" stop-color="oklch(0.7 0.2 45)"/>
-      <stop offset="0.4" stop-color="oklch(0.88 0.18 98)"/>
-      <stop offset="0.6" stop-color="oklch(0.76 0.18 155)"/>
-      <stop offset="0.8" stop-color="oklch(0.65 0.17 245)"/>
-      <stop offset="1" stop-color="oklch(0.42 0.22 298)"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#light)"/>
-  <path fill="#0b0a0f" d="M72 0h44v512h-44zM196 0h24v512h-24zM276 256h60v256h-60zM400 0h32v512h-32z"/>
+  <rect width="512" height="512" rx="112" fill="#0a0a0b"/>
+  <g stroke-width="44" stroke-linecap="round">
+    <path d="M96 236v144" stroke="oklch(0.62 0.23 25)"/>
+    <path d="M176 156v224" stroke="oklch(0.76 0.18 55)"/>
+    <path d="M256 196v184" stroke="oklch(0.88 0.18 98)"/>
+    <path d="M336 116v264" stroke="oklch(0.76 0.18 155)"/>
+    <path d="M416 176v204" stroke="oklch(0.65 0.2 265)"/>
+  </g>
 </svg>

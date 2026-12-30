@@ -1,16 +1,21 @@
 .index {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--space-8);
+  gap: var(--space-4);
 }
 
 .area {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding-block-start: var(--space-4);
-  border-block-start: 0.5rem solid;
-  border-image: linear-gradient(to right in oklch, var(--area-from), var(--area-to)) 1;
+  padding: var(--space-5);
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.area h2 {
+  font-size: var(--text-base);
 }
 
 .summary {
@@ -34,7 +39,7 @@
   justify-content: center;
   gap: var(--space-1);
   min-height: 3rem;
-  border-radius: var(--radius-md);
+  border-radius: 0.8125rem;
   background: var(--surface-raised);
   color: var(--fg);
   font-weight: var(--weight-medium);
@@ -43,7 +48,7 @@
 }
 
 .cell:hover {
-  text-decoration: underline;
+  box-shadow: 0 0 0 1.5px var(--field-edge);
 }
 
 /* Left blank on purpose, so it stands out from those still to come. */
@@ -55,12 +60,11 @@
 
 .cell[data-marked]::before {
   position: absolute;
-  inset: 0 0 auto auto;
-  width: 1rem;
-  height: 1rem;
-  border-start-end-radius: inherit;
+  inset: 0.4375rem 0.4375rem auto auto;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
   background: currentColor;
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
   content: "";
 }
 
