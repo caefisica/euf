@@ -1,0 +1,18 @@
+<svg viewBox="0 0 350 160" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <ellipse cx="56" cy="80" rx="8" ry="56" fill="currentColor" fill-opacity=".2"/>
+  <path d="M124 28H98" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M136 38H110" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M140 58H114" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M130 68H104" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M142 92H116" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M132 102H106" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M138 122H112" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M124 132H98" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M128 48H102" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M124 80H98" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M126 112H100" stroke-width="1.2" marker-end="url(#flecha)"/>
+  <path d="M196 24L276 80L196 136A8 56 0 0 1 196 24z" fill="currentColor" fill-opacity=".2"/>
+  <path d="M324 28H298" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M336 38H310" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M340 58H314" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M330 68H304" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M342 92H316" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M332 102H306" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M338 122H312" stroke-width="1.2" marker-end="url(#flecha)"/><path d="M324 132H298" stroke-width="1.2" marker-end="url(#flecha)"/>
+  <path d="M296 45H226L212 6M276 80H238" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <path d="M250 80A26 26 0 0 1 254.700 65.100M246 45A20 20 0 0 1 242.400 56.500M209.600 33.500A20 20 0 0 1 219.200 26.200" stroke-width="1"/>
+  <path d="M36 80V136M176 80V136" stroke-width="1.2" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="24" y="112" text-anchor="middle">*R*</text>
+  <text x="164" y="112" text-anchor="middle">*R*</text>
+  <text x="242" y="74" text-anchor="middle" font-size="13">*α*</text>
+  <text x="256" y="58" text-anchor="middle" font-size="13">*α*</text>
+  <text x="206" y="22" text-anchor="middle" font-size="13">*α*</text>
+  <circle cx="24" cy="24" r="10" stroke-width="1"/><circle cx="164" cy="24" r="10" stroke-width="1"/>
+  <text x="24" y="29" text-anchor="middle" font-size="13">1</text>
+  <text x="164" y="29" text-anchor="middle" font-size="13">2</text>
+</svg>

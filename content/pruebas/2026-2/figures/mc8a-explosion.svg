@@ -1,0 +1,25 @@
+<svg viewBox="0 0 310 220" fill="none" stroke="currentColor" stroke-width="1.5">
+  <defs><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+  <path d="M30 170V14" marker-end="url(#flecha)"/><path d="M30 170H296" marker-end="url(#flecha)"/>
+  <path d="M30.0 170.0L34.5 157.7L39.0 146.1L43.5 135.0L48.0 124.6L52.5 114.9L57.0 105.7L61.5 97.2L66.0 89.4L70.5 82.1L75.0 75.5L79.5 69.5L84.0 64.2L88.5 59.4L93.0 55.3L97.5 51.9L102.0 49.0L106.5 46.8L111.0 45.3L115.5 44.3L120.0 44.0" stroke-dasharray="5 4"/>
+  <path d="M120.0 44.0L126.8 44.3L133.5 45.3L140.2 46.8L147.0 49.0L153.8 51.9L160.5 55.3L167.2 59.4L174.0 64.2L180.8 69.5L187.5 75.5L194.2 82.1L201.0 89.4L207.8 97.2L214.5 105.7L221.2 114.9L228.0 124.6L234.8 135.0L241.5 146.1L248.2 157.7L255.0 170.0" stroke-dasharray="5 4"/>
+  <path d="M120 44V170" stroke-dasharray="3 3"/>
+  <path d="M120 30V36M120 52V58M106 44H112M128 44H134M110 34L114 38M130 34L126 38M110 54L114 50M130 54L126 50" stroke-width="1.200"/>
+  <circle cx="30" cy="170" r="4" fill="currentColor"/>
+  <circle cx="120" cy="44" r="4" fill="currentColor"/>
+  <circle cx="120" cy="100" r="4" fill="currentColor"/>
+  <circle cx="120" cy="170" r="4" fill="currentColor"/>
+  <circle cx="255" cy="170" r="4" fill="currentColor"/>
+  <path d="M30 170L45 128" stroke-width="2.500" marker-end="url(#flecha)"/>
+  <path d="M52 170A22 22 0 0 0 37.400 149.300" stroke-width="1.200"/>
+  <path d="M120 178V200M255 178V200" stroke-width="1"/><path d="M122 192H253" stroke-width="1.200" marker-start="url(#flecha)" marker-end="url(#flecha)"/>
+  <text x="60" y="158" text-anchor="middle">*θ*</text>
+  <text x="62" y="134" text-anchor="middle">*v*_0</text>
+  <text x="120" y="22" text-anchor="middle">*m*</text>
+  <text x="142" y="106" text-anchor="middle">*m*/3</text>
+  <text x="258" y="158" text-anchor="middle">2*m*/3</text>
+  <text x="188" y="212" text-anchor="middle">*D*</text>
+  <text x="18" y="24" text-anchor="middle">*y*</text>
+  <text x="294" y="190" text-anchor="middle">*x*</text>
+  <text x="20" y="188" text-anchor="middle">*O*</text>
+</svg>
