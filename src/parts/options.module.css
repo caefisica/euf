@@ -34,7 +34,7 @@
 }
 
 .option:not([data-checked]):hover {
-  background: var(--surface-raised);
+  background: color-mix(in oklch, var(--fg) 5%, transparent);
 }
 
 .input {

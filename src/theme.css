@@ -29,6 +29,24 @@
     --font-features: normal;
     --font-math: "caefisica Math", "Cambria Math", math;
     --text-display: clamp(2.75rem, 1rem + 6.4vw, 6.625rem);
+
+    /* What floats over the sheet: cards, pills and panels. On black, the edge
+       and a lighter fill lift it, because a shadow does not show. */
+    --float-bg: light-dark(#fff, oklch(0.205 0 0));
+    --float-edge: light-dark(oklch(0 0 0 / 9%), oklch(1 0 0 / 11%));
+    --float-radius: 0.875rem;
+    --float-shadow:
+      0 2px 6px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 30%)),
+      0 6px 36px light-dark(oklch(0 0 0 / 8%), oklch(0 0 0 / 35%));
+
+    /* It arrives fast and settles, and leaves faster. */
+    --float-in: 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    --float-out: 250ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    @media (prefers-reduced-motion: reduce) {
+      --float-in: 0ms;
+      --float-out: 0ms;
+    }
   }
 }
 

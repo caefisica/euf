@@ -20,11 +20,13 @@ type QuestionPlaceProps = {
 export function QuestionPlace(props: QuestionPlaceProps) {
   return (
     <div class={styles.place}>
-      <Logo />
-      {props.position}
-      <Show when={props.detail}>
-        <span class={styles.detail}>{props.detail}</span>
-      </Show>
+      <div class={styles.origin}>
+        <Logo />
+        {props.position}
+        <Show when={props.detail}>
+          <span class={styles.detail}>{props.detail}</span>
+        </Show>
+      </div>
       <div class={styles.choices}>
         <SchemeSwitch />
         <LanguageChoice />

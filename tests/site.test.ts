@@ -29,10 +29,7 @@ const open = async (path: string) => {
 
 const optionsOf = (page: Page) => page.getByRole("group", { name: "Opciones" }).locator("label");
 
-const openSheet = async (page: Page) => {
-  await page.getByRole("button", { name: "Hoja", exact: true }).click();
-  await page.getByRole("img", { name: "Hoja para resolver" }).waitFor();
-};
+const sheetOf = (page: Page) => page.getByRole("img", { name: "Hoja para resolver" });
 
 test("an answer is checked, explained, saved and followed by another question", async () => {
   const page = await open("/pruebas/2025-1/mc1a?serie=practica");
@@ -60,18 +57,37 @@ test("an answer is checked, explained, saved and followed by another question", 
   await page.getByRole("heading", { name: /^1 de \d+ bien respondidas/ }).waitFor();
 });
 
-test("the drawings to choose from stay beside a sheet that takes over the statement's", async () => {
+test("a question shows the figures of its statement and of its options over the sheet", async () => {
   const page = await open("/pruebas/2023-2/em6a");
+  await sheetOf(page).waitFor();
   await optionsOf(page).first().waitFor();
 
   const shown = (part: Locator) => part.getByRole("img").and(page.locator(".figure")).count();
-  const inStatement = async () => (await shown(page.locator("form"))) - 5;
   expect(await shown(optionsOf(page))).toBe(5);
-  expect(await inStatement()).toBeGreaterThan(0);
+  expect(await shown(page.locator("form"))).toBeGreaterThan(5);
+});
 
-  await openSheet(page);
-  expect(await shown(optionsOf(page))).toBe(5);
-  expect(await inStatement()).toBe(0);
+test("a question that was moved aside stays there at the next one", async () => {
+  const page = await open("/pruebas/2023-2/mc1a");
+  const leftOf = async () => Math.round((await page.locator("form").boundingBox())!.x);
+  const grip = page.getByRole("button", { name: "Mover la pregunta con las flechas" });
+  await grip.waitFor();
+  const start = await leftOf();
+
+  const handle = (await grip.boundingBox())!;
+  await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(handle.x + handle.width / 2 + 100, handle.y + 60, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(leftOf).toBe(start + 100);
+
+  await page.getByRole("button", { name: "No sé" }).click();
+  await page.getByRole("link", { name: "Siguiente" }).click();
+  await page.waitForURL("**/mc1b");
+  await expect.poll(leftOf).toBe(start + 100);
+
+  await grip.press("Home");
+  await expect.poll(leftOf).toBe(start);
 });
 
 test("the reviews that are due count down to an end", async () => {
@@ -102,18 +118,19 @@ test("the reviews that are due count down to an end", async () => {
   await page.getByRole("button", { name: "No sé" }).waitFor();
 });
 
-/** Opens the empty sheet of the question, draws a line and waits until it is saved. */
+/** Draws a line on the empty sheet, right of the question, and waits until it is saved. */
 const draw = async (page: Page, width: number) => {
-  await openSheet(page);
-  const sheet = (await page.getByRole("img", { name: "Hoja para resolver" }).boundingBox())!;
-  await page.mouse.move(sheet.x + 40, sheet.y + 40);
+  await sheetOf(page).waitFor();
+  const question = (await page.locator("form").boundingBox())!;
+  const left = question.x + question.width + 40;
+  await page.mouse.move(left, 200);
   await page.mouse.down();
-  await page.mouse.move(sheet.x + 40 + width, sheet.y + 120, { steps: 5 });
+  await page.mouse.move(left + width, 280, { steps: 5 });
   await page.mouse.up();
   await expect.poll(async () => (await savedDrawings(page)).length).toBe(1);
 };
 
-test("the sheet stays open with its working when the question is opened again", async () => {
+test("the working is on the sheet when the question is opened again", async () => {
   const page = await open("/pruebas/2025-1/mc1a");
   // There is something to clear only once there is a drawing.
   const clear = page.getByRole("button", { name: "Borrar todo" });
@@ -122,11 +139,19 @@ test("the sheet stays open with its working when the question is opened again", 
 
   await page.reload();
   await expect.poll(() => clear.isVisible()).toBe(true);
+});
 
-  await page.getByRole("button", { name: "Hoja", exact: true }).click();
-  await page.reload();
+test("a phone shows the question alone until the sheet is asked for", async () => {
+  const page = await open("/pruebas/2025-1/mc1a");
+  await page.setViewportSize({ width: 390, height: 844 });
   await optionsOf(page).first().waitFor();
-  expect(await page.getByRole("img", { name: "Hoja para resolver" }).count()).toBe(0);
+  expect(await sheetOf(page).isVisible()).toBe(false);
+
+  const toggle = page.getByRole("button", { name: "Hoja", exact: true });
+  await toggle.click();
+  await sheetOf(page).waitFor();
+  await toggle.click();
+  await sheetOf(page).waitFor({ state: "hidden" });
 });
 
 const load = async (page: Page, buffer: Buffer) => {

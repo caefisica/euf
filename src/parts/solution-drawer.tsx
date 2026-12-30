@@ -12,6 +12,7 @@ import { LabelledLinks } from "./labelled-links.tsx";
 import { OptionReasons } from "./option-reasons.tsx";
 import { OFFICIAL } from "./options.tsx";
 import { ReportLink } from "./report-link.tsx";
+import { createRoomy } from "./roomy.ts";
 import { Section } from "./section.tsx";
 import { SideDrawer } from "./side-drawer.tsx";
 import styles from "./solution-drawer.module.css";
@@ -31,6 +32,7 @@ type SolutionDrawerProps = {
 
 /** Why the chosen option is wrong, the solution, and why the others are wrong. */
 export function SolutionDrawer(props: SolutionDrawerProps) {
+  const roomy = createRoomy();
   const missed = createMemo(() => (props.chosen === OFFICIAL ? undefined : props.chosen));
   const others = () =>
     props.order.filter((option) => option !== OFFICIAL && option !== props.chosen);
@@ -50,13 +52,11 @@ export function SolutionDrawer(props: SolutionDrawerProps) {
       trigger="Solución"
       title="Solución"
       actions={
-        <Show when={props.next}>
-          {(href) => (
-            <LinkButton class={styles.next} variant="primary" href={href()}>
-              Siguiente
-            </LinkButton>
-          )}
-        </Show>
+        props.next && !roomy() ? (
+          <LinkButton variant="primary" href={props.next}>
+            Siguiente
+          </LinkButton>
+        ) : undefined
       }
     >
       <div class={styles.solution}>

@@ -6,10 +6,28 @@
   min-width: 0;
 }
 
+/* A line goes over each row. The panel's own edge closes the last one. */
 .reference {
-  --accordion-title-size: var(--text-lg);
+  --accordion-rule: 0 solid;
+  --accordion-title-size: var(--text-base);
+  --accordion-title-weight: var(--weight-strong);
   --accordion-content-color: var(--fg);
+  --accordion-hover-decoration: none;
+  --accordion-duration: 350ms;
+  --accordion-exit: 250ms;
+  --accordion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   align-self: stretch;
   min-width: 0;
-  margin-block-start: var(--space-2);
+  margin-block: var(--space-1) calc(-1 * var(--space-4));
+}
+
+.reference [data-slot="accordion-item"] {
+  border-block-start: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference {
+    --accordion-duration: 0ms;
+    --accordion-exit: 0ms;
+  }
 }
