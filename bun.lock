@@ -12,7 +12,6 @@
         "@solidjs/web": "^2",
         "@ui-sdk/core": "^0.1.0-beta.26",
         "@ui-sdk/solid": "^0.1.0-beta.26",
-        "lucide": "^1.96.0",
         "solid-js": "^2",
       },
       "devDependencies": {
@@ -20,6 +19,7 @@
         "@expo-google-fonts/inter": "^0.4.3",
         "@resvg/resvg-js": "^2.6.2",
         "@solidjs/vite-plugin": "^3",
+        "@tabler/icons": "^3.64.0",
         "@types/bun": "^1.5.0",
         "eslint-plugin-solid": "~0.20.1",
         "marked": "^18.4.4",
@@ -358,6 +358,8 @@
 
     "@speed-highlight/core": ["@speed-highlight/core@1.2.24", "", {}, "sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw=="],
 
+    "@tabler/icons": ["@tabler/icons@3.64.0", "", {}, "sha512-m+HyW4yDcWhYY1nwFvSvgwx4rjKiGmPKLXsjfW3+WqMNfmOVybBRRwamQ7f6V1Da4DaLWN72To6KOgD/3G/huA=="],
+
     "@tybys/wasm-util": ["@tybys/wasm-util@0.11.3", "", {}, "sha512-XH2aTATkLWMdOSvCl33Ntplqo75WQThGtsY1Qo7Fw7tMVh4HimC06fVYlZnErRZbBUNvmK5caxo3CZJxyHTsiQ=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
@@ -503,8 +505,6 @@
     "lightningcss-win32-arm64-msvc": ["lightningcss-win32-arm64-msvc@1.33.0", "", { "os": "win32", "cpu": "arm64" }, "sha512-1K+MPfLSFVpphzpdbfkhlWk6wBrTObBzS2T6db10PNOZgR9GoVsAWzwNyuhUYYbTp23j+4RrncfujZ4uAzXvwA=="],
 
     "lightningcss-win32-x64-msvc": ["lightningcss-win32-x64-msvc@1.33.0", "", { "os": "win32", "cpu": "x64" }, "sha512-OlEICDx/Xl0FqSp4bry8zFnCvGpig3Gl4gCquvYwHuqJKEC1+n9NgDniFvqHGmMv1ZkqDJrDqKKSykTDX+ehuA=="],
-
-    "lucide": ["lucide@1.96.0", "", {}, "sha512-ghqF7plsmPz9v5I7i6bk26/y+wuv79yc6k0/0ZVj8rk+GcKYEvRbmXFHKzg9323yULu1BUudS5wBtZVJJ5yfQQ=="],
 
     "magic-string": ["magic-string@0.30.21", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.5" } }, "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ=="],
 

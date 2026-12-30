@@ -1,7 +1,7 @@
 import { Button } from "@risinghq/ui/solid/button";
 import type { JSX } from "@solidjs/web";
-import { PenLine } from "lucide";
-import { createSignal, Show } from "solid-js";
+import { createSignal } from "solid-js";
+import pencil from "tabler:pencil";
 
 import { ActionIcon } from "./action-icon.tsx";
 import styles from "./question-desk.module.css";
@@ -23,9 +23,12 @@ type QuestionDeskProps = {
   start?: JSX.Element;
   /** The button that goes on. */
   main: JSX.Element;
-  outcome?: Outcome;
+  /** How the answer went, once it is checked. */
+  outcome: Outcome | undefined;
+  /** The letter of the official answer. */
+  official: string;
   onSubmit?: () => void;
-  /** The question, from its statement to its solution. */
+  /** The question, from its statement to its hints. */
   children: JSX.Element;
 };
 
@@ -36,7 +39,11 @@ type QuestionDeskProps = {
 export function QuestionDesk(props: QuestionDeskProps) {
   const [sheetOpen, setSheetOpen] = createSignal(false);
   return (
-    <div class={styles.desk} data-sheet-open={sheetOpen() ? "" : undefined}>
+    <div
+      class={styles.desk}
+      data-sheet-open={sheetOpen() ? "" : undefined}
+      data-checked={props.outcome ? "" : undefined}
+    >
       <div class={styles.light}>{props.light}</div>
       <form
         class={styles.form}
@@ -47,19 +54,21 @@ export function QuestionDesk(props: QuestionDeskProps) {
       >
         <div class={styles.place}>{props.place}</div>
         <div class={styles.read}>{props.children}</div>
+        <div class={styles.verdict}>
+          <Verdict outcome={props.outcome} official={props.official} />
+        </div>
         <div class={styles.links}>{props.links}</div>
-        <div class={styles.bar} data-outcome={props.outcome}>
+        <div class={styles.bar}>
           <Button
             type="button"
             class={styles.toggle}
             aria-expanded={sheetOpen() ? "true" : "false"}
             onClick={() => setSheetOpen((open) => !open)}
           >
-            <ActionIcon icon={PenLine} />
+            <ActionIcon icon={pencil} />
             Hoja
           </Button>
           <div class={styles.start}>{props.start}</div>
-          <Show when={props.outcome}>{(outcome) => <Verdict outcome={outcome()} />}</Show>
           <div class={styles.main}>{props.main}</div>
         </div>
       </form>

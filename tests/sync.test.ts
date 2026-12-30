@@ -81,7 +81,7 @@ const answer = async (page: Page) => {
     .first()
     .click({ position: { x: 20, y: 20 } });
   await page.getByRole("button", { name: "Comprobar" }).click();
-  await page.getByRole("heading", { name: "Solución" }).waitFor();
+  await page.getByRole("button", { name: "Solución" }).waitFor();
 };
 
 const answered = async (page: Page) =>

@@ -1,31 +1,28 @@
+/* It takes the height and the space at the sides that its place gives it. */
 .verdict {
+  --_colour: var(--fg);
+  --_fill: var(--surface-raised);
   display: flex;
   gap: var(--space-2);
   align-items: center;
+  height: var(--verdict-height);
+  padding-inline: var(--verdict-edge);
+  background: linear-gradient(var(--_fill), var(--_fill)) var(--surface);
+  color: var(--_colour);
   font-weight: var(--weight-strong);
 }
 
 .verdict[data-outcome="right"] {
-  color: var(--success);
+  --_colour: var(--success);
+  --_fill: var(--success-soft);
 }
 
 .verdict[data-outcome="wrong"] {
-  color: var(--danger);
+  --_colour: var(--danger);
+  --_fill: var(--danger-soft);
 }
 
 .icon {
   flex: none;
   font-size: 1.25em;
-}
-
-/* On the smallest phones, and between a phone and a wide screen, the buttons
-   leave room only for the icon. The word is still read aloud. */
-@media (max-width: 23.99rem), (min-width: 40rem) and (max-width: 89.99rem) {
-  .text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 }

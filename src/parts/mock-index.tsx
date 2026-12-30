@@ -1,4 +1,7 @@
-import { For } from "solid-js";
+import { Icon, type IconNode } from "@risinghq/ui/solid/icon";
+import { For, Show } from "solid-js";
+import check from "tabler:check";
+import x from "tabler:x";
 
 import type { QuestionSummary } from "../content/types.ts";
 import { mockHref } from "../practice/links.ts";
@@ -69,6 +72,9 @@ const CELL_LABEL: Record<CellState, string> = {
   wrong: "incorrecta",
 };
 
+/** The colours alone would not tell the two apart for everyone. */
+const CELL_ICON: Partial<Record<CellState, IconNode>> = { right: check, wrong: x };
+
 function cellState(question: QuestionSummary, run: MockRun): CellState {
   if (run.finishedAt && earnsMark(question, run)) return "right";
   if (!isAnswered(question, run)) return isSeen(question, run) ? "skipped" : "unseen";
@@ -91,6 +97,7 @@ function Cell(props: { question: QuestionSummary; number: number; run: MockRun }
       aria-label={label()}
     >
       {props.number}
+      <Show when={CELL_ICON[state()]}>{(icon) => <Icon icon={icon()} />}</Show>
     </a>
   );
 }

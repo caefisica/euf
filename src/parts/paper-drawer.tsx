@@ -1,5 +1,5 @@
-import { List } from "lucide";
 import { createSignal } from "solid-js";
+import list from "tabler:list";
 
 import { paperById } from "../content/papers.ts";
 import type { QuestionSummary } from "../content/types.ts";
@@ -13,7 +13,7 @@ export function PaperDrawer(props: { question: QuestionSummary }) {
   return (
     <SideDrawer
       side="start"
-      icon={List}
+      icon={list}
       open={open()}
       onOpenChange={setOpen}
       trigger={`${props.question.paper} · ${props.question.label}`}

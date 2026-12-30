@@ -1,21 +1,54 @@
-import { Icon } from "@risinghq/ui/solid/icon";
-import { CircleCheck, CircleX } from "lucide";
+import { Icon, type IconNode } from "@risinghq/ui/solid/icon";
+import { Show } from "solid-js";
+import circleCheck from "tabler:circle-check";
+import circleMinus from "tabler:circle-minus";
+import circleX from "tabler:circle-x";
+import infoCircle from "tabler:info-circle";
 
 import styles from "./verdict.module.css";
 
-export type Outcome = "right" | "wrong";
+/** `flawed` is for a question whose official answer is wrong. */
+export type Outcome = "right" | "wrong" | "blank" | "annulled" | "flawed";
 
-const VERDICTS = {
-  right: { icon: CircleCheck, text: "Correcto" },
-  wrong: { icon: CircleX, text: "Incorrecto" },
+type VerdictProps = {
+  /** Nothing until the answer is checked. */
+  outcome: Outcome | undefined;
+  /** The letter of the official answer. */
+  official: string;
 };
 
-/** Says whether the answer was right. */
-export function Verdict(props: { outcome: Outcome }) {
+const ICONS: Record<Outcome, IconNode> = {
+  right: circleCheck,
+  wrong: circleX,
+  blank: circleMinus,
+  annulled: infoCircle,
+  flawed: infoCircle,
+};
+
+const text = (outcome: Outcome, official: string) =>
+  ({
+    right: "Correcto",
+    wrong: `Incorrecto. La correcta es la ${official}.`,
+    blank: `Sin responder. La correcta es la ${official}.`,
+    annulled: "Anulada: cuenta como acierto para todos.",
+    flawed: `La respuesta oficial es la ${official}.`,
+  })[outcome];
+
+/**
+ * The line that says how an answer went. Its element is there before the
+ * answer, because a screen reader announces only what changes inside one.
+ */
+export function Verdict(props: VerdictProps) {
   return (
-    <span class={styles.verdict} data-outcome={props.outcome} role="status">
-      <Icon class={styles.icon} icon={VERDICTS[props.outcome].icon} />
-      <span class={styles.text}>{VERDICTS[props.outcome].text}</span>
-    </span>
+    <div role="status">
+      <Show when={props.outcome}>
+        {(outcome) => (
+          <p class={styles.verdict} data-outcome={outcome()}>
+            <Icon class={styles.icon} icon={ICONS[outcome()]} />
+            {text(outcome(), props.official)}
+          </p>
+        )}
+      </Show>
+    </div>
   );
 }

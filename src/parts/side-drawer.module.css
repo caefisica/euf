@@ -1,7 +1,7 @@
 /* The ui library takes no class for the panel, so it is found by what it holds.
    It fills a phone. Anywhere wider, half the screen stays with the question. */
 [data-slot="drawer-content"]:has(.scroll) {
-  --_edge: var(--space-6);
+  --_edge: var(--space-4);
   width: 100vw;
   max-width: none;
   padding-inline: var(--_edge);
@@ -27,6 +27,7 @@
 
 @media (min-width: 40rem) {
   [data-slot="drawer-content"]:has(.scroll) {
+    --_edge: var(--space-6);
     width: min(36rem, 50vw);
   }
 }

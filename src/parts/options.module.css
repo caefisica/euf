@@ -49,9 +49,10 @@
   outline-offset: calc(-1 * var(--focus-width));
 }
 
-/* A circle to fill in, as on the answer sheet. Once checked, it holds the
-   verdict: beside the option there is no room for one on a phone. */
+/* A circle to fill in, as on the answer sheet. Once checked, the verdict is on
+   its edge: beside the option there is no room for one on a phone. */
 .letter {
+  position: relative;
   display: grid;
   place-items: center;
   width: 2rem;
@@ -90,32 +91,23 @@
   color: var(--surface);
 }
 
-.verdict {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-
-.verdict svg {
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* It starts where the text of its option does. */
-.reason {
-  padding: 0 var(--space-3) var(--space-3) calc(2rem + 2 * var(--space-3));
+.badge {
+  position: absolute;
+  inset: auto -0.5rem -0.375rem auto;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--_verdict);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--_verdict);
+  font-size: 0.875rem;
 }
 
 @media (min-width: 40rem) {
   .option {
     column-gap: var(--space-4);
     min-height: 4rem;
-  }
-
-  .reason {
-    padding-inline-start: calc(2rem + var(--space-3) + var(--space-4));
   }
 }

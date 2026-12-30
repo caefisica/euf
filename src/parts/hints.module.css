@@ -1,3 +1,14 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block-start: var(--space-2);
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
 .hints {
   display: flex;
   flex-direction: column;

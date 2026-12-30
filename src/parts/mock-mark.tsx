@@ -1,5 +1,5 @@
 import { Button } from "@risinghq/ui/solid/button";
-import { Flag } from "lucide";
+import flag from "tabler:flag";
 
 import type { QuestionSummary } from "../content/types.ts";
 import { isMarked, type MockRun } from "../practice/mock.ts";
@@ -12,11 +12,10 @@ export function MockMark(props: { question: QuestionSummary; run: MockRun }) {
   return (
     <Button
       type="button"
-      title="Volver después"
       aria-pressed={marked() ? "true" : "false"}
       onClick={() => toggleMockMark(props.question.paper, props.question.id)}
     >
-      <ActionIcon icon={Flag} />
+      <ActionIcon icon={flag} />
       Marcar
     </Button>
   );

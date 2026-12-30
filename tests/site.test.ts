@@ -35,7 +35,14 @@ test("an answer is checked, explained, saved and followed by another question", 
   await page.getByRole("button", { name: "Comprobar" }).click();
 
   await page.getByRole("status").getByText("Correcto").waitFor();
-  await page.getByRole("heading", { name: "Solución" }).waitFor();
+  await page.getByRole("button", { name: "Solución" }).click();
+  const solution = page.getByRole("dialog", { name: "Solución" });
+  await solution.getByRole("heading", { name: "Resolución" }).waitFor();
+
+  // The student may have gone back to the sheet, outside the panel.
+  await page.getByRole("status").click();
+  await page.keyboard.press("Escape");
+  await solution.waitFor({ state: "hidden" });
 
   await page.getByRole("link", { name: "Siguiente" }).press("Enter");
   await page.getByRole("button", { name: "No sé" }).waitFor();
@@ -271,7 +278,7 @@ test("a paper goes on where it was left, and keeps its filter on the way back", 
   const page = await open("/pruebas/2023-2");
   await page.getByRole("link", { name: "Empezar" }).click();
   await page.getByRole("button", { name: "No sé" }).click();
-  await page.getByRole("status").waitFor();
+  await page.getByRole("status").getByText("Sin responder").waitFor();
 
   await page.goto("/pruebas/2023-2");
   await page.getByText("Malas 1").click();

@@ -2,7 +2,6 @@ import { createEffect, createSignal, For } from "solid-js";
 
 import { Content } from "./content.tsx";
 import styles from "./hints.module.css";
-import { QuestionHelp } from "./question-help.tsx";
 
 /** The hints asked for so far. Each new one is brought into view. */
 export function Hints(props: { hints: string[] }) {
@@ -12,7 +11,8 @@ export function Hints(props: { hints: string[] }) {
     ({ element }) => element?.lastElementChild?.scrollIntoView({ block: "nearest" }),
   );
   return (
-    <QuestionHelp title="Pistas" live>
+    <section class={styles.section} aria-live="polite">
+      <h2 class={styles.title}>Pistas</h2>
       <ol ref={setList} class={styles.hints}>
         <For each={props.hints}>
           {(hint, place) => (
@@ -25,6 +25,6 @@ export function Hints(props: { hints: string[] }) {
           )}
         </For>
       </ol>
-    </QuestionHelp>
+    </section>
   );
 }
