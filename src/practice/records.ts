@@ -28,6 +28,8 @@ const YEAR_2100 = Date.UTC(2100);
 const OPTIONS = 5;
 /** Far more questions than a paper has, so that a record stays small. */
 const MAX_QUESTIONS = 100;
+/** A part for each letter. */
+const MAX_PARTS = 26;
 
 /**
  * Names a record by what it says, so that two devices that saved the same answer
@@ -52,11 +54,12 @@ export function parseRecord(value: unknown): ProgressRecord | undefined {
 }
 
 function parseAnswer(value: Record<string, unknown>): AnswerRecord | undefined {
-  const { question, right, at, hints, seconds } = value;
+  const { question, right, at, hints, seconds, parts } = value;
 
   if (!isQuestion(question)) return undefined;
   if (typeof right !== "boolean" || !isTime(at)) return undefined;
   if (!isOptionalCount(hints) || !isOptionalCount(seconds)) return undefined;
+  if (parts !== undefined && !isPartList(parts)) return undefined;
 
   return {
     kind: "answer",
@@ -65,6 +68,7 @@ function parseAnswer(value: Record<string, unknown>): AnswerRecord | undefined {
     at,
     ...(hints !== undefined && { hints }),
     ...(seconds !== undefined && { seconds }),
+    ...(parts !== undefined && { parts: [...parts] }),
   };
 }
 
@@ -113,6 +117,11 @@ const isQuestionList = (value: unknown): value is string[] =>
   Array.isArray(value) && value.length <= MAX_QUESTIONS && value.every(isQuestion);
 
 export const isTime = (value: unknown): value is number => isCount(value) && value < YEAR_2100;
+
+const isPartList = (value: unknown): value is boolean[] =>
+  Array.isArray(value) &&
+  value.length <= MAX_PARTS &&
+  value.every((part) => typeof part === "boolean");
 
 const isOptionalCount = (value: unknown): value is number | undefined =>
   value === undefined || isCount(value);

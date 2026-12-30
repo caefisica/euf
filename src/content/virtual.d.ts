@@ -3,6 +3,11 @@ declare module "virtual:papers" {
   export const BODIES: Record<string, () => Promise<import("./types.ts").PaperBodies>>;
 }
 
+declare module "virtual:problems" {
+  export const WRITTEN_PAPERS: import("./types.ts").WrittenPaper[];
+  export const PROBLEM_BODIES: Record<string, () => Promise<import("./types.ts").ProblemBodies>>;
+}
+
 declare module "virtual:theory" {
   /** The theory sheets, by topic. */
   export const SHEETS: Record<string, () => Promise<import("./types.ts").TheorySheet>>;

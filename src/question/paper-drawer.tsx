@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import list from "tabler:list";
 
-import { paperById } from "../content/papers.ts";
+import { anyPaperById } from "../content/problems.ts";
 import type { QuestionSummary } from "../content/types.ts";
 import { paths } from "../router.ts";
 import { QuestionList } from "../papers/question-list.tsx";
@@ -21,7 +21,7 @@ export function PaperDrawer(props: { question: QuestionSummary }) {
       href={paths.pruebas(props.question.paper)}
     >
       <QuestionList
-        questions={paperById(props.question.paper)!.questions}
+        questions={anyPaperById(props.question.paper)!.questions}
         current={props.question.id}
         onChoose={() => setOpen(false)}
       />

@@ -121,6 +121,52 @@ family({
 - Practice asks the printed question first and other values after that. The
   "Con otros valores" series starts with other values.
 
+## A written problem
+
+The exams before 2020 have problems in parts and no options. Each paper is a
+folder in `content/problemas/`, with the same `paper.json`. Each problem is a
+Markdown file:
+
+```md
+---
+title: Péndulo con varilla rígida
+topics: [lagrange, oscilaciones]
+---
+
+# pt
+
+The statement that all the parts share.
+
+(a) The first part.
+
+(b) The second part.
+
+# es
+
+# pistas
+
+(a) One hint for the part.
+
+# resultados
+
+(a) Where the part ends.
+
+# solución
+
+(a) The whole path to it.
+```
+
+- Every section has the same parts, in order, or the build stops. Write roman
+  numerals at the start of a line in bold, `**(i)**`, so that they do not count
+  as a part.
+- The reader solves a part, compares the result and says whether it came out. So
+  the result holds only the answer, with any choice that changes its form, such
+  as the origin of the energy. When the part asks for reasons or a sketch, the
+  result says what a good answer includes.
+- Written problems have their own list on the home page. Practice and mock exams
+  leave them out, and a review session brings back the ones that were missed.
+- `calculations/<paper>.py` recalculates their results too.
+
 ## Solutions on YouTube
 
 A paper's `videos.json` lists the videos that solve it. The paper page links to

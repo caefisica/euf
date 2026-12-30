@@ -7,13 +7,7 @@ import infoCircle from "tabler:info-circle";
 
 import type { Judgement } from "../practice/answers.ts";
 import styles from "./verdict.module.css";
-
-type VerdictProps = {
-  /** Nothing until the answer is checked. */
-  judgement: Judgement | undefined;
-  /** The letter of the official answer. */
-  official: string;
-};
+import type { VerdictLine } from "./verdicts.ts";
 
 const ICONS: Record<Judgement, IconNode> = {
   right: circleCheck,
@@ -23,27 +17,18 @@ const ICONS: Record<Judgement, IconNode> = {
   flawed: infoCircle,
 };
 
-const text = (judgement: Judgement, official: string) =>
-  ({
-    right: "Correcto",
-    wrong: `Incorrecto. La correcta es la ${official}.`,
-    blank: `Cuenta como mala. La correcta es la ${official}.`,
-    annulled: "Anulada: cuenta como acierto para todos.",
-    flawed: `La respuesta oficial es la ${official}.`,
-  })[judgement];
-
 /**
  * The line that says how an answer went. Its element is there before the
  * answer, because a screen reader announces only what changes inside one.
  */
-export function Verdict(props: VerdictProps) {
+export function Verdict(props: { line: VerdictLine | undefined }) {
   return (
     <div role="status">
-      <Show when={props.judgement}>
-        {(judgement) => (
-          <p class={styles.verdict} data-judgement={judgement()}>
-            <Icon class={styles.icon} icon={ICONS[judgement()]} />
-            {text(judgement(), props.official)}
+      <Show when={props.line}>
+        {(line) => (
+          <p class={styles.verdict} data-judgement={line().judgement}>
+            <Icon class={styles.icon} icon={ICONS[line().judgement]} />
+            {line().text}
           </p>
         )}
       </Show>

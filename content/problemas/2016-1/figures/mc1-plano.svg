@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M50 50V170H290Z"/>
+  <circle cx="80.7" cy="48.6" r="15" fill="currentColor" fill-opacity="0.15"/>
+  <path d="M240 170A50 50 0 0 1 245.3 147.6"/>
+  <text x="34" y="115" text-anchor="middle">*h*</text>
+  <text x="226" y="163" text-anchor="middle">*θ*</text>
+</svg>

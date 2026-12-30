@@ -3,12 +3,12 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal } from "solid-js";
 import pencil from "tabler:pencil";
 
-import type { Judgement } from "../practice/answers.ts";
 import { ActionIcon } from "../ui/action-icon.tsx";
 import { letDrag } from "./drag.ts";
 import styles from "./question-desk.module.css";
 import { Sheet } from "./sheet.tsx";
 import { Verdict } from "./verdict.tsx";
+import type { VerdictLine } from "./verdicts.ts";
 
 type QuestionDeskProps = {
   /** The line over the question. */
@@ -24,11 +24,9 @@ type QuestionDeskProps = {
   /** The button that goes on. */
   main: JSX.Element;
   /** How the answer went, once it is checked. */
-  judgement: Judgement | undefined;
-  /** The letter of the official answer. */
-  official: string;
+  verdict: VerdictLine | undefined;
   onSubmit?: () => void;
-  /** The question, from its statement to its options. */
+  /** The question, from its statement to its options or parts. */
   children: JSX.Element;
 };
 
@@ -50,7 +48,7 @@ export function QuestionDesk(props: QuestionDeskProps) {
     <div
       class={styles.desk}
       data-sheet-open={sheetOpen() ? "" : undefined}
-      data-checked={props.judgement ? "" : undefined}
+      data-checked={props.verdict ? "" : undefined}
     >
       <div class={styles.place}>{props.place}</div>
       <form
@@ -64,7 +62,7 @@ export function QuestionDesk(props: QuestionDeskProps) {
         <div class={styles.read}>{props.children}</div>
         <div class={styles.foot}>
           <div class={styles.verdict}>
-            <Verdict judgement={props.judgement} official={props.official} />
+            <Verdict line={props.verdict} />
           </div>
           <div class={styles.links}>{props.links}</div>
           <div class={styles.bar}>

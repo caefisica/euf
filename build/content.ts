@@ -5,7 +5,6 @@ import { join } from "node:path";
 
 import { areaOfCode } from "../src/content/areas.ts";
 import type {
-  OriginalLanguage,
   Paper,
   PaperBodies,
   QuestionBody,
@@ -16,6 +15,7 @@ import type {
 import { figureCopies } from "./figure.ts";
 import { naming, splitFront } from "./front.ts";
 import { markdownRenderer } from "./markdown.ts";
+import { originalLanguage, section, type Sections, splitItems, splitSections } from "./sections.ts";
 import { type Family, withOtherValues } from "./values.ts";
 import { areaVideos, questionVideos, readVideos } from "./videos.ts";
 
@@ -82,18 +82,8 @@ export function compilePaper(root: string, id: string, families: Family[] = []):
 
 type Front = { title: string; topics: string[]; paper: boolean; annulled?: true; flawed?: true };
 
-type Sections = Record<string, string>;
-
-function splitSections(text: string): Sections {
-  const sections: Sections = {};
-  for (const part of text.split(/^# /m).slice(1)) {
-    const end = part.indexOf("\n");
-    sections[part.slice(0, end).trim()] = part.slice(end + 1).trim();
-  }
-  return sections;
-}
-
-function summarize(
+/** What a question's code and front matter say about it. */
+export function summarize(
   paper: string,
   code: string,
   front: Front,
@@ -123,8 +113,6 @@ function summarize(
   };
 }
 
-const originalLanguage = (sections: Sections): OriginalLanguage => ("en" in sections ? "en" : "pt");
-
 function compileBody(sections: Sections, render: Render, videos: VideoLink[]): QuestionBody {
   const original = compileText(section(sections, originalLanguage(sections)), render);
   const es = compileText(section(sections, "es"), render, original.options);
@@ -144,12 +132,6 @@ function compileReasons(source: string, render: Render): string[] {
   const reasons = splitItems(source, /^\d+\. /m).map(render);
   if (reasons.length !== 4) throw new Error(`explains ${reasons.length} wrong options, not 4`);
   return reasons;
-}
-
-function section(sections: Sections, name: string): string {
-  const text = sections[name];
-  if (!text) throw new Error(`has no "# ${name}" section`);
-  return text;
 }
 
 /**
@@ -175,12 +157,4 @@ function compileText(source: string, render: Render, original?: string[]): Quest
 function compileStatement(source: string, render: Render): Omit<QuestionText, "options"> {
   const statement = render(source);
   return { statement, figures: figureCopies(statement) };
-}
-
-/** The items of a list, each with its indentation removed. */
-function splitItems(source: string, marker: RegExp): string[] {
-  return source
-    .split(marker)
-    .slice(1)
-    .map((item) => item.replaceAll(/^ {2,3}/gm, "").trim());
 }

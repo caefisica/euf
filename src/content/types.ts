@@ -65,6 +65,27 @@ export type QuestionBody = {
 /** The bodies of one paper, by question code: as printed, and then with each of its other values. */
 export type PaperBodies = Record<string, QuestionBody[]>;
 
+/** A problem in parts (a), (b), (c), solved on paper and marked by its reader. */
+export type ProblemSummary = QuestionSummary & { parts: number };
+
+/** A paper from the years when the exam was written by hand. */
+export type WrittenPaper = Omit<Paper, "questions"> & { questions: ProblemSummary[] };
+
+/** The text of a problem as HTML: what its parts share, and each part. */
+export type ProblemText = Pick<QuestionText, "statement" | "figures"> & { parts: string[] };
+
+/** The lists have one text for each part. */
+export type ProblemBody = {
+  text: Record<Reading, ProblemText>;
+  hints: string[];
+  /** Where the part ends, or what a good answer says, without the steps. */
+  results: string[];
+  solutions: string[];
+};
+
+/** The bodies of one written paper, by problem code. */
+export type ProblemBodies = Record<string, ProblemBody>;
+
 export type PageLink = { title: string; href: string };
 
 /** A page of theory as HTML, and the notes that go further. */

@@ -2,7 +2,8 @@ import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 
 import { AREA_IDS, topicById } from "../content/areas.ts";
-import { questionById, QUESTIONS } from "../content/papers.ts";
+import { QUESTIONS } from "../content/papers.ts";
+import { anyQuestionById } from "../content/problems.ts";
 import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { questionHref } from "../navigation/addresses.ts";
 import { outcomeOf, type Outcome } from "../practice/progress.ts";
@@ -121,7 +122,7 @@ const isOnLabel = (event: Event) =>
 /** The question of a line to open: one still to learn, if there is any. */
 function toLearnFirst({ questions }: Line): QuestionSummary {
   const id = questions.find((each) => outcomeOf(latest(), each) !== "right") ?? questions[0]!;
-  return questionById(id)!;
+  return anyQuestionById(id)!;
 }
 
 const OUTCOME: Record<Outcome, string[]> = { unseen: [], right: ["bien"], wrong: ["mal"] };
