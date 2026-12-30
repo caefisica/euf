@@ -65,7 +65,7 @@ const signIn = async (page: Page, email: string) => {
 };
 
 /** Leaves a question, which has no link to the account, for the home page. */
-const goHome = (page: Page) => page.getByRole("link", { name: "EUF", exact: true }).click();
+const goHome = (page: Page) => page.getByRole("link", { name: "EUF, inicio" }).click();
 
 /** Presses the button that asks, and then the one that does it. */
 const confirm = async (page: Page, name: string) => {

@@ -16,10 +16,10 @@ export default function PaperPage() {
     <Show when={paperById(params.paper)} fallback={<NotFound />}>
       {(paper) => (
         <PageLayout
-          title={`Prueba ${paper().id}`}
+          title={`Examen ${paper().id}`}
+          head={<PaperHeader class="page" paper={paper()} />}
           light={<LiveSpectrum areas={AREA_IDS} questions={paper().questions} />}
         >
-          <PaperHeader class="page" paper={paper()} />
           <PaperQuestions class="page" paper={paper()} />
         </PageLayout>
       )}

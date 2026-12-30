@@ -1,36 +1,57 @@
 .list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.row {
-  --spectrum-height: 2rem;
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  gap: var(--space-4);
-  align-items: center;
-  min-height: 3rem;
+.paper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-2);
+  padding: 0.625rem 0.625rem 0.875rem;
+  border-radius: var(--card-radius);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
   color: var(--fg);
   text-decoration: none;
+  transition: box-shadow 200ms;
+}
+
+.paper:hover {
+  box-shadow: var(--card-shadow-lifted);
+}
+
+.stage {
+  --spectrum-height: 3.5rem;
+  --spectrum-line: 2.5px;
+  flex: 0 0 100%;
+  padding: 1rem var(--space-3) 0;
+  border-radius: calc(var(--card-radius) - 0.625rem);
+  background: var(--surface-raised);
+  overflow: hidden;
 }
 
 .name {
-  font-size: var(--text-lg);
+  padding-inline-start: 0.375rem;
   font-weight: var(--weight-medium);
 }
 
-.row:hover .name {
-  text-decoration: underline;
-}
-
-/* The counts share a width, so the spectra end together. */
 .count {
-  min-width: 4.5rem;
+  padding-inline-end: 0.375rem;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
-  text-align: end;
-  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stage {
+    --spectrum-height: 4rem;
+  }
 }

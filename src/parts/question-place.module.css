@@ -29,6 +29,20 @@
   align-items: center;
 }
 
+/* The lines of an area take a fixed step. */
+.light {
+  --spectrum-height: 1.125rem;
+  --spectrum-line: 2px;
+  --spectrum-step: 0.4375rem;
+}
+
+/* A phone has no room for them beside the position. */
+@media (max-width: 39.99rem) {
+  .light {
+    display: none;
+  }
+}
+
 .detail {
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
@@ -41,9 +55,9 @@
   .origin,
   .choices {
     height: 3.25rem;
-    padding-inline: var(--space-1);
+    padding-inline: 0.4375rem;
     border: 1px solid var(--float-edge);
-    border-radius: var(--float-radius);
+    border-radius: 99px;
     background: var(--float-bg);
     box-shadow: var(--float-shadow);
     pointer-events: auto;
@@ -51,20 +65,6 @@
 
   .origin {
     flex-wrap: nowrap;
-    padding-inline-start: var(--space-5);
-  }
-
-  .origin:has(.detail) {
-    padding-inline-end: var(--space-4);
-  }
-
-  /* The pill already gives its button an edge. */
-  .origin button:not([aria-expanded="true"], :hover) {
-    background: none;
-  }
-
-  .origin button {
-    border-color: transparent;
-    box-shadow: none;
+    padding-inline: var(--space-5);
   }
 }

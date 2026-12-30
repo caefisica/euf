@@ -10,8 +10,6 @@ import { Sheet } from "./sheet.tsx";
 import { type Outcome, Verdict } from "./verdict.tsx";
 
 type QuestionDeskProps = {
-  /** The spectrum along the top edge of the screen. */
-  light: JSX.Element;
   /** The line over the question. */
   place: JSX.Element;
   /** The name that the working is saved under. */
@@ -53,7 +51,6 @@ export function QuestionDesk(props: QuestionDeskProps) {
       data-sheet-open={sheetOpen() ? "" : undefined}
       data-checked={props.outcome ? "" : undefined}
     >
-      <div class={styles.light}>{props.light}</div>
       <div class={styles.place}>{props.place}</div>
       <form
         ref={setCard}

@@ -17,7 +17,7 @@ export function PaperDrawer(props: { question: QuestionSummary }) {
       open={open()}
       onOpenChange={setOpen}
       trigger={`${props.question.paper} · ${props.question.label}`}
-      title={`Prueba ${props.question.paper}`}
+      title={`Examen ${props.question.paper}`}
       href={paths.pruebas(props.question.paper)}
     >
       <QuestionList

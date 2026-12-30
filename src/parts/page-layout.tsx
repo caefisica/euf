@@ -7,16 +7,21 @@ import { PageTitle } from "./page-title.tsx";
 type PageLayoutProps = {
   /** The name of the page in the browser's tab. */
   title: string;
-  /** The spectrum that runs across the top. */
+  /** What the page starts with: its name and the ways on. */
+  head: JSX.Element;
+  /** The spectrum under the head, of what the page is about. */
   light: JSX.Element;
-  children: JSX.Element;
+  children?: JSX.Element;
 };
 
 export function PageLayout(props: PageLayoutProps) {
   return (
     <div class={styles.layout}>
       <PageTitle>{pageTitle(props.title)}</PageTitle>
-      <div class={styles.light}>{props.light}</div>
+      {props.head}
+      <div class="page">
+        <div class={styles.light}>{props.light}</div>
+      </div>
       {props.children}
     </div>
   );

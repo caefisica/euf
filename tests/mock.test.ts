@@ -105,7 +105,7 @@ test("a finished mock leads through its misses, and then to the paper", async ()
   await page.getByRole("button", { name: "No sé" }).click();
   await page.getByRole("link", { name: "Siguiente" }).click();
   await page.waitForURL("**/pruebas/2026-1");
-  await expect.poll(() => page.title()).toBe("Prueba 2026-1: EUF");
+  await expect.poll(() => page.title()).toBe("Examen 2026-1: EUF");
 });
 
 test("a run left open is handed in at its four hours, once", async () => {

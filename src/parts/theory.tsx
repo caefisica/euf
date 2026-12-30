@@ -43,7 +43,7 @@ export function TopicsTheory(props: { topics: Topic[] }) {
     <div class={styles.topics}>
       <For each={props.topics}>
         {(topic) => (
-          <Section title={topic.name} size="medium">
+          <Section title={topic.name} size="small">
             <Theory topic={topic} />
           </Section>
         )}

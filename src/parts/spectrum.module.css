@@ -1,49 +1,39 @@
-/* Whoever places it sets `--spectrum-height`, and can fade the lines with
-   `--spectrum-lines-opacity`. */
+/* Whoever places it sets `--spectrum-height`, `--spectrum-line` for the widest a
+   line can be, and `--spectrum-step` and `--spectrum-most-step` for the least
+   and the most that two lines can be apart. */
 .spectrum {
-  position: relative;
-  height: var(--spectrum-height, 1.5rem);
-  background: linear-gradient(to right in oklch, var(--area-from), var(--area-to));
+  display: flex;
+  height: var(--spectrum-height, 3rem);
 }
 
-.lines {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--spectrum-dark);
-  opacity: var(--spectrum-lines-opacity, 1);
-  transition: opacity 150ms var(--ease-out);
+.line {
+  --_hue: color-mix(in oklch, var(--area-from), var(--area-to) var(--_place));
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-width: var(--spectrum-step, 0);
+  max-width: var(--spectrum-most-step, none);
 }
 
-/* The line of the question on screen goes out when it is answered. */
-.current {
-  transform-origin: 0 100%;
-  transition: transform 700ms var(--ease-out);
+.line::before {
+  width: clamp(1px, 45%, var(--spectrum-line, 4px));
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--_hue) var(--_colour), var(--spectrum-pale));
+  transform: scaleY(calc(var(--_level) * var(--_lift)));
+  transform-origin: 50% 100%;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 500ms;
+  content: "";
+}
+
+.line[data-current]::before {
+  background: var(--fg);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .current {
+  .line::before {
     transition: none;
   }
-}
-
-/* An arrow under the light points at the line of the question on screen. */
-.pointer {
-  position: absolute;
-  top: calc(100% + 1px);
-  width: 0.625rem;
-  height: 0.375rem;
-  translate: -50% 0;
-  background: var(--fg);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.row {
-  display: flex;
-}
-
-.part {
-  flex: 1;
 }

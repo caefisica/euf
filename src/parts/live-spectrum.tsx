@@ -6,21 +6,25 @@ import { questionById, QUESTIONS } from "../content/papers.ts";
 import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { questionHref } from "../practice/links.ts";
 import { outcomeOf, type Outcome } from "../practice/progress.ts";
-import { nearestLine, placeLines, type PlacedLine } from "../practice/spectrum.ts";
+import { lineAt, spectrumLines, type Line } from "../practice/spectrum.ts";
 import { latest } from "../store/attempts.ts";
 import styles from "./live-spectrum.module.css";
-import { SpectrumRow } from "./spectrum.tsx";
+import { Spectrum } from "./spectrum.tsx";
 
 type LiveSpectrumProps = {
-  /** The areas side by side, each with an equal stretch of the light. */
+  /** The areas side by side. */
   areas: AreaId[];
   questions: QuestionSummary[];
+  /** How many lines an area can have: fewer where it is narrow. */
+  most?: number;
   class?: string;
 };
 
 /** The spectrum of the whole site, for a page about no question in particular. */
-export function WholeSpectrum() {
-  return <LiveSpectrum areas={AREA_IDS} questions={QUESTIONS} />;
+export function WholeSpectrum(props: { most?: number; class?: string }) {
+  return (
+    <LiveSpectrum class={props.class} areas={AREA_IDS} questions={QUESTIONS} most={props.most} />
+  );
 }
 
 type LinkEvent = PointerEvent & { currentTarget: HTMLAnchorElement };
@@ -34,12 +38,12 @@ type LinkEvent = PointerEvent & { currentTarget: HTMLAnchorElement };
  * readers skip this one.
  */
 export function LiveSpectrum(props: LiveSpectrumProps) {
-  const lines = createMemo(() => placeLines(props.areas, props.questions));
-  const [picked, setPicked] = createSignal<PlacedLine>();
+  const lines = createMemo(() => spectrumLines(props.areas, props.questions, props.most));
+  const [picked, setPicked] = createSignal<number>();
   const [byTouch, setByTouch] = createSignal(false);
   const [link, setLink] = createSignal<HTMLAnchorElement>();
   const question = createMemo(() => {
-    const line = picked();
+    const line = lines()[picked() ?? -1];
     return line && toLearnFirst(line);
   });
 
@@ -50,7 +54,7 @@ export function LiveSpectrum(props: LiveSpectrumProps) {
   const pick = (event: LinkEvent) => {
     const box = event.currentTarget.getBoundingClientRect();
     setByTouch(event.pointerType === "touch");
-    setPicked(nearestLine(lines(), (event.clientX - box.left) / box.width));
+    setPicked(lineAt(lines().length, (event.clientX - box.left) / box.width));
   };
 
   const press = (event: LinkEvent) => {
@@ -64,7 +68,7 @@ export function LiveSpectrum(props: LiveSpectrumProps) {
 
   // What a finger picked stays until it touches something else.
   createEffect(
-    () => (picked() && byTouch() ? link() : undefined),
+    () => (picked() !== undefined && byTouch() ? link() : undefined),
     (element) => {
       if (!element) return;
       const dismiss = (event: PointerEvent) => {
@@ -80,7 +84,6 @@ export function LiveSpectrum(props: LiveSpectrumProps) {
       ref={setLink}
       class={[styles.light, props.class]}
       href={question() && questionHref(question()!)}
-      data-picked={picked() ? "" : undefined}
       tabindex="-1"
       aria-hidden="true"
       draggable="false"
@@ -90,18 +93,19 @@ export function LiveSpectrum(props: LiveSpectrumProps) {
       onPointerCancel={() => setPicked(undefined)}
       onClick={open}
     >
-      <SpectrumRow class={styles.row} areas={props.areas} questions={props.questions} />
-      <Show when={picked()}>
-        {(line) => (
-          <span
-            class={styles.line}
-            style={{ left: `${line().from * 100}%`, width: `${line().width * 100}%` }}
-          />
-        )}
-      </Show>
+      <Spectrum
+        class={styles.lines}
+        areas={props.areas}
+        questions={props.questions}
+        most={props.most}
+        picked={picked()}
+      />
       <Show when={question()}>
         {(shown) => (
-          <span class={styles.label} style={{ "--_at": `${centreOf(picked()!) * 100}%` }}>
+          <span
+            class={styles.label}
+            style={{ "--_at": `${((picked()! + 0.5) / lines().length) * 100}%` }}
+          >
             <span class={styles.title}>{shown().title}</span>
             <span class={styles.detail}>{detailOf(shown())}</span>
           </span>
@@ -114,10 +118,8 @@ export function LiveSpectrum(props: LiveSpectrumProps) {
 const isOnLabel = (event: Event) =>
   event.target instanceof Element && event.target.closest(`.${styles.label}`) !== null;
 
-const centreOf = (line: PlacedLine) => line.from + line.width / 2;
-
 /** The question of a line to open: one still to learn, if there is any. */
-function toLearnFirst({ questions }: PlacedLine): QuestionSummary {
+function toLearnFirst({ questions }: Line): QuestionSummary {
   const id = questions.find((each) => outcomeOf(latest(), each) !== "right") ?? questions[0]!;
   return questionById(id)!;
 }

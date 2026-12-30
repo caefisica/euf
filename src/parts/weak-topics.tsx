@@ -11,14 +11,14 @@ export function WeakTopics(props: { scores: TopicScore[] }) {
     <ul class={styles.list}>
       <For each={props.scores}>
         {({ topic, right, answered }) => (
-          <li class={styles.item}>
+          <li>
             <a
               class={styles.topic}
               data-area={topic.area.id}
               href={practiceHref(topicSeries(topic)) ?? String(paths.teoria(topic.id))}
             >
               <span class={styles.mark} />
-              <span class={styles.name}>{topic.name}</span>
+              <span>{topic.name}</span>
               <span class={styles.score}>
                 {right} de {answered} bien
               </span>

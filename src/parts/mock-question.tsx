@@ -71,7 +71,6 @@ export function MockQuestion(props: MockQuestionProps) {
 
   return (
     <QuestionDesk
-      light={<MockStrip questions={props.questions} run={props.run} current={props.question} />}
       place={
         <QuestionPlace
           position={
@@ -80,6 +79,7 @@ export function MockQuestion(props: MockQuestionProps) {
               {number()} de {props.questions.length}
             </LinkButton>
           }
+          light={<MockStrip questions={props.questions} run={props.run} current={props.question} />}
           detail={finished() ? undefined : props.timeLeft}
         />
       }

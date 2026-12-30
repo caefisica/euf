@@ -1,89 +1,57 @@
-import { createMemo, For, Show } from "solid-js";
+import { createMemo, For } from "solid-js";
 
 import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { outcomeOf, type Outcome } from "../practice/progress.ts";
-import { SPAN, spectrumLines, type Line } from "../practice/spectrum.ts";
+import { spectrumLines, type Line } from "../practice/spectrum.ts";
 import { latest } from "../store/attempts.ts";
 import styles from "./spectrum.module.css";
 
 type SpectrumProps = {
-  area: AreaId;
+  /** The areas side by side. */
+  areas: AreaId[];
   questions: QuestionSummary[];
-  /** The question on screen, whose line reaches out of the light. */
+  /** How many lines an area can have: fewer where it is narrow. */
+  most?: number;
+  /** The question on screen, whose line stands out from the light. */
   current?: string;
+  /** The line under the pointer, which rises with those beside it. */
+  picked?: number;
   class?: string;
 };
 
 /**
- * An area's stretch of light, with dark lines for the questions still to
- * learn: whole when unseen, half when the last answer was wrong.
+ * A line of light for each question, or for a few when there are many. A line
+ * starts pale. It grows and takes on its colour as its questions are learned,
+ * and it is short while their last answers are wrong.
  */
 export function Spectrum(props: SpectrumProps) {
-  const lines = createMemo(() => spectrumLines(props.questions));
-  const holdsCurrent = (line: Line) => line.questions.includes(props.current ?? "");
-  const current = () => lines().find(holdsCurrent);
-  const others = () => lines().filter((line) => !holdsCurrent(line));
-
+  const lines = createMemo(() => spectrumLines(props.areas, props.questions, props.most));
   return (
-    <div class={[styles.spectrum, props.class]} data-area={props.area} aria-hidden="true">
-      <svg class={styles.lines} viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none">
-        <path
-          d={others()
-            .map((line) => strokeOf(line, darkness(line)))
-            .join("")}
-        />
-        <Show when={current()}>
-          {(line) => (
-            <path
-              class={styles.current}
-              d={strokeOf(line(), 1)}
-              style={{ transform: `scaleY(${darkness(line())})` }}
-            />
-          )}
-        </Show>
-      </svg>
-      <Show when={current()}>
-        {(line) => (
+    <div class={[styles.spectrum, props.class]} aria-hidden="true">
+      <For each={lines()}>
+        {(line, index) => (
           <span
-            class={styles.pointer}
-            style={{ left: `${((line().x + line().width / 2) / SPAN) * 100}%` }}
-          />
-        )}
-      </Show>
-    </div>
-  );
-}
-
-const TO_LEARN: Record<Outcome, number> = { unseen: 1, wrong: 0.5, right: 0 };
-
-/** How much of a line is still dark, from 0 to 1. */
-function darkness({ questions }: Line): number {
-  const total = questions.reduce((sum, id) => sum + TO_LEARN[outcomeOf(latest(), id)], 0);
-  return total / questions.length;
-}
-
-const strokeOf = ({ x, width }: Line, part: number) =>
-  part ? `M${x} 100v${-100 * part}h${width}v${100 * part}z` : "";
-
-type SpectrumRowProps = {
-  areas: AreaId[];
-  questions: QuestionSummary[];
-  class?: string;
-};
-
-/** The spectra of several areas, joined. */
-export function SpectrumRow(props: SpectrumRowProps) {
-  return (
-    <div class={[styles.row, props.class]}>
-      <For each={props.areas}>
-        {(area) => (
-          <Spectrum
-            class={styles.part}
-            area={area}
-            questions={props.questions.filter((question) => question.area === area)}
+            class={styles.line}
+            data-area={line.area}
+            data-current={line.questions.includes(props.current ?? "") ? "" : undefined}
+            style={{
+              "--_place": `${line.place * 100}%`,
+              "--_colour": `${average(line, COLOUR) * 100}%`,
+              "--_level": average(line, LEVEL),
+              "--_lift": props.picked === undefined ? 1 : lift(index() - props.picked),
+            }}
           />
         )}
       </For>
     </div>
   );
 }
+
+const COLOUR: Record<Outcome, number> = { unseen: 0.4, wrong: 0.75, right: 1 };
+const LEVEL: Record<Outcome, number> = { unseen: 0.55, wrong: 0.3, right: 0.85 };
+
+const average = ({ questions }: Line, values: Record<Outcome, number>) =>
+  questions.reduce((sum, id) => sum + values[outcomeOf(latest(), id)], 0) / questions.length;
+
+/** How much a line grows, by how many lines away from the pointer it is. */
+const lift = (distance: number) => 1 + 0.4 * Math.exp(-(distance ** 2) / 10);

@@ -1,56 +1,41 @@
 .strip {
   display: flex;
-  height: var(--spectrum-height, 1.5rem);
-}
-
-.area {
-  display: flex;
-  flex-basis: 0;
-  background: linear-gradient(to right in oklch, var(--area-from), var(--area-to));
+  height: 1.75rem;
 }
 
 .question {
+  --_hue: color-mix(in oklch, var(--area-from), var(--area-to) var(--_place));
   position: relative;
-  flex: 1;
-}
-
-.question:hover {
-  background: color-mix(in oklch, var(--spectrum-dark) 30%, transparent);
-}
-
-@media (pointer: coarse) {
-  .question {
-    pointer-events: none;
-  }
-}
-
-.question::before,
-.question[data-current]::after {
-  position: absolute;
-  left: 50%;
-  width: 0.25rem;
-  translate: -50% 0;
-  content: "";
+  width: 0.375rem;
 }
 
 .question::before {
-  inset-block: 0;
-  background: var(--spectrum-dark);
-}
-
-.question[data-lit]::before {
-  content: none;
-}
-
-.question[data-marked]::before {
-  inset-block-start: 50%;
+  position: absolute;
+  inset: 0.375rem calc(50% - 1px);
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--_hue) 40%, var(--spectrum-pale));
+  transform: scaleY(0.55);
+  transform-origin: 50% 100%;
+  transition: transform var(--float-in);
   content: "";
 }
 
-.question[data-current]::after {
-  top: calc(100% + 1px);
-  width: 0.625rem;
-  height: 0.375rem;
+.question[data-lit]::before {
+  background: var(--_hue);
+  transform: none;
+}
+
+.question:hover::before,
+.question[data-current]::before {
   background: var(--fg);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: none;
+}
+
+.question[data-marked]::after {
+  position: absolute;
+  inset: auto calc(50% - 1.5px) 0;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--fg);
+  content: "";
 }

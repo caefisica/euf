@@ -17,14 +17,15 @@ export default function AreaPage() {
       {(area) => (
         <PageLayout
           title={area().name}
+          head={<Lead title={area().name} />}
           light={
             <LiveSpectrum
               areas={[area().id]}
               questions={QUESTIONS.filter((question) => question.area === area().id)}
+              most={72}
             />
           }
         >
-          <Lead title={area().name} />
           <TopicList class="page" topics={TOPICS.filter((topic) => topic.area === area())} />
         </PageLayout>
       )}

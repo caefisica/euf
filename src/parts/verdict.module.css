@@ -2,7 +2,7 @@
   display: flex;
   gap: var(--space-2);
   align-items: center;
-  font-weight: var(--weight-strong);
+  font-weight: var(--weight-medium);
 }
 
 .verdict[data-outcome="right"] {

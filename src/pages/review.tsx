@@ -4,7 +4,6 @@ import { Show } from "solid-js";
 import { ButtonStack } from "../parts/button-stack.tsx";
 import { CenteredLayout } from "../parts/centered-layout.tsx";
 import { CenteredText } from "../parts/centered-text.tsx";
-import { WholeSpectrum } from "../parts/live-spectrum.tsx";
 import { daysUntil } from "../practice/days.ts";
 import { dueReviews, firstReviewAt, practiceHref } from "../practice/links.ts";
 import { paths } from "../router.ts";
@@ -14,7 +13,7 @@ const isDone = () => !dueReviews() && firstReviewAt() !== undefined;
 /** Where the reviews start, and where they end once none is due. */
 export default function ReviewPage() {
   return (
-    <CenteredLayout title={isDone() ? "Estás al día" : "Repaso"} light={<WholeSpectrum />}>
+    <CenteredLayout title={isDone() ? "Estás al día" : "Repaso"}>
       <CenteredText>{stateText()}</CenteredText>
       <ButtonStack>
         <Show

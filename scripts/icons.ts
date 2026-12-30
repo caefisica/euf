@@ -12,6 +12,9 @@ await browser.close();
 
 async function draw(size: number) {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
-  await page.setContent(`<style>body { margin: 0 } svg { display: block }</style>${drawing}`);
+  // Phones round the corners themselves, so these are filled in.
+  await page.setContent(
+    `<style>body { margin: 0; background: #0a0a0b } svg { display: block }</style>${drawing}`,
+  );
   await page.screenshot({ path: `${PUBLIC}/icon-${size}.png` });
 }

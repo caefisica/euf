@@ -12,13 +12,18 @@ const loadExam = (): Promise<string> => import("virtual:exam").then((module) => 
 export default function ExamPage() {
   const html = createMemo(() => loadExam());
   return (
-    <PageLayout title="El examen" light={<WholeSpectrum />}>
-      <Lead title="El examen">
-        <p>
-          Unos 40 posgrados de Física de Brasil usan el EUF para elegir a sus estudiantes. Se toma
-          dos veces al año.
-        </p>
-      </Lead>
+    <PageLayout
+      title="El EUF"
+      head={
+        <Lead title="El EUF">
+          <p>
+            Unos 40 posgrados de Física de Brasil usan el EUF para elegir a sus estudiantes. Se toma
+            dos veces al año.
+          </p>
+        </Lead>
+      }
+      light={<WholeSpectrum />}
+    >
       <div class="page">
         <div class={styles.text}>
           <Content html={html()} />

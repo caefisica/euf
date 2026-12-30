@@ -1,12 +1,14 @@
+/* A link to it stops short of the header, which stays in view. */
 .section {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
+  scroll-margin-block-start: calc(var(--header-height) + var(--space-4));
 }
 
-.section[data-size="medium"] > .title {
-  font-size: var(--text-xl);
+.title {
+  font-size: var(--text-2xl);
 }
 
 .section[data-size="small"] > .title {

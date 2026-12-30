@@ -12,7 +12,7 @@ import { MockIndex } from "../parts/mock-index.tsx";
 import { MockQuestion } from "../parts/mock-question.tsx";
 import { MockResult } from "../parts/mock-result.tsx";
 import { PageLayout } from "../parts/page-layout.tsx";
-import { SpectrumRow } from "../parts/spectrum.tsx";
+import { Spectrum } from "../parts/spectrum.tsx";
 import { mockHref, roundNamed } from "../practice/links.ts";
 import {
   deadline,
@@ -88,24 +88,22 @@ function Run(props: RunProps & { now: number }) {
       when={opened()}
       keyed
       fallback={
-        <PageLayout
-          title={`Simulacro ${props.paper.id}`}
-          light={<SpectrumRow areas={AREA_IDS} questions={props.paper.questions} />}
+        <Show
+          when={isFinished(props.run) && props.run}
+          fallback={
+            <PageLayout
+              title={`Simulacro ${props.paper.id}`}
+              head={<Progress {...props} />}
+              light={<Spectrum areas={AREA_IDS} questions={props.paper.questions} />}
+            >
+              <MockIndex class="page" questions={props.questions} run={props.run} />
+            </PageLayout>
+          }
         >
-          <Show
-            when={isFinished(props.run) && props.run}
-            fallback={
-              <>
-                <Progress {...props} />
-                <MockIndex class="page" questions={props.questions} run={props.run} />
-              </>
-            }
-          >
-            {(result) => (
-              <MockResult paper={props.paper} questions={props.questions} run={result()} />
-            )}
-          </Show>
-        </PageLayout>
+          {(result) => (
+            <MockResult paper={props.paper} questions={props.questions} run={result()} />
+          )}
+        </Show>
       }
     >
       {(question) => (
@@ -138,29 +136,30 @@ function Start(props: { paper: Paper }) {
   return (
     <PageLayout
       title={`Simulacro ${props.paper.id}`}
-      light={<SpectrumRow areas={AREA_IDS} questions={props.paper.questions} />}
-    >
-      <Lead title={`Simulacro ${props.paper.id}`}>
-        <p>
-          40 preguntas en 4 horas, unos 6 minutos por pregunta. Sin pistas, teoría ni calculadora.
-        </p>
-        <p>
-          Salta las que te tomen mucho tiempo y vuelve a ellas al final. El reloj sigue aunque
-          cierres la página. Al acabar el tiempo se entrega solo.
-        </p>
-      </Lead>
-      <Actions class="page">
-        <Button
-          variant="primary"
-          onClick={() => {
-            startMock(props.paper.id);
-            navigate(mockHref(props.paper.id, { number: 1 }));
-          }}
-        >
-          Empezar
-        </Button>
-      </Actions>
-    </PageLayout>
+      head={
+        <Lead title={`Simulacro ${props.paper.id}`}>
+          <p>
+            40 preguntas en 4 horas, unos 6 minutos por pregunta. Sin pistas, teoría ni calculadora.
+          </p>
+          <p>
+            Salta las que te tomen mucho tiempo y vuelve a ellas al final. El reloj sigue aunque
+            cierres la página. Al acabar el tiempo se entrega solo.
+          </p>
+          <Actions>
+            <Button
+              variant="primary"
+              onClick={() => {
+                startMock(props.paper.id);
+                navigate(mockHref(props.paper.id, { number: 1 }));
+              }}
+            >
+              Empezar
+            </Button>
+          </Actions>
+        </Lead>
+      }
+      light={<Spectrum areas={AREA_IDS} questions={props.paper.questions} />}
+    />
   );
 }
 

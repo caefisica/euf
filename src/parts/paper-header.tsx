@@ -55,7 +55,7 @@ export function PaperHeader(props: { paper: Paper; class?: string }) {
 
   return (
     <header class={[styles.header, props.class]}>
-      <h1 class={styles.title}>Prueba {props.paper.id}</h1>
+      <h1>Examen {props.paper.id}</h1>
       <p class={styles.count}>
         {counts().right} de {props.paper.questions.length} bien
       </p>

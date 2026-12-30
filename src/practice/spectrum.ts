@@ -1,60 +1,53 @@
 import type { AreaId, QuestionSummary } from "../content/types.ts";
 import { seededRandom } from "./random.ts";
 
-/** The width that the lines are laid out on. */
-export const SPAN = 1000;
+/** An area with more questions than this shares its lines among them, unless told otherwise. */
+const MOST_LINES = 24;
 
-/** A lone question gets a line too, not a slab. */
-const WIDEST = 36;
-
-/** More lines than this blur into grey, so each one takes several questions. */
-const MOST_LINES = 48;
-
-export type Line = { questions: string[]; x: number; width: number };
-
-/** A line in a row of areas, as fractions of the row's width. */
-export type PlacedLine = { questions: string[]; from: number; width: number };
-
-/** The lines of several areas side by side, each area with an equal stretch. */
-export function placeLines(areas: AreaId[], questions: QuestionSummary[]): PlacedLine[] {
-  return areas.flatMap((area, place) =>
-    spectrumLines(questions.filter((question) => question.area === area)).map((line) => ({
-      questions: line.questions,
-      from: (place + line.x / SPAN) / areas.length,
-      width: line.width / SPAN / areas.length,
-    })),
-  );
-}
-
-/** The line closest to a point of the row, given as a fraction of its width. */
-export function nearestLine(lines: PlacedLine[], at: number): PlacedLine | undefined {
-  const distance = ({ from, width }: PlacedLine) => Math.max(from - at, at - from - width, 0);
-  return lines.reduce<PlacedLine | undefined>(
-    (nearest, line) => (nearest && distance(nearest) <= distance(line) ? nearest : line),
-    undefined,
-  );
-}
+/** A line of the spectrum. All of them are evenly apart. */
+export type Line = {
+  questions: string[];
+  area: AreaId;
+  /** Where it stands in its area, from 0 to 1, which gives its colour. */
+  place: number;
+};
 
 /**
- * A dark line for each question, uneven in place and width like those of a
- * star. A question keeps its line for as long as the list stays the same.
+ * The lines of several areas side by side, in the order of their questions.
+ * `most` is how many lines an area can have.
  */
-export function spectrumLines(questions: QuestionSummary[]): Line[] {
-  const ids = questions
-    .map(({ id }) => ({ id, rank: seededRandom(id)() }))
-    .toSorted((a, b) => a.rank - b.rank)
-    .map(({ id }) => id);
-  const count = Math.min(ids.length, MOST_LINES);
-  const slot = SPAN / count;
-
-  return Array.from({ length: count }, (_, place) => {
-    const from = Math.floor((place * ids.length) / count);
-    const to = Math.floor(((place + 1) * ids.length) / count);
-    const members = ids.slice(from, to);
-
-    const random = seededRandom(`${members[0]} line`);
-    const weight = random();
-    const width = Math.min(slot * (0.1 + 0.45 * weight ** 2), WIDEST * (0.4 + 0.6 * weight));
-    return { questions: members, x: slot * place + random() * (slot - width), width };
+export function spectrumLines(
+  areas: AreaId[],
+  questions: QuestionSummary[],
+  most = MOST_LINES,
+): Line[] {
+  return areas.flatMap((area) => {
+    const own = questions.filter((question) => question.area === area);
+    return shareOut(own, most).map((ids, index, all) => ({
+      questions: ids,
+      area,
+      place: (index + 0.5) / all.length,
+    }));
   });
+}
+
+/** The line at a point of the row, given as a fraction of its width. */
+export const lineAt = (count: number, at: number): number =>
+  Math.max(0, Math.min(count - 1, Math.floor(at * count)));
+
+/**
+ * The questions of each line. Those that share a line are drawn at random, so
+ * a paper just finished shows along the whole area. The draw never changes.
+ */
+function shareOut(questions: QuestionSummary[], most: number): string[][] {
+  const ids = questions.map((question) => question.id);
+  if (ids.length <= most) return ids.map((id) => [id]);
+
+  const drawn = ids
+    .map((id) => ({ id, rank: seededRandom(id)() }))
+    .toSorted((one, other) => one.rank - other.rank)
+    .map(({ id }) => id);
+  return Array.from({ length: most }, (_, line) =>
+    drawn.filter((_id, index) => index % most === line),
+  );
 }

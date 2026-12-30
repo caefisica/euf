@@ -61,7 +61,7 @@ export function FormulasFrom(props: { area: AreaId }) {
     <div class={styles.sections}>
       <For each={sections()}>
         {(section) => (
-          <Section title={section.title} size="medium">
+          <Section title={section.title} size="small">
             <Content html={section.html} />
           </Section>
         )}

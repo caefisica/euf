@@ -1,6 +1,6 @@
 /* The ui library takes no class for the panel, so it is found by what it holds.
    The page says where a card may float with `--float-top`, `--float-gap` and
-   `--float-card`. */
+   `--float-card`, and how much paper to leave beside it with `--float-keep`. */
 [data-slot="drawer-content"]:has(.scroll) {
   --_edge: var(--space-6);
   flex-direction: column;
@@ -9,7 +9,7 @@
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--float-edge);
-  border-radius: var(--float-radius);
+  border-radius: 1.75rem;
   background: var(--float-bg);
   box-shadow: var(--float-shadow);
   font-size: inherit;
@@ -110,7 +110,11 @@
     --_from-x: 1.5rem;
     --_from-y: 0rem;
     inset: var(--_top) var(--_gap) auto auto;
-    width: min(30rem, 100vw - var(--float-card, 0rem) - 3 * var(--_gap));
+    width: clamp(
+      26rem,
+      100vw - var(--float-card, 0rem) - var(--float-keep, 0rem) - 3 * var(--_gap),
+      30rem
+    );
     max-height: calc(100dvh - var(--_top) - var(--_gap));
   }
 

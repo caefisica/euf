@@ -81,16 +81,16 @@ function Practice(props: { question: QuestionSummary; values: number }) {
 
   return (
     <QuestionDesk
-      light={
-        <Spectrum
-          area={props.question.area}
-          questions={neighbours(props.question)}
-          current={props.question.id}
-        />
-      }
       place={
         <QuestionPlace
           position={<PaperDrawer question={props.question} />}
+          light={
+            <Spectrum
+              areas={[props.question.area]}
+              questions={neighbours(props.question)}
+              current={props.question.id}
+            />
+          }
           detail={series() === "repaso" ? reviewsLeft() : undefined}
         />
       }
