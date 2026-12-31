@@ -5,6 +5,8 @@ import styles from "./lead.module.css";
 
 type LeadProps = {
   title: JSX.Element;
+  /** Receives the title, for a page that moves the focus to it. */
+  titleRef?: (title: HTMLElement) => void;
   /** The end of the title, on its own line and quieter. */
   rest?: JSX.Element;
   /** What the page belongs to, over the title. */
@@ -26,7 +28,7 @@ export function Lead(props: LeadProps) {
           </a>
         )}
       </Show>
-      <h1 class={styles.title}>
+      <h1 ref={(title) => props.titleRef?.(title)} tabindex="-1" class={styles.title}>
         {props.title}{" "}
         <Show when={props.rest}>{(rest) => <span class={styles.rest}>{rest()}</span>}</Show>
       </h1>

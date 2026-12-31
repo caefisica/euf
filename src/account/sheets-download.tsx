@@ -1,22 +1,41 @@
 import { Button } from "@risinghq/ui/solid/button";
+import { createSignal, onSettled, Show } from "solid-js";
 
 import { allDrawings } from "../store/drawings.ts";
 import { saveFile } from "../ui/save-file.ts";
 import { AccountSection } from "./account-section.tsx";
 import { createTask } from "./task.ts";
 
-/** All the working done in this browser, as pages to read or print. */
+/** All the working done in this browser, as pages to read or print, once there is some. */
 export function SheetsDownload() {
   const task = createTask();
+  const [hasSheets, setHasSheets] = createSignal(false);
+
+  onSettled(() => {
+    void hasWorking().then(setHasSheets);
+  });
+
   return (
-    <AccountSection
-      title="Tus hojas"
-      text="Un PDF con todo lo que escribiste en este dispositivo, una página por hoja."
-      task={task}
-    >
-      <Button onClick={() => task.run(download)}>Descargar en PDF</Button>
-    </AccountSection>
+    <Show when={hasSheets()}>
+      <AccountSection
+        title="Tus hojas"
+        text="Un PDF con todo lo que escribiste en este dispositivo, una página por hoja."
+        task={task}
+      >
+        <Button onClick={() => task.run(download)}>Descargar en PDF</Button>
+      </AccountSection>
+    </Show>
   );
+}
+
+/** Unreadable sheets count, so that the reader finds out when they ask for them. */
+async function hasWorking(): Promise<boolean> {
+  try {
+    const drawings = await allDrawings();
+    return drawings.some(({ strokes }) => strokes.length);
+  } catch {
+    return true;
+  }
 }
 
 /** Says how it went. */

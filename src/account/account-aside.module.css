@@ -1,0 +1,6 @@
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  min-width: 0;
+}

@@ -7,9 +7,9 @@ import type { Task } from "./task.ts";
 type AccountSectionProps = {
   title: string;
   /** What the buttons do, in a sentence or two. */
-  text: string;
+  text?: string;
   /** Whatever the buttons run. How it went is said under them. */
-  task: Task;
+  task?: Pick<Task, "busy"> & { message: () => string | undefined };
   /** The buttons. */
   children: JSX.Element;
 };
@@ -21,7 +21,7 @@ export function AccountSection(props: AccountSectionProps) {
     <section
       class={styles.section}
       aria-labelledby={id}
-      aria-busy={props.task.busy() ? "true" : "false"}
+      aria-busy={props.task?.busy() ? "true" : "false"}
     >
       <h2 id={id} class={styles.title}>
         {props.title}
@@ -29,7 +29,7 @@ export function AccountSection(props: AccountSectionProps) {
       <p class={styles.text}>{props.text}</p>
       <div class={styles.buttons}>{props.children}</div>
       <p class={styles.text} role="status">
-        {props.task.message()}
+        {props.task?.message()}
       </p>
     </section>
   );

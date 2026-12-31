@@ -45,11 +45,7 @@ export function MockResult(props: MockResultProps) {
       <MockIndex class="ui-page" questions={props.questions} run={props.run} />
       <Show when={results().length > 1}>
         <Section class="ui-page" title="Tus resultados">
-          <MockHistory
-            questions={props.questions}
-            results={results()}
-            current={props.run.startedAt}
-          />
+          <MockHistory results={results()} current={props.run.startedAt} />
         </Section>
       </Show>
     </PageLayout>

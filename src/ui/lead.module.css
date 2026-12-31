@@ -19,6 +19,10 @@
   overflow-wrap: break-word;
 }
 
+.title:focus {
+  outline: none;
+}
+
 .rest {
   display: block;
   color: var(--fg-muted);

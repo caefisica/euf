@@ -23,6 +23,8 @@ type QuestionListProps = {
   questions: QuestionSummary[];
   /** The topic whose page this is, which its questions need not repeat. */
   under?: string;
+  /** The questions come from several papers, so each says its own beside its number. */
+  mixed?: boolean;
   /** The question on screen, which the list opens at. */
   current?: string;
   /** The series that a question opened from here goes on with. */
@@ -39,6 +41,7 @@ export function QuestionList(props: QuestionListProps) {
           <QuestionRow
             question={question}
             under={props.under}
+            mixed={props.mixed}
             isCurrent={question.id === props.current}
             series={props.series}
             onChoose={props.onChoose}
@@ -49,7 +52,7 @@ export function QuestionList(props: QuestionListProps) {
   );
 }
 
-type QuestionRowProps = Pick<QuestionListProps, "under" | "series" | "onChoose"> & {
+type QuestionRowProps = Pick<QuestionListProps, "under" | "mixed" | "series" | "onChoose"> & {
   question: QuestionSummary;
   isCurrent: boolean;
 };
@@ -69,6 +72,12 @@ function QuestionRow(props: QuestionRowProps) {
   const details = () =>
     [topics(), !props.question.needsPaper && "sin papel"].filter(Boolean).join(" · ");
   const outcome = () => outcomeOf(latest(), props.question.id);
+  const label = () => {
+    const { paper, label: number } = props.question;
+    if (props.mixed) return `${paper} · ${number}`;
+    // Under a topic, the paper tells the questions apart.
+    return props.under ? paper : number;
+  };
 
   return (
     <li>
@@ -80,9 +89,8 @@ function QuestionRow(props: QuestionRowProps) {
         aria-current={props.isCurrent ? "page" : undefined}
         onClick={() => props.onChoose?.()}
       >
-        {/* Under a topic, the paper tells the questions apart. */}
-        <span class={styles.label}>
-          {props.under ? props.question.paper : props.question.label}
+        <span class={styles.label} data-mixed={props.mixed ? "" : undefined}>
+          {label()}
         </span>
         <span class={styles.title}>{props.question.title}</span>
         <span class={styles.details}>{details()}</span>

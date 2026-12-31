@@ -34,11 +34,13 @@ export async function loadCopy(file: Blob): Promise<Loaded | CopyFailure> {
   const copy = await unpackCopy(file);
   if (!copy) return "unreadable";
 
+  // The page shows new answers at once, and then looks for the drawings.
+  const drawings = await addDrawings(copy.drawings);
+  if (drawings === undefined) return "storage";
+
   const known = new Set(records().map(idOf));
   const added = copy.records.filter((record) => !known.has(idOf(record)));
   if (!(await addRecords(added))) return "storage";
-  const drawings = await addDrawings(copy.drawings);
-  if (drawings === undefined) return "storage";
 
   const mocks = added.filter(({ kind }) => kind === "mock").length;
   return { answers: added.length - mocks, mocks, drawings };
