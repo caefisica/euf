@@ -4,20 +4,19 @@ import { createSignal } from "solid-js";
 import { loadCopy, makeCopy, type CopyFailure, type Loaded } from "../store/copy.ts";
 import { saveFile } from "../ui/save-file.ts";
 import { AccountSection } from "./account-section.tsx";
-import { createTask } from "./task.ts";
+import type { Task } from "./task.ts";
 
 /** Carries the progress between browsers in a file, with or without an account. */
-export function ProgressCopy() {
-  const task = createTask();
+export function ProgressCopy(props: { task: Task }) {
   const [picker, setPicker] = createSignal<HTMLInputElement>();
 
   return (
     <AccountSection
       title="Copia en un archivo"
       text="Lleva tus respuestas, simulacros terminados y hojas a otro navegador. Un simulacro en curso no se incluye. Cargar la copia no borra nada."
-      task={task}
+      task={props.task}
     >
-      <Button onClick={() => task.run(save)}>Guardar una copia</Button>
+      <Button onClick={() => props.task.run(save)}>Guardar una copia</Button>
       <Button onClick={() => picker()?.click()}>Cargar una copia</Button>
       {/* It takes any file: phones do not know this kind and would gray it out. */}
       <input
@@ -28,7 +27,7 @@ export function ProgressCopy() {
         onChange={(event) => {
           const input = event.currentTarget;
           const file = input.files?.[0];
-          if (file) void task.run(() => load(file)).then(() => (input.value = ""));
+          if (file) void props.task.run(() => load(file)).then(() => (input.value = ""));
         }}
       />
     </AccountSection>

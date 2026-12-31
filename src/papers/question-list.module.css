@@ -38,6 +38,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Wide enough for "2020-2 · EM4A", so the titles start at the same place. */
+.label[data-mixed] {
+  min-width: 6.75rem;
+}
+
 .row[aria-current] .title {
   font-weight: var(--weight-medium);
 }

@@ -25,19 +25,22 @@ export function openRun(paper: string): MockRun | undefined {
   return run?.finishedAt ? undefined : run;
 }
 
-const finishedRuns = createRoot(() =>
+/**
+ * The runs that were handed in, from new to old. One can come from a newer
+ * version of the site, with a paper that this one lacks.
+ */
+export const finishedRuns = createRoot(() =>
   createMemo(() =>
     records()
       .filter((record) => record.kind === "mock")
-      .map(toRun),
+      .filter(({ paper }) => paperById(paper))
+      .map(toRun)
+      .toReversed(),
   ),
 );
 
-/** The runs of a paper that were handed in, from new to old. */
 export const resultsOf = (paper: string): FinishedRun[] =>
-  finishedRuns()
-    .filter((run) => run.paper === paper)
-    .toReversed();
+  finishedRuns().filter((run) => run.paper === paper);
 
 export function startMock(paper: string): void {
   const run: MockRun = { startedAt: Date.now(), answers: {}, seconds: {} };

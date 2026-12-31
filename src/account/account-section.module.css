@@ -1,13 +1,11 @@
 .section {
   display: grid;
   gap: var(--space-3);
-  margin-block-start: var(--space-6);
-  padding-block-start: var(--space-6);
-  border-block-start: 1px solid var(--border);
+  margin-block-start: var(--section-space, 0);
 }
 
 .title {
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
 }
 
 .text {
@@ -23,6 +21,6 @@
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: var(--content-align, start);
   gap: var(--space-2);
 }
