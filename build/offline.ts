@@ -43,7 +43,8 @@ export function offline(): Plugin {
       for (const file of files) version.update(file.name).update(file.content);
 
       const urls = files.map(({ name }) => (name === APP_FILE ? APP_PATH : `/${name}`));
-      const source = workerSource(version.digest("hex").slice(0, 12), urls);
+      const entry = Object.values(bundle).find((file) => file.type === "chunk" && file.isEntry)!;
+      const source = workerSource(version.digest("hex").slice(0, 12), urls, entry.fileName);
       this.emitFile({ type: "asset", fileName: WORKER, source });
     },
   };
@@ -69,7 +70,16 @@ const isNeeded = (name: string) =>
 // is still open runs the version before it and asks for that version's files,
 // so the two caches before the newest one are kept. `caches.keys` lists them
 // from the oldest to the newest.
-const workerSource = (version: string, urls: string[]) => `const CACHE = "euf-${version}";
+//
+// During a deploy a host that still has the version before may answer with its
+// document. Saved beside the new files, it would open a broken site until the
+// next deploy. The install fails instead, and the browser tries again later.
+const workerSource = (
+  version: string,
+  urls: string[],
+  entry: string,
+) => `const CACHE = "euf-${version}";
+const ENTRY = ${JSON.stringify(entry)};
 const FILES = ${JSON.stringify(urls)};
 const OLD_CACHES_KEPT = 2;
 
@@ -84,9 +94,19 @@ const findSaved = async (wanted) => {
   return (await newest.match(wanted, options)) ?? caches.match(wanted, options);
 };
 
+const saveVersion = async () => {
+  const cache = await caches.open(CACHE);
+  await cache.addAll(FILES);
+
+  const app = await (await cache.match("${APP_PATH}")).text();
+  if (app.includes(ENTRY)) return;
+  await caches.delete(CACHE);
+  throw new Error("the document is of another version");
+};
+
 addEventListener("install", (event) => {
   skipWaiting();
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  event.waitUntil(saveVersion());
 });
 
 addEventListener("activate", (event) => {

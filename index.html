@@ -3,6 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // Opens the page again while a part of the app is missing. The hosts change
+      // version one by one for about a minute, so a document may name files that the
+      // next host lacks. A tab left open for long asks for files that are gone. This
+      // cannot be in the app, because the app is what may be missing.
+      (() => {
+        const APP_FILES = 'script[src^="/files/"], link[rel="stylesheet"][href^="/files/"]';
+        const STORED = "euf:reloads";
+        const MOST_RELOADS = 12;
+        const REST = 60_000;
+        let isWaiting = false;
+
+        const reloadsSoFar = () => {
+          const { count, at } = JSON.parse(sessionStorage.getItem(STORED)) ?? { count: 0, at: 0 };
+          return Date.now() - at < REST ? count : 0;
+        };
+
+        const openAgain = () => {
+          if (isWaiting || !navigator.onLine) return;
+          const count = reloadsSoFar();
+          if (count >= MOST_RELOADS) return;
+
+          isWaiting = true;
+          setTimeout(() => {
+            sessionStorage.setItem(STORED, JSON.stringify({ count: count + 1, at: Date.now() }));
+            location.reload();
+          }, count * 1000);
+        };
+
+        addEventListener("vite:preloadError", openAgain);
+        addEventListener(
+          "error",
+          ({ target }) => {
+            if (target instanceof Element && target.matches(APP_FILES)) openAgain();
+          },
+          true,
+        );
+      })();
+    </script>
     <!-- The build puts each page's own head here: build/document.ts. -->
     <title>EUF: preguntas para practicar</title>
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />

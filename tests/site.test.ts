@@ -461,6 +461,18 @@ test("an open tab shows a published update when it is loaded again", async () =>
   await updated.close();
 }, 30_000);
 
+test("a page opens by itself once the app's missing file is there", async () => {
+  const page = await browser.newPage({ baseURL: server.resolvedUrls!.local[0]! });
+  let missing = 2;
+  await page.route("**/files/index-*.js", (route) =>
+    missing-- > 0 ? route.fulfill({ status: 404 }) : route.continue(),
+  );
+
+  await page.goto("/pruebas/2025-1/mc2b");
+  await optionsOf(page).first().waitFor();
+  expect(missing).toBeLessThan(0);
+});
+
 test("after one visit every question opens with no connection", async () => {
   const page = await open("/");
   await page.evaluate(() => navigator.serviceWorker.ready);
