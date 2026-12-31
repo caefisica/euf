@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 80" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M32.0 56.0L32.0 24.0"/><path fill="currentColor" stroke="none" d="M32.0 24.0L35.5 32.0L28.5 32.0Z"/>
+  <path d="M45.0 56.0L45.0 24.0"/><path fill="currentColor" stroke="none" d="M45.0 24.0L48.5 32.0L41.5 32.0Z"/>
+  <path d="M58.0 56.0L58.0 24.0"/><path fill="currentColor" stroke="none" d="M58.0 24.0L61.5 32.0L54.5 32.0Z"/>
+  <path d="M71.0 56.0L71.0 24.0"/><path fill="currentColor" stroke="none" d="M71.0 24.0L74.5 32.0L67.5 32.0Z"/>
+  <path d="M77.5 8.0L77.5 72.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M84.0 24.0L84.0 56.0"/><path fill="currentColor" stroke="none" d="M84.0 56.0L80.5 48.0L87.5 48.0Z"/>
+  <path d="M97.0 24.0L97.0 56.0"/><path fill="currentColor" stroke="none" d="M97.0 56.0L93.5 48.0L100.5 48.0Z"/>
+  <path d="M110.0 24.0L110.0 56.0"/><path fill="currentColor" stroke="none" d="M110.0 56.0L106.5 48.0L113.5 48.0Z"/>
+  <path d="M123.0 24.0L123.0 56.0"/><path fill="currentColor" stroke="none" d="M123.0 56.0L119.5 48.0L126.5 48.0Z"/>
+  <path d="M136.0 24.0L136.0 56.0"/><path fill="currentColor" stroke="none" d="M136.0 56.0L132.5 48.0L139.5 48.0Z"/>
+  <path d="M142.5 8.0L142.5 72.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M149.0 56.0L149.0 24.0"/><path fill="currentColor" stroke="none" d="M149.0 24.0L152.5 32.0L145.5 32.0Z"/>
+  <path d="M162.0 56.0L162.0 24.0"/><path fill="currentColor" stroke="none" d="M162.0 24.0L165.5 32.0L158.5 32.0Z"/>
+  <path d="M175.0 56.0L175.0 24.0"/><path fill="currentColor" stroke="none" d="M175.0 24.0L178.5 32.0L171.5 32.0Z"/>
+  <path d="M181.5 8.0L181.5 72.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M188.0 24.0L188.0 56.0"/><path fill="currentColor" stroke="none" d="M188.0 56.0L184.5 48.0L191.5 48.0Z"/>
+  <path d="M201.0 24.0L201.0 56.0"/><path fill="currentColor" stroke="none" d="M201.0 56.0L197.5 48.0L204.5 48.0Z"/>
+  <path d="M214.0 24.0L214.0 56.0"/><path fill="currentColor" stroke="none" d="M214.0 56.0L210.5 48.0L217.5 48.0Z"/>
+  <path d="M220.5 8.0L220.5 72.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M227.0 56.0L227.0 24.0"/><path fill="currentColor" stroke="none" d="M227.0 24.0L230.5 32.0L223.5 32.0Z"/>
+  <path d="M240.0 56.0L240.0 24.0"/><path fill="currentColor" stroke="none" d="M240.0 24.0L243.5 32.0L236.5 32.0Z"/>
+  <path d="M253.0 56.0L253.0 24.0"/><path fill="currentColor" stroke="none" d="M253.0 24.0L256.5 32.0L249.5 32.0Z"/>
+  <path d="M266.0 56.0L266.0 24.0"/><path fill="currentColor" stroke="none" d="M266.0 24.0L269.5 32.0L262.5 32.0Z"/>
+  <path d="M279.0 56.0L279.0 24.0"/><path fill="currentColor" stroke="none" d="M279.0 24.0L282.5 32.0L275.5 32.0Z"/>
+  <path d="M285.5 8.0L285.5 72.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M292.0 24.0L292.0 56.0"/><path fill="currentColor" stroke="none" d="M292.0 56.0L288.5 48.0L295.5 48.0Z"/>
+  <path d="M305.0 24.0L305.0 56.0"/><path fill="currentColor" stroke="none" d="M305.0 56.0L301.5 48.0L308.5 48.0Z"/>
+  <path d="M318.0 24.0L318.0 56.0"/><path fill="currentColor" stroke="none" d="M318.0 56.0L314.5 48.0L321.5 48.0Z"/>
+  <path d="M331.0 24.0L331.0 56.0"/><path fill="currentColor" stroke="none" d="M331.0 56.0L327.5 48.0L334.5 48.0Z"/>
+  <circle cx="5.0" cy="40.0" r="1.8" fill="currentColor" stroke="none"/>
+  <circle cx="11.0" cy="40.0" r="1.8" fill="currentColor" stroke="none"/>
+  <circle cx="17.0" cy="40.0" r="1.8" fill="currentColor" stroke="none"/>
+  <circle cx="350.0" cy="40.0" r="1.8" fill="currentColor" stroke="none"/>
+  <circle cx="356.0" cy="40.0" r="1.8" fill="currentColor" stroke="none"/>
+  <circle cx="362.0" cy="40.0" r="1.8" fill="currentColor" stroke="none"/>
+</svg>
