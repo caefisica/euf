@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 346 146" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M10.0 118.0L160.0 118.0" stroke-width="2.4"/>
+  <path d="M186.0 118.0L336.0 118.0" stroke-width="2.4"/>
+  <path d="M74.0 118.0L7.2 38.3" stroke-width="4"/>
+  <circle cx="40.6" cy="78.2" r="4" fill="currentColor" stroke="none"/>
+  <path d="M56.0 96.6L55.2 97.2L54.5 97.9L53.8 98.6L53.1 99.4L52.4 100.2L51.8 101.0L51.2 101.8L50.6 102.6L50.1 103.5L49.6 104.4L49.1 105.3L48.6 106.2L48.2 107.1L47.8 108.0L47.5 109.0L47.2 110.0L46.9 110.9L46.7 111.9L46.5 112.9L46.3 113.9L46.2 115.0L46.1 116.0L46.0 117.0L46.0 118.0" stroke-width="1"/>
+  <text x="34" y="108" text-anchor="middle">*θ*</text>
+  <path d="M122 118h13v-13h-13Z" fill="currentColor" fill-opacity="0.12"/>
+  <text x="122" y="140" text-anchor="middle">P</text>
+  <path d="M40.6 78.2L90.6 78.2"/><path fill="currentColor" stroke="none" d="M90.6 78.2L82.6 81.7L82.6 74.7Z"/>
+  <text x="100.575" y="83.1657" text-anchor="middle">*v*_0</text>
+  <path d="M274.0 118.0L207.2 38.3" stroke-width="4"/>
+  <circle cx="240.6" cy="78.2" r="4" fill="currentColor" stroke="none"/>
+  <path d="M256.0 96.6L255.2 97.2L254.5 97.9L253.8 98.6L253.1 99.4L252.4 100.2L251.8 101.0L251.2 101.8L250.6 102.6L250.1 103.5L249.6 104.4L249.1 105.3L248.6 106.2L248.2 107.1L247.8 108.0L247.5 109.0L247.2 110.0L246.9 110.9L246.7 111.9L246.5 112.9L246.3 113.9L246.2 115.0L246.1 116.0L246.0 117.0L246.0 118.0" stroke-width="1"/>
+  <text x="234" y="108" text-anchor="middle">*θ*</text>
+  <path d="M274 118h13v-13h-13Z" fill="currentColor" fill-opacity="0.12"/>
+  <text x="274" y="140" text-anchor="middle">P</text>
+  <path d="M240.6 78.2L274.3 49.9"/><path fill="currentColor" stroke="none" d="M274.3 49.9L270.4 57.7L265.9 52.3Z"/>
+  <text x="286.575" y="52.1657" text-anchor="middle">*v*</text>
+</svg>
