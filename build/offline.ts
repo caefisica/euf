@@ -66,8 +66,8 @@ const isNeeded = (name: string) =>
 // A server may answer with `Vary: Origin`, which would hide a saved script from
 // the page that asks for it. A name never has two contents, so it is ignored.
 //
-// A new version takes over at once, so the next page load shows it. A tab that
-// is still open runs the version before it and asks for that version's files,
+// A new version takes over at once, and src/update.ts shows it. A tab that is
+// in use runs the version before it and asks for that version's files,
 // so the two caches before the newest one are kept. `caches.keys` lists them
 // from the oldest to the newest.
 //

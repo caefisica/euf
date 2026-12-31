@@ -6,6 +6,7 @@ import { App } from "./app.tsx";
 import { openLog } from "./store/log.ts";
 import { saveFinishedMocks } from "./store/mocks.ts";
 import { startSync } from "./store/sync.ts";
+import { showNewVersion } from "./update.ts";
 
 // Pages choose what to show from the progress, so it has to be there first.
 void openLog().then(() => {
@@ -16,4 +17,7 @@ void openLog().then(() => {
   startSync();
 });
 
-if (import.meta.env.PROD) void navigator.serviceWorker?.register("/sw.js");
+if (import.meta.env.PROD) {
+  showNewVersion();
+  void navigator.serviceWorker?.register("/sw.js");
+}

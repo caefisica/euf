@@ -463,26 +463,40 @@ const serveWithUpdate = async () => {
   return { server: updated, publish: () => (isPublished = true) };
 };
 
-test("an open tab shows a published update when it is loaded again", async () => {
+const isOlder = async (page: Page) =>
+  (await page.locator('meta[name="older-version"]').count()) === 1;
+
+test("a published update shows by itself, except on a tab that is in use", async () => {
   const { server: updated, publish } = await serveWithUpdate();
-  const page = await browser.newPage({ baseURL: updated.resolvedUrls!.local[0]! });
-  const isOlder = async () => (await page.locator('meta[name="older-version"]').count()) === 1;
-  await page.goto("/");
-  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
-  expect(await isOlder()).toBe(true);
+  const context = await browser.newContext({ baseURL: updated.resolvedUrls!.local[0]! });
+
+  const inUse = await context.newPage();
+  await inUse.goto("/");
+  await inUse.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await inUse.locator("h1").first().click();
+
+  // Playwright's queries count as a click, so this tab is only opened.
+  const untouched = await context.newPage();
+  const opened = await untouched.goto("/");
+  expect(await opened!.text()).toContain("older-version");
 
   publish();
-  await page.evaluate(async () => {
+  const loadedAgain = untouched.waitForEvent("load");
+  await inUse.evaluate(async () => {
     const newWorker = new Promise((resolve) =>
       navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }),
     );
     await (await navigator.serviceWorker.ready).update();
     await newWorker;
   });
-  await page.reload();
-  expect(await isOlder()).toBe(false);
+  await loadedAgain;
+  expect(await isOlder(untouched)).toBe(false);
 
-  await page.close();
+  expect(await isOlder(inUse)).toBe(true);
+  await inUse.reload();
+  expect(await isOlder(inUse)).toBe(false);
+
+  await context.close();
   await updated.close();
 }, 30_000);
 
