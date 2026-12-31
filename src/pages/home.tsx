@@ -23,20 +23,20 @@ export default function Home() {
         <Show when={isNewReader()} fallback={<Progress />}>
           <Welcome />
         </Show>
-        <div class="page">
+        <div class="ui-page">
           <SpectrumCard />
         </div>
       </div>
       <Show when={isNewReader()}>
-        <Introduction class="page" />
+        <Introduction class="ui-page" />
       </Show>
-      <Section class="page" id="simulacros" title="Simulacros">
+      <Section class="ui-page" id="simulacros" title="Simulacros">
         <MockList papers={PAPERS.filter((paper) => MOCK_PAPERS.has(paper.id))} />
       </Section>
-      <Section class="page" id="examenes" title="Exámenes">
+      <Section class="ui-page" id="examenes" title="Exámenes">
         <PaperList papers={PAPERS} />
       </Section>
-      <Section class="page" id="desarrollo" title="Exámenes de desarrollo">
+      <Section class="ui-page" id="desarrollo" title="Exámenes de desarrollo">
         <PaperList papers={WRITTEN_PAPERS} />
       </Section>
     </PageStack>

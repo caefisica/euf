@@ -95,7 +95,7 @@ function Run(props: RunProps) {
               }
               light={<Spectrum areas={AREA_IDS} questions={props.paper.questions} />}
             >
-              <MockIndex class="page" questions={props.questions} run={props.run} />
+              <MockIndex class="ui-page" questions={props.questions} run={props.run} />
             </PageLayout>
           }
         >

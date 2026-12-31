@@ -6,7 +6,7 @@ import { onSettled } from "solid-js";
 export function Broken(props: { error: unknown }) {
   onSettled(() => console.error(props.error));
   return (
-    <main class="page">
+    <main class="ui-page">
       <EmptyState
         title="No se pudo abrir la página"
         description="Tu progreso está guardado en este dispositivo. Revisa la conexión y vuelve a intentarlo."

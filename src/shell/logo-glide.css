@@ -1,0 +1,22 @@
+/* The logo and the theme button, named in their own sheets, cross the page while
+   it changes. The old text is almost gone before the new one shows, so the two
+   never read as one. */
+::view-transition {
+  background: var(--surface);
+}
+
+::view-transition-group(*) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root) {
+  animation-duration: 90ms;
+  animation-timing-function: linear;
+}
+
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-delay: 70ms;
+  animation-timing-function: ease-out;
+}

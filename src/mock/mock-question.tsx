@@ -130,7 +130,7 @@ export function MockQuestion(props: MockQuestionProps) {
       }
     >
       <PageTitle>{`Simulacro ${paper}, pregunta ${number()}: EUF`}</PageTitle>
-      <h1 class="visually-hidden">Pregunta {number()}</h1>
+      <h1 class="ui-visually-hidden">Pregunta {number()}</h1>
       <Show when={finished() && props.question.flawed}>
         <FlawNote />
       </Show>

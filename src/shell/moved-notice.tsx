@@ -12,7 +12,7 @@ export function MovedNotice() {
   const location = useLocation();
   return (
     <Show when={hasMoved}>
-      <aside class={["page", styles.notice]} aria-label="Nueva dirección">
+      <aside class={["ui-page", styles.notice]} aria-label="Nueva dirección">
         <p class={styles.text}>
           <strong>Ahora estamos en {NEW_HOST}.</strong>{" "}
           {accountEmail()

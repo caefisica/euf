@@ -66,7 +66,8 @@
 }
 
 /* What is open or marked looks pressed. */
-:is(.place, .card) :is([aria-expanded="true"], [aria-pressed="true"]) {
+:is(.place, .card)
+  :is([data-slot="drawer-trigger"][data-open], [aria-expanded="true"], [aria-pressed="true"]) {
   --control-bg: color-mix(in oklch, var(--fg) 20%, var(--float-bg));
 }
 
@@ -297,7 +298,7 @@
   }
 
   /* An open panel takes the card back to its side, so neither covers the other. */
-  :root:has([data-slot="drawer-content"][data-side="right"][data-open]) .card {
+  :root:has([data-slot="drawer-content"][data-side="right"]:popover-open) .card {
     transform: none;
   }
 
@@ -321,7 +322,7 @@
     touch-action: none;
   }
 
-  :root:has([data-slot="drawer-content"][data-side="right"][data-open]) .grip {
+  :root:has([data-slot="drawer-content"][data-side="right"]:popover-open) .grip {
     visibility: hidden;
   }
 

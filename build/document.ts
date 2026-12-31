@@ -15,7 +15,7 @@ export function pageDocument(shell: string, page: Page, isListed: boolean): stri
     ...sharing(page),
     structuredData(page),
   ];
-  return fill(shell, head, `<div id="static-page" class="page">${page.html}</div>`);
+  return fill(shell, head, `<div id="static-page" class="ui-page">${page.html}</div>`);
 }
 
 /** The app for an address that is not known until it runs. */

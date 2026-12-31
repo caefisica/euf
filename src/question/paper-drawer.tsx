@@ -12,7 +12,7 @@ export function PaperDrawer(props: { question: QuestionSummary }) {
   const [open, setOpen] = createSignal(false);
   return (
     <SideDrawer
-      side="start"
+      side="left"
       icon={list}
       open={open()}
       onOpenChange={setOpen}

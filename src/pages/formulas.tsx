@@ -12,10 +12,10 @@ export default function FormulasPage() {
   const sheet = createMemo(() => loadFormulas());
   return (
     <PageLayout title="Formulario" head={<Lead title="Formulario" />} light={<WholeSpectrum />}>
-      <Columns class="page" first="22rem">
+      <Columns class="ui-page" first="22rem">
         <Content html={sheet().about} />
         <section>
-          <h2 class="visually-hidden">Fórmulas por área</h2>
+          <h2 class="ui-visually-hidden">Fórmulas por área</h2>
           <FormulaSections sheet={sheet()} open={[]} />
         </section>
       </Columns>

@@ -31,7 +31,7 @@ export function MockProgress(props: MockProgressProps) {
           {props.questions.length} respondidas
         </p>
       </Lead>
-      <Actions class="page">
+      <Actions class="ui-page">
         <Show when={unseen()[0]}>
           {(next) => (
             <LinkButton

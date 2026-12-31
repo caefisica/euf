@@ -1,6 +1,5 @@
 /* A page that takes the whole screen sets `--header-display`. */
 .header {
-  --logo-height: clamp(1rem, 4.5vw, 1.25rem);
   display: var(--header-display, flex);
   gap: 0;
 }

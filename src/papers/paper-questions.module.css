@@ -25,15 +25,18 @@
   font-size: var(--label-size);
 }
 
-.filters [data-slot="select-trigger"] {
-  width: auto;
-  min-width: 0;
-  padding-inline: var(--button-padding) var(--space-4);
-  border-color: transparent;
-  border-radius: 99px;
-  background: var(--control-bg);
-  font-size: var(--label-size);
-  font-weight: var(--weight-medium);
+.filters [data-slot="select"] {
+  --field-edge: transparent;
+  --border-strong: transparent;
+  --radius-field: 99px;
+  --field-bg: var(--control-bg);
+
+  & > select {
+    width: auto;
+    padding-inline: var(--button-padding) 2.5rem;
+    font-size: var(--label-size);
+    font-weight: var(--weight-medium);
+  }
 }
 
 /* Cards of any height, one under the other in each column. */
