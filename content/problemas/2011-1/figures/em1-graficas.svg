@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 282" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M74.0 116.0L74.0 14.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M74.0 14.0L77.5 22.0L70.5 22.0Z"/>
+  <path d="M74.0 116.0L292.0 116.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M292.0 116.0L284.0 119.5L284.0 112.5Z"/>
+  <text x="60" y="22" text-anchor="middle">*E*</text>
+  <text x="288" y="134" text-anchor="middle">*r*</text>
+  <path d="M74.0 116.0L200.0 40.0" stroke-width="2.4"/>
+  <path d="M200.0 40.0L200.0 116.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <path d="M200.0 116.0L278.0 116.0" stroke-width="2.4"/>
+  <path d="M74.0 40.0L200.0 40.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <text x="40" y="45" text-anchor="middle">*ρR*/2*ε*_0</text>
+  <text x="200" y="134" text-anchor="middle">*R*</text>
+  <text x="64" y="121" text-anchor="middle">0</text>
+  <path d="M74.0 256.0L74.0 154.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M74.0 154.0L77.5 162.0L70.5 162.0Z"/>
+  <path d="M74.0 256.0L292.0 256.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M292.0 256.0L284.0 259.5L284.0 252.5Z"/>
+  <text x="60" y="162" text-anchor="middle">*V*</text>
+  <text x="288" y="274" text-anchor="middle">*r*</text>
+  <path d="M74.0 184.0L76.1 184.0L78.2 184.1L80.3 184.2L82.4 184.3L84.5 184.5L86.6 184.7L88.7 185.0L90.8 185.3L92.9 185.6L95.0 186.0L97.1 186.4L99.2 186.9L101.3 187.4L103.4 187.9L105.5 188.5L107.6 189.1L109.7 189.8L111.8 190.5L113.9 191.2L116.0 192.0L118.1 192.8L120.2 193.7L122.3 194.6L124.4 195.5L126.5 196.5L128.6 197.5L130.7 198.6L132.8 199.7L134.9 200.8L137.0 202.0L139.1 203.2L141.2 204.5L143.3 205.8L145.4 207.1L147.5 208.5L149.6 209.9L151.7 211.4L153.8 212.9L155.9 214.4L158.0 216.0L160.1 217.6L162.2 219.3L164.3 221.0L166.4 222.7L168.5 224.5L170.6 226.3L172.7 228.2L174.8 230.1L176.9 232.0L179.0 234.0L181.1 236.0L183.2 238.1L185.3 240.2L187.4 242.3L189.5 244.5L191.6 246.7L193.7 249.0L195.8 251.3L197.9 253.6L200.0 256.0" stroke-width="2.4"/>
+  <path d="M200.0 256.0L278.0 256.0" stroke-width="2.4"/>
+  <text x="37" y="189" text-anchor="middle">*ρR*^{2}/4*ε*_0</text>
+  <text x="200" y="274" text-anchor="middle">*R*</text>
+  <text x="64" y="261" text-anchor="middle">0</text>
+</svg>
