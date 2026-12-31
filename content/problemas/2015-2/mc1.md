@@ -109,4 +109,4 @@ $$\ell^2=R^2+d^2-2Rd\cos\theta$$
 
 $$\lambda(\theta)=\sqrt{1+\bigg(\frac4{9\pi}\bigg)^2-\frac8{9\pi}\cos\theta}$$
 
-**Comprobación.** Con el CM abajo, $\theta=0$ y $\lambda=1-\frac4{9\pi}$: es su punto más lento. Con el CM arriba, $\lambda=1+\frac4{9\pi}$. Si las dos mitades fueran iguales, $d=0$ y $\lambda=1$.
+**Comprobación.** Con el CM abajo, $\theta=0$ y $\lambda=1-\frac4{9\pi}$, su valor mínimo. Con el CM arriba, $\lambda=1+\frac4{9\pi}$, el máximo. Si las dos mitades fueran iguales, $d=0$ y $\lambda=1$.
