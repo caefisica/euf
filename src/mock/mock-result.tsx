@@ -38,13 +38,13 @@ export function MockResult(props: MockResultProps) {
       light={<Spectrum areas={AREA_IDS} questions={props.paper.questions} />}
     >
       <Show when={weakest().length}>
-        <Section class="page" title="Tus temas más flojos">
+        <Section class="ui-page" title="Tus temas más flojos">
           <WeakTopics scores={weakest()} />
         </Section>
       </Show>
-      <MockIndex class="page" questions={props.questions} run={props.run} />
+      <MockIndex class="ui-page" questions={props.questions} run={props.run} />
       <Show when={results().length > 1}>
-        <Section class="page" title="Tus resultados">
+        <Section class="ui-page" title="Tus resultados">
           <MockHistory
             questions={props.questions}
             results={results()}
@@ -89,7 +89,7 @@ function Ways(props: { paper: Paper }) {
     navigate(mockHref(props.paper.id, { number: 1 }));
   };
   return (
-    <Actions class="page">
+    <Actions class="ui-page">
       <Show when={firstMiss()}>
         {(question) => (
           <LinkButton variant="primary" href={questionHref(question(), "malas")}>

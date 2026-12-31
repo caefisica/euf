@@ -1,4 +1,4 @@
-import { Dialog, DialogClose } from "@risinghq/ui/solid/overlay";
+import { Dialog, DialogClose } from "@risinghq/ui/solid/dialog";
 
 type ConfirmDialogProps = {
   /** The label of the button that asks. */

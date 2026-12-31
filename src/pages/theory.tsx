@@ -41,7 +41,7 @@ function TopicPage(props: { topic: Topic }) {
       }
       light={<LiveSpectrum areas={[props.topic.area.id]} questions={questions()} most={96} />}
     >
-      <Columns class="page" first="40rem">
+      <Columns class="ui-page" first="40rem">
         <Theory topic={props.topic} />
         <Show when={questions().length}>
           <Section title="Preguntas" size="small">

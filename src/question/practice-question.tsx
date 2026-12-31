@@ -112,7 +112,7 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
       }
     >
       <PageTitle>{questionTitle(props.question)}</PageTitle>
-      <h1 class="visually-hidden">{props.question.title}</h1>
+      <h1 class="ui-visually-hidden">{props.question.title}</h1>
       <Show when={props.values}>
         <ValuesNote question={props.question} />
       </Show>

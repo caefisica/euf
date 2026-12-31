@@ -19,7 +19,7 @@ export function PageLayout(props: PageLayoutProps) {
     <div class={styles.layout}>
       <PageTitle>{pageTitle(props.title)}</PageTitle>
       {props.head}
-      <div class="page">
+      <div class="ui-page">
         <div class={styles.light}>{props.light}</div>
       </div>
       {props.children}

@@ -1,9 +1,7 @@
-/* The ui library takes no class for the panel, so it is found by what it holds.
-   The page says where a card may float with `--float-top`, `--float-gap` and
+/* The page says where a card may float with `--float-top`, `--float-gap` and
    `--float-card`, and how much paper to leave beside it with `--float-keep`. */
-[data-slot="drawer-content"]:has(.scroll) {
+.panel {
   --_edge: var(--space-6);
-  flex-direction: column;
   gap: 0;
   height: fit-content;
   padding: 0;
@@ -13,10 +11,11 @@
   background: var(--float-bg);
   box-shadow: var(--float-shadow);
   font-size: inherit;
+  pointer-events: auto;
 }
 
 /* Its title and its close button share one line. */
-[data-slot="drawer-content"]:has(.scroll) [data-slot="drawer-title"] {
+.panel [data-slot="drawer-title"] {
   display: grid;
   flex: none;
   align-items: center;
@@ -57,14 +56,14 @@
   outline-offset: -2px;
 }
 
-[data-slot="drawer-content"]:has(.scroll) [data-slot="overlay-actions"] {
+.panel [data-slot="overlay-actions"] {
   flex: none;
   padding: var(--space-2) var(--space-3);
   border-block-start: 1px solid var(--border);
 }
 
 /* On a phone it slides up, and the question shows behind it. */
-[data-slot="drawer-content"][data-side="bottom"]:has(.scroll) {
+.panel[data-side="bottom"] {
   --_edge: var(--space-5);
   width: 100vw;
   max-width: none;
@@ -75,40 +74,56 @@
   border-end-end-radius: 0;
 }
 
-/* Elsewhere it is a card that fades in a short way from its place. The drawer
-   moves a panel by its whole width with an inline `translate`, which only
-   `!important` replaces. `--drawer-progress` is that motion from 0 to 1, so the
-   card keeps its timing, its swipe and its way back. */
-[data-slot="drawer-content"]:is([data-side="left"], [data-side="right"]):has(.scroll) {
+/* Elsewhere it is a card that fades in a short way from its place. */
+.panel:is([data-side="left"], [data-side="right"]) {
   --_gap: var(--float-gap, 1rem);
   --_top: var(--float-top, var(--_gap));
-  --_left: calc(1 - var(--drawer-progress, 1));
-  position: fixed;
   width: min(30rem, 100vw - 2 * var(--_gap));
   max-width: none;
+  height: fit-content;
   max-height: calc(100dvh - var(--_top) - var(--_gap));
-  opacity: var(--drawer-progress, 1);
-  translate: calc(var(--_left) * var(--_from-x, 0rem)) calc(var(--_left) * var(--_from-y, 0rem)) !important;
+  transition:
+    opacity var(--float-in),
+    translate var(--float-in),
+    transform var(--float-in),
+    display 350ms allow-discrete,
+    overlay 350ms allow-discrete;
+
+  &:not(:popover-open) {
+    opacity: 0;
+    translate: var(--_from);
+    transition-duration: 250ms;
+  }
+
+  &[data-swiping] {
+    transition: none;
+  }
+
+  @starting-style {
+    &:popover-open {
+      opacity: 0;
+      translate: var(--_from);
+    }
+  }
 }
 
-[data-slot="drawer-content"][data-side="left"]:has(.scroll) {
-  --_from-x: -1.5rem;
+.panel[data-side="left"] {
+  --_from: -1.5rem 0;
   inset: var(--_top) auto auto var(--_gap);
 }
 
 /* On a tablet it covers the paper, and neither the question over it nor the pens
    at its other side. */
-[data-slot="drawer-content"][data-side="right"]:has(.scroll) {
-  --_from-y: 1.5rem;
+.panel[data-side="right"] {
+  --_from: 0 1.5rem;
   inset: auto var(--_gap) var(--_gap) auto;
   width: min(30rem, 100vw - 13rem - 3 * var(--_gap));
   max-height: calc(38dvh - 2 * var(--_gap));
 }
 
 @media (min-width: 60rem) {
-  [data-slot="drawer-content"][data-side="right"]:has(.scroll) {
-    --_from-x: 1.5rem;
-    --_from-y: 0rem;
+  .panel[data-side="right"] {
+    --_from: 1.5rem 0;
     inset: var(--_top) var(--_gap) auto auto;
     width: clamp(
       26rem,
@@ -121,8 +136,7 @@
 
 /* It only fades for whoever asked for less motion. */
 @media (prefers-reduced-motion: reduce) {
-  [data-slot="drawer-content"]:is([data-side="left"], [data-side="right"]):has(.scroll) {
-    --_from-x: 0rem;
-    --_from-y: 0rem;
+  .panel:is([data-side="left"], [data-side="right"]) {
+    --_from: 0 0;
   }
 }

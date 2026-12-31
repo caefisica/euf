@@ -44,7 +44,7 @@ export function Options(props: OptionsProps) {
 
   return (
     <fieldset ref={setFieldset} class={styles.options} disabled={props.checked}>
-      <legend class="visually-hidden">Opciones</legend>
+      <legend class="ui-visually-hidden">Opciones</legend>
       <For each={props.order}>
         {(option, place) => (
           <label
@@ -65,7 +65,7 @@ export function Options(props: OptionsProps) {
               <Show when={mark(option)}>
                 {(shown) => (
                   <>
-                    <span class="visually-hidden">{MARKS[shown()]}</span>
+                    <span class="ui-visually-hidden">{MARKS[shown()]}</span>
                     <span class={styles.sign}>
                       <Icon icon={SIGNS[shown()]} />
                     </span>

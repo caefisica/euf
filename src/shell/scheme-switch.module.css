@@ -1,5 +1,6 @@
 .switch {
   flex: none;
+  view-transition-name: scheme-switch;
 }
 
 /* As tall as the controls beside it, and square. */

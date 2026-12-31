@@ -1,6 +1,6 @@
 import { LinkButton } from "@risinghq/ui/solid/button";
 import { Icon, type IconNode } from "@risinghq/ui/solid/icon";
-import { Drawer, DrawerClose } from "@risinghq/ui/solid/overlay";
+import { Drawer, DrawerClose } from "@risinghq/ui/solid/drawer";
 import type { JSX } from "@solidjs/web";
 import { type ComponentProps, createSignal, Loading, Show } from "solid-js";
 import x from "tabler:x";
@@ -15,7 +15,7 @@ type SideDrawerProps = {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** The side it floats at. On a phone it comes from the bottom. */
-  side?: "start" | "end";
+  side?: "left" | "right";
   /** The label of the button that opens it, and the picture before it. */
   trigger: string;
   icon: IconNode;
@@ -26,14 +26,6 @@ type SideDrawerProps = {
   actions?: JSX.Element;
   children: JSX.Element;
 };
-
-/** The drawer scrolls whatever takes the focus into view. For the scrolling text
-    itself, that moves it 16 px down and cuts its first line. */
-function keepPlaceOnFocus(text: HTMLElement) {
-  text.addEventListener("focusin", (event) => {
-    if (event.target === text) event.stopPropagation();
-  });
-}
 
 /** A button that opens a card to read beside the question, which stays in use. */
 export function SideDrawer(props: SideDrawerProps) {
@@ -47,7 +39,8 @@ export function SideDrawer(props: SideDrawerProps) {
 
   return (
     <Drawer
-      side={roomy() ? (props.side ?? "end") : "bottom"}
+      class={styles.panel}
+      side={roomy() ? (props.side ?? "right") : "bottom"}
       open={open()}
       onOpenChange={change}
       modal={false}
@@ -75,16 +68,9 @@ export function SideDrawer(props: SideDrawerProps) {
     >
       {/* It takes the focus, so the keys scroll it. A long formula inside can take
           it too, and the panel would open scrolled down to the first one. */}
-      <div
-        ref={keepPlaceOnFocus}
-        class={styles.scroll}
-        role="group"
-        aria-label={props.title}
-        tabindex="0"
-      >
+      <div class={styles.scroll} role="group" aria-label={props.title} tabindex="0" autofocus>
         <Loading>{props.children}</Loading>
       </div>
-      {/* It comes after the text, so the text takes the focus. */}
       <DrawerClose class={styles.close} aria-label="Cerrar">
         <Icon icon={x} />
       </DrawerClose>

@@ -105,7 +105,7 @@ export function WrittenProblem(props: WrittenProblemProps) {
       }
     >
       <PageTitle>{questionTitle(props.problem)}</PageTitle>
-      <h1 class="visually-hidden">{props.problem.title}</h1>
+      <h1 class="ui-visually-hidden">{props.problem.title}</h1>
       <Content part="statement" html={text().statement} />
       <ProblemParts
         parts={text().parts}

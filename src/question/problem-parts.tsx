@@ -56,7 +56,7 @@ export function ProblemParts(props: ProblemPartsProps) {
             <span class={styles.letter}>
               {letterOf(place())}
               <Show when={isMarked(place())}>
-                <span class="visually-hidden">
+                <span class="ui-visually-hidden">
                   {props.marks[place()] ? "Te salió" : "No te salió"}
                 </span>
                 <span class={styles.sign}>

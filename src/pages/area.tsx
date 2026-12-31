@@ -26,7 +26,7 @@ export default function AreaPage() {
             />
           }
         >
-          <TopicList class="page" topics={TOPICS.filter((topic) => topic.area === area())} />
+          <TopicList class="ui-page" topics={TOPICS.filter((topic) => topic.area === area())} />
         </PageLayout>
       )}
     </Show>

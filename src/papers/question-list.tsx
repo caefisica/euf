@@ -88,7 +88,7 @@ function QuestionRow(props: QuestionRowProps) {
         <span class={styles.details}>{details()}</span>
         <span class={styles.outcome} data-outcome={outcome()}>
           <Show when={ICON[outcome()]}>{(icon) => <Icon icon={icon()} />}</Show>
-          <span class="visually-hidden">{OUTCOME[outcome()]}</span>
+          <span class="ui-visually-hidden">{OUTCOME[outcome()]}</span>
         </span>
       </a>
     </li>

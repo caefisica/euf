@@ -18,7 +18,7 @@ type LeadProps = {
 /** What a page starts with: its title and a few words about it. */
 export function Lead(props: LeadProps) {
   return (
-    <header class={["page", styles.lead]} data-size={props.size}>
+    <header class={["ui-page", styles.lead]} data-size={props.size}>
       <Show when={props.above}>
         {(above) => (
           <a class={styles.above} href={above().href}>

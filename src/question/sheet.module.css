@@ -7,10 +7,13 @@
   border-radius: 0;
 }
 
+.sheet [data-slot="ink-bar"],
+.sheet [data-slot="ink-zoom"] {
+  --radius-inner: 99px;
+}
+
 .sheet [data-slot="ink-bar"] {
-  --radius-inner: var(--radius-md);
   align-items: center;
-  padding: var(--space-1) var(--space-2);
   border: 0;
 }
 
@@ -25,9 +28,9 @@
 @media (min-width: 60rem), (min-width: 40rem) and (min-height: 40rem) {
   .sheet [data-slot="ink-bar"],
   .sheet [data-slot="ink-zoom"] {
-    padding: var(--space-1);
+    padding: 3px;
     border: 1px solid var(--float-edge);
-    border-radius: var(--float-radius);
+    border-radius: 99px;
     background: var(--float-bg);
     box-shadow: var(--float-shadow);
   }

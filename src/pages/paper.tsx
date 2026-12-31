@@ -17,10 +17,10 @@ export default function PaperPage() {
       {(paper) => (
         <PageLayout
           title={`Examen ${paper().id}`}
-          head={<PaperHeader class="page" paper={paper()} />}
+          head={<PaperHeader class="ui-page" paper={paper()} />}
           light={<LiveSpectrum areas={AREA_IDS} questions={paper().questions} />}
         >
-          <PaperQuestions class="page" paper={paper()} />
+          <PaperQuestions class="ui-page" paper={paper()} />
         </PageLayout>
       )}
     </Show>
