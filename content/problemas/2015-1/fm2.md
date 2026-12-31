@@ -5,7 +5,7 @@ topics: [cuantos, relatividad]
 
 # pt
 
-Um fóton de raio-X com comprimento de onda $\lambda=10^{-10}$ m, é retroespalhado em um experimento Compton, ou seja, o ângulo de espalhamento é de $180^o$ em relação ao eixo de incidência.
+Um fóton de raio-X com comprimento de onda $\lambda=10^{-10}$ m, é retroespalhado em um experimento Compton, ou seja, o ângulo de espalhamento é de $180^\circ$ em relação ao eixo de incidência.
 
 (a) Calcule a frequência do fóton retroespalhado.
 
@@ -15,7 +15,7 @@ Um fóton de raio-X com comprimento de onda $\lambda=10^{-10}$ m, é retroespalh
 
 # es
 
-Un fotón de rayos X con longitud de onda $\lambda=10^{-10}$ m es retrodispersado en un experimento Compton, es decir, el ángulo de dispersión es de $180^o$ respecto del eje de incidencia.
+Un fotón de rayos X con longitud de onda $\lambda=10^{-10}$ m es retrodispersado en un experimento Compton, es decir, el ángulo de dispersión es de $180^\circ$ respecto del eje de incidencia.
 
 (a) Calcula la frecuencia del fotón retrodispersado.
 

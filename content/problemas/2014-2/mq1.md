@@ -25,7 +25,7 @@ $$\hat S_z|z_+\rangle=+\frac\hbar2|z_+\rangle,\quad\hat S_z|z_-\rangle=-\frac\hb
 
 (c) Qual é a probabilidade de se medir $+\hbar/2$ para o spin na direção $x$?
 
-(d) Qual é o valor esperado do spin no plano $y=0$ em uma direção de $45^0$ entre os eixos $x$ e $z$?
+(d) Qual é o valor esperado do spin no plano $y=0$ em uma direção de $45^\circ$ entre os eixos $x$ e $z$?
 
 # es
 
