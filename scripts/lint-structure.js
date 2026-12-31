@@ -21,9 +21,10 @@ const MAY_IMPORT = {
   shell: [...SITE, "site.ts", "spectrum"],
   theory: [...SITE, "spectrum"],
   papers: [...SITE, "spectrum"],
-  question: [...SITE, "spectrum", "shell", "theory", "papers"],
+  "sheet-file": [...SITE, "site.ts"],
+  question: [...SITE, "spectrum", "shell", "theory", "papers", "sheet-file"],
   mock: [...SITE, "spectrum", "shell", "theory", "papers", "question"],
-  account: [...SITE, "sync"],
+  account: [...SITE, "sync", "sheet-file"],
   home: [...SITE, "spectrum"],
 
   pages: [...SITE, "spectrum", "shell", "theory", "papers", "question", "mock", "account", "home"],

@@ -7,6 +7,7 @@ import type { QuestionSummary } from "../content/types.ts";
 import { questionHref, type Series } from "../navigation/addresses.ts";
 import { followingValues, nextHref } from "../navigation/next.ts";
 import { judge, OFFICIAL, officialLetter, type Judgement } from "../practice/answers.ts";
+import { practiceSheet } from "../practice/sheet-names.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
 import { attempts, latest, recordAttempt } from "../store/attempts.ts";
@@ -62,7 +63,7 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
   return (
     <QuestionDesk
       place={<PracticePlace question={props.question} series={props.series} />}
-      sheet={props.values ? `${props.question.id}#${props.values}` : props.question.id}
+      sheet={practiceSheet(props.question.id, props.values)}
       figures={text().figures}
       verdict={optionVerdict(judgement(), officialLetter(order))}
       onSubmit={answer}

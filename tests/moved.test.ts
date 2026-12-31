@@ -37,7 +37,8 @@ afterAll(async () => {
 
 test("the old address leads to the same page of the new one, and to the progress", async () => {
   const page = await browser.newPage({ baseURL: site.resolvedUrls!.local[0]! });
-  await page.goto("/pruebas/2023-2");
+  // The server compiles the whole app for this first page, so the wait is below.
+  await page.goto("/pruebas/2023-2", { waitUntil: "commit", timeout: 50_000 });
 
   const notice = page.getByRole("complementary", { name: "Nueva dirección" });
   await notice.getByText("Ahora estamos en new.example.").waitFor({ timeout: 50_000 });

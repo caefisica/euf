@@ -8,6 +8,7 @@ import type { QuestionSummary } from "../content/types.ts";
 import { mockHref, type Round } from "../navigation/addresses.ts";
 import { officialLetter } from "../practice/answers.ts";
 import { isAnswered, isPending, judgeMock, type MockRun } from "../practice/mock.ts";
+import { mockSheet } from "../practice/sheet-names.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { FlawNote } from "../question/flaw-note.tsx";
 import { Options } from "../question/options.tsx";
@@ -52,7 +53,7 @@ export function MockQuestion(props: MockQuestionProps) {
   const skips = () => !finished() && !isAnswered(props.question, props.run);
 
   // A run keeps its order of options and its sheets, and another run gets new ones.
-  const sitting = untrack(() => `${props.question.id}#mock${props.run.startedAt}`);
+  const sitting = untrack(() => mockSheet(props.question.id, props.run.startedAt));
   const order = shuffledOrder(5, sitting);
 
   const { paper, id } = untrack(() => props.question);
