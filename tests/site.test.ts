@@ -153,8 +153,11 @@ test("a written problem that was missed comes back, and is marked part by part",
   await page.getByRole("heading", { name: "Estás al día" }).waitFor();
 });
 
-/** Draws a line on the empty sheet, right of the question, and waits until it is saved. */
-const draw = async (page: Page, width: number) => {
+/**
+ * Draws a line on the empty sheet, right of the question, and waits until it is
+ * saved. `sheets` is how many the browser then has.
+ */
+const draw = async (page: Page, width: number, sheets = 1) => {
   await sheetOf(page).waitFor();
   const question = (await page.locator("form").boundingBox())!;
   const left = question.x + question.width + 40;
@@ -162,7 +165,7 @@ const draw = async (page: Page, width: number) => {
   await page.mouse.down();
   await page.mouse.move(left + width, 280, { steps: 5 });
   await page.mouse.up();
-  await expect.poll(async () => (await savedDrawings(page)).length).toBe(1);
+  await expect.poll(async () => (await savedDrawings(page)).length).toBe(sheets);
 };
 
 test("the working is on the sheet when the question is opened again", async () => {
@@ -174,6 +177,28 @@ test("the working is on the sheet when the question is opened again", async () =
 
   await page.reload();
   await expect.poll(() => clear.isVisible()).toBe(true);
+});
+
+test("the working downloads as a PDF with a page for each sheet", async () => {
+  const page = await open("/pruebas/2023-2/em6a");
+  const download = async () => {
+    const [file] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Descargar en PDF" }).click(),
+    ]);
+    const pages = readFileSync(await file.path(), "latin1").match(/\/Type\/Page\//g);
+    return { name: file.suggestedFilename(), pages: pages?.length };
+  };
+
+  await draw(page, 120);
+  expect(await download()).toEqual({ name: "euf-2023-2-em6a.pdf", pages: 1 });
+
+  await page.goto("/pruebas/2016-1/mc1");
+  await draw(page, 120, 2);
+  await page.goto("/cuenta");
+  const all = await download();
+  expect(all.name).toMatch(/^hojas-euf-\d{4}-\d\d-\d\d\.pdf$/);
+  expect(all.pages).toBe(2);
 });
 
 test("a phone shows the question alone until the sheet is asked for", async () => {

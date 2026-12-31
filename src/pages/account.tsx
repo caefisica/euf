@@ -3,6 +3,7 @@ import { createSignal, onSettled, Show } from "solid-js";
 
 import { ProgressCopy } from "../account/progress-copy.tsx";
 import { ProviderButton } from "../account/provider-button.tsx";
+import { SheetsDownload } from "../account/sheets-download.tsx";
 import { paths } from "../router.ts";
 import { CenteredLayout } from "../shell/centered-layout.tsx";
 import {
@@ -95,6 +96,7 @@ export default function AccountPage() {
           tu correo ni tus hojas.
         </CenteredText>
       </Show>
+      <SheetsDownload />
       <ProgressCopy />
     </CenteredLayout>
   );

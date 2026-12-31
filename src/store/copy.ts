@@ -1,5 +1,6 @@
 // Saves everything that this browser holds to a file, and adds a file to it.
 
+import { today } from "../practice/days.ts";
 import { packCopy, unpackCopy } from "../practice/progress-file.ts";
 import { idOf } from "../practice/records.ts";
 import { addDrawings, allDrawings } from "./drawings.ts";
@@ -41,11 +42,4 @@ export async function loadCopy(file: Blob): Promise<Loaded | CopyFailure> {
 
   const mocks = added.filter(({ kind }) => kind === "mock").length;
   return { answers: added.length - mocks, mocks, drawings };
-}
-
-/** The date where the reader is, as in 2026-12-29. */
-function today(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${String(now.getDate()).padStart(2, "0")}`;
 }

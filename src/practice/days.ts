@@ -8,3 +8,10 @@ export const daysUntil = (time: number, now: number): string =>
   inSpanish.format(Math.round((midnightOf(time) - midnightOf(now)) / DAY), "day");
 
 const midnightOf = (time: number) => new Date(time).setHours(0, 0, 0, 0);
+
+/** The date where the reader is, as in 2026-12-29. */
+export function today(): string {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${String(now.getDate()).padStart(2, "0")}`;
+}
