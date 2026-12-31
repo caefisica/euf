@@ -87,9 +87,12 @@ export function markdownRenderer(figures: string): (source: string) => string {
   return (source) => {
     const html = (marked.parse(source, { async: false }) as string).trim();
     rejectStrayDollar(html);
-    return wrapTables(html);
+    return tiePercents(wrapTables(html));
   };
 }
+
+/** Keeps the sign of "20 %" or "$0{,}1$ %" on the line of its number. */
+const tiePercents = (html: string) => html.replace(/(?<=\d|<\/math>|<\/span>) %/g, "\u00A0%");
 
 /** A table wider than its column scrolls inside its wrapper. */
 function wrapTables(html: string): string {
