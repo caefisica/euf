@@ -22,10 +22,12 @@ export type Tally = Record<Outcome, number>;
 export const latestAttempts = (attempts: readonly Attempt[]): Map<string, Attempt> =>
   new Map(attempts.map((attempt) => [attempt.question, attempt]));
 
-export function outcomeOf(latest: Map<string, Attempt>, question: string): Outcome {
+/** How a question went, or one part of a written problem. */
+export function outcomeOf(latest: Map<string, Attempt>, question: string, part?: number): Outcome {
   const attempt = latest.get(question);
   if (!attempt) return "unseen";
-  return attempt.right ? "right" : "wrong";
+  const right = part === undefined ? attempt.right : (attempt.parts?.[part] ?? attempt.right);
+  return right ? "right" : "wrong";
 }
 
 export const missesIn = (questions: QuestionSummary[], latest: Map<string, Attempt>) =>

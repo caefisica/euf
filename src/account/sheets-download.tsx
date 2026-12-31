@@ -19,7 +19,7 @@ export function SheetsDownload() {
     <Show when={hasSheets()}>
       <AccountSection
         title="Tus hojas"
-        text="Un PDF con todo lo que escribiste en este dispositivo, una página por hoja."
+        text="Un PDF con cada pregunta y lo que escribiste en este dispositivo."
         task={task}
       >
         <Button onClick={() => task.run(download)}>Descargar en PDF</Button>

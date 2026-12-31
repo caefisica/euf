@@ -120,9 +120,11 @@ const isOnLabel = (event: Event) =>
   event.target instanceof Element && event.target.closest(`.${styles.label}`) !== null;
 
 /** The question of a line to open: one still to learn, if there is any. */
-function toLearnFirst({ questions }: Line): QuestionSummary {
-  const id = questions.find((each) => outcomeOf(latest(), each) !== "right") ?? questions[0]!;
-  return anyQuestionById(id)!;
+function toLearnFirst({ marks }: Line): QuestionSummary {
+  const toLearn = marks.find(
+    ({ question, part }) => outcomeOf(latest(), question, part) !== "right",
+  );
+  return anyQuestionById((toLearn ?? marks[0]!).question)!;
 }
 
 const OUTCOME: Record<Outcome, string[]> = { unseen: [], right: ["bien"], wrong: ["mal"] };

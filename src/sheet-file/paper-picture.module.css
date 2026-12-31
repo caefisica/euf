@@ -1,0 +1,17 @@
+/* The page only measures it, so nobody sees it. */
+.unseen {
+  position: fixed;
+  inset: 0 auto auto 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The colours of paper, whatever the scheme. The picture has no `body` to take
+   the font from. */
+.paper {
+  width: max-content;
+  color: #111;
+  color-scheme: only light;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+}

@@ -1,5 +1,4 @@
 .mocks {
-  container: mock-list / inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -11,22 +10,18 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
   gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-@container mock-list (min-width: 40rem) {
-  .list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
+/* The name and the status share a row, so a card is as tall with one as without. */
 .mock {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
   padding: var(--space-4);
   border-radius: var(--card-radius);
   background: var(--card-bg);

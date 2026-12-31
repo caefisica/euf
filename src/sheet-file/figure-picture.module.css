@@ -1,11 +1,5 @@
-/* The size of the print on a sheet, in the colours of paper whatever the
-   scheme. The page only measures it, so nobody sees it. */
-.paper {
-  position: fixed;
-  inset: 0 auto auto 0;
+/* A long label may stick out of its drawing. */
+.figures {
   width: max-content;
-  color: #000;
-  color-scheme: only light;
-  visibility: hidden;
-  pointer-events: none;
+  padding: 32px;
 }

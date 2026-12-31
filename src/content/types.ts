@@ -29,6 +29,8 @@ export type QuestionSummary = {
   flawed: true | undefined;
   /** How many more times it can be asked, each with other values. */
   otherValues: number;
+  /** How many parts a written problem has. A multiple-choice question lacks it. */
+  parts?: number;
 };
 
 export type Paper = {
