@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 218" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M40.0 184.0L252.0 184.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M252.0 184.0L244.0 187.5L244.0 180.5Z"/>
+  <path d="M40.0 184.0L40.0 14.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M40.0 14.0L43.5 22.0L36.5 22.0Z"/>
+  <text x="22" y="24" text-anchor="middle">*T*</text>
+  <text x="246" y="206" text-anchor="middle">*S*</text>
+  <path d="M92.0 146.0L92.0 58.0L206.0 58.0L206.0 146.0L92.0 146.0" stroke-width="2.4"/>
+  <path fill="currentColor" stroke="none" d="M92.0 98.0L95.5 106.0L88.5 106.0Z"/>
+  <path fill="currentColor" stroke="none" d="M153.0 58.0L145.0 61.5L145.0 54.5Z"/>
+  <path fill="currentColor" stroke="none" d="M206.0 106.0L202.5 98.0L209.5 98.0Z"/>
+  <path fill="currentColor" stroke="none" d="M145.0 146.0L153.0 142.5L153.0 149.5Z"/>
+  <text x="76" y="152" text-anchor="middle">A</text>
+  <text x="76" y="56" text-anchor="middle">B</text>
+  <text x="222" y="56" text-anchor="middle">C</text>
+  <text x="222" y="152" text-anchor="middle">D</text>
+</svg>
