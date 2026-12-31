@@ -22,8 +22,8 @@ type MockStripProps = {
 export function MockStrip(props: MockStripProps) {
   const lines = createMemo(() => {
     const areas = [...new Set(props.questions.map((question) => question.area))];
-    return spectrumLines(areas, props.questions).map(({ questions, place }) => ({
-      question: props.questions.find((question) => question.id === questions[0])!,
+    return spectrumLines(areas, props.questions).map(({ marks, place }) => ({
+      question: props.questions.find((question) => question.id === marks[0]!.question)!,
       place,
     }));
   });

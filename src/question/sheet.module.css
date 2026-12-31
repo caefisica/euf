@@ -20,9 +20,15 @@
 /* The sheet starts with the pens alone. The keys 1 to 5 still pick them, and an
    action shows once there is something for it to do. */
 .sheet [data-slot="ink-tool"]::after,
-.sheet [data-slot="ink-action"][aria-disabled="true"],
-.sheet:not([data-away]) [data-slot="ink-zoom"] {
+.sheet [data-slot="ink-action"][aria-disabled="true"] {
   display: none;
+}
+
+/* Two fingers zoom without buttons. A mouse needs them to write small letters. */
+@media not ((hover: hover) and (pointer: fine)) {
+  .sheet:not([data-away]) [data-slot="ink-zoom"] {
+    display: none;
+  }
 }
 
 @media (min-width: 60rem), (min-width: 40rem) and (min-height: 40rem) {

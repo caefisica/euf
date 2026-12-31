@@ -21,7 +21,7 @@ The code in `src/` goes one way: a folder imports only from those above it.
 | `ui`                                  | Components that know nothing about the exam                     |
 | `spectrum`                            | The lines of light that show progress                           |
 | `shell`, `theory`, `papers`           | The frame of a page, the theory, and the lists of an exam       |
-| `sheet-file`                          | The PDF of what was written on the sheets                       |
+| `sheet-file`                          | The PDF of each question with what was written on its sheet     |
 | `question`, `mock`, `account`, `home` | One feature each                                                |
 | `pages`                               | One file for each address. It reads the address and picks       |
 

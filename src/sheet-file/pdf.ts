@@ -12,11 +12,12 @@ export type PageSize = { width: number; height: number };
 export type Path = { width: number; places: (readonly [x: number, y: number])[] };
 
 export type PdfPage = {
-  drawPicture(picture: ImageData, box: Box): Promise<void>;
+  /** Draws it in greys. */
+  drawPicture(picture: ImageData, box: Box): void;
   /** Draws the parts of a line one after another, with round ends. */
   drawLine(color: Color, paths: Path[]): void;
   addLink(href: string, box: Box): void;
-  /** Ends the page. Nothing can go on it afterwards. */
+  /** Ends the page once its pictures are packed. Nothing can go on it afterwards. */
   finish(): Promise<void>;
 };
 
@@ -45,15 +46,18 @@ export function createPdf(title: string): Pdf {
   function addPage({ width, height }: PageSize): PdfPage {
     // A page counts from its foot. This turns it to count from the top.
     const content = [`1 0 0 -1 0 ${height} cm 1 J 1 j`];
-    const pictures: number[] = [];
+    const pictures: Promise<number>[] = [];
     const links: string[] = [];
+    // Its number is taken now: pages are in the order they were added, not finished.
+    const pageNumber = add([]);
+    pageNumbers.push(pageNumber);
 
     return {
-      async drawPicture(picture, box) {
+      drawPicture(picture, box) {
         const entries =
           `/Type/XObject/Subtype/Image/Width ${picture.width}/Height ${picture.height}` +
-          `/ColorSpace/DeviceRGB/BitsPerComponent 8`;
-        pictures.push(await addStream(entries, colorsOf(picture)));
+          `/ColorSpace/DeviceGray/BitsPerComponent 8`;
+        pictures.push(addStream(entries, greysOf(picture)));
 
         const foot = box.top + box.height;
         const place = [box.width, 0, 0, -box.height, box.left, foot].map(short).join(" ");
@@ -79,11 +83,12 @@ export function createPdf(title: string): Pdf {
 
       async finish() {
         const contents = await addStream("", content.join("\n"));
-        const names = pictures.map((number, index) => `/P${index + 1} ${number} 0 R`).join("");
+        const numbers = await Promise.all(pictures);
+        const names = numbers.map((number, index) => `/P${index + 1} ${number} 0 R`).join("");
         const page =
           `<</Type/Page/Parent ${PAGES} 0 R/MediaBox[0 0 ${width} ${height}]` +
           `/Contents ${contents} 0 R/Resources<</XObject<<${names}>>>>/Annots[${links.join("")}]>>`;
-        pageNumbers.push(add([page]));
+        objects[pageNumber - 1] = [page];
       },
     };
   }
@@ -135,15 +140,14 @@ async function deflate(content: BlobPart): Promise<ArrayBuffer> {
   return new Response(packed).arrayBuffer();
 }
 
-/** The colours of an opaque picture, without the fourth byte that a canvas adds. */
-function colorsOf({ data, width, height }: ImageData): Uint8Array<ArrayBuffer> {
-  const colors = new Uint8Array(width * height * 3);
-  for (let from = 0, to = 0; from < data.length; from += 4, to += 3) {
-    colors[to] = data[from]!;
-    colors[to + 1] = data[from + 1]!;
-    colors[to + 2] = data[from + 2]!;
+/** One byte for each dot: print has no colour, and in grey the file is a third as large. */
+function greysOf({ data, width, height }: ImageData): Uint8Array<ArrayBuffer> {
+  const greys = new Uint8Array(width * height);
+  for (let dot = 0; dot < greys.length; dot++) {
+    const [red, green, blue] = [data[4 * dot]!, data[4 * dot + 1]!, data[4 * dot + 2]!];
+    greys[dot] = Math.round(0.299 * red + 0.587 * green + 0.114 * blue);
   }
-  return colors;
+  return greys;
 }
 
 /** Text outside a page is UTF-16, which holds every letter. */

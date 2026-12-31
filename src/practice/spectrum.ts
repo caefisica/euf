@@ -4,9 +4,12 @@ import { seededRandom } from "./random.ts";
 /** An area with more questions than this shares its lines among them, unless told otherwise. */
 const MOST_LINES = 24;
 
+/** What a line shows: a question, or one part of a written problem. */
+export type Mark = { question: string; part?: number };
+
 /** A line of the spectrum. All of them are evenly apart. */
 export type Line = {
-  questions: string[];
+  marks: Mark[];
   area: AreaId;
   /** Where it stands in its area, from 0 to 1, which gives its colour. */
   place: number;
@@ -23,8 +26,8 @@ export function spectrumLines(
 ): Line[] {
   return areas.flatMap((area) => {
     const own = questions.filter((question) => question.area === area);
-    return shareOut(own, most).map((ids, index, all) => ({
-      questions: ids,
+    return shareOut(own.flatMap(marksOf), most).map((marks, index, all) => ({
+      marks,
       area,
       place: (index + 0.5) / all.length,
     }));
@@ -35,19 +38,27 @@ export function spectrumLines(
 export const lineAt = (count: number, at: number): number =>
   Math.max(0, Math.min(count - 1, Math.floor(at * count)));
 
-/**
- * The questions of each line. Those that share a line are drawn at random, so
- * a paper just finished shows along the whole area. The draw never changes.
- */
-function shareOut(questions: QuestionSummary[], most: number): string[][] {
-  const ids = questions.map((question) => question.id);
-  if (ids.length <= most) return ids.map((id) => [id]);
+/** A written paper has two problems for each area, too few to look like light. */
+const marksOf = ({ id, parts }: QuestionSummary): Mark[] =>
+  parts === undefined
+    ? [{ question: id }]
+    : Array.from({ length: parts }, (_, part) => ({ question: id, part }));
 
-  const drawn = ids
-    .map((id) => ({ id, rank: seededRandom(id)() }))
+/**
+ * The marks of each line. Those that share a line are drawn at random, so a
+ * paper just finished shows along the whole area. The draw never changes.
+ */
+function shareOut(marks: Mark[], most: number): Mark[][] {
+  if (marks.length <= most) return marks.map((mark) => [mark]);
+
+  const drawn = marks
+    .map((mark) => ({ mark, rank: seededRandom(seedOf(mark))() }))
     .toSorted((one, other) => one.rank - other.rank)
-    .map(({ id }) => id);
+    .map(({ mark }) => mark);
   return Array.from({ length: most }, (_, line) =>
-    drawn.filter((_id, index) => index % most === line),
+    drawn.filter((_mark, index) => index % most === line),
   );
 }
+
+const seedOf = ({ question, part }: Mark) =>
+  part === undefined ? question : `${question}#${part}`;

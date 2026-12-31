@@ -1,4 +1,40 @@
-/* As thin as the icons beside it, which are drawn on a smaller grid. */
-.icon {
+/* The two icons share the middle, and one takes the place of the other. */
+.button {
+  &[data-state="working"] {
+    cursor: progress;
+  }
+
+  &[data-state="done"] {
+    color: var(--fg);
+  }
+}
+
+/* The library sets how a pressed icon shrinks, so its selector has to win here. */
+.button .file,
+.button .check {
+  grid-area: 1 / 1;
+  /* As thin as the icons beside it, which are drawn on a smaller grid. */
   stroke-width: 1.8;
+  transition:
+    opacity var(--duration) var(--ease-out),
+    filter var(--duration) var(--ease-out),
+    scale var(--duration-slow) var(--ease-out);
+}
+
+.button[data-state="working"] .file {
+  opacity: 0.4;
+}
+
+.button[data-state="done"] .file,
+.button:not([data-state="done"]) .check {
+  opacity: 0;
+  filter: blur(3px);
+  scale: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button .file,
+  .button .check {
+    transition: opacity var(--duration) var(--ease-out);
+  }
 }
