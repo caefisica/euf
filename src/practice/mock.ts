@@ -82,10 +82,10 @@ export const attemptsOf = (questions: QuestionSummary[], run: MockRun, at: numbe
     seconds: run.seconds[id] ?? 0,
   }));
 
-/** `3 h 05 min`, or `5 min` under an hour. */
+/** `3 h 05 min`, or `5 min` under an hour, which a line never breaks. */
 export function formatMinutes(milliseconds: number): string {
   const minutes = Math.floor(milliseconds / 60_000);
   const hours = Math.floor(minutes / 60);
-  if (!hours) return `${minutes} min`;
-  return `${hours} h ${String(minutes % 60).padStart(2, "0")} min`;
+  if (!hours) return `${minutes}\u00a0min`;
+  return `${hours}\u00a0h\u00a0${String(minutes % 60).padStart(2, "0")}\u00a0min`;
 }
