@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 208" fill="none" stroke="currentColor" stroke-width="1.5">
+  <path d="M184 18h7v146h-7Z" fill="currentColor" fill-opacity="0.12"/>
+  <path d="M14.0 164.0L286.0 164.0" stroke-dasharray="4 4" stroke-width="1"/>
+  <circle cx="46.0" cy="164.0" r="6" fill="currentColor" stroke="none"/>
+  <path d="M46.0 164.0L100.0 164.0"/><path fill="currentColor" stroke="none" d="M100.0 164.0L92.0 167.5L92.0 160.5Z"/>
+  <text x="46" y="188" text-anchor="middle">*m*</text>
+  <text x="96" y="188" text-anchor="middle">*v*_0</text>
+  <path d="M218.0 91.0L218.0 20.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M218.0 20.0L221.5 28.0L214.5 28.0Z"/>
+  <path d="M218.0 91.0L218.0 162.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M218.0 162.0L214.5 154.0L221.5 154.0Z"/>
+  <text x="234" y="96" text-anchor="middle">*l*</text>
+  <text x="166" y="34" text-anchor="middle">*M*</text>
+  <path d="M40.0 86.0L40.0 36.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M40.0 36.0L43.5 44.0L36.5 44.0Z"/>
+  <path d="M40.0 86.0L92.0 86.0" stroke-width="1"/><path fill="currentColor" stroke="none" d="M92.0 86.0L84.0 89.5L84.0 82.5Z"/>
+  <text x="26" y="44" text-anchor="middle">*y*</text>
+  <text x="92" y="104" text-anchor="middle">*x*</text>
+</svg>
