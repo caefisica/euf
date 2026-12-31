@@ -6,16 +6,24 @@ import { anyQuestionById, isProblem, loadProblem } from "../content/problems.ts"
 import type { QuestionSummary } from "../content/types.ts";
 import { questionHref } from "../navigation/addresses.ts";
 import type { Drawing } from "../practice/progress-file.ts";
+import type { Judgement } from "../practice/answers.ts";
+import { judgeMock } from "../practice/mock.ts";
 import { sheetPlace, type SheetPlace } from "../practice/sheet-names.ts";
 import { ORIGIN } from "../site.ts";
 import { today } from "../practice/days.ts";
 import { latest } from "../store/attempts.ts";
-import { openRun } from "../store/mocks.ts";
+import { openRun, resultsOf } from "../store/mocks.ts";
 import { reading } from "../store/preferences.ts";
 import { figurePicture } from "./figure-picture.tsx";
 import { createPdf } from "./pdf.ts";
 import { questionPicture } from "./question-picture.tsx";
 import { addSheetPages, type SheetPages } from "./sheet-pages.ts";
+
+/** What the page says of an answer. The site has no working to compare, only the answer. */
+const OUTCOMES: Partial<Record<Judgement, string>> = {
+  right: "La respuesta final es correcta.",
+  wrong: "La respuesta final no es correcta. Puede haber pasos correctos.",
+};
 
 type KnownSheet = { drawing: Drawing; place: SheetPlace; question: QuestionSummary };
 
@@ -67,7 +75,6 @@ async function pagesFor(sheet: KnownSheet): Promise<SheetPages> {
 
 /** Without them the file still has the working, which its writer has nowhere else. */
 async function picturesOf({
-  drawing,
   place,
   question,
 }: KnownSheet): Promise<Pick<SheetPages, "question" | "figures">> {
@@ -76,9 +83,8 @@ async function picturesOf({
       ? await loadProblem(question)
       : await loadBody(question, place.values);
     const text = readings[reading()];
-    const showsAnswer = knowsAnswer(question, place);
     return {
-      question: await questionPicture({ text, sheet: drawing.sheet, showsAnswer }),
+      question: await questionPicture(text, OUTCOMES[judgementOf(question, place)]),
       figures: await figurePicture(text.figures),
     };
   } catch (error) {
@@ -87,11 +93,20 @@ async function picturesOf({
   }
 }
 
-/** Whether to mark the right option. A mock exam under way keeps it from its reader. */
-function knowsAnswer(question: QuestionSummary, { values, mockStartedAt }: SheetPlace): boolean {
-  if (openRun(question.paper) || question.flawed || question.annulled) return false;
-  if (mockStartedAt) return true;
-  return !values && latest().has(question.id);
+/** How the answer that goes with a sheet went, as far as its writer may know. */
+function judgementOf(question: QuestionSummary, place: SheetPlace): Judgement {
+  const { values, mockStartedAt } = place;
+  if (mockStartedAt) {
+    const run = resultsOf(question.paper).find(({ startedAt }) => startedAt === mockStartedAt);
+    return run ? judgeMock(question, run) : "blank";
+  }
+
+  const attempt = latest().get(question.id);
+  // Its reader marks a written problem part by part, and other values are not saved.
+  if (!attempt || values || isProblem(question) || openRun(question.paper)) return "blank";
+  if (question.annulled) return "annulled";
+  if (question.flawed) return "flawed";
+  return attempt.right ? "right" : "wrong";
 }
 
 const placeInPaper = (question: QuestionSummary): string =>

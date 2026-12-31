@@ -1,47 +1,22 @@
 /* As wide as an upright page leaves at full size, with room at the sides for a
    label that sticks out of a figure. */
 .question {
-  display: flex;
-  flex-wrap: wrap;
   width: 761px;
   padding: 0 32px 4px;
-}
-
-.question > * {
-  flex: 0 0 100%;
 }
 
 .question > * + * {
   padding-block-start: var(--space-3);
 }
 
-.item {
+.part {
   display: grid;
-  grid-template-columns: 1.25rem minmax(0, auto) 1fr;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
   gap: var(--space-2);
   align-items: baseline;
 }
 
-/* Graphs are compared side by side, as on the screen. */
-.question > .item:has(:global(.figure)) {
-  flex-basis: 50%;
-  align-items: start;
-}
-
-.circle {
-  width: 0.8em;
-  height: 0.8em;
-  border: 1.5px solid #555;
-  border-radius: 50%;
-  translate: 0 0.06em;
-}
-
-.circle[data-right] {
-  border-color: #111;
-  background: radial-gradient(#111 45%, #fff 50%);
-}
-
-.note {
-  color: #555;
-  font-size: 0.875rem;
+.outcome {
+  margin: 0;
+  font-weight: 600;
 }
