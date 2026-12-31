@@ -75,6 +75,15 @@ To list it:
 3. Set `IS_LISTED` to `true`. The build then drops `noindex`, adds canonical
    addresses and writes `sitemap.xml`. The account and mock exam pages stay out.
 
+## Deploys
+
+A push to `master` deploys the site once its checks pass. Cloudflare's hosts
+change version one by one for about a minute, and each has only the files of its
+own version. A script in [index.html](../index.html) opens a page again, up to
+12 times, while one of its files is missing. The files that did arrive stay in
+the browser, so each try needs fewer. The service worker does not install while
+the document and the files are of different versions.
+
 ## Progress
 
 What someone does is a log of records ([records.ts](../src/practice/records.ts)).
