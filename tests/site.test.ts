@@ -339,7 +339,9 @@ test("a tab that asks for a file of an older version loads the current one", asy
   await page.getByRole("link", { name: "El EUF" }).click();
   await reloaded;
 
-  await page.getByRole("link", { name: "El EUF" }).click();
+  // It may load again before or after the address changes, and the page of the
+  // exam has another link that ends in these words.
+  await page.getByRole("link", { name: "El EUF", exact: true }).click();
   await page.waitForURL("**/examen");
   await page.getByRole("heading", { level: 1 }).waitFor();
 });
