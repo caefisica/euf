@@ -1,8 +1,7 @@
 import { useLocation } from "@solidjs/router";
 import type { QuestionSummary } from "../content/types.ts";
+import { REPORTS } from "../site.ts";
 import styles from "./report-link.module.css";
-
-const REPORTS = "david@rising.sh";
 
 /**
  * Reports an error in a question by email, with the question and its address already written.

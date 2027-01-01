@@ -1,12 +1,24 @@
-// Stands in for Google, GitHub and Claude. The code that signs someone in is their
+// Stands in for Google and GitHub, and puts a fake AI beside the Worker. The code that signs someone in is their
 // address, and one that starts with "unverified" is an address nobody checked.
+import { createHash } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
+import { createTestHarness } from "wrangler";
 
 const GOOGLE_CLIENT_ID = "google-client";
-const CLAUDE_API_KEY = "claude-key";
-/** Claude does not answer for a picture of this width. */
-export const REFUSED_WIDTH = 13;
+/** This one may not have handwriting read. */
+export const BLOCKED_PERSON = "blocked@example.com";
+
+type Settings = { vars: Record<string, string | number>; secrets: Record<string, string> };
+
+/** The Worker with the fake AI as its own. */
+export const startWorker = (settings: Settings) =>
+  createTestHarness({
+    workers: [
+      { configPath: "wrangler.toml", ...settings, bindingOverrides: { AI: "fake-ai" } },
+      { configPath: "tests/fake-ai/wrangler.toml" },
+    ],
+  });
 
 export async function startProviders() {
   const server = createServer((request, response) => void answer(request, response));
@@ -20,7 +32,6 @@ export async function startProviders() {
       GOOGLE_TOKEN_URL: `${origin}/google/token`,
       GITHUB_TOKEN_URL: `${origin}/github/token`,
       GITHUB_EMAILS_URL: `${origin}/github/emails`,
-      CLAUDE_URL: `${origin}/claude`,
     },
     secrets: {
       GOOGLE_CLIENT_ID,
@@ -28,7 +39,7 @@ export async function startProviders() {
       GITHUB_CLIENT_ID: "github-client",
       GITHUB_CLIENT_SECRET: "github-secret",
       SESSION_SECRET: "session-secret",
-      CLAUDE_API_KEY,
+      BLOCKED_READERS: `someone-else ${accountOf(BLOCKED_PERSON)}`,
     },
     close: () => server.close(),
   };
@@ -46,24 +57,15 @@ async function answer(request: IncomingMessage, response: ServerResponse) {
       { email: "other@example.com", primary: false, verified: true },
       { email: token, primary: true, verified: isVerified(token!) },
     ],
-    "/claude": () => {
-      const isRead = request.headers["x-api-key"] === CLAUDE_API_KEY && canRead(body);
-      response.statusCode = isRead ? 200 : 400;
-      return isRead ? { content: [{ type: "text", text: TRANSCRIPTION }] } : {};
-    },
   };
   const found = answers[request.url!]!();
   response.setHeader("Content-Type", "application/json");
   response.end(JSON.stringify(found));
 }
 
-/** It leaves out the second row, which is a drawing, and adds one that is not there. */
-const TRANSCRIPTION = "Here it is:\n1: x^2 = 4\n3: x = 2\n9: y";
-
-function canRead(body: string): boolean {
-  const [image] = JSON.parse(body).messages[0].content;
-  return Buffer.from(image.source.data, "base64").readUInt32BE(16) !== REFUSED_WIDTH;
-}
+/** How the Worker names the account of an address. */
+export const accountOf = (email: string): string =>
+  createHash("sha256").update(`email:${email}`).digest("base64url");
 
 function idToken(email: string): string {
   const claims = {

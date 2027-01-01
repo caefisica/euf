@@ -3,14 +3,13 @@
 import { chromium, type Browser, type Page } from "playwright";
 import { createServer, type ViteDevServer } from "vite";
 import { afterAll, beforeAll, expect, test } from "vitest";
-import { createTestHarness } from "wrangler";
 
 import { savedAnswers } from "./device-log.ts";
-import { startProviders } from "./providers.ts";
+import { startProviders, startWorker } from "./providers.ts";
 
 const providers = await startProviders();
 const { vars, secrets } = providers;
-const api = createTestHarness({ workers: [{ configPath: "wrangler.toml", vars, secrets }] });
+const api = startWorker({ vars, secrets });
 let site: ViteDevServer;
 let browser: Browser;
 
@@ -152,6 +151,41 @@ test("what one person answered never enters the account of another", async () =>
   await confirm(shared, "Salir");
   await signIn(shared, "eva@example.com");
   await expect.poll(() => answered(shared)).toEqual(["2025-1/mc1a"]);
+}, 60_000);
+
+/** Writes three rows of zigzags on the sheet, right of the question. */
+const write = async (page: Page) => {
+  const question = (await page.locator("form").boundingBox())!;
+  const left = question.x + question.width + 60;
+  for (const top of [150, 300, 450]) {
+    /* oxlint-disable no-await-in-loop -- there is one mouse */
+    await page.mouse.move(left, top);
+    await page.mouse.down();
+    await page.mouse.move(left + 40, top + 50, { steps: 4 });
+    await page.mouse.move(left + 80, top, { steps: 4 });
+    await page.mouse.up();
+    /* oxlint-enable no-await-in-loop */
+  }
+};
+
+test("the steps are checked once the student settles what the readers doubt", async () => {
+  const laptop = await openDevice("/");
+  await signIn(laptop, "iris@example.com");
+  await laptop.goto("/pruebas/2025-1/mc1a");
+  await laptop.getByRole("img", { name: "Hoja para resolver" }).waitFor();
+  await write(laptop);
+
+  await laptop.getByRole("button", { name: "Pasar a limpio" }).click();
+  const panel = laptop.getByRole("dialog");
+  await panel.getByRole("button", { name: "Pasar a limpio" }).click();
+  const readings = panel.getByRole("group", { name: "Lecturas de esta línea" });
+  await readings.waitFor();
+  const check = panel.getByRole("button", { name: "Revisar pasos" });
+  expect(await check.isVisible()).toBe(false);
+
+  await readings.getByRole("button").first().click();
+  await check.click();
+  await panel.getByText("Cada línea sale de las anteriores.").waitFor();
 }, 60_000);
 
 /** An answer as it was saved before the log. */

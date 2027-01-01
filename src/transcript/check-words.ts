@@ -2,6 +2,12 @@
 
 import type { Hint, LineCheck } from "../steps/check.ts";
 
+/** What is left to do before the steps can be checked. */
+export function doubtWords(doubts: number): string | undefined {
+  if (!doubts) return undefined;
+  return `Para revisar los pasos, elige qué dice ${doubts === 1 ? "la línea marcada" : `cada una de las ${doubts} líneas marcadas`}.`;
+}
+
 /** A sentence, with a formula inside it when it needs one. */
 export type HintWords = { before: string; tex?: string; after?: string };
 

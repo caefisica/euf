@@ -1,0 +1,4 @@
+# Stands in for Workers AI in the tests, as the AI binding of the real Worker.
+name = "fake-ai"
+compatibility_date = "2026-12-01"
+main = "./worker.ts"

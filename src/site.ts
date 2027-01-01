@@ -10,5 +10,5 @@ export const OLD_ORIGIN = "https://euf.caefisica.workers.dev";
  */
 export const IS_LISTED = false;
 
-/** Whether a sheet can be typed by Claude. The Worker needs `CLAUDE_API_KEY` first. */
-export const READS_HANDWRITING = false;
+/** Where people write about an error in the site. */
+export const REPORTS = "david@rising.sh";

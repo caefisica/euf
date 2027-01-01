@@ -1,14 +1,30 @@
 // Asks the server what rows of handwriting say.
 
-import { READ_PATH, parseRows, type ReadingRequest } from "../sync/reading.ts";
+import {
+  parseRows,
+  READ_PATH,
+  type ReadingError,
+  type ReadingRequest,
+  type ReadRow,
+} from "../sync/reading.ts";
 import { textField } from "../sync/sign-in.ts";
 import { picturesOf, type RowsPicture } from "./rows-picture.ts";
 import type { WrittenRow } from "./written-rows.ts";
 
-export type ReadFailure = "signed-out" | "spent" | "busy" | "offline" | "unavailable";
+const REFUSALS = [
+  "signed-out",
+  "blocked",
+  "spent",
+  "new-account",
+  "network-spent",
+  "site-spent",
+  "busy",
+] as const satisfies ReadingError[];
+
+export type ReadFailure = (typeof REFUSALS)[number] | "offline" | "unavailable";
 
 /** What was read, by the key of each row, and why the rest was not. */
-export type ReadRows = { read: [key: string, tex: string][]; failure: ReadFailure | undefined };
+export type ReadRows = { read: [key: string, row: ReadRow][]; failure: ReadFailure | undefined };
 
 const PATIENCE = 75_000;
 
@@ -24,7 +40,7 @@ export async function readRows(rows: WrittenRow[]): Promise<ReadRows> {
 async function readPicture({
   rows,
   picture,
-}: RowsPicture): Promise<[key: string, tex: string][] | ReadFailure> {
+}: RowsPicture): Promise<ReadRows["read"] | ReadFailure> {
   const wanted: ReadingRequest = { picture, rows: rows.length };
   let response: Response;
   try {
@@ -49,4 +65,4 @@ async function readPicture({
 const jsonOf = (response: Response): Promise<unknown> => response.json().catch(() => undefined);
 
 const failureOf = (error: string | undefined): ReadFailure =>
-  error === "signed-out" || error === "spent" || error === "busy" ? error : "unavailable";
+  REFUSALS.find((refusal) => refusal === error) ?? "unavailable";

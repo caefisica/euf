@@ -3,11 +3,13 @@ import type { InkStroke } from "@risinghq/ui/ink";
 import { createMemo, For, Loading, Show, untrack } from "solid-js";
 
 import { paths } from "../router.ts";
+import { REPORTS } from "../site.ts";
 import { accountEmail } from "../store/sync.ts";
 import { loadTranscript, type Transcript } from "../store/transcripts.ts";
+import { SEASONED_ANSWERS } from "../sync/reading.ts";
 import { Actions } from "../ui/actions.tsx";
 import { Failure } from "../ui/failure.tsx";
-import { checkSummary } from "./check-words.ts";
+import { checkSummary, doubtWords } from "./check-words.ts";
 import styles from "./clean-copy.module.css";
 import type { ReadFailure } from "./read-rows.ts";
 import { createTranscript } from "./transcript.ts";
@@ -16,7 +18,11 @@ import { TypstCopy } from "./typst-copy.tsx";
 
 const FAILURES: Record<ReadFailure, string> = {
   "signed-out": "Tu sesión terminó. Entra otra vez.",
+  blocked: `Esta cuenta no puede pasar hojas a limpio. Si es un error, escribe a ${REPORTS}.`,
   spent: "Llegaste al límite de hoy. Puedes seguir mañana.",
+  "new-account": `Llegaste al límite de una cuenta nueva. Responde ${SEASONED_ANSWERS} preguntas para seguir hoy.`,
+  "network-spent": "Desde esta red ya se leyeron muchas hojas hoy. Cambia de red o sigue mañana.",
+  "site-spent": "El sitio llegó a su límite de hoy. Puedes seguir mañana.",
   busy: "Hay demasiados pedidos desde esta red. Inténtalo en unos minutos.",
   offline: "No hay conexión. Inténtalo de nuevo cuando vuelva.",
   unavailable: "No se pudo leer tu letra. Inténtalo en unos minutos.",
@@ -44,7 +50,7 @@ function OpenCopy(props: CleanCopyProps & { saved: Transcript }) {
     saved: untrack(() => props.saved),
     strokes: () => props.strokes,
   });
-  const isStarted = () => transcript.rows().some(({ tex }) => tex !== undefined);
+  const isStarted = () => transcript.rows().some(({ read }) => read);
   const readLabel = () => {
     if (transcript.isReading()) return READING;
     return isStarted() ? "Pasar las líneas nuevas" : "Pasar a limpio";
@@ -72,8 +78,7 @@ function OpenCopy(props: CleanCopyProps & { saved: Transcript }) {
         <Show when={accountEmail()} fallback={<SignInFirst />}>
           <div class={styles.step}>
             <p class={styles.note}>
-              Tu letra se envía a Claude, una IA de Anthropic, para convertirla en fórmulas. Este
-              sitio no guarda la imagen.
+              Dos modelos de IA leen tu letra en Cloudflare. El sitio no guarda la imagen.
             </p>
             <Actions>
               <Button variant="primary" pendingLabel={READING} onClick={transcript.read}>
@@ -88,10 +93,12 @@ function OpenCopy(props: CleanCopyProps & { saved: Transcript }) {
       <Show when={transcript.lines().length}>
         <div class={styles.step}>
           <p class={styles.summary} role="status">
-            <Show when={transcript.checked()}>{(lines) => checkSummary(lines())}</Show>
+            <Show when={transcript.checked()} fallback={doubtWords(transcript.doubtful().length)}>
+              {(lines) => checkSummary(lines())}
+            </Show>
           </p>
           <Actions>
-            <Show when={transcript.lines().length > 1}>
+            <Show when={transcript.lines().length > 1 && !transcript.doubtful().length}>
               <Button
                 variant={transcript.unread().length ? "secondary" : "primary"}
                 onClick={transcript.check}
@@ -99,7 +106,7 @@ function OpenCopy(props: CleanCopyProps & { saved: Transcript }) {
                 Revisar pasos
               </Button>
             </Show>
-            <TypstCopy rows={transcript.lines().map(({ tex }) => tex!)} />
+            <TypstCopy rows={transcript.lines().map(({ read }) => read!.tex)} />
           </Actions>
         </div>
       </Show>

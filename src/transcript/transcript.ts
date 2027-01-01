@@ -3,12 +3,18 @@ import { createMemo, createSignal, untrack } from "solid-js";
 
 import { checkLines } from "../steps/check.ts";
 import { saveTranscript, type Transcript } from "../store/transcripts.ts";
+import type { ReadRow } from "../sync/reading.ts";
 import type { CheckedLine } from "./check-words.ts";
-import { readRows, type ReadFailure } from "./read-rows.ts";
+import { readRows, type ReadFailure, type ReadRows } from "./read-rows.ts";
 import { writtenRows, type WrittenRow } from "./written-rows.ts";
 
-/** A row of the sheet. Without `tex` nobody has read it, and a drawing has an empty one. */
-export type TypedRow = { row: WrittenRow; tex: string | undefined; number: number | undefined };
+/** A row of the sheet. Without `read` nobody has read it. */
+export type TypedRow = {
+  row: WrittenRow;
+  read: ReadRow | undefined;
+  /** Its place among the formulas. A drawing has none. */
+  number: number | undefined;
+};
 
 type TranscriptOptions = {
   sheet: string;
@@ -24,7 +30,8 @@ export function createTranscript({ sheet, saved, strokes }: TranscriptOptions) {
 
   const written = createMemo(() => writtenRows(strokes()));
   const rows = createMemo(() => numbered(written(), typed()));
-  const unread = () => rows().filter(({ tex }) => tex === undefined);
+  const unread = () => rows().filter(({ read }) => !read);
+  const doubtful = () => rows().filter(({ read }) => read && !read.isSure);
   const lines = createMemo(() => rows().filter(({ number }) => number !== undefined));
   /** It goes as soon as a line changes, because it is about the earlier ones. */
   const [checked, setChecked] = createSignal<CheckedLine[] | undefined>(() => {
@@ -32,7 +39,7 @@ export function createTranscript({ sheet, saved, strokes }: TranscriptOptions) {
     return undefined;
   });
 
-  const keep = (changes: [key: string, tex: string][]) => {
+  const keep = (changes: ReadRows["read"]) => {
     const next = new Map([...untrack(typed), ...changes]);
     setTyped(next);
     void saveTranscript(sheet, next);
@@ -41,6 +48,7 @@ export function createTranscript({ sheet, saved, strokes }: TranscriptOptions) {
   return {
     rows,
     unread,
+    doubtful,
     lines,
     checked,
     failure,
@@ -55,9 +63,9 @@ export function createTranscript({ sheet, saved, strokes }: TranscriptOptions) {
       setFailure(answer.failure);
       if (answer.read.length) keep(answer.read);
     },
-    correct: (row: WrittenRow, tex: string) => keep([[row.key, tex]]),
+    correct: (row: WrittenRow, tex: string) => keep([[row.key, { tex, isSure: true }]]),
     check: () => {
-      const checks = checkLines(lines().map(({ tex }) => tex!));
+      const checks = checkLines(lines().map(({ read }) => read!.tex));
       setChecked(lines().map(({ number }, index) => ({ number: number!, check: checks[index]! })));
     },
   };
@@ -67,7 +75,7 @@ export function createTranscript({ sheet, saved, strokes }: TranscriptOptions) {
 function numbered(rows: WrittenRow[], typed: Transcript): TypedRow[] {
   let count = 0;
   return rows.map((row) => {
-    const tex = typed.get(row.key);
-    return { row, tex, number: tex ? ++count : undefined };
+    const read = typed.get(row.key);
+    return { row, read, number: read?.tex || read?.other ? ++count : undefined };
   });
 }

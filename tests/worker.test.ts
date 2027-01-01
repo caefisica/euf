@@ -1,7 +1,6 @@
 // Runs the Worker of wrangler.toml in Cloudflare's runtime: `bun run build`
 // comes first, because it also serves the site.
 import { afterAll, beforeAll, expect, test } from "vitest";
-import { createTestHarness } from "wrangler";
 
 import type { AnswerRecord, MockRecord } from "../src/practice/records.ts";
 import {
@@ -13,17 +12,24 @@ import {
   type SyncAnswer,
   type SyncRequest,
 } from "../src/sync/protocol.ts";
-import { DAILY_PICTURES, MAX_SIDE, READ_PATH } from "../src/sync/reading.ts";
-import type { Provider, SignInAnswer } from "../src/sync/sign-in.ts";
-import { REFUSED_WIDTH, startProviders } from "./providers.ts";
+import {
+  DAILY_PICTURES,
+  MAX_SIDE,
+  NEW_ACCOUNT_PICTURES,
+  READ_PATH,
+  SEASONED_ANSWERS,
+} from "../src/sync/reading.ts";
+import { DELETE_PATH, type Provider, type SignInAnswer } from "../src/sync/sign-in.ts";
+import { NEURONS, REFUSED_WIDTH } from "./fake-ai/answers.ts";
+import { accountOf, BLOCKED_PERSON, startProviders, startWorker } from "./providers.ts";
 
-type Harness = ReturnType<typeof createTestHarness>;
+type Harness = ReturnType<typeof startWorker>;
 
 const NOW = Date.UTC(2027, 0, 10, 12);
 
 const providers = await startProviders();
 const { vars, secrets } = providers;
-const server = createTestHarness({ workers: [{ configPath: "wrangler.toml", vars, secrets }] });
+const server = startWorker({ vars, secrets });
 
 beforeAll(async () => {
   await server.listen();
@@ -184,7 +190,7 @@ test("deleting the account deletes its records and ends its other sessions", asy
   const laptop = await signIn(email);
   await sync(phone, { records: batch(1) });
 
-  const deleted = await post("/api/delete-account", {}, { cookie: laptop });
+  const deleted = await post(DELETE_PATH, {}, { cookie: laptop });
   expect(deleted.status).toBe(200);
   expect(deleted.headers.getSetCookie()[0]).toContain("Max-Age=0");
   expect((await send(phone, { records: batch(1) })).status).toBe(401);
@@ -257,12 +263,7 @@ test("a practice saved before the records keeps its answers, each in its place",
 test("a practice that nobody uses expires, and with it the session", async () => {
   // Four seconds instead of a year: longer than a sign-in takes on a busy machine.
   // Each request may renew the life, so the poll waits longer than that.
-  const config = {
-    configPath: "wrangler.toml",
-    vars: { ...vars, KEEP_DAYS: 4 / 86_400 },
-    secrets,
-  };
-  const brief = createTestHarness({ workers: [config] });
+  const brief = startWorker({ vars: { ...vars, KEEP_DAYS: 4 / 86_400 }, secrets });
   try {
     const session = await signIn(newPerson(), "google", brief);
     const status = async () => (await send(session, {}, brief)).status;
@@ -321,32 +322,103 @@ function pictureOf(width: number): string {
   return start.toString("base64");
 }
 
-const read = (cookie: string, width = 800) =>
-  post(READ_PATH, { picture: pictureOf(width), rows: 3 }, { cookie });
+type ReadOptions = { width?: number; network?: string };
 
-test("handwriting comes back as one formula for each row", async () => {
+const read = (cookie: string, { width = 800, network = "203.0.113.2" }: ReadOptions = {}) =>
+  post(
+    READ_PATH,
+    { picture: pictureOf(width), rows: 3 },
+    { cookie, headers: { "CF-Connecting-IP": network } },
+  );
+
+const refusalOf = async (response: Awaited<ReturnType<typeof read>>) =>
+  ((await response.json()) as { error?: string }).error;
+
+/** Someone who has answered enough to have every picture of a day. */
+async function signInSeasoned(email = newPerson()) {
+  const session = await signIn(email);
+  await sync(session, { records: batch(SEASONED_ANSWERS) });
+  return session;
+}
+
+/** Reads so many pictures at once. Returns how many were read. */
+async function readMany(count: number, session: string, options?: ReadOptions) {
+  const answers = await Promise.all(Array.from({ length: count }, () => read(session, options)));
+  return answers.filter(({ status }) => status === 200).length;
+}
+
+test("a row is sure only when both readers see the same formula", async () => {
   const response = await read(await signIn(newPerson()));
   expect(response.status).toBe(200);
-  expect(await response.json()).toEqual({ rows: ["x^2 = 4", "", "x = 2"] });
+  expect(await response.json()).toEqual({
+    rows: [
+      { tex: "x^2 = 4", isSure: true },
+      { tex: "", isSure: true },
+      { tex: "x = 2", isSure: false, other: "X = 2" },
+    ],
+  });
 });
 
 test("only someone with an account can have a picture read, and only a small one", async () => {
   expect((await read("")).status).toBe(401);
 
   const session = await signIn(newPerson());
-  expect((await read(session, MAX_SIDE + 1)).status).toBe(400);
+  expect((await read(session, { width: MAX_SIDE + 1 })).status).toBe(400);
   const text = { picture: "AAAA", rows: 3 };
   expect((await post(READ_PATH, text, { cookie: session })).status).toBe(400);
 });
 
-test("an account has so many pictures a day, and one that fails does not count", async () => {
-  const session = await signIn(newPerson());
-  expect((await read(session, REFUSED_WIDTH)).status).toBe(503);
+test("a new account has few pictures a day until it answers questions", async () => {
+  const email = newPerson();
+  const session = await signIn(email);
+  expect((await read(session, { width: REFUSED_WIDTH })).status).toBe(503);
 
-  const answers = await Promise.all(Array.from({ length: DAILY_PICTURES }, () => read(session)));
-  expect(answers.map(({ status }) => status)).toEqual(answers.map(() => 200));
-  expect(await (await read(session)).json()).toEqual({ error: "spent" });
-  expect((await read(await signIn(newPerson()))).status).toBe(200);
+  expect(await readMany(DAILY_PICTURES, session)).toBe(NEW_ACCOUNT_PICTURES);
+  expect(await refusalOf(await read(session))).toBe("new-account");
+
+  await sync(session, { records: batch(SEASONED_ANSWERS) });
+  expect(await readMany(DAILY_PICTURES, session)).toBe(DAILY_PICTURES - NEW_ACCOUNT_PICTURES);
+  expect(await refusalOf(await read(session))).toBe("spent");
+
+  await post(DELETE_PATH, {}, { cookie: session });
+  expect(await refusalOf(await read(await signInSeasoned(email)))).toBe("spent");
+});
+
+test("many accounts on one network share its pictures", async () => {
+  const network = "198.51.100.7";
+  for (let account = 0; account < 4; account++) {
+    // One after another, because pictures under way count as the dearest ones.
+    // oxlint-disable-next-line no-await-in-loop
+    expect(await readMany(DAILY_PICTURES, await signInSeasoned(), { network })).toBe(
+      DAILY_PICTURES,
+    );
+  }
+  const session = await signInSeasoned();
+  expect(await refusalOf(await read(session, { network }))).toBe("network-spent");
+  expect((await read(session)).status).toBe(200);
+});
+
+test("a blocked account has nothing read", async () => {
+  expect(await refusalOf(await read(await signIn(BLOCKED_PERSON)))).toBe("blocked");
+});
+
+test("nobody has anything read once the site has spent the day", async () => {
+  const ledger = await server
+    .getWorker("euf")
+    .getDurableObjectStorage("ReadingLedger", { name: "site" });
+  const session = await signInSeasoned();
+  const spent = async () => {
+    const [row] = await ledger.exec("SELECT sum(neurons) AS neurons FROM use WHERE payer = 'site'");
+    return Number(row!["neurons"]);
+  };
+
+  const before = await spent();
+  await read(session);
+  expect((await spent()) - before).toBe(NEURONS);
+
+  await ledger.exec("UPDATE use SET neurons = neurons + 9500 WHERE payer = 'site'");
+  expect(await refusalOf(await read(session))).toBe("site-spent");
+  await ledger.exec("UPDATE use SET neurons = neurons - 9500 WHERE payer = 'site'");
 });
 
 test("another site cannot use the API", async () => {
@@ -403,7 +475,5 @@ test("a browser keeps the files of the site", async () => {
 });
 
 async function practiceStorage(email: string) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`email:${email}`));
-  const name = Buffer.from(digest).toString("base64url");
-  return server.getWorker("euf").getDurableObjectStorage("Practice", { name });
+  return server.getWorker("euf").getDurableObjectStorage("Practice", { name: accountOf(email) });
 }

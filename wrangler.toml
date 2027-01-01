@@ -18,14 +18,26 @@ KEEP_DAYS = 365
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 GITHUB_TOKEN_URL = "https://github.com/login/oauth/access_token"
 GITHUB_EMAILS_URL = "https://api.github.com/user/emails"
-# Where handwriting is read. The tests put their own server here too.
-CLAUDE_URL = "https://api.anthropic.com/v1/messages"
+# What reading handwriting may cost the whole site in a day. Workers AI gives
+# 10 000 free and, on the free plan, refuses more.
+DAILY_NEURONS = 9500
+
+[ai]
+binding = "AI"
 
 [[durable_objects.bindings]]
 name = "PRACTICES"
 class_name = "Practice"
 
 [exports.Practice]
+type = "durable-object"
+storage = "sqlite"
+
+[[durable_objects.bindings]]
+name = "READINGS"
+class_name = "ReadingLedger"
+
+[exports.ReadingLedger]
 type = "durable-object"
 storage = "sqlite"
 
