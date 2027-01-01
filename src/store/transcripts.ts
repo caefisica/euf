@@ -1,10 +1,11 @@
 // The typed rows of each sheet, kept on this device in IndexedDB beside the drawings.
 
+import type { ReadRow } from "../sync/reading.ts";
 import { databaseNamed, settled } from "./database.ts";
 import { warnUnsaved } from "./unsaved.ts";
 
-/** The LaTeX of each row, by the key of its strokes. It is empty for a drawing. */
-export type Transcript = ReadonlyMap<string, string>;
+/** What each row says, by the key of its strokes. */
+export type Transcript = ReadonlyMap<string, ReadRow>;
 
 const TRANSCRIPTS = "transcripts";
 

@@ -14,20 +14,33 @@ import {
   SIGN_IN_PATH,
   SIGN_OUT_PATH,
 } from "../src/sync/sign-in.ts";
-import { endedSession, finishSignIn, practiceOf, sessionOf, startSignIn } from "./accounts.ts";
+import {
+  accountOf,
+  endedSession,
+  finishSignIn,
+  practiceOf,
+  sessionOf,
+  startSignIn,
+} from "./accounts.ts";
 import { readJson } from "./body.ts";
+import { sha256 } from "./encoding.ts";
 import type { Env } from "./env.ts";
 import { networkOf } from "./network.ts";
 import { readRows } from "./reader.ts";
 
 export { Practice } from "./practice.ts";
+export { ReadingLedger } from "./reading-ledger.ts";
 
 const STATUS: Record<ReadingError, number> = {
   invalid: 400,
   "signed-out": 401,
+  blocked: 403,
   full: 409,
   busy: 429,
+  "network-spent": 429,
   spent: 429,
+  "new-account": 429,
+  "site-spent": 429,
   unavailable: 503,
 };
 
@@ -69,13 +82,20 @@ const API: Partial<Record<string, Handler>> = {
     if (!session) return refuse("signed-out");
 
     const practice = await practiceOf(env, session.email);
-    const allowed = await practice.takePicture(session.epoch);
-    if (allowed !== "taken") return refuse(allowed);
+    const records = await practice.size(session.epoch);
+    if (records === undefined) return refuse("signed-out");
 
-    const rows = await readRows(env, wanted);
-    if (rows) return reply({ rows } satisfies ReadingAnswer, 200);
-    await practice.giveBackPicture(session.epoch);
-    return refuse("unavailable");
+    const account = await accountOf(session.email);
+    if (env.BLOCKED_READERS?.split(/\s+/).includes(account)) return refuse("blocked");
+
+    const ledger = env.READINGS.getByName("site");
+    const network = await sha256(`${env.SESSION_SECRET}:${addressOf(request)}`);
+    const receipt = await ledger.take({ account, network, records });
+    if (typeof receipt === "string") return refuse(receipt);
+
+    const { rows, neurons } = await readRows(env, wanted);
+    await ledger.settle(receipt, { wasRead: rows !== undefined, neurons });
+    return rows ? reply({ rows } satisfies ReadingAnswer, 200) : refuse("unavailable");
   },
 
   [SIGN_OUT_PATH]: async () => reply({}, 200, { cookies: [endedSession()] }),
@@ -103,8 +123,7 @@ export default {
     if (request.headers.get("Origin") !== origin) return reply({ error: "other origin" }, 403);
 
     try {
-      const network = networkOf(request.headers.get("CF-Connecting-IP") ?? "");
-      if (!(await env.REQUESTS.limit({ key: network })).success) return refuse("busy");
+      if (!(await env.REQUESTS.limit({ key: addressOf(request) })).success) return refuse("busy");
       return await handler(request, env);
     } catch (error) {
       console.error(`${pathname} failed`, error);
@@ -119,6 +138,8 @@ export default {
  * the script it asked for.
  */
 const isPage = (pathname: string) => !pathname.startsWith("/api/") && !/\.\w+$/.test(pathname);
+
+const addressOf = (request: Request) => networkOf(request.headers.get("CF-Connecting-IP") ?? "");
 
 const refuse = (error: ReadingError) => reply({ error }, STATUS[error]);
 

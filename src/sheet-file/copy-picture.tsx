@@ -18,7 +18,7 @@ export async function copyPicture(
   // Most sheets have no typed rows, and what sets formulas is large.
   const { formulaHtml } = await import("../transcript/formula.ts");
   const formulas = writtenRows(strokes).flatMap(({ key }) => {
-    const tex = typed.get(key);
+    const tex = typed.get(key)?.tex;
     return (tex && formulaHtml(tex)) || [];
   });
   return formulas.length ? paperPicture(() => <PrintedCopy formulas={formulas} />) : undefined;

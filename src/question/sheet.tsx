@@ -2,7 +2,6 @@ import { Ink, type InkStroke } from "@risinghq/ui/solid/ink";
 import { createMemo, createSignal, Loading, Show, untrack } from "solid-js";
 
 import { sheetPlace } from "../practice/sheet-names.ts";
-import { READS_HANDWRITING } from "../site.ts";
 import { loadDrawing, saveDrawing } from "../store/drawings.ts";
 import { CleanCopyButton } from "../transcript/clean-copy-button.tsx";
 import { CleanCopyDrawer } from "../transcript/clean-copy-drawer.tsx";
@@ -54,7 +53,7 @@ function OpenSheet(props: SheetProps & { saved: InkStroke[] }) {
 
   const [isTyping, setTyping] = createSignal(false);
   /** A real exam gives no help with the working. */
-  const canType = () => READS_HANDWRITING && !sheetPlace(props.question).mockStartedAt;
+  const canType = () => !sheetPlace(props.question).mockStartedAt;
 
   return (
     <>

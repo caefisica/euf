@@ -1,0 +1,42 @@
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.question {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+}
+
+.reading {
+  --formula-align: start;
+
+  min-width: 0;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: 1.125rem;
+  background: var(--control-bg);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: scale 150ms;
+}
+
+.reading:active {
+  scale: var(--press-scale);
+}
+
+@media (hover: hover) {
+  .reading:hover {
+    background: color-mix(in oklab, var(--control-bg), var(--fg) 6%);
+  }
+}
+
+.none {
+  align-self: start;
+}

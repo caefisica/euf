@@ -53,5 +53,7 @@ export const sessionOf = (env: Env, request: Request): Promise<Session | undefin
 export const endedSession = (): string => removedCookie(SESSION);
 
 /** Cloudflare shows the names of objects, so a name must not show the address. */
+export const accountOf = (email: string): Promise<string> => sha256(`email:${email}`);
+
 export const practiceOf = async (env: Env, email: string) =>
-  env.PRACTICES.getByName(await sha256(`email:${email}`));
+  env.PRACTICES.getByName(await accountOf(email));

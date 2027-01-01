@@ -8,6 +8,7 @@ import type { LineCheck } from "../steps/check.ts";
 import { Content } from "../ui/content.tsx";
 import { formulaHtml } from "./formula.ts";
 import { LineResult } from "./line-result.tsx";
+import { ReadingChoice } from "./reading-choice.tsx";
 import { RowDrawing } from "./row-drawing.tsx";
 import type { TypedRow } from "./transcript.ts";
 import styles from "./typed-line.module.css";
@@ -22,14 +23,18 @@ type TypedLineProps = {
 export function TypedLine(props: TypedLineProps) {
   const [draft, setDraft] = createSignal<string>();
   const [field, setField] = createSignal<HTMLTextAreaElement>();
-  const tex = () => draft() ?? props.line.tex ?? "";
+  const readTex = () => props.line.read?.tex ?? "";
+  const isOpen = () => draft() !== undefined;
+  /** The row while the student has yet to say which reading is right. */
+  const doubt = () =>
+    !isOpen() && props.line.read?.isSure === false ? props.line.read : undefined;
 
   createEffect(field, (element) => element?.focus());
 
   const finish = () => {
     const text = draft()?.trim();
     setDraft(undefined);
-    if (text !== undefined && text !== props.line.tex) props.onCorrect(text);
+    if (text !== undefined) props.onCorrect(text);
   };
 
   return (
@@ -37,8 +42,16 @@ export function TypedLine(props: TypedLineProps) {
       <span class={styles.number}>{props.line.number}</span>
       <div class={styles.body}>
         <RowDrawing row={props.line.row} />
-        <Formula tex={tex()} />
-        <Show when={draft() !== undefined}>
+        <Show when={doubt()} fallback={<Formula tex={draft() ?? readTex()} />}>
+          {(read) => (
+            <ReadingChoice
+              read={read()}
+              onChoose={props.onCorrect}
+              onNone={() => setDraft(readTex() || read().other || "")}
+            />
+          )}
+        </Show>
+        <Show when={isOpen()}>
           <div class={styles.editor}>
             <TextareaField
               label="LaTeX de la línea"
@@ -57,7 +70,7 @@ export function TypedLine(props: TypedLineProps) {
         </Show>
         <Show when={props.check}>{(check) => <LineResult check={check()} />}</Show>
       </div>
-      <Show when={draft() === undefined}>
+      <Show when={!isOpen() && !doubt()}>
         <Button
           class={styles.edit}
           variant="ghost"
@@ -66,7 +79,7 @@ export function TypedLine(props: TypedLineProps) {
             props.line.number ? `Corregir la línea ${props.line.number}` : "Escribir la fórmula"
           }
           title="Corregir"
-          onClick={() => setDraft(props.line.tex ?? "")}
+          onClick={() => setDraft(readTex())}
         >
           <Icon icon={pencil} />
         </Button>

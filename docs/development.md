@@ -141,23 +141,67 @@ anything the site cannot read is refused whole. A mock under way is not in it.
 ## Typed sheets
 
 The "En limpio" panel turns the handwriting of a sheet into formulas and checks
-their steps. `READS_HANDWRITING` in [site.ts](../src/site.ts) turns it on. Set
-the `CLAUDE_API_KEY` secret first. Sheets of a mock exam do not have it.
+their steps. Sheets of a mock exam do not have it. AI only reads the handwriting.
+Code finds the rows, compares the readings and checks the steps.
 
 1. The browser finds the rows of the sheet
    ([ink-rows.ts](../src/ink/ink-rows.ts)) and draws those that nobody has read
    in a numbered picture.
-2. The Worker sends the picture to Claude and returns the LaTeX of each row
-   ([reader.ts](../worker/reader.ts)). This needs an account, which has
-   `DAILY_PICTURES` a day. The Worker keeps the count but not the picture. The
-   workspace of the key has its own monthly limit in the Claude console.
-3. The browser keeps the LaTeX by the strokes of its row
+2. The Worker has two open models read the picture in Cloudflare Workers AI
+   ([reader.ts](../worker/reader.ts)). It does not keep the picture.
+3. The Worker compares both readings of each row without what only changes the
+   look, such as spaces or fonts ([same-formula.ts](../worker/same-formula.ts)).
+   If they differ, or only one model answered, the student chooses. The steps
+   cannot be checked while a row is in doubt.
+4. The browser keeps the LaTeX by the strokes of its row
    ([transcripts.ts](../src/store/transcripts.ts)), so only a row that changes is
    read again. It does not sync.
 
 The check uses no AI ([check.ts](../src/steps/check.ts)). It gives numbers to the
 letters and compares each line with the ones before. It reports a mistake only
 when the numbers leave no doubt, and says when it cannot decide.
+
+### Choice of models
+
+We compared models on 119 formulas handwritten by people, from the MathWriting
+excerpt. They are isolated and harder than the working of an exam.
+
+| Model             | Right | Only capitals differ | Wrong |
+| ----------------- | ----: | -------------------: | ----: |
+| Claude Sonnet 5.6 |    70 |                    8 |    41 |
+| Gemma 4 26B       |    58 |                    9 |    52 |
+| Claude Haiku 5.5  |    47 |                   10 |    62 |
+| Llama 4 Scout     |    46 |                   10 |    63 |
+| Qwen 3.8 27B      |    42 |                    7 |    70 |
+| Mistral Small 3.1 |    21 |                    6 |    92 |
+
+No model is good enough alone, so a second one shows where the first may be
+wrong. By the stricter rule of the Worker, Gemma misread 66 rows, and comparing
+it with Llama marked 58 of them. It also marked 22 that Gemma had right. Qwen and
+Mistral as the second model left fewer rows settled.
+
+### Limits
+
+A picture costs about 35 neurons, and Workers AI gives 10,000 a day for free. On
+the free plan it refuses more, so reading cannot produce a bill.
+[reading-ledger.ts](../worker/reading-ledger.ts) counts the pictures of each
+account and network, and the neurons of the whole site, by UTC day:
+
+- an account has `DAILY_PICTURES`, or `NEW_ACCOUNT_PICTURES` until it has
+  `SEASONED_ANSWERS` records
+- a network has `NETWORK_PICTURES`, for a person with many accounts
+- the site has `DAILY_NEURONS`, in `wrangler.toml`
+
+Deleting an account does not reset its count. The ledger keeps 30 days under
+digests, without addresses. To find who uses the most, open the `ReadingLedger`
+object named `site` in Data Studio, in the Cloudflare dashboard, and run:
+
+```sql
+SELECT payer, sum(pictures) AS pictures FROM use GROUP BY payer ORDER BY pictures DESC
+```
+
+To block an account, put what follows `account:` in the `BLOCKED_READERS` secret,
+with a space between accounts. It can still practise and sync.
 
 ## Accounts
 
@@ -170,14 +214,14 @@ The Worker needs these secrets, set with `wrangler secret put`:
 
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
 - `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`
-- `CLAUDE_API_KEY`, to read handwriting. The rest works without it.
 - `SESSION_SECRET`: random text that signs the cookies. If you change it,
   everyone has to sign in again, but nobody loses anything.
 
 Both OAuth clients have `https://euf.caefisica.workers.dev/cuenta` registered as
 their redirect address.
 
-The tests use a fake Google, GitHub and Claude (`tests/providers.ts`). To sign in
+The tests use a fake Google and GitHub (`tests/providers.ts`) and a fake AI
+(`tests/fake-ai/`). To sign in
 for real on your computer, create your own clients with the address
 `http://localhost:5173/cuenta` and put the secrets in `.env`. Run
 `bun run build` once, then `bun run dev:api` in one terminal and `bun run dev`

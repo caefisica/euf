@@ -2,13 +2,9 @@ import { DurableObject } from "cloudflare:workers";
 
 import { idOf, type ProgressRecord } from "../src/practice/records.ts";
 import { MAX_PAGE, MAX_RECORDS, type SyncAnswer, type SyncRequest } from "../src/sync/protocol.ts";
-import { DAILY_PICTURES } from "../src/sync/reading.ts";
 import type { Env } from "./env.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
-
-/** How many pictures of handwriting were read on one day. */
-type Pictures = { day: string; taken: number };
 
 type Row = { seq: number; body: string };
 
@@ -57,26 +53,11 @@ export class Practice extends DurableObject<Env> {
     await this.ctx.storage.deleteAll();
   }
 
-  /** Takes one of the pictures that the account can have read today, if one is left. */
-  takePicture(epoch: string): "taken" | "signed-out" | "spent" {
-    if (epoch !== this.epoch()) return "signed-out";
-    const taken = this.picturesTaken();
-    if (taken >= DAILY_PICTURES) return "spent";
-
-    this.ctx.storage.kv.put<Pictures>("pictures", { day: utcDay(), taken: taken + 1 });
-    return "taken";
-  }
-
-  /** Nobody pays for a picture that was not read. */
-  giveBackPicture(epoch: string): void {
-    const taken = this.picturesTaken();
-    if (epoch !== this.epoch() || !taken) return;
-    this.ctx.storage.kv.put<Pictures>("pictures", { day: utcDay(), taken: taken - 1 });
-  }
-
-  private picturesTaken(): number {
-    const pictures = this.ctx.storage.kv.get<Pictures>("pictures");
-    return pictures?.day === utcDay() ? pictures.taken : 0;
+  /** How many records the practice has, or undefined when the session has ended. */
+  size(epoch: string): number | undefined {
+    if (epoch !== this.epoch()) return undefined;
+    this.convert();
+    return this.last();
   }
 
   private epoch(): string | undefined {
@@ -159,8 +140,6 @@ export class Practice extends DurableObject<Env> {
     }
   }
 }
-
-const utcDay = () => new Date().toISOString().slice(0, 10);
 
 const toRecord = ({ question, right, at, hints, seconds }: OldRow): ProgressRecord => ({
   kind: "answer",
