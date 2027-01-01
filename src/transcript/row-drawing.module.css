@@ -1,0 +1,11 @@
+.drawing {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 3.5rem;
+  align-self: start;
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { Marked, type Token, type TokenizerAndRendererExtension } from "marked";
 
 import { drawingFromFile, figureHtml } from "./figure.ts";
-import { displayFormula, toMathML } from "./math.ts";
+import { displayFormula, toMathML } from "../src/math/mathml.ts";
 import { plot } from "./plot.ts";
 
 const displayMath: TokenizerAndRendererExtension = {

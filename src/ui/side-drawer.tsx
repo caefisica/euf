@@ -7,18 +7,18 @@ import x from "tabler:x";
 
 import { ActionIcon } from "./action-icon.tsx";
 import { onCloseRequest } from "./close-request.ts";
+import { oneAtATime } from "./one-at-a-time.ts";
 import { createRoomy } from "./roomy.ts";
 import styles from "./side-drawer.module.css";
 
 type SideDrawerProps = {
-  /** Only for a panel that something else also closes. */
+  /** Only for a panel that something else also opens or closes. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** The side it floats at. On a phone it comes from the bottom. */
   side?: "left" | "right";
-  /** The label of the button that opens it, and the picture before it. */
-  trigger: string;
-  icon: IconNode;
+  /** The button that opens it. Without one, `open` does. */
+  trigger?: { label: string; icon: IconNode };
   title: string;
   /** The page that shows the same text by itself, if there is one. */
   href?: ComponentProps<typeof LinkButton>["href"];
@@ -35,20 +35,25 @@ export function SideDrawer(props: SideDrawerProps) {
     setOpen(next);
     props.onOpenChange?.(next);
   };
-  onCloseRequest(open, () => change(false));
+  const close = () => change(false);
+  const side = () => (roomy() ? (props.side ?? "right") : "bottom");
+  onCloseRequest(open, close);
+  oneAtATime(open, side, close);
 
   return (
     <Drawer
       class={styles.panel}
-      side={roomy() ? (props.side ?? "right") : "bottom"}
+      side={side()}
       open={open()}
       onOpenChange={change}
       modal={false}
       trigger={
-        <>
-          <ActionIcon icon={props.icon} />
-          {props.trigger}
-        </>
+        props.trigger && (
+          <>
+            <ActionIcon icon={props.trigger.icon} />
+            {props.trigger.label}
+          </>
+        )
       }
       title={props.title}
       actions={

@@ -1,0 +1,9 @@
+/* As wide as the question over it. */
+.copy {
+  width: 761px;
+  padding: 0 32px;
+}
+
+.copy > * + * {
+  padding-block-start: var(--space-3);
+}

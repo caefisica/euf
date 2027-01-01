@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { chainLinks } from "../build/chain.ts";
+import { chainLinks } from "../src/math/chain.ts";
 
 test.each([
   ["one relation", "E=mc^2", ["E=mc^2"]],

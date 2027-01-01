@@ -27,7 +27,9 @@ export function Entrance(props: { session: Session; copying: Task }) {
           <AccountControls session={props.session} />
         </ButtonStack>
       </Show>
-      <Failure message={props.session.failure()} />
+      <div class="ui-page">
+        <Failure message={props.session.failure()} />
+      </div>
       <Show when={!accountEmail()}>
         <CenteredText look="note">{PRIVACY}</CenteredText>
       </Show>

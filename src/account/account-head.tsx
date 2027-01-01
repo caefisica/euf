@@ -31,7 +31,9 @@ export function AccountHead(props: AccountHeadProps) {
         </div>
       </Show>
       {/* With an account, the buttons that can fail are elsewhere and say it there. */}
-      <Failure message={accountEmail() ? undefined : props.session.failure()} />
+      <div class="ui-page">
+        <Failure message={accountEmail() ? undefined : props.session.failure()} />
+      </div>
     </div>
   );
 }

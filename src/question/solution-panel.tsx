@@ -29,8 +29,7 @@ export function SolutionPanel(props: SolutionPanelProps) {
   const roomy = createRoomy();
   return (
     <SideDrawer
-      icon={notes}
-      trigger="Solución"
+      trigger={{ label: "Solución", icon: notes }}
       title="Solución"
       actions={
         props.next && !roomy() ? (

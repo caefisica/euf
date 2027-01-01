@@ -31,7 +31,8 @@ export function blocksOf<Item extends Box>(
   if (widthOf(items) <= widest) return [items];
 
   const halves =
-    cut(items, "left", "right", letter * GUTTER) ?? cut(items, "top", "bottom", letter * LEADING);
+    cutAt(items, "left", "right", letter * GUTTER) ??
+    cutAt(items, "top", "bottom", letter * LEADING);
   return halves ? halves.flatMap((half) => blocksOf(half, letter, widest)) : [items];
 }
 
@@ -39,7 +40,7 @@ export const widthOf = (items: Box[]): number =>
   Math.max(...items.map(({ right }) => right)) - Math.min(...items.map(({ left }) => left));
 
 /** Two halves with the widest gap between them, if one is at least `least` wide. */
-function cut<Item extends Box>(
+export function cutAt<Item extends Box>(
   items: Item[],
   start: "left" | "top",
   end: "right" | "bottom",

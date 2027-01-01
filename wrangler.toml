@@ -18,6 +18,8 @@ KEEP_DAYS = 365
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 GITHUB_TOKEN_URL = "https://github.com/login/oauth/access_token"
 GITHUB_EMAILS_URL = "https://api.github.com/user/emails"
+# Where handwriting is read. The tests put their own server here too.
+CLAUDE_URL = "https://api.anthropic.com/v1/messages"
 
 [[durable_objects.bindings]]
 name = "PRACTICES"

@@ -1,4 +1,11 @@
-import { parseRequest, SYNC_PATH, type SyncError } from "../src/sync/protocol.ts";
+import { parseRequest, SYNC_PATH } from "../src/sync/protocol.ts";
+import {
+  MAX_READING_BYTES,
+  parseReading,
+  READ_PATH,
+  type ReadingAnswer,
+  type ReadingError,
+} from "../src/sync/reading.ts";
 import {
   DELETE_PATH,
   FINISH_PATH,
@@ -11,14 +18,16 @@ import { endedSession, finishSignIn, practiceOf, sessionOf, startSignIn } from "
 import { readJson } from "./body.ts";
 import type { Env } from "./env.ts";
 import { networkOf } from "./network.ts";
+import { readRows } from "./reader.ts";
 
 export { Practice } from "./practice.ts";
 
-const STATUS: Record<SyncError, number> = {
+const STATUS: Record<ReadingError, number> = {
   invalid: 400,
   "signed-out": 401,
   full: 409,
   busy: 429,
+  spent: 429,
   unavailable: 503,
 };
 
@@ -51,6 +60,22 @@ const API: Partial<Record<string, Handler>> = {
     const practice = await practiceOf(env, session.email);
     const answer = await practice.sync(session.epoch, wanted);
     return typeof answer === "string" ? refuse(answer) : reply(answer, 200);
+  },
+
+  [READ_PATH]: async (request, env) => {
+    const wanted = parseReading(await readJson(request, MAX_READING_BYTES));
+    if (!wanted) return refuse("invalid");
+    const session = await sessionOf(env, request);
+    if (!session) return refuse("signed-out");
+
+    const practice = await practiceOf(env, session.email);
+    const allowed = await practice.takePicture(session.epoch);
+    if (allowed !== "taken") return refuse(allowed);
+
+    const rows = await readRows(env, wanted);
+    if (rows) return reply({ rows } satisfies ReadingAnswer, 200);
+    await practice.giveBackPicture(session.epoch);
+    return refuse("unavailable");
   },
 
   [SIGN_OUT_PATH]: async () => reply({}, 200, { cookies: [endedSession()] }),
@@ -95,7 +120,7 @@ export default {
  */
 const isPage = (pathname: string) => !pathname.startsWith("/api/") && !/\.\w+$/.test(pathname);
 
-const refuse = (error: SyncError) => reply({ error }, STATUS[error]);
+const refuse = (error: ReadingError) => reply({ error }, STATUS[error]);
 
 type ReplyOptions = { cookies?: string[]; headers?: Record<string, string> };
 

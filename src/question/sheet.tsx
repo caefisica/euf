@@ -1,7 +1,11 @@
 import { Ink, type InkStroke } from "@risinghq/ui/solid/ink";
 import { createMemo, createSignal, Loading, Show, untrack } from "solid-js";
 
+import { sheetPlace } from "../practice/sheet-names.ts";
+import { READS_HANDWRITING } from "../site.ts";
 import { loadDrawing, saveDrawing } from "../store/drawings.ts";
+import { CleanCopyButton } from "../transcript/clean-copy-button.tsx";
+import { CleanCopyDrawer } from "../transcript/clean-copy-drawer.tsx";
 import { Content } from "../ui/content.tsx";
 import { SheetDownload } from "./sheet-download.tsx";
 import styles from "./sheet.module.css";
@@ -48,17 +52,42 @@ function OpenSheet(props: SheetProps & { saved: InkStroke[] }) {
     void saveDrawing(props.question, next);
   };
 
+  const [isTyping, setTyping] = createSignal(false);
+  /** A real exam gives no help with the working. */
+  const canType = () => READS_HANDWRITING && !sheetPlace(props.question).mockStartedAt;
+
   return (
-    <Ink
-      class={styles.sheet}
-      label="Hoja para resolver"
-      labels={LABELS}
-      defaultValue={saved}
-      onValueChange={keep}
-      actions={<SheetDownload sheet={props.question} strokes={strokes()} />}
-      pageKeys
-    >
-      <Show when={props.figures}>{(figures) => <Content html={figures()} />}</Show>
-    </Ink>
+    <>
+      <Ink
+        class={styles.sheet}
+        label="Hoja para resolver"
+        labels={LABELS}
+        defaultValue={saved}
+        onValueChange={keep}
+        actions={
+          <>
+            <Show when={canType()}>
+              <CleanCopyButton
+                open={isTyping()}
+                onOpenChange={setTyping}
+                disabled={!strokes().length}
+              />
+            </Show>
+            <SheetDownload sheet={props.question} strokes={strokes()} />
+          </>
+        }
+        pageKeys
+      >
+        <Show when={props.figures}>{(figures) => <Content html={figures()} />}</Show>
+      </Ink>
+      <Show when={canType()}>
+        <CleanCopyDrawer
+          sheet={props.question}
+          strokes={strokes()}
+          open={isTyping()}
+          onOpenChange={setTyping}
+        />
+      </Show>
+    </>
   );
 }

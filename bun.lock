@@ -11,6 +11,8 @@
         "@solidjs/router": "^2",
         "@solidjs/web": "^2",
         "solid-js": "^2",
+        "temml": "0.14.1",
+        "tex2typst": "0.6.4",
       },
       "devDependencies": {
         "@cloudflare/workers-types": "^5.20261223.1",
@@ -24,7 +26,6 @@
         "oxfmt": "^0.84.0",
         "oxlint": "^1.99.0",
         "playwright": "^1.66.1",
-        "temml": "^0.14.1",
         "typescript": "^7.1.2",
         "vite": "^8",
         "vitest": "^5.1.2",
@@ -555,6 +556,8 @@
     "supports-color": ["supports-color@10.2.2", "", {}, "sha512-SS+jx45GF1QjgEXQx4NJZV9ImqmO2NPz5FNsIHrsDjh2YsHnawpan7SNQ1o8NuhrbHZy9AZhIoCUiCeaW/C80g=="],
 
     "temml": ["temml@0.14.1", "", {}, "sha512-g4mi74qfAvLPLxI6QRnIIxOVhy3q7cZPMrXFWyh0JOVM47yYWpz5zd7n+Sk+aPDEue/t9rvSnxSW7KKvYPJHRg=="],
+
+    "tex2typst": ["tex2typst@0.6.4", "", {}, "sha512-T7CZcouEkYDWVn5WFUrthcOEfa+JONL3s43pE8J31czSD7BC2shuZia+LhKox8WvYe6MEJrPy32NKbo9vyuVgA=="],
 
     "tinybench": ["tinybench@6.2.6", "", {}, "sha512-0VTuwLCnhglnPcrN1N4QAE2OIjYP25YJy6/o5YEYG6I9vrJ+z60WX4tLgozOyxo4M5P0XwLO/SnwPfH+mlR/Yg=="],
 

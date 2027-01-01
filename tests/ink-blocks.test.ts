@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { blocksOf, letterHeight, type Box } from "../src/sheet-file/ink-blocks.ts";
+import { blocksOf, letterHeight, type Box } from "../src/ink/ink-blocks.ts";
 
 /** A line of writing 20 units tall. */
 const line = (left: number, top: number, right: number): Box => ({

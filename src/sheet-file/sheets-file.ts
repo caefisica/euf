@@ -14,6 +14,7 @@ import { today } from "../practice/days.ts";
 import { latest } from "../store/attempts.ts";
 import { openRun, resultsOf } from "../store/mocks.ts";
 import { reading } from "../store/preferences.ts";
+import { copyPicture } from "./copy-picture.tsx";
 import { figurePicture } from "./figure-picture.tsx";
 import { createPdf } from "./pdf.ts";
 import { questionPicture } from "./question-picture.tsx";
@@ -69,6 +70,7 @@ async function pagesFor(sheet: KnownSheet): Promise<SheetPages> {
       href,
     },
     ...(await picturesOf(sheet)),
+    copy: await copyPicture(drawing.sheet, drawing.strokes),
     strokes: drawing.strokes,
   };
 }
