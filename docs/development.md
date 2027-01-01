@@ -214,7 +214,6 @@ The Worker needs these secrets, set with `wrangler secret put`:
 
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
 - `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`
-- `CLAUDE_API_KEY`, to read handwriting. The rest works without it.
 - `SESSION_SECRET`: random text that signs the cookies. If you change it,
   everyone has to sign in again, but nobody loses anything.
 
