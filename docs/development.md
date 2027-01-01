@@ -95,11 +95,19 @@ A record is only ever added, never changed, and its id comes from what it says.
 Two devices, two tabs or an account can therefore join their logs in any order,
 any number of times, and end with the same one.
 
-There are two kinds: an answer to a question, and a mock exam that was handed
+There are two kinds: an answer to a question, with the option and the values it
+had, and a mock exam that was handed
 in, with its answers, times and marks. A mock under way still changes, so
 [mocks.ts](../src/store/mocks.ts) keeps it in `localStorage`, on its device
 only. Handing it in adds the mock and an answer for each of its questions to the
 log, and the local copy goes once the log has saved them.
+
+[unfinished.ts](../src/store/unfinished.ts) keeps the parts marked in a written
+problem the same way, until its last part adds the answer.
+
+[visit.ts](../src/question/visit.ts) decides whether a question opens with its
+last answer or anew. The browser's history holds what was answered or tried
+again on a visit, so a reload changes nothing.
 
 [log.ts](../src/store/log.ts) owns the log on a device, and is the only module
 that touches the `euf-log` database:

@@ -3,10 +3,19 @@ import { createEffect, createSignal } from "solid-js";
 
 import { onPageKey } from "../ui/shortcuts.ts";
 
-/** Takes the focus from the button it replaces, so Enter goes on. So does the right arrow. */
-export function NextLink(props: { href: string }) {
+type NextLinkProps = {
+  href: string;
+  /** Whether it takes the place of a button just pressed, and so its focus: Enter then goes on. */
+  replacesButton: boolean;
+};
+
+/** Goes to the next question. So does the right arrow. */
+export function NextLink(props: NextLinkProps) {
   const [link, setLink] = createSignal<HTMLAnchorElement>();
-  createEffect(link, (element) => element?.focus({ preventScroll: true }));
+  createEffect(
+    () => (props.replacesButton ? link() : undefined),
+    (element) => element?.focus({ preventScroll: true }),
+  );
   onPageKey((event) => {
     // Anywhere else the arrow may be scrolling a long formula.
     const isFree = event.target === document.body || event.target === link();

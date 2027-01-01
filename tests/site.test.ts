@@ -57,6 +57,44 @@ test("an answer is checked, explained, saved and followed by another question", 
   await page.getByRole("heading", { name: /^1 de \d+ bien respondidas/ }).waitFor();
 });
 
+test("an answer stays after a reload, and the question can be tried again with other values", async () => {
+  const page = await open("/pruebas/2022-1/mc1a");
+  const answerFirst = async () => {
+    await optionsOf(page).first().click();
+    await page.getByRole("button", { name: "Comprobar" }).click();
+  };
+  const chosen = () => page.locator("label:has(input:checked)").innerText();
+  await answerFirst();
+  await expect.poll(async () => (await savedRecords(page)).length).toBe(1);
+  const given = await chosen();
+
+  await page.goto("/");
+  await page.goto("/pruebas/2022-1/mc1a");
+  await page.getByRole("link", { name: "Siguiente" }).waitFor();
+  expect(await chosen()).toBe(given);
+
+  await page.getByRole("button", { name: "Reintentar" }).click();
+  await page.getByRole("button", { name: "No sé" }).waitFor();
+  expect(new URL(page.url()).search).toContain("valores=1");
+  await answerFirst();
+  await expect.poll(async () => (await savedRecords(page)).length).toBe(2);
+  await page.reload();
+  await page.getByRole("link", { name: "Siguiente" }).waitFor();
+});
+
+test("a written problem goes on from the part where it was left", async () => {
+  const page = await open("/pruebas/2016-1/mc2");
+  await page.getByRole("button", { name: "Resultado" }).click();
+  await page.getByRole("button", { name: "Sí", exact: true }).click();
+  await page.getByRole("button", { name: "Resultado" }).waitFor();
+  const marks = () => page.locator("form").innerText();
+  const left = await marks();
+
+  await page.reload();
+  await page.getByRole("button", { name: "Resultado" }).waitFor();
+  expect(await marks()).toBe(left);
+});
+
 test("the figure of a statement shows once: on the sheet, or in the text on a phone", async () => {
   const page = await open("/pruebas/2023-2/em6a");
   await sheetOf(page).waitFor();

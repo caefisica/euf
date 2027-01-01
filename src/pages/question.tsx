@@ -4,6 +4,7 @@ import { createMemo, Show } from "solid-js";
 import { anyQuestionById, isProblem } from "../content/problems.ts";
 import { seriesNamed, valuesNamed } from "../navigation/addresses.ts";
 import { PracticeQuestion } from "../question/practice-question.tsx";
+import { useRetriedAt } from "../question/visit.ts";
 import { WrittenProblem } from "../question/written-problem.tsx";
 import NotFound from "./not-found.tsx";
 
@@ -14,9 +15,12 @@ export default function QuestionPage() {
   const values = createMemo(() => question() && valuesNamed(search["valores"], question()!));
   const series = () => seriesNamed(search["serie"]);
 
-  // Other values are another question: they start a new try.
+  const retriedAt = createMemo(useRetriedAt());
+
+  // Other values are another question, and trying again builds the same one anew.
   const shown = createMemo(() => {
     const asked = question();
+    retriedAt();
     return asked && { question: asked, values: values()! };
   });
   return (

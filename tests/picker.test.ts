@@ -73,6 +73,12 @@ test("the due count takes a pair once, by its last try", () => {
   expect(countDue({ ...PRACTICE, attempts: [...missed, attempt("mc1a", true, 1)] })).toBe(0);
 });
 
+test("trying a question again the same day does not put off the review of a miss", () => {
+  const missed = attempt("mc1a", false, 2);
+  const attempts = [missed, attempt("mc1a", true, 1)];
+  expect(countDue({ ...PRACTICE, attempts, now: NOW + 0.9 * DAY * HOUR })).toBe(1);
+});
+
 test("a review session goes through what is due, and says when to come back", () => {
   const due = (attempts: Practice["attempts"]) => pickDue({ ...PRACTICE, attempts })?.id;
   const helped = attempt("em1a", true, 10, 1);

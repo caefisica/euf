@@ -5,8 +5,8 @@ export type VerdictLine = { judgement: Judgement; text: string };
 
 const TEXTS: Record<Judgement, (official: string) => string> = {
   right: () => "Correcto",
-  wrong: (official) => `Incorrecto. La correcta es la ${official}.`,
-  blank: (official) => `Cuenta como mala. La correcta es la ${official}.`,
+  wrong: (official) => `Incorrecto. Es la ${official}.`,
+  blank: (official) => `Cuenta como mala. Es la ${official}.`,
   annulled: () => "Anulada: cuenta como acierto para todos.",
   flawed: (official) => `La respuesta oficial es la ${official}.`,
 };
