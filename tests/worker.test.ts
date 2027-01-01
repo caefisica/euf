@@ -283,6 +283,7 @@ test.each([
   ["an outcome that is not one", { ...valid, records: [{ ...batch(1)[0], right: "yes" }] }],
   ["a time that is not one", { ...valid, records: [{ ...batch(1)[0], at: 1.5 }] }],
   ["hints that are not a count", { ...valid, records: [{ ...batch(1)[0], hints: -1 }] }],
+  ["an answer of a sixth option", { ...valid, records: [{ ...batch(1)[0], option: 5 }] }],
   ["a mock that ends before it starts", { ...valid, records: [{ ...mock, at: 0 }] }],
   ["a mock of a sixth option", { ...valid, records: [{ ...mock, answers: { "p/mc1a": 5 } }] }],
   ["a batch that is too long", { ...valid, records: batch(MAX_BATCH + 1) }],
@@ -307,6 +308,8 @@ test("a full batch of the longest records fits in a body", async () => {
     at,
     hints: 9,
     seconds: 24 * 60 * 60,
+    option: null,
+    values: 99,
   }));
   await sync(await signIn(newPerson()), { records });
 });

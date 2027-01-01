@@ -74,6 +74,9 @@ The steps to the official answer.
 - `mc1a` and `mc1b` are two versions of the same idea. After a wrong answer, the
   other version comes up the next day. After a right answer with hints, it comes
   up in three days, and after a right answer without help, in three weeks.
+  Several tries on one day count as the worst of them.
+- An answered question opens as it was left. "Reintentar" asks it anew, with
+  other values when it has them.
 - Practice alternates these reviews with new questions and never ends. A review
   session (`/repaso`) gives only the reviews that are due, and then ends.
 - Practice never gives new questions from the papers in `src/practice/mock-papers.ts`,

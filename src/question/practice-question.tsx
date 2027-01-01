@@ -1,18 +1,17 @@
-import { LinkButton } from "@risinghq/ui/solid/button";
 import { createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 
 import { loadBody } from "../content/papers.ts";
 import { questionTitle } from "../content/titles.ts";
 import type { QuestionSummary } from "../content/types.ts";
-import { questionHref, type Series } from "../navigation/addresses.ts";
+import type { Series } from "../navigation/addresses.ts";
 import { followingValues, nextHref } from "../navigation/next.ts";
-import { judge, OFFICIAL, officialLetter, type Judgement } from "../practice/answers.ts";
+import { judgeAttempt, OFFICIAL, officialLetter, optionIn } from "../practice/answers.ts";
+import type { Attempt } from "../practice/progress.ts";
 import { practiceSheet } from "../practice/sheet-names.ts";
 import { shuffledOrder } from "../practice/shuffle.ts";
 import { startStopwatch } from "../practice/stopwatch.ts";
-import { attempts, latest, recordAttempt } from "../store/attempts.ts";
+import { recordAttempt } from "../store/attempts.ts";
 import { reading } from "../store/preferences.ts";
-import { Actions } from "../ui/actions.tsx";
 import { Content } from "../ui/content.tsx";
 import { PageTitle } from "../ui/page-title.tsx";
 import { AnswerButton } from "./answer-button.tsx";
@@ -26,6 +25,7 @@ import { QuestionDesk } from "./question-desk.tsx";
 import { SolutionDrawer } from "./solution-drawer.tsx";
 import { ValuesNote } from "./values-note.tsx";
 import { optionVerdict } from "./verdicts.ts";
+import { markAnswered, triesBefore, useEarlierAnswer, useRetry } from "./visit.ts";
 
 type PracticeQuestionProps = {
   question: QuestionSummary;
@@ -35,29 +35,46 @@ type PracticeQuestionProps = {
   series: Series | undefined;
 };
 
-/** One question, and its solution once it is answered. Each visit is a new try. */
+/** One question, and its solution once it is answered. */
 export function PracticeQuestion(props: PracticeQuestionProps) {
   const body = createMemo(() => loadBody(props.question, props.values));
   const text = () => body().text[reading()];
-  const order = untrack(() => shuffledOrder(5, visitSeed(props.question.id)));
 
-  const [chosen, setChosen] = createSignal<number>();
-  const [judgement, setJudgement] = createSignal<Judgement>();
+  const earlier = untrack(() => useEarlierAnswer(props));
+  const [attempt, setAttempt] = createSignal<Attempt | undefined>(earlier);
+  const [chosen, setChosen] = createSignal(earlier && optionIn(earlier));
+  const judgement = () => attempt() && judgeAttempt(props.question, attempt()!);
+  // Every try shows the options in another order.
+  const order = untrack(() => {
+    const { id } = props.question;
+    return shuffledOrder(5, `${id}#${triesBefore(id, earlier)}`);
+  });
   const [hintsShown, setHintsShown] = createSignal(0);
 
   const stopwatch = startStopwatch();
   onSettled(() => stopwatch.stop);
 
   const answer = () => {
-    if (judgement()) return;
-    setJudgement(judge(props.question, chosen()));
-    recordAttempt({
+    if (attempt()) return;
+    const given: Attempt = {
       question: props.question.id,
       right: chosen() === OFFICIAL,
       at: Date.now(),
       hints: hintsShown(),
       seconds: stopwatch.seconds(),
-    });
+      option: chosen() ?? null,
+      ...(props.values && { values: props.values }),
+    };
+    setAttempt(given);
+    void recordAttempt(given);
+    markAnswered(given);
+  };
+
+  const retry = useRetry();
+  const askAgain = () => {
+    const { question, series, values } = props;
+    const { otherValues } = question;
+    retry({ question, series, values: otherValues ? followingValues(values, question) : values });
   };
 
   return (
@@ -67,6 +84,7 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
       figures={text().figures}
       verdict={optionVerdict(judgement(), officialLetter(order))}
       onSubmit={answer}
+      onRetry={askAgain}
       start={
         <Show
           when={judgement()}
@@ -86,20 +104,7 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
             chosen={chosen()}
             next={nextHref(props.question, props.series)}
           >
-            <Pace seconds={latest().get(props.question.id)?.seconds ?? 0} />
-            <Show when={props.question.otherValues}>
-              <Actions>
-                <LinkButton
-                  href={questionHref(
-                    props.question,
-                    props.series,
-                    followingValues(props.values, props.question),
-                  )}
-                >
-                  Repetir con otros valores
-                </LinkButton>
-              </Actions>
-            </Show>
+            <Pace seconds={attempt()?.seconds ?? 0} />
           </SolutionDrawer>
         </Show>
       }
@@ -108,7 +113,10 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
           when={judgement()}
           fallback={<AnswerButton blank={chosen() === undefined} onBlank={answer} />}
         >
-          <NextLink href={nextHref(props.question, props.series)} />
+          <NextLink
+            href={nextHref(props.question, props.series)}
+            replacesButton={attempt() !== earlier}
+          />
         </Show>
       }
     >
@@ -126,12 +134,8 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
         order={order}
         chosen={chosen()}
         onChoose={setChosen}
-        checked={judgement() !== undefined}
+        checked={attempt() !== undefined}
       />
     </QuestionDesk>
   );
 }
-
-/** Every try shows the options in another order. */
-const visitSeed = (question: string) =>
-  `${question}#${attempts().filter((attempt) => attempt.question === question).length}`;

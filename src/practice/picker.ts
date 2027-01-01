@@ -96,21 +96,24 @@ function lastWasReview(pairs: Pair[], attempts: readonly Attempt[]): boolean {
   return pairs.some(({ tries }) => tries.length > 1 && tries.at(-1) === last);
 }
 
-function resultOf({ right, hints }: Attempt): keyof typeof WAIT {
-  if (!right) return "missed";
-  return hints ? "helped" : "alone";
+type Result = keyof typeof WAIT;
+
+/**
+ * How a seen pair stands. Trying again on the same day shows what the solution
+ * just said, so the worst try of the day is the one that counts.
+ */
+function resultOf({ tries }: Pair): Result {
+  const last = tries.at(-1)!;
+  const sameDay = tries.filter(({ at }) => last.at - at < WAIT.missed);
+  if (sameDay.some(({ right }) => !right)) return "missed";
+  return sameDay.some(({ hints }) => hints) ? "helped" : "alone";
 }
 
 /** How many times over a seen pair has waited what its last try asks for. */
-function waitsPassed({ tries }: Pair, now: number): number {
-  const last = tries.at(-1)!;
-  return (now - last.at) / WAIT[resultOf(last)];
-}
+const waitsPassed = (pair: Pair, now: number): number =>
+  (now - pair.tries.at(-1)!.at) / WAIT[resultOf(pair)];
 
-function dueAt({ tries }: Pair): number {
-  const last = tries.at(-1)!;
-  return last.at + WAIT[resultOf(last)];
-}
+const dueAt = (pair: Pair): number => pair.tries.at(-1)!.at + WAIT[resultOf(pair)];
 
 const isDue = (pair: Pair, now: number) => dueAt(pair) <= now;
 
@@ -150,6 +153,6 @@ const LOST = { missed: 1, helped: 0.5, alone: 0 };
  * nothing does. Two imagined tries, one of them missed, steady the first few.
  */
 function share(tried: Pair[]): number {
-  const lost = tried.reduce((sum, { tries }) => sum + LOST[resultOf(tries.at(-1)!)], 0);
+  const lost = tried.reduce((sum, pair) => sum + LOST[resultOf(pair)], 0);
   return 1 + (2 * (lost + 1)) / (tried.length + 2);
 }

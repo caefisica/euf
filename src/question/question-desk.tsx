@@ -1,7 +1,8 @@
 import { Button } from "@risinghq/ui/solid/button";
 import type { JSX } from "@solidjs/web";
-import { createEffect, createSignal } from "solid-js";
+import { createEffect, createSignal, Show } from "solid-js";
 import pencil from "tabler:pencil";
+import refresh from "tabler:refresh";
 
 import { ActionIcon } from "../ui/action-icon.tsx";
 import { letDrag } from "./drag.ts";
@@ -26,6 +27,8 @@ type QuestionDeskProps = {
   /** How the answer went, once it is checked. */
   verdict: VerdictLine | undefined;
   onSubmit?: () => void;
+  /** Asks the question again. Its button is beside the verdict. */
+  onRetry?: () => void;
   /** The question, from its statement to its options or parts. */
   children: JSX.Element;
 };
@@ -63,6 +66,14 @@ export function QuestionDesk(props: QuestionDeskProps) {
         <div class={styles.foot}>
           <div class={styles.verdict}>
             <Verdict line={props.verdict} />
+            <Show when={props.verdict && props.onRetry}>
+              {(retry) => (
+                <Button type="button" variant="ghost" onClick={() => retry()()}>
+                  <ActionIcon icon={refresh} />
+                  Reintentar
+                </Button>
+              )}
+            </Show>
           </div>
           <div class={styles.links}>{props.links}</div>
           <div class={styles.bar}>

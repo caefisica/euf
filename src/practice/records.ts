@@ -54,11 +54,12 @@ export function parseRecord(value: unknown): ProgressRecord | undefined {
 }
 
 function parseAnswer(value: Record<string, unknown>): AnswerRecord | undefined {
-  const { question, right, at, hints, seconds, parts } = value;
+  const { question, right, at, hints, seconds, option, values, parts } = value;
 
   if (!isQuestion(question)) return undefined;
   if (typeof right !== "boolean" || !isTime(at)) return undefined;
   if (!isOptionalCount(hints) || !isOptionalCount(seconds)) return undefined;
+  if (!isOptionalOption(option) || !isOptionalCount(values)) return undefined;
   if (parts !== undefined && !isPartList(parts)) return undefined;
 
   return {
@@ -68,6 +69,8 @@ function parseAnswer(value: Record<string, unknown>): AnswerRecord | undefined {
     at,
     ...(hints !== undefined && { hints }),
     ...(seconds !== undefined && { seconds }),
+    ...(option !== undefined && { option }),
+    ...(values !== undefined && { values }),
     ...(parts !== undefined && { parts: [...parts] }),
   };
 }
@@ -125,3 +128,6 @@ const isPartList = (value: unknown): value is boolean[] =>
 
 const isOptionalCount = (value: unknown): value is number | undefined =>
   value === undefined || isCount(value);
+
+const isOptionalOption = (value: unknown): value is number | null | undefined =>
+  value === null || (isOptionalCount(value) && (value ?? 0) < OPTIONS);

@@ -80,6 +80,7 @@ export const attemptsOf = (questions: QuestionSummary[], run: MockRun, at: numbe
     at,
     hints: 0,
     seconds: run.seconds[id] ?? 0,
+    option: run.answers[id] ?? null,
   }));
 
 /** `3 h 05 min`, or `5 min` under an hour, which a line never breaks. */

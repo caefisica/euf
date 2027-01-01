@@ -10,6 +10,10 @@ export type Attempt = {
   hints?: number;
   /** Time with the question on screen. */
   seconds?: number;
+  /** The option chosen, or null for a blank. The first answers saved lack it. */
+  option?: number | null;
+  /** Which of its other values the question had. Without it, the printed ones. */
+  values?: number;
   /** A written problem: how each part went. `right` is for all of them. */
   parts?: boolean[];
 };
