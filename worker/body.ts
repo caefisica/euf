@@ -1,8 +1,8 @@
 import { MAX_BYTES } from "../src/sync/protocol.ts";
 
 /** The JSON in the body, or undefined when it is too long or is not JSON. */
-export async function readJson(request: Request): Promise<unknown> {
-  const text = await readText(request);
+export async function readJson(request: Request, maxBytes = MAX_BYTES): Promise<unknown> {
+  const text = await readText(request, maxBytes);
   if (text === undefined) return undefined;
   try {
     return JSON.parse(text);
@@ -12,7 +12,7 @@ export async function readJson(request: Request): Promise<unknown> {
 }
 
 /** Stops at the limit, since a body may come without its length. */
-async function readText(request: Request): Promise<string | undefined> {
+async function readText(request: Request, maxBytes: number): Promise<string | undefined> {
   if (!request.body) return undefined;
   const decoder = new TextDecoder();
   let size = 0;
@@ -20,7 +20,7 @@ async function readText(request: Request): Promise<string | undefined> {
 
   for await (const chunk of request.body) {
     size += chunk.byteLength;
-    if (size > MAX_BYTES) return undefined;
+    if (size > maxBytes) return undefined;
     text += decoder.decode(chunk, { stream: true });
   }
 

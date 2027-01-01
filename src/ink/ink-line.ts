@@ -2,7 +2,11 @@
 
 import { inkLine, type InkSpot, type InkStroke } from "@risinghq/ui/ink";
 
-import type { Color, Path } from "./pdf.ts";
+/** From 0 to 255 each. */
+export type Color = readonly [red: number, green: number, blue: number];
+
+/** A part of a line with one width, through two or more places. */
+export type Path = { width: number; places: (readonly [x: number, y: number])[] };
 
 export type InkLine = {
   color: Color;

@@ -13,8 +13,9 @@ import {
   type SyncAnswer,
   type SyncRequest,
 } from "../src/sync/protocol.ts";
+import { DAILY_PICTURES, MAX_SIDE, READ_PATH } from "../src/sync/reading.ts";
 import type { Provider, SignInAnswer } from "../src/sync/sign-in.ts";
-import { startProviders } from "./providers.ts";
+import { REFUSED_WIDTH, startProviders } from "./providers.ts";
 
 type Harness = ReturnType<typeof createTestHarness>;
 
@@ -308,6 +309,41 @@ test("a full batch of the longest records fits in a body", async () => {
     seconds: 24 * 60 * 60,
   }));
   await sync(await signIn(newPerson()), { records });
+});
+
+/** The start of a PNG, which says its size. */
+function pictureOf(width: number): string {
+  const start = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAAAAABk", "base64");
+  start.writeUInt32BE(width, 16);
+  return start.toString("base64");
+}
+
+const read = (cookie: string, width = 800) =>
+  post(READ_PATH, { picture: pictureOf(width), rows: 3 }, { cookie });
+
+test("handwriting comes back as one formula for each row", async () => {
+  const response = await read(await signIn(newPerson()));
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ rows: ["x^2 = 4", "", "x = 2"] });
+});
+
+test("only someone with an account can have a picture read, and only a small one", async () => {
+  expect((await read("")).status).toBe(401);
+
+  const session = await signIn(newPerson());
+  expect((await read(session, MAX_SIDE + 1)).status).toBe(400);
+  const text = { picture: "AAAA", rows: 3 };
+  expect((await post(READ_PATH, text, { cookie: session })).status).toBe(400);
+});
+
+test("an account has so many pictures a day, and one that fails does not count", async () => {
+  const session = await signIn(newPerson());
+  expect((await read(session, REFUSED_WIDTH)).status).toBe(503);
+
+  const answers = await Promise.all(Array.from({ length: DAILY_PICTURES }, () => read(session)));
+  expect(answers.map(({ status }) => status)).toEqual(answers.map(() => 200));
+  expect(await (await read(session)).json()).toEqual({ error: "spent" });
+  expect((await read(await signIn(newPerson()))).status).toBe(200);
 });
 
 test("another site cannot use the API", async () => {

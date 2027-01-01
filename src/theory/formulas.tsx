@@ -38,8 +38,7 @@ export function FormulaSections(props: FormulaSectionsProps) {
 export function FormulasDrawer(props: { area: AreaId }) {
   return (
     <SideDrawer
-      icon={mathFunction}
-      trigger="Formulario"
+      trigger={{ label: "Formulario", icon: mathFunction }}
       title="Formulario de 2017-2"
       href={paths.formulario()}
     >

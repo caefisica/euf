@@ -1,0 +1,8 @@
+.hint {
+  color: var(--danger);
+}
+
+.unsure {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}

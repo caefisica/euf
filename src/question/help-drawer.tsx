@@ -43,7 +43,7 @@ export function HelpDrawer(props: HelpDrawerProps) {
   ]);
 
   return (
-    <SideDrawer icon={bulb} trigger="Ayuda" title="Ayuda">
+    <SideDrawer trigger={{ label: "Ayuda", icon: bulb }} title="Ayuda">
       <div class={styles.help}>
         <Hints hints={props.hints.slice(0, props.hintsShown)} />
         <Show when={props.hintsShown < props.hints.length}>

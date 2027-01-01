@@ -3,7 +3,7 @@
 
 import { render, type JSX } from "@solidjs/web";
 
-import { blankCanvas } from "./canvas.ts";
+import { blankCanvas } from "../ink/canvas.ts";
 import styles from "./paper-picture.module.css";
 import { stylesFor } from "./paper-styles.ts";
 
@@ -24,6 +24,8 @@ export async function paperPicture(view: () => JSX.Element): Promise<PaperPictur
     // Measuring it makes the browser ask for its fonts, and they change its size.
     paper.getBoundingClientRect();
     await document.fonts.ready;
+
+    shrinkWideFormulas(paper);
 
     const box = paper.getBoundingClientRect();
     const width = Math.ceil(box.width);
@@ -52,6 +54,15 @@ function layOut(view: () => JSX.Element) {
     holder.remove();
   };
   return { paper, remove };
+}
+
+/** Nobody can scroll a formula on paper. */
+function shrinkWideFormulas(paper: HTMLElement) {
+  for (const formula of paper.querySelectorAll<HTMLElement>(".formula")) {
+    const fit = formula.clientWidth / formula.scrollWidth;
+    // A little less than what fits, for what rounding adds.
+    if (fit < 1) formula.style.fontSize = `${Math.floor(fit * 98)}%`;
+  }
 }
 
 function blocksOf(paper: HTMLElement, top: number): number[] {

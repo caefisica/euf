@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { expect, test } from "vitest";
 
-import { toMathML } from "../build/math.ts";
+import { toMathML } from "../src/math/mathml.ts";
 
 test.each([
   ["a letter", "P\\dd V", "P\\,\\dd V"],

@@ -19,9 +19,12 @@ The code in `src/` goes one way: a folder imports only from those above it.
 | `store`                               | What the reader did, saved in the browser                       |
 | `navigation`                          | The address of a question or a mock, and which question is next |
 | `ui`                                  | Components that know nothing about the exam                     |
+| `math`, `steps`                       | LaTeX as MathML, and whether a line follows from another        |
+| `ink`                                 | The rows and blocks of a handwritten sheet                      |
 | `spectrum`                            | The lines of light that show progress                           |
 | `shell`, `theory`, `papers`           | The frame of a page, the theory, and the lists of an exam       |
 | `sheet-file`                          | The PDF of each question with what was written on its sheet     |
+| `transcript`                          | The rows of a sheet as typed formulas, to correct and check     |
 | `question`, `mock`, `account`, `home` | One feature each                                                |
 | `pages`                               | One file for each address. It reads the address and picks       |
 
@@ -127,6 +130,27 @@ the records like a sync does. On a sheet with a drawing on both sides the newer
 one stays, or the one in the browser when either has no date. A file with
 anything the site cannot read is refused whole. A mock under way is not in it.
 
+## Typed sheets
+
+The "En limpio" panel turns the handwriting of a sheet into formulas and checks
+their steps. `READS_HANDWRITING` in [site.ts](../src/site.ts) turns it on. Set
+the `CLAUDE_API_KEY` secret first. Sheets of a mock exam do not have it.
+
+1. The browser finds the rows of the sheet
+   ([ink-rows.ts](../src/ink/ink-rows.ts)) and draws those that nobody has read
+   in a numbered picture.
+2. The Worker sends the picture to Claude and returns the LaTeX of each row
+   ([reader.ts](../worker/reader.ts)). This needs an account, which has
+   `DAILY_PICTURES` a day. The Worker keeps the count but not the picture. The
+   workspace of the key has its own monthly limit in the Claude console.
+3. The browser keeps the LaTeX by the strokes of its row
+   ([transcripts.ts](../src/store/transcripts.ts)), so only a row that changes is
+   read again. It does not sync.
+
+The check uses no AI ([check.ts](../src/steps/check.ts)). It gives numbers to the
+letters and compares each line with the ones before. It reports a mistake only
+when the numbers leave no doubt, and says when it cannot decide.
+
 ## Accounts
 
 An account is an email address that Google or GitHub has already verified. The
@@ -138,13 +162,14 @@ The Worker needs these secrets, set with `wrangler secret put`:
 
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`
 - `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`
+- `CLAUDE_API_KEY`, to read handwriting. The rest works without it.
 - `SESSION_SECRET`: random text that signs the cookies. If you change it,
   everyone has to sign in again, but nobody loses anything.
 
 Both OAuth clients have `https://euf.caefisica.workers.dev/cuenta` registered as
 their redirect address.
 
-The tests use a fake Google and a fake GitHub (`tests/providers.ts`). To sign in
+The tests use a fake Google, GitHub and Claude (`tests/providers.ts`). To sign in
 for real on your computer, create your own clients with the address
 `http://localhost:5173/cuenta` and put the secrets in `.env`. Run
 `bun run build` once, then `bun run dev:api` in one terminal and `bun run dev`

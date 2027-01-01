@@ -3,11 +3,11 @@
 
 import type { InkStroke } from "@risinghq/ui/ink";
 
-import { pieceOf } from "./canvas.ts";
+import { pieceOf } from "../ink/canvas.ts";
 import { FIGURE_MARGIN, type FigurePicture } from "./figure-picture.tsx";
-import { blocksOf, letterHeight, widthOf } from "./ink-blocks.ts";
+import { blocksOf, letterHeight, widthOf } from "../ink/ink-blocks.ts";
 import { bandsOf, bandsThatFit, type Span } from "./ink-breaks.ts";
-import { lineOf, type InkLine } from "./ink-line.ts";
+import { lineOf, type InkLine } from "../ink/ink-line.ts";
 import { FULL_SIZE, PAGE_MARGIN, type PageFlow } from "./page-flow.ts";
 
 /** How tall a letter is on the page, in points. The question has text of 12. */

@@ -1,0 +1,51 @@
+.line {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.line + .line {
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--border);
+}
+
+.number {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Under the handwriting, which starts at the left. */
+.formula {
+  --formula-align: start;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: start;
+
+  & > [data-slot="field"] {
+    width: 100%;
+  }
+}
+
+.edit {
+  color: var(--fg-muted);
+}
+
+.mistake {
+  display: flex;
+  flex-direction: column;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}

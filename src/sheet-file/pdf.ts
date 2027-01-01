@@ -1,15 +1,12 @@
 // Writes a PDF: pages of lines, pictures and links. Places are in points from
 // the top left of the page, as on a screen.
 
-export type Color = readonly [red: number, green: number, blue: number];
+import type { Color, Path } from "../ink/ink-line.ts";
 
 /** Where something goes on the page, in points. */
 export type Box = { left: number; top: number; width: number; height: number };
 
 export type PageSize = { width: number; height: number };
-
-/** A part of a line with one width, through two or more places. */
-export type Path = { width: number; places: (readonly [x: number, y: number])[] };
 
 export type PdfPage = {
   /** Draws it in greys. */

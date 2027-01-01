@@ -1,7 +1,7 @@
 // The heading of a printed sheet, as a picture: titles have letters, such as α
 // or ₂, that a PDF cannot write without carrying a font.
 
-import { blankCanvas } from "./canvas.ts";
+import { blankCanvas } from "../ink/canvas.ts";
 
 export type Heading = {
   /** Only the first page of a sheet has it. */

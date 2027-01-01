@@ -3,12 +3,13 @@
 
 import type { InkStroke } from "@risinghq/ui/ink";
 
-import { pieceOf } from "./canvas.ts";
+import { pieceOf } from "../ink/canvas.ts";
+import type { Color } from "../ink/ink-line.ts";
 import type { FigurePicture } from "./figure-picture.tsx";
 import type { Heading } from "./heading-picture.ts";
 import { FULL_SIZE, PAGE_MARGIN, startFlow, type PageFlow } from "./page-flow.ts";
 import type { PaperPicture } from "./paper-picture.tsx";
-import type { Color, PageSize, Pdf } from "./pdf.ts";
+import type { PageSize, Pdf } from "./pdf.ts";
 import { placeWorking, workingOf, type WorkingBlock } from "./working.ts";
 
 export type SheetPages = {
@@ -16,6 +17,8 @@ export type SheetPages = {
   question: PaperPicture | undefined;
   /** The figures that lie on the sheet, which may have ink over them. */
   figures: FigurePicture | undefined;
+  /** The rows that were typed, which come before the handwriting. */
+  copy: PaperPicture | undefined;
   strokes: InkStroke[];
 };
 
@@ -25,18 +28,19 @@ const ON_ITS_SIDE: PageSize = { width: 842, height: 595 };
 /** Working that an upright page would shrink further than this goes on its side. */
 const LEAST_SHRINK = 0.65;
 
-/** The room on each side of the rule between the question and the working. */
+/** The room on each side of the rule after the question and after the typed rows. */
 const RULE_GAP = 12;
 const RULE: Color = [200, 200, 200];
 
 export async function addSheetPages(pdf: Pdf, sheet: SheetPages): Promise<void> {
-  const { heading, question, figures, strokes } = sheet;
+  const { heading, question, figures, copy, strokes } = sheet;
   const working = workingOf(strokes, figures, insideOf(UPRIGHT));
   const size = working.every(fitsUpright) ? UPRIGHT : ON_ITS_SIDE;
 
   const flow = await startFlow(pdf, size, heading);
-  if (question) {
-    placeQuestion(flow, question);
+  for (const picture of [question, copy]) {
+    if (!picture) continue;
+    placePicture(flow, picture);
     placeRule(flow, insideOf(size));
   }
   placeWorking(flow, working, insideOf(size));
@@ -49,7 +53,7 @@ const fitsUpright = ({ width, scale }: WorkingBlock): boolean =>
   insideOf(UPRIGHT) / width >= scale * LEAST_SHRINK;
 
 /** A block that does not fit goes to the next page whole. */
-function placeQuestion(flow: PageFlow, { canvas, width, height, blocks }: PaperPicture) {
+function placePicture(flow: PageFlow, { canvas, width, height, blocks }: PaperPicture) {
   for (const [index, top] of blocks.entries()) {
     const tall = (blocks[index + 1] ?? height) - top;
     if (tall * FULL_SIZE > flow.room()) flow.nextPage();

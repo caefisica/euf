@@ -13,10 +13,9 @@ export function PaperDrawer(props: { question: QuestionSummary }) {
   return (
     <SideDrawer
       side="left"
-      icon={list}
       open={open()}
       onOpenChange={setOpen}
-      trigger={`${props.question.paper} · ${props.question.label}`}
+      trigger={{ label: `${props.question.paper} · ${props.question.label}`, icon: list }}
       title={`Examen ${props.question.paper}`}
       href={paths.pruebas(props.question.paper)}
     >

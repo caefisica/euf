@@ -143,10 +143,12 @@
   white-space: nowrap;
 }
 
+/* Whoever places a formula can set `--formula-align`, the side it lines up with. */
 .content :global(.formula) {
+  display: grid;
+  justify-content: safe var(--formula-align, center);
   overflow-x: auto;
   overflow-y: hidden;
-  text-align: center;
 }
 
 .content :global(.formula) math {
