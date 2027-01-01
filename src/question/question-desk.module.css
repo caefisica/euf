@@ -280,7 +280,8 @@
 /* A wide screen has the card at one side, and the pens beside it. */
 @media (min-width: 60rem) {
   .desk {
-    --float-card: min(42rem, 48vw);
+    /* The least that shows the widest formula of any question whole. */
+    --float-card: min(33rem, 48vw);
     --_card-height: calc(100dvh - var(--float-top) - var(--float-gap));
     --_beside: calc(var(--float-card) + 2 * var(--float-gap));
     --sheet-clear: var(--float-top) 0px 5.5rem var(--_beside);
