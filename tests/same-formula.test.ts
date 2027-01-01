@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { isSameFormula } from "../worker/same-formula.ts";
+import { isSameFormula } from "../src/math/same-formula.ts";
 
 test.each([
   ["braces around one symbol", "x^{2} + y_{\\alpha}", "x^2+y_\\alpha"],

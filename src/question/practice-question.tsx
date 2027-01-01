@@ -81,7 +81,7 @@ export function PracticeQuestion(props: PracticeQuestionProps) {
     <QuestionDesk
       place={<PracticePlace question={props.question} series={props.series} />}
       sheet={practiceSheet(props.question.id, props.values)}
-      figures={text().figures}
+      text={text()}
       verdict={optionVerdict(judgement(), officialLetter(order))}
       onSubmit={answer}
       onRetry={askAgain}

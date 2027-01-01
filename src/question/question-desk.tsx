@@ -4,6 +4,7 @@ import { createEffect, createSignal, Show } from "solid-js";
 import pencil from "tabler:pencil";
 import refresh from "tabler:refresh";
 
+import type { ProblemText, QuestionText } from "../content/types.ts";
 import { ActionIcon } from "../ui/action-icon.tsx";
 import { letDrag } from "./drag.ts";
 import styles from "./question-desk.module.css";
@@ -16,8 +17,8 @@ type QuestionDeskProps = {
   place: JSX.Element;
   /** The name that the working is saved under. */
   sheet: string;
-  /** The figures of the statement, printed on the sheet. */
-  figures: string;
+  /** What the sheet takes from the question. */
+  text: QuestionText | ProblemText;
   /** What is not needed at every question. A phone puts it after the options. */
   links?: JSX.Element;
   /** What a thumb needs at hand while solving. */
@@ -100,7 +101,7 @@ export function QuestionDesk(props: QuestionDeskProps) {
         />
       </form>
       <aside class={styles.sheet}>
-        <Sheet question={props.sheet} figures={props.figures} />
+        <Sheet question={props.sheet} text={props.text} />
       </aside>
     </div>
   );

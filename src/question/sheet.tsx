@@ -1,6 +1,7 @@
 import { Ink, type InkStroke } from "@risinghq/ui/solid/ink";
 import { createMemo, createSignal, Loading, Show, untrack } from "solid-js";
 
+import type { ProblemText, QuestionText } from "../content/types.ts";
 import { sheetPlace } from "../practice/sheet-names.ts";
 import { loadDrawing, saveDrawing } from "../store/drawings.ts";
 import { CleanCopyButton } from "../transcript/clean-copy-button.tsx";
@@ -23,10 +24,13 @@ const LABELS = {
   showAll: "Ver todo",
 };
 
+const htmlOf = (text: QuestionText | ProblemText) =>
+  [text.statement, ...("options" in text ? text.options : text.parts)].join("");
+
 type SheetProps = {
   question: string;
-  /** HTML printed on the paper, to draw over. */
-  figures: string;
+  /** Its figures are printed on the paper, to draw over. */
+  text: QuestionText | ProblemText;
 };
 
 /** The working for one question. Mount another to open another question's. */
@@ -77,11 +81,12 @@ function OpenSheet(props: SheetProps & { saved: InkStroke[] }) {
         }
         pageKeys
       >
-        <Show when={props.figures}>{(figures) => <Content html={figures()} />}</Show>
+        <Show when={props.text.figures}>{(figures) => <Content html={figures()} />}</Show>
       </Ink>
       <Show when={canType()}>
         <CleanCopyDrawer
           sheet={props.question}
+          question={htmlOf(props.text)}
           strokes={strokes()}
           open={isTyping()}
           onOpenChange={setTyping}

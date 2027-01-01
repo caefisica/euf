@@ -150,10 +150,13 @@ Code finds the rows, compares the readings and checks the steps.
 2. The Worker has two open models read the picture in Cloudflare Workers AI
    ([reader.ts](../worker/reader.ts)). It does not keep the picture.
 3. The Worker compares both readings of each row without what only changes the
-   look, such as spaces or fonts ([same-formula.ts](../worker/same-formula.ts)).
-   If they differ, or only one model answered, the student chooses. The steps
-   cannot be checked while a row is in doubt.
-4. The browser keeps the LaTeX by the strokes of its row
+   look, such as spaces or fonts ([same-formula.ts](../src/math/same-formula.ts)).
+   If they differ, or only one model answered, the row is in doubt.
+4. The browser settles a doubt about only a capital of the same shape, such as
+   `x` or `X`, by the letters of the question and of the settled rows
+   ([capitals.ts](../src/transcript/capitals.ts)). The student settles the rest.
+   The steps cannot be checked while a row is in doubt.
+5. The browser keeps the LaTeX by the strokes of its row
    ([transcripts.ts](../src/store/transcripts.ts)), so only a row that changes is
    read again. It does not sync.
 

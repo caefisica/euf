@@ -354,7 +354,7 @@ test("a row is sure only when both readers see the same formula", async () => {
     rows: [
       { tex: "x^2 = 4", isSure: true },
       { tex: "", isSure: true },
-      { tex: "x = 2", isSure: false, other: "X = 2" },
+      { tex: "x = 2", isSure: false, other: "x = 7" },
     ],
   });
 });

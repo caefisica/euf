@@ -4,6 +4,7 @@ import { createMemo, createSignal, untrack } from "solid-js";
 import { checkLines } from "../steps/check.ts";
 import { saveTranscript, type Transcript } from "../store/transcripts.ts";
 import type { ReadRow } from "../sync/reading.ts";
+import { settleCapitals } from "./capitals.ts";
 import type { CheckedLine } from "./check-words.ts";
 import { readRows, type ReadFailure, type ReadRows } from "./read-rows.ts";
 import { writtenRows, type WrittenRow } from "./written-rows.ts";
@@ -19,11 +20,13 @@ export type TypedRow = {
 type TranscriptOptions = {
   sheet: string;
   saved: Transcript;
+  /** The letters that the question uses. */
+  letters: () => string[];
   strokes: () => InkStroke[];
 };
 
 /** The typed rows of one sheet, which follow what is written on it. */
-export function createTranscript({ sheet, saved, strokes }: TranscriptOptions) {
+export function createTranscript({ sheet, saved, letters, strokes }: TranscriptOptions) {
   const [typed, setTyped] = createSignal(saved);
   const [failure, setFailure] = createSignal<ReadFailure>();
   const [isReading, setReading] = createSignal(false);
@@ -40,7 +43,7 @@ export function createTranscript({ sheet, saved, strokes }: TranscriptOptions) {
   });
 
   const keep = (changes: ReadRows["read"]) => {
-    const next = new Map([...untrack(typed), ...changes]);
+    const next = settleCapitals(new Map([...untrack(typed), ...changes]), untrack(letters));
     setTyped(next);
     void saveTranscript(sheet, next);
   };
