@@ -15,6 +15,9 @@ const LOOKS = new Set(
 const FUNCTION =
   /\\(sin|cos|tan|cot|sec|csc|sinh|cosh|tanh|arcsin|arccos|arctan|ln|log|exp|lim|max|min|det|arg)(?![a-zA-Z])/g;
 
+/** The two bars of a norm, which a hand draws like two single ones. */
+const DOUBLE_BAR = /\\[lr]?Vert(?![a-zA-Z])|\\\|/g;
+
 /** Spaces of a formula, such as "\,". */
 const SPACE = /^\\[,;:!> ]$|^~$/;
 
@@ -43,6 +46,8 @@ const SAME = new Map([
   ["\\lbrace", "\\{"],
   ["\\rbrace", "\\}"],
   ["\\vert", "|"],
+  ["\\lvert", "|"],
+  ["\\rvert", "|"],
   ["\\mid", "|"],
   ["\\prime", "'"],
 ]);
@@ -50,7 +55,12 @@ const SAME = new Map([
 export const isSameFormula = (one: string, other: string): boolean => plain(one) === plain(other);
 
 function plain(tex: string): string {
-  const tokens = (tex.replaceAll(FUNCTION, " $1 ").match(/\\[a-zA-Z]+|\\.|\S/g) ?? [])
+  const tokens = (
+    tex
+      .replaceAll(FUNCTION, " $1 ")
+      .replaceAll(DOUBLE_BAR, "||")
+      .match(/\\[a-zA-Z]+|\\.|\S/g) ?? []
+  )
     .filter((token) => !LOOKS.has(token) && !SPACE.test(token))
     .map((token) => SAME.get(token) ?? token);
   // A group of one symbol needs no braces. "x^{23}" keeps them: "x^23" is another formula.
