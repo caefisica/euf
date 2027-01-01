@@ -1,10 +1,10 @@
 // Two open models read the same picture of handwriting, each on its own. Where
 // they differ the student decides: nothing here guesses which one is right.
 
+import { isSameFormula } from "../src/math/same-formula.ts";
 import { isObject } from "../src/practice/records.ts";
 import { isFormula, type ReadingRequest, type ReadRow } from "../src/sync/reading.ts";
 import type { Env } from "./env.ts";
-import { isSameFormula } from "./same-formula.ts";
 
 /** The one that reads best comes first. docs/development.md has the comparison. */
 const MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-4-scout-17b-16e-instruct"];

@@ -82,7 +82,7 @@ export function WrittenProblem(props: WrittenProblemProps) {
     <QuestionDesk
       place={<PracticePlace question={props.problem} series={props.series} />}
       sheet={props.problem.id}
-      figures={text().figures}
+      text={text()}
       verdict={finished() ? partsVerdict(marks()) : undefined}
       onSubmit={() => setRevealed(!finished())}
       onRetry={() => retry({ question: props.problem, values: 0, series: props.series })}

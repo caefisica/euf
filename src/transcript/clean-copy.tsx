@@ -9,6 +9,7 @@ import { loadTranscript, type Transcript } from "../store/transcripts.ts";
 import { SEASONED_ANSWERS } from "../sync/reading.ts";
 import { Actions } from "../ui/actions.tsx";
 import { Failure } from "../ui/failure.tsx";
+import { lettersOfHtml } from "./capitals.ts";
 import { checkSummary, doubtWords } from "./check-words.ts";
 import styles from "./clean-copy.module.css";
 import type { ReadFailure } from "./read-rows.ts";
@@ -30,7 +31,12 @@ const FAILURES: Record<ReadFailure, string> = {
 
 const READING = "Leyendo tu letra…";
 
-type CleanCopyProps = { sheet: string; strokes: InkStroke[] };
+type CleanCopyProps = {
+  sheet: string;
+  /** The HTML of the question. */
+  question: string;
+  strokes: InkStroke[];
+};
 
 /** The rows of a sheet as typed formulas, to correct, check and copy. */
 export default function CleanCopy(props: CleanCopyProps) {
@@ -48,6 +54,7 @@ function OpenCopy(props: CleanCopyProps & { saved: Transcript }) {
   const transcript = createTranscript({
     sheet: untrack(() => props.sheet),
     saved: untrack(() => props.saved),
+    letters: () => lettersOfHtml(props.question),
     strokes: () => props.strokes,
   });
   const isStarted = () => transcript.rows().some(({ read }) => read);

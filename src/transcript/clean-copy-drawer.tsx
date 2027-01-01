@@ -9,6 +9,8 @@ const CleanCopy = lazy(() => import("./clean-copy.tsx"));
 type CleanCopyDrawerProps = {
   /** The name the sheet is saved under. */
   sheet: string;
+  /** The HTML of the question, whose letters help to read the sheet. */
+  question: string;
   strokes: InkStroke[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -18,7 +20,7 @@ type CleanCopyDrawerProps = {
 export function CleanCopyDrawer(props: CleanCopyDrawerProps) {
   return (
     <SideDrawer title="En limpio" open={props.open} onOpenChange={props.onOpenChange}>
-      <CleanCopy sheet={props.sheet} strokes={props.strokes} />
+      <CleanCopy sheet={props.sheet} question={props.question} strokes={props.strokes} />
     </SideDrawer>
   );
 }

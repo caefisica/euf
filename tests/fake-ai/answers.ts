@@ -9,5 +9,5 @@ export const NEURONS = 40;
  */
 export const SLOPPY = {
   first: "Here it is:\n1: x^2 = 4\n3: x = 2\n9: y",
-  second: "1: $x^{2}=4$\n\n3: $X = 2$",
+  second: "1: $x^{2}=4$\n\n3: $x = 7$",
 };
