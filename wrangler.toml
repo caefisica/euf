@@ -3,6 +3,11 @@ account_id = "165a663123262d8ba6c08e92cff7e056"
 compatibility_date = "2026-12-01"
 main = "./worker/index.ts"
 
+[observability]
+enabled = true
+redact_query_string = true
+issues = { enabled = true }
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
